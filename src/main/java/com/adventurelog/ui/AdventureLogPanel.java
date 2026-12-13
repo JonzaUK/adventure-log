@@ -71,6 +71,23 @@ public class AdventureLogPanel extends PluginPanel
 	{
 		super(false);
 		this.actions = actions;
+		route.addHyperlinkListener(e -> {
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("goal:"))
+			{
+				Goal g = goals.getSelectedValue();
+				String[] f = e.getDescription().substring(5).split("\\|", 2);
+				List<String[]> list = new ArrayList<>(actions.myGoals());
+				if (list.stream().anyMatch(m -> m[0].equals(f[0]) && m[1].equals(f[1])))
+				{
+					list.removeIf(m -> m[0].equals(f[0]) && m[1].equals(f[1]));
+				}
+				else if (g != null)
+				{
+					list.add(new String[]{g.kind, g.key, g.label.replaceAll(" \\((quest|diary|boss|item|miniquest)\\)$", "")});
+				}
+				actions.setMyGoals(list);
+			}
+		});
 		slayer.addHyperlinkListener(e -> {
 			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && "calc:".equals(e.getDescription()) && calcPayload != null)
 			{
@@ -189,6 +206,25 @@ public class AdventureLogPanel extends PluginPanel
 		showSlayer();
 	}
 
+	/** The goal list changed: refresh the list, keeping the selection. */
+	public void goalsChanged()
+	{
+		Goal sel = goals.getSelectedValue();
+		filter();
+		if (sel != null)
+		{
+			for (int i = 0; i < goalModel.size(); i++)
+			{
+				if (goalModel.get(i).kind.equals(sel.kind) && goalModel.get(i).key.equals(sel.key))
+				{
+					goals.setSelectedIndex(i);
+					return;
+				}
+			}
+		}
+		showRoute();
+	}
+
 	/** Called with {kind, key, label} when a goal is picked. */
 	public java.util.function.Consumer<String[]> onGoal = g -> { };
 
@@ -242,6 +278,11 @@ public class AdventureLogPanel extends PluginPanel
 	{
 		String q = search.getText().trim().toLowerCase(Locale.ROOT);
 		goalModel.clear();
+		int mine = actions.myGoals().size();
+		if (mine > 0 && (q.isEmpty() || Planner.MY_GOALS.toLowerCase(Locale.ROOT).contains(q)))
+		{
+			goalModel.addElement(new Goal("multi", "", "★ " + Planner.MY_GOALS + " (" + mine + ")"));
+		}
 		for (Goal g : allGoals)
 		{
 			if (goalModel.size() >= MAX_RESULTS)
@@ -263,10 +304,26 @@ public class AdventureLogPanel extends PluginPanel
 			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + accountNote()));
 			return;
 		}
-		Route r = "quest".equals(g.kind) ? planner.planQuest(g.key, account, price)
-			: "boss".equals(g.kind) ? planner.planBoss(g.key, account, price) : planner.planItem(g.key, account, price);
+		Route r;
 		StringBuilder h = new StringBuilder();
-		h.append("<h2>").append(esc(r.goal)).append("</h2>");
+		if ("multi".equals(g.kind))
+		{
+			List<String[]> pairs = new ArrayList<>();
+			actions.myGoals().forEach(m -> pairs.add(new String[]{m[0], m[1]}));
+			r = planner.planGoals(pairs, account, price);
+			h.append("<h2>").append(esc(Planner.MY_GOALS)).append("</h2><p class=dim>Planned together:");
+			actions.myGoals().forEach(m -> h.append("<br>&bull; ").append(esc(m[2])).append(" <a href='goal:").append(m[0]).append('|').append(m[1])
+				.append("'>remove</a>"));
+			h.append("</p>");
+		}
+		else
+		{
+			r = planner.planGoal(g.kind, g.key, account, price);
+			boolean in = actions.myGoals().stream().anyMatch(m -> m[0].equals(g.kind) && m[1].equals(g.key));
+			h.append("<h2>").append(esc(r.goal)).append("</h2>");
+			h.append("<p><a href='goal:").append(g.kind).append('|').append(g.key).append("'>")
+				.append(in ? "In my goals &#10003; (remove)" : "+ Add to my goals").append("</a></p>");
+		}
 		if (account.unclaimed.contains(g.key))
 		{
 			h.append("<p class=gold>Every task is done: claim the reward from the diary's NPC.</p>");
@@ -367,6 +424,7 @@ public class AdventureLogPanel extends PluginPanel
 			String why = "qp".equals(st.reason) ? " <span class=dim>(+" + st.qpGain + " QP)</span>"
 				: "xp".equals(st.reason) ? " <span class=dim>(saves training)</span>" : "";
 			return ("start".equals(st.kind) ? "Start " : "") + "<a href='" + wiki(st.quest.name) + "'>" + esc(st.quest.name) + "</a>" + why
+				+ (st.completes != null && actions.myGoals().size() > 1 ? " <span class=gold>&#9733; goal</span>" : "")
 				+ (st.levels.isEmpty() ? "" : " <span class=ok>" + esc(st.levelText()) + "</span>")
 				+ st.lamps.entrySet().stream().map(e -> " <span class=gold>lamp: " + java.text.NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(e.getValue())) + " " + e.getKey() + "</span>")
 				.collect(java.util.stream.Collectors.joining())

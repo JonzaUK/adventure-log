@@ -343,6 +343,48 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		window.toFront();
 	}
 
+	@Override
+	public List<String[]> myGoals()
+	{
+		String v = configManager.getConfiguration(AdventureLogConfig.GROUP, "myGoals");
+		List<String[]> out = new java.util.ArrayList<>();
+		if (v != null)
+		{
+			for (String line : v.split("\n"))
+			{
+				String[] f = line.split("\t");
+				if (f.length == 3)
+				{
+					out.add(f);
+				}
+			}
+		}
+		return out;
+	}
+
+	@Override
+	public void setMyGoals(List<String[]> goals)
+	{
+		StringBuilder b = new StringBuilder();
+		goals.forEach(g -> b.append(b.length() > 0 ? "\n" : "").append(g[0]).append('\t').append(g[1]).append('\t').append(g[2]));
+		configManager.setConfiguration(AdventureLogConfig.GROUP, "myGoals", b.toString());
+		// keep the other view's list in step, and the on-screen box if it follows the list
+		SwingUtilities.invokeLater(() -> {
+			if (panel != null)
+			{
+				panel.goalsChanged();
+			}
+			if (view != null)
+			{
+				view.goalsChanged();
+			}
+			if (pinned != null && "multi".equals(pinned[0]))
+			{
+				planNextStep(account, false);
+			}
+		});
+	}
+
 	/** Follow a goal on screen: {kind, key, ...} as the panel and window give it. Runs on the Swing thread. */
 	private void pin(String[] g)
 	{
@@ -368,7 +410,22 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			return;
 		}
 		NextStepOverlay.State before = nextState;
-		Route r = planner.planGoal(g[0], g[1], a, this::price);
+		Route r;
+		if ("multi".equals(g[0]))
+		{
+			List<String[]> pairs = new java.util.ArrayList<>();
+			myGoals().forEach(m -> pairs.add(new String[]{m[0], m[1]}));
+			if (pairs.isEmpty())
+			{
+				nextState = null;
+				return;
+			}
+			r = planner.planGoals(pairs, a, this::price);
+		}
+		else
+		{
+			r = planner.planGoal(g[0], g[1], a, this::price);
+		}
 		Route.Journey j = planner.journey(r, a, this::price);
 		nextState = new NextStepOverlay.State(r, j, a);
 		Route.Step was = before != null && before.route.goal.equals(r.goal) ? before.journey.first() : null;

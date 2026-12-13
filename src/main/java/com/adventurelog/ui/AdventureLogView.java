@@ -302,6 +302,17 @@ public class AdventureLogView extends JPanel
 			{
 				JLabel l = (JLabel) super.getListCellRendererComponent(list, value, index, sel, focus);
 				Goal g = (Goal) value;
+				if ("multi".equals(g.kind))
+				{
+					int n = actions.myGoals().size();
+					l.setText("<html><b>★ " + Ui.esc(g.name) + "</b> <font color='#958B7A'>" + n + " goal" + (n == 1 ? "" : "s") + " planned together</font></html>");
+					l.setFont(Ui.body());
+					l.setIcon(null);
+					l.setBorder(BorderFactory.createEmptyBorder(5, 4, 5, 4));
+					l.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
+					l.setForeground(Ui.GOLD);
+					return l;
+				}
 				boolean ok = !account.levels.isEmpty() && ready(g);
 				l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font>"
 					+ (account.levels.isEmpty() ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
@@ -346,6 +357,12 @@ public class AdventureLogView extends JPanel
 
 	private Route plan(Goal g)
 	{
+		if ("multi".equals(g.kind))
+		{
+			List<String[]> pairs = new ArrayList<>();
+			actions.myGoals().forEach(m -> pairs.add(new String[]{m[0], m[1]}));
+			return planner.planGoals(pairs, account, price);
+		}
 		return "boss".equals(g.kind) ? planner.planBoss(g.key, account, price)
 			: "item".equals(g.kind) ? planner.planItem(g.key, account, price) : planner.planQuest(g.key, account, price);
 	}
@@ -359,6 +376,10 @@ public class AdventureLogView extends JPanel
 
 	private boolean ready(Goal g)
 	{
+		if ("multi".equals(g.kind))
+		{
+			return false;
+		}
 		return readyCache.computeIfAbsent(g, k -> {
 			try
 			{
@@ -375,6 +396,11 @@ public class AdventureLogView extends JPanel
 	{
 		String q = search.getText().trim().toLowerCase(Locale.ROOT);
 		goalModel.clear();
+		List<String[]> mine = actions.myGoals();
+		if (!mine.isEmpty() && "all".equals(category) && (q.isEmpty() || Planner.MY_GOALS.toLowerCase(Locale.ROOT).contains(q)))
+		{
+			goalModel.addElement(new Goal("multi", "", Planner.MY_GOALS));
+		}
 		for (Goal g : allGoals)
 		{
 			if (goalModel.size() >= 300)
@@ -418,8 +444,34 @@ public class AdventureLogView extends JPanel
 			head.add(itemLabel(g.key));
 		}
 		head.add(Ui.label(r.goal, Ui.title(), Ui.GOLD));
-		head.add(Ui.link("Wiki", Ui.wiki(r.goal), Ui.small()));
-		routeBody.add(head);
+		if ("multi".equals(g.kind))
+		{
+			routeBody.add(head);
+			routeBody.add(myGoalsCard());
+		}
+		else
+		{
+			head.add(Ui.link("Wiki", Ui.wiki(r.goal), Ui.small()));
+			boolean in = actions.myGoals().stream().anyMatch(m -> m[0].equals(g.kind) && m[1].equals(g.key));
+			Osrs.StoneButton add = Osrs.button(in ? "In my goals ✓" : "+ Add to my goals");
+			add.setFont(Ui.small());
+			add.setToolTipText(in ? "Click to take it off your goal list" : "Plan it together with your other goals: shared quests and levels count once");
+			add.addActionListener(e -> {
+				List<String[]> list = new ArrayList<>(actions.myGoals());
+				if (in)
+				{
+					list.removeIf(m -> m[0].equals(g.kind) && m[1].equals(g.key));
+				}
+				else
+				{
+					list.add(new String[]{g.kind, g.key, g.name});
+				}
+				actions.setMyGoals(list);
+				goalsChanged();
+			});
+			head.add(add);
+			routeBody.add(head);
+		}
 		if (account.unclaimed.contains(g.key))
 		{
 			JPanel claim = Ui.card(Ui.GOLD);
@@ -618,6 +670,63 @@ public class AdventureLogView extends JPanel
 		refresh(routeBody);
 	}
 
+	/** The goal list: each goal with a button to take it off. */
+	private JPanel myGoalsCard()
+	{
+		JPanel card = Ui.card(Ui.EDGE);
+		card.add(Ui.text("Planned together: quests and levels they share count once, and each goal's last step is marked.",
+			Ui.small(), Ui.DIM));
+		JPanel row = Ui.row(6);
+		for (String[] m : actions.myGoals())
+		{
+			JPanel chip = Ui.row(2);
+			chip.setOpaque(true);
+			chip.setBackground(Ui.CARD_HI);
+			chip.setBorder(BorderFactory.createLineBorder(Ui.EDGE));
+			if ("item".equals(m[0]))
+			{
+				chip.add(itemLabel(m[1]));
+			}
+			chip.add(Ui.label(" " + m[2] + " ", Ui.body(), Ui.TEXT));
+			JLabel x = Ui.label("✕ ", Ui.body(), Ui.BAD);
+			x.setToolTipText("Take " + m[2] + " off your goals");
+			Ui.onClick(x, () -> {
+				List<String[]> list = new ArrayList<>(actions.myGoals());
+				list.removeIf(o -> o[0].equals(m[0]) && o[1].equals(m[1]));
+				actions.setMyGoals(list);
+				goalsChanged();
+			});
+			chip.add(x);
+			row.add(chip);
+		}
+		card.add(row);
+		return card;
+	}
+
+	/** The goal list changed: refresh the list and the page. */
+	public void goalsChanged()
+	{
+		Goal sel = goals.getSelectedValue();
+		filter();
+		if (sel != null)
+		{
+			for (int i = 0; i < goalModel.size(); i++)
+			{
+				Goal g = goalModel.get(i);
+				if (g.kind.equals(sel.kind) && g.key.equals(sel.key))
+				{
+					goals.setSelectedIndex(i);
+					return;
+				}
+			}
+			if ("multi".equals(sel.kind) && !goalModel.isEmpty())
+			{
+				goals.setSelectedIndex(0);
+			}
+		}
+		showRoute();
+	}
+
 	/** One step: a quest with the levels its XP gives, or what to train and what for. */
 	private JPanel stepLine(Route.Step st, boolean big)
 	{
@@ -641,6 +750,10 @@ public class AdventureLogView extends JPanel
 			if (st.quest.unlocks != null)
 			{
 				line.add(Ui.chip("unlocks " + st.quest.unlocks, Ui.PARCHMENT, Ui.CARD_HI));
+			}
+			if (st.completes != null && !st.completes.equals(Planner.MY_GOALS) && actions.myGoals().size() > 1)
+			{
+				line.add(Ui.chip("★ goal done", Ui.GOLD, Ui.CARD));
 			}
 			st.levels.forEach((sk, v) -> {
 				JLabel l = Ui.chip(sk + " " + v[0] + " → " + v[1], Ui.OK, Ui.CARD_HI);

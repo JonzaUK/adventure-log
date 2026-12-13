@@ -128,7 +128,7 @@ public class Planner
 			}
 			Route r = planQuest(e.getKey(), a, price);
 			// not a quest that leads through the goal, and nothing members-only for a free account
-			if (r.quests.stream().anyMatch(s -> s.name.equals(route.goal))
+			if (r.quests.stream().anyMatch(s -> s.name.equals(route.goal) || route.goals.contains(s.name))
 				|| (Boolean.FALSE.equals(a.members) && r.quests.stream().anyMatch(s -> data.quests.get(s.key).members)))
 			{
 				continue;
@@ -499,17 +499,23 @@ public class Planner
 				}
 			}
 			s.qpAfter = sim.qp;
+			if ("quest".equals(s.kind))
+			{
+				s.completes = route.goalQuests.get(pick);
+			}
 			j.steps.add(s);
 		}
 
 		// the goal's own requirements (a boss, an item): what's left after every quest
 		Map<String, Integer> last = new LinkedHashMap<>();
 		Set<String> boost = new HashSet<>();
+		Set<String> lastWhy = new java.util.LinkedHashSet<>();
 		for (Route.SkillNeed n : route.skills)
 		{
 			if (sim.level(n.skill) < n.level)
 			{
 				last.put(n.skill, n.level);
+				lastWhy.addAll(n.why);
 				if (n.boostable)
 				{
 					boost.add(n.skill);
@@ -518,7 +524,9 @@ public class Planner
 		}
 		if (!last.isEmpty())
 		{
-			Route.Step t = train(last, sim, route.goal, boost);
+			// with several goals, name the ones this training is for rather than "My goals"
+			String what = route.goals.size() > 1 && !lastWhy.isEmpty() ? String.join(", ", lastWhy) : route.goal;
+			Route.Step t = train(last, sim, what, boost);
 			t.kind = "final";
 			j.steps.add(t);
 		}
@@ -994,6 +1002,27 @@ public class Planner
 
 	public Route planItem(String name, Account a, ToLongFunction<String> price)
 	{
+		return plan(name, itemReqs(name), null, a, price);
+	}
+
+	/**
+	 * Several goals planned together, as one route: what they share is done once. goals holds
+	 * {kind, key} pairs, as the goal lists give them.
+	 */
+	public Route planGoals(List<String[]> goals, Account a, ToLongFunction<String> price)
+	{
+		if (goals.size() == 1)
+		{
+			return planGoal(goals.get(0)[0], goals.get(0)[1], a, price);
+		}
+		return new Run(MY_GOALS, a, price).goAll(goals);
+	}
+
+	public static final String MY_GOALS = "My goals";
+
+	/** An item, and what it takes to wear it, so a bought item is not shown as ready when you cannot use it. */
+	private List<Req> itemReqs(String name)
+	{
 		Req r = new Req();
 		r.type = "obtain";
 		r.item = name;
@@ -1022,7 +1051,7 @@ public class Planner
 				reqs.add(w);
 			});
 		}
-		return plan(name, reqs, null, a, price);
+		return reqs;
 	}
 
 	/** Quests that must be done to wear an item (from the generated data, both sources merged). */
@@ -1393,7 +1422,39 @@ public class Planner
 			if (goalQuest != null)
 			{
 				addQuest(goalQuest, false);
+				out.goalQuests.put(goalQuest, data.quests.get(goalQuest).name);
 			}
+			out.goals.add(goal);
+			return finish();
+		}
+
+		/** Several goals in one route: {kind, key} each, in the order given. */
+		Route goAll(List<String[]> goals)
+		{
+			for (String[] g : goals)
+			{
+				if ("boss".equals(g[0]))
+				{
+					addBoss(g[1], g[1]);
+					out.goals.add(g[1]);
+				}
+				else if ("item".equals(g[0]))
+				{
+					addReqs(itemReqs(g[1]), g[1]);
+					out.goals.add(g[1]);
+				}
+				else if (data.quests.containsKey(g[1]))
+				{
+					addQuest(g[1], false);
+					out.goalQuests.put(g[1], data.quests.get(g[1]).name);
+					out.goals.add(data.quests.get(g[1]).name);
+				}
+			}
+			return finish();
+		}
+
+		Route finish()
+		{
 			for (String[] u : SKILL_UNLOCKS)
 			{
 				Route.SkillNeed s = skills.get(u[0]);

@@ -319,4 +319,30 @@ public class PlannerTest
 			.filter(s -> s.quest != null && s.quest.name.equals("Shield of Arrav")).findFirst().get();
 		assertEquals("the museum lamp needs a skill at 20", 1, arrav.lampsKept);
 	}
+
+	/** Several goals become one route: shared quests appear once, and each goal is marked where it is reached. */
+	@Test
+	public void severalGoalsArePlannedTogether()
+	{
+		Account a = fresh(true);
+		java.util.List<String[]> goals = java.util.Arrays.asList(
+			new String[]{"quest", "DRAGON_SLAYER_II"}, new String[]{"quest", "MONKEY_MADNESS_I"},
+			new String[]{"item", "Dragon scimitar"});
+		Route r = planner.planGoals(goals, a, price);
+		Route.Journey j = planner.journey(r, a, price);
+		java.util.Map<String, Long> counts = j.steps.stream().filter(s -> s.quest != null && !"start".equals(s.kind))
+			.collect(java.util.stream.Collectors.groupingBy(s -> s.quest.name, java.util.stream.Collectors.counting()));
+		counts.forEach((q, n) -> assertEquals(q + " appears once", 1L, (long) n));
+		assertTrue(counts.containsKey("Dragon Slayer II"));
+		assertTrue(counts.containsKey("Monkey Madness I"));
+		java.util.Set<String> reached = new java.util.HashSet<>();
+		j.steps.stream().filter(s -> s.completes != null).forEach(s -> reached.add(s.completes));
+		assertTrue("Dragon Slayer II marked: " + reached, reached.stream().anyMatch(x -> x.contains("Dragon Slayer II")));
+		assertTrue("Monkey Madness I marked: " + reached, reached.stream().anyMatch(x -> x.contains("Monkey Madness I")));
+		// The combined route is exactly both routes merged: shared quests counted once, the scimitar adding nothing new.
+		java.util.Set<String> union = new java.util.HashSet<>();
+		planner.planQuest("DRAGON_SLAYER_II", a, price).todo().forEach(q -> union.add(q.name));
+		planner.planQuest("MONKEY_MADNESS_I", a, price).todo().forEach(q -> union.add(q.name));
+		assertEquals(union.size(), r.todo().size());
+	}
 }

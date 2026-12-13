@@ -19,6 +19,10 @@ public class Route
 	/** Quests on the route whose rewards let you choose the skill (lamps etc.): "Quest: reward". Not counted. */
 	public final List<String> xpChoices = new ArrayList<>();
 	public Journey journey;
+	/** The goals this route is for (one, or several planned together). */
+	public final List<String> goals = new ArrayList<>();
+	/** Goals that are quests: key -> name. */
+	public final java.util.Map<String, String> goalQuests = new java.util.LinkedHashMap<>();
 
 	/**
 	 * The whole way to the goal as one ordered list (see Planner.planJourney): the route's quests, the quests
@@ -70,6 +74,8 @@ public class Route
 		public int need;
 		public int have;
 		public boolean boostable;
+		/** The goal this step finishes, if it's one of the goals. */
+		public String completes;
 
 		/** "Attack 1 → 30, Strength 1 → 30". */
 		public String levelText()

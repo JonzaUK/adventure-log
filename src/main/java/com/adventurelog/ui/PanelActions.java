@@ -26,4 +26,23 @@ public interface PanelActions
 
 	/** Open the large Adventure Log window. */
 	void openWindow();
+
+	/** The player's goal list, {kind, key, name} each, in order. */
+	default List<String[]> myGoals()
+	{
+		return MEMORY;
+	}
+
+	/** Save the goal list (the panel and window both change it). */
+	default void setMyGoals(List<String[]> goals)
+	{
+		if (goals != MEMORY)
+		{
+			MEMORY.clear();
+			MEMORY.addAll(goals);
+		}
+	}
+
+	/** Where the defaults keep the list, for tests and previews. */
+	List<String[]> MEMORY = new java.util.concurrent.CopyOnWriteArrayList<>();
 }

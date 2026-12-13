@@ -139,6 +139,17 @@ public class ShowcaseTest
 		WindowPreviewTest.save(v[0], new File(dir, "3-slayer-your-gear.png"));
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Best"));
 		WindowPreviewTest.save(v[0], new File(dir, "4-slayer-best-in-slot.png"));
+		SwingUtilities.invokeAndWait(() -> {
+			actions.setMyGoals(java.util.Arrays.asList(new String[]{"quest", "DRAGON_SLAYER_II", "Dragon Slayer II"},
+				new String[]{"item", "Ferocious gloves", "Ferocious gloves"}, new String[]{"quest", "SONG_OF_THE_ELVES", "Song of the Elves"}));
+			v[0].goalsChanged();
+			v[0].selectGoal("My goals");
+		});
+		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"));
+		tall = ImageIO.read(new File(dir, "tall.png"));
+		ImageIO.write(tall.getSubimage(0, 0, tall.getWidth(), Math.min(tall.getHeight(), 1500)), "png", new File(dir, "8-my-goals.png"));
+		new File(dir, "tall.png").delete();
+		SwingUtilities.invokeAndWait(() -> actions.setMyGoals(new java.util.ArrayList<>()));
 
 		// the sidebar
 		AdventureLogPanel[] p = new AdventureLogPanel[1];
