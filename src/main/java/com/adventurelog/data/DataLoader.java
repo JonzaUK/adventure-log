@@ -31,6 +31,8 @@ public final class DataLoader
 		d.wearQuests = read(gson, "gear.json", "wearQuests", new TypeToken<Map<String, java.util.List<String>>>(){}.getType());
 		d.spells = read(gson, "gear.json", "spells", new TypeToken<java.util.List<GameData.Spell>>(){}.getType());
 		d.diaryTasks = read(gson, "diary_tasks.json", "diaries", new TypeToken<Map<String, java.util.List<GameData.DiaryTask>>>(){}.getType());
+		d.slayerRewards = read(gson, "slayer_rewards.json", "rewards", new TypeToken<java.util.List<GameData.SlayerReward>>(){}.getType());
+		d.pointsPerTask = read(gson, "slayer_rewards.json", "pointsPerTask", new TypeToken<Map<String, int[]>>(){}.getType());
 		d.shopRewards = read(gson, "shop_rewards.json", "items", new TypeToken<Map<String, GameData.ShopReward>>(){}.getType());
 		d.boosts = read(gson, "boosts.json", "boosts", new TypeToken<Map<String, java.util.List<GameData.Boost>>>(){}.getType());
 		d.trainingRates = read(gson, "training_rates.json", "rates", new TypeToken<Map<String, Map<String, java.util.List<GameData.Rate>>>>(){}.getType());

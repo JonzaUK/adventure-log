@@ -37,6 +37,12 @@ public class Account
 	public boolean dpsPotions = true;
 	/** Plan boostable requirements with a boost you can buy instead of training the last few levels. */
 	public boolean boosts = true;
+	/** Slayer reward points and tasks done in a row (null when not known), and rewards you've bought (by name). */
+	public Integer slayerPoints;
+	public Integer slayerStreak;
+	public final Set<String> slayerUnlocks = new HashSet<>();
+	/** Whether the plugin could read your Slayer rewards (in the game). */
+	public boolean slayerRewardsKnown;
 
 	/** A copy to try things on (the planner's "what if you bought this"). */
 	public Account copy()
@@ -61,6 +67,10 @@ public class Account
 		c.dpsPrayers = dpsPrayers;
 		c.dpsPotions = dpsPotions;
 		c.boosts = boosts;
+		c.slayerPoints = slayerPoints;
+		c.slayerStreak = slayerStreak;
+		c.slayerUnlocks.addAll(slayerUnlocks);
+		c.slayerRewardsKnown = slayerRewardsKnown;
 		return c;
 	}
 

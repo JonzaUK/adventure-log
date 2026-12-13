@@ -73,6 +73,11 @@ public class ShowcaseTest
 			a.owned.put(it, 1);
 		}
 		a.bankSeen = true;
+		a.slayerPoints = 420;
+		a.slayerStreak = 36;
+		a.slayerRewardsKnown = true;
+		a.slayerUnlocks.add("Gargoyle Smasher");
+		a.slayerUnlocks.add("Seeing Red");
 		return a;
 	}
 
@@ -187,6 +192,8 @@ public class ShowcaseTest
 		WindowPreviewTest.save(v[0], new File(dir, "12-quest-cape.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectBoss("Vorkath"));
 		WindowPreviewTest.save(v[0], new File(dir, "13-boss-tab.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectPoints());
+		WindowPreviewTest.save(v[0], new File(dir, "18-slayer-points.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectBlocks());
 		WindowPreviewTest.save(v[0], new File(dir, "14-block-and-skip.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("80 Agility"));

@@ -580,7 +580,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	{
 		int varp = e.getVarpId();
 		if (varp == VarPlayerID.SLAYER_TARGET || varp == VarPlayerID.SLAYER_COUNT || varp == VarPlayerID.SLAYER_AREA
-			|| varp == VarPlayerID.QP || e.getVarbitId() == VarbitID.SLAYER_TARGET_BOSSID)
+			|| varp == VarPlayerID.QP || e.getVarbitId() == VarbitID.SLAYER_TARGET_BOSSID || e.getVarbitId() == VarbitID.SLAYER_POINTS)
 		{
 			dirty = true;
 		}
@@ -673,7 +673,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	private static String snapshot(Account a, String task, String area)
 	{
 		return new java.util.TreeMap<>(a.levels) + "|" + new java.util.TreeSet<>(a.done) + "|" + new java.util.TreeSet<>(a.started) + "|" + new java.util.TreeSet<>(a.unclaimed)
-			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.rigour + a.augury + a.dpsPrayers + a.dpsPotions + a.boosts + "|" + a.caPoints + "|" + a.caDone.size() + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
+			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.rigour + a.augury + a.dpsPrayers + a.dpsPotions + a.boosts + "|" + a.slayerPoints + "|" + a.slayerStreak + "|" + new java.util.TreeSet<>(a.slayerUnlocks) + "|" + a.caPoints + "|" + a.caDone.size() + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
 			+ "|" + task + "|" + area;
 	}
 
@@ -811,6 +811,17 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			}
 		}
 		a.caPoints = client.getVarbitValue(VarbitID.CA_POINTS);
+		a.slayerPoints = client.getVarbitValue(VarbitID.SLAYER_POINTS);
+		a.slayerStreak = client.getVarbitValue(VarbitID.SLAYER_TASKS_COMPLETED);
+		a.slayerUnlocks.clear();
+		for (GameData.SlayerReward r : data.slayerRewards)
+		{
+			if (r.varbit != null && client.getVarbitValue(r.varbit) > 0)
+			{
+				a.slayerUnlocks.add(r.name);
+			}
+		}
+		a.slayerRewardsKnown = true;
 		a.dpsPrayers = config.dpsPrayers();
 		a.dpsPotions = config.dpsPotions();
 		a.boosts = config.useBoosts();

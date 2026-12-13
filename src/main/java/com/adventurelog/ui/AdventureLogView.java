@@ -57,6 +57,7 @@ public class AdventureLogView extends JPanel
 {
 	private static final String AUTO = "Current task";
 	private static final String BLOCKS = "Block & skip advice";
+	private static final String POINTS = "Slayer points";
 	private static final String[][] GRID = {
 		{null, "head", null},
 		{"cape", "neck", "ammo"},
@@ -487,6 +488,13 @@ public class AdventureLogView extends JPanel
 	}
 
 	/** Pick a goal from outside (e.g. the sidebar). */
+	/** Open the Slayer tab on what to spend Slayer points on. */
+	public void selectPoints()
+	{
+		tabs.select(1);
+		tasks.setSelectedValue(POINTS, true);
+	}
+
 	/** Open the Slayer tab on its block and skip advice. */
 	public void selectBlocks()
 	{
@@ -1153,6 +1161,7 @@ public class AdventureLogView extends JPanel
 	{
 		taskModel.addElement(AUTO);
 		taskModel.addElement(BLOCKS);
+		taskModel.addElement(POINTS);
 		new TreeMap<>(data.tasks).keySet().forEach(taskModel::addElement);
 		tasks.setCellRenderer(new DefaultListCellRenderer()
 		{
@@ -1161,7 +1170,8 @@ public class AdventureLogView extends JPanel
 			{
 				JLabel l = (JLabel) super.getListCellRendererComponent(list, value, index, sel, focus);
 				String v = (String) value;
-				l.setText(BLOCKS.equals(v) ? "<html><b>Block &amp; skip advice</b></html>" : AUTO.equals(v) ? "<html><b>Current task</b>" + (currentTask != null ? " <font color='#958B7A'>" + Ui.esc(currentTask) + "</font>" : "") + "</html>" : v);
+				l.setText(BLOCKS.equals(v) ? "<html><b>Block &amp; skip advice</b></html>" : POINTS.equals(v) ? "<html><b>Slayer points</b>"
+					+ (account.slayerPoints != null ? " <font color='#958B7A'>" + account.slayerPoints + "</font>" : "") + "</html>" : AUTO.equals(v) ? "<html><b>Current task</b>" + (currentTask != null ? " <font color='#958B7A'>" + Ui.esc(currentTask) + "</font>" : "") + "</html>" : v);
 				l.setFont(Ui.body());
 				l.setBorder(BorderFactory.createEmptyBorder(3, 6, 3, 6));
 				l.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
@@ -1224,6 +1234,11 @@ public class AdventureLogView extends JPanel
 			showBlocks();
 			return;
 		}
+		if (POINTS.equals(tasks.getSelectedValue()))
+		{
+			showPoints();
+			return;
+		}
 		String name = selectedTask();
 		GameData.SlayerTask t = advisor.find(name);
 		if (t == null)
@@ -1267,7 +1282,7 @@ public class AdventureLogView extends JPanel
 		List<SlayerAdvisor.BlockRow> rows = advisor.blockAdvice(master, account, price, 6);
 		slayerBody.add(Ui.text("Block the tasks you'd get often that are slowest for your gear; skip the next few when you get them. Speed is "
 			+ "Slayer XP an hour from your own gear's DPS, counting fighting time only (no travel or banking). Chances are out of the tasks "
-			+ master + " can give you now. Tasks that need a Slayer unlock count as not unlocked, since the plugin can't see your rewards.",
+			+ master + " can give you now, counting the Slayer unlocks the game says you have.",
 			Ui.small(), Ui.DIM));
 		String last = "";
 		JPanel card = null;
@@ -1308,6 +1323,77 @@ public class AdventureLogView extends JPanel
 			{
 				line.add(Ui.label(r.why, Ui.small(), Ui.BAD));
 			}
+			card.add(line);
+		}
+		refresh(slayerBody);
+	}
+
+	/** What to spend Slayer points on with a master, and how many tasks until each. */
+	private void showPoints()
+	{
+		slayerBody.removeAll();
+		JPanel head = Ui.row(10);
+		head.add(Ui.label("Slayer points", Ui.title(), Ui.GOLD));
+		head.add(Ui.link("Slayer rewards", Ui.wiki("Slayer Rewards"), Ui.small()));
+		slayerBody.add(head);
+		JPanel masters = new JPanel(new GridLayout(0, 5, 3, 3));
+		masters.setOpaque(false);
+		masters.setAlignmentX(Component.LEFT_ALIGNMENT);
+		ButtonGroup mg = new ButtonGroup();
+		for (String m : data.weights.keySet())
+		{
+			JToggleButton b = Osrs.toggle(m, null, m.equals(master));
+			b.setFont(Ui.small());
+			b.addActionListener(e -> {
+				master = m;
+				showPoints();
+			});
+			mg.add(b);
+			masters.add(b);
+		}
+		slayerBody.add(masters);
+		slayerBody.add(Ui.gap(6));
+		SlayerAdvisor.PointsPlan p = advisor.pointsPlan(master, account, price);
+		JPanel tiles = new JPanel(new GridLayout(1, 0, 6, 0));
+		tiles.setOpaque(false);
+		tiles.setAlignmentX(Component.LEFT_ALIGNMENT);
+		tiles.add(stat(p.points != null ? NumberFormat.getIntegerInstance(Locale.ENGLISH).format(p.points) : "?", "points you have"));
+		tiles.add(stat(p.streak != null ? String.valueOf(p.streak) : "?", "tasks in a row"));
+		tiles.add(stat(p.perTask > 0 ? String.format(Locale.ENGLISH, "≈ %.1f", p.perTask) : "0", "points a task from " + master + ", with bonuses"));
+		slayerBody.add(tiles);
+		slayerBody.add(Ui.gap(4));
+		slayerBody.add(Ui.text("Extensions first, for the tasks " + master + " gives you often that are fast with your gear (from block and skip advice); "
+			+ "then the master's task unlocks, then the rest by cost. \"Tasks\" counts from your points and streak, buying the recommended ones in order. "
+			+ (account.slayerRewardsKnown ? "A tick means you have it; rewards the plugin can't check have no mark." : "Log in to see which rewards you have."),
+			Ui.small(), Ui.DIM));
+		String last = "";
+		JPanel card = null;
+		for (SlayerAdvisor.PointsPick x : p.picks)
+		{
+			String group = "extend".equals(x.reward.kind) ? "Extend tasks" : x.why != null ? "Task unlocks" : "Other unlocks";
+			if (!group.equals(last))
+			{
+				last = group;
+				slayerBody.add(Ui.section(group));
+				card = Ui.card(Ui.EDGE);
+				slayerBody.add(card);
+			}
+			JPanel line = Ui.row(8);
+			boolean owned = Boolean.TRUE.equals(x.owned);
+			line.add(Ui.label((owned ? "✓ " : "") + x.reward.name, Ui.body(), owned ? Ui.OK : x.recommended ? Ui.GOLD : Ui.TEXT));
+			line.add(Ui.chip(x.reward.cost + " pts", Ui.PARCHMENT, Ui.CARD_HI));
+			if (!owned)
+			{
+				line.add(Ui.label(x.tasks == 0 ? "you can buy it now" : x.tasks < 0 ? "this master gives no points"
+					: "in " + x.tasks + " task" + (x.tasks == 1 ? "" : "s"), Ui.small(), x.tasks == 0 && x.recommended ? Ui.OK : Ui.DIM));
+			}
+			if (x.why != null && "extend".equals(x.reward.kind))
+			{
+				line.add(Ui.label(x.why, Ui.small(), x.recommended ? Ui.OK : Ui.DIM));
+			}
+			JLabel info = Ui.label("ⓘ", Ui.small(), Ui.DIM);
+			info.setToolTipText("<html><div style='width:320px'>" + Ui.esc(x.reward.notes) + "</div></html>");
+			line.add(info);
 			card.add(line);
 		}
 		refresh(slayerBody);

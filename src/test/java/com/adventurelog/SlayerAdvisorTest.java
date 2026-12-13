@@ -223,6 +223,39 @@ public class SlayerAdvisorTest
 		}
 	}
 
+	/** Slayer points: bonus tasks count, owned rewards are marked, and extensions for kept tasks come first. */
+	@Test
+	public void slayerPointsPlan()
+	{
+		int[] duradel = data.pointsPerTask.get("Duradel");
+		assertEquals(15, duradel[0]);
+		assertEquals(15 * 9 + 75, SlayerAdvisor.pointsFor(duradel, 0, 10));
+		Account a = ShowcaseTest.sample(data, new Planner(data));
+		a.slayerPoints = 120;
+		a.slayerStreak = 8;
+		a.slayerRewardsKnown = true;
+		a.slayerUnlocks.add("Gargoyle Smasher");
+		SlayerAdvisor.PointsPlan p = advisor.pointsPlan("Duradel", a, price);
+		assertTrue(p.perTask > 15 && p.perTask < 30);
+		SlayerAdvisor.PointsPick garg = p.picks.stream().filter(x -> x.reward.name.equals("Gargoyle Smasher")).findFirst().get();
+		assertEquals(Boolean.TRUE, garg.owned);
+		p.picks.forEach(x -> System.out.println("points: " + x.reward.kind + " " + x.reward.name + " " + x.reward.cost + " owned=" + x.owned + " tasks=" + x.tasks + " " + x.task + " " + x.why));
+		// extensions first; a recommended one is never listed after one that isn't
+		assertEquals("extend", p.picks.get(0).reward.kind);
+		boolean seenOther = false;
+		for (SlayerAdvisor.PointsPick x : p.picks)
+		{
+			if ("extend".equals(x.reward.kind))
+			{
+				assertTrue(!(x.recommended && seenOther));
+				seenOther |= !x.recommended;
+			}
+		}
+		// 120 points and a streak of 8: a 200-point reward needs 80 more, which is 15 (9th) + 75 (10th): two tasks
+		SlayerAdvisor.PointsPick boss = p.picks.stream().filter(x -> x.reward.name.equals("Like a Boss")).findFirst().get();
+		assertEquals(2, boss.tasks);
+	}
+
 	/** A budget is spent one upgrade at a time, most DPS per coin first, and never goes over. */
 	@Test
 	public void budgetPlanStaysWithinBudget()
@@ -309,7 +342,9 @@ public class SlayerAdvisorTest
 		double worstKept = rows.stream().filter(r -> r.verdict == null && r.assignable && r.xpHour != null).mapToDouble(r -> r.xpHour / r.chance).min().orElse(Double.MAX_VALUE);
 		rows.stream().filter(r -> "block".equals(r.verdict)).forEach(r -> assertTrue(r.task, r.xpHour / r.chance <= worstKept));
 		assertEquals(1.0, rows.stream().mapToDouble(r -> r.chance).sum(), 1e-9);
-		// a task that needs an unlock is never "given", so never blocked
-		rows.stream().filter(r -> data.weights.get("Duradel").get(r.task).unlock != null).forEach(r -> assertFalse(r.assignable));
+		// a task that needs an unlock you don't have is never "given", so never blocked; the sample has Seeing Red
+		rows.stream().filter(r -> data.weights.get("Duradel").get(r.task).unlock != null
+			&& !a.slayerUnlocks.stream().anyMatch(u -> u.equalsIgnoreCase(data.weights.get("Duradel").get(r.task).unlock)))
+			.forEach(r -> assertFalse(r.task, r.assignable));
 	}
 }

@@ -42,6 +42,22 @@ public class GameData
 	/** Visible skill boosts you can buy, by skill, strongest first (Wiki "Temporary skill boost"). */
 	public Map<String, List<Boost>> boosts = Collections.emptyMap();
 
+	/** Slayer reward shop unlocks and extensions, with their point costs (Wiki "Slayer Rewards"). */
+	public List<SlayerReward> slayerRewards = Collections.emptyList();
+	/** Points by master: per task, then the 10th, 50th, 100th, 250th and 1,000th task in a row. */
+	public Map<String, int[]> pointsPerTask = Collections.emptyMap();
+
+	public static class SlayerReward
+	{
+		public String name;
+		/** "unlock", "extend" or "buy". */
+		public String kind;
+		public int cost;
+		public String notes;
+		/** The game variable that is set once you have it, when known. */
+		public Integer varbit;
+	}
+
 	/** Untradeable gear bought with a minigame's or activity's points (Void, Graceful, ...), by item. */
 	public Map<String, ShopReward> shopRewards = Collections.emptyMap();
 

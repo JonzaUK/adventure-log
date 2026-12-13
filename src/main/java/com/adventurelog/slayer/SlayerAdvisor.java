@@ -147,6 +147,171 @@ public class SlayerAdvisor
 		public List<String> needs = new ArrayList<>();
 	}
 
+	/** Whether you have a Slayer reward (by name, any letter case), as the game reports it. */
+	static boolean hasReward(Account a, String name)
+	{
+		return a.slayerUnlocks.stream().anyMatch(n -> n.equalsIgnoreCase(name));
+	}
+
+	/** One Slayer reward in a points plan. */
+	public static class PointsPick
+	{
+		public GameData.SlayerReward reward;
+		/** Bought already (null when the plugin can't tell). */
+		public Boolean owned;
+		/** For an extension: the task it lengthens, and why it's worth it (or not). */
+		public String task;
+		public String why;
+		/** Tasks until you can afford it on top of the picks before it (0: now); -1 when the master gives no points. */
+		public int tasks;
+		public boolean recommended;
+		double recommendedScore;
+	}
+
+	public static class PointsPlan
+	{
+		public String master;
+		public Integer points;
+		public Integer streak;
+		/** Average points a task from this master, counting the bonus every 10th, 50th, ... task. */
+		public double perTask;
+		public List<PointsPick> picks = new ArrayList<>();
+	}
+
+	/** Points the next n tasks give, from a streak, by a master's table [task, 10th, 50th, 100th, 250th, 1000th]. */
+	public static int pointsFor(int[] t, int streak, int n)
+	{
+		int sum = 0;
+		for (int i = 1; i <= n; i++)
+		{
+			int k = streak + i;
+			sum += k % 1000 == 0 ? t[5] : k % 250 == 0 ? t[4] : k % 100 == 0 ? t[3] : k % 50 == 0 ? t[2] : k % 10 == 0 ? t[1] : t[0];
+		}
+		return sum;
+	}
+
+	/**
+	 * What to spend Slayer points on with this master: extensions for the tasks you'd keep that come up most
+	 * and give the most XP an hour (from block and skip advice), then the master's task unlocks, then the rest
+	 * by cost. Each says how many tasks until you can afford it, in that order, from your points and streak.
+	 */
+	public PointsPlan pointsPlan(String master, Account a, ToLongFunction<String> price)
+	{
+		PointsPlan p = new PointsPlan();
+		p.master = master;
+		p.points = a.slayerPoints;
+		p.streak = a.slayerStreak;
+		int[] table = data.pointsPerTask.get(master);
+		if (table != null)
+		{
+			p.perTask = pointsFor(table, 0, 1000) / 1000.0;
+		}
+		List<BlockRow> rows = blockAdvice(master, a, price, 6);
+		Map<String, GameData.TaskWeight> ws = data.weights.getOrDefault(master, java.util.Collections.emptyMap());
+		Set<String> unlocksHere = new java.util.HashSet<>();
+		ws.values().forEach(w -> {
+			if (w.unlock != null)
+			{
+				unlocksHere.add(w.unlock.toLowerCase(java.util.Locale.ROOT));
+			}
+		});
+		List<PointsPick> extend = new ArrayList<>();
+		List<PointsPick> taskUnlocks = new ArrayList<>();
+		List<PointsPick> other = new ArrayList<>();
+		for (GameData.SlayerReward r : data.slayerRewards)
+		{
+			if (r.cost <= 0 || "buy".equals(r.kind))
+			{
+				continue;
+			}
+			PointsPick pk = new PointsPick();
+			pk.reward = r;
+			pk.owned = hasReward(a, r.name) ? Boolean.TRUE : a.slayerRewardsKnown && r.varbit != null ? Boolean.FALSE : null;
+			if ("extend".equals(r.kind))
+			{
+				String notes = r.notes == null ? "" : r.notes.toLowerCase(java.util.Locale.ROOT);
+				BlockRow row = rows.stream().filter(x -> notes.contains(x.task.toLowerCase(java.util.Locale.ROOT))
+					|| notes.contains(singular(x.task).toLowerCase(java.util.Locale.ROOT))).findFirst().orElse(null);
+				if (row == null)
+				{
+					continue; // this master doesn't give the task
+				}
+				pk.task = row.task;
+				if (!row.assignable)
+				{
+					pk.why = "you aren't given " + row.task + " yet";
+				}
+				else if ("block".equals(row.verdict) || "skip".equals(row.verdict))
+				{
+					pk.why = "you'd " + row.verdict + " " + row.task;
+				}
+				else if (row.xpHour != null)
+				{
+					pk.recommended = true;
+					pk.why = String.format(java.util.Locale.ENGLISH, "%.0f%% of tasks, ~%,.0f Slayer XP an hour with your gear", 100 * row.chance, row.xpHour);
+				}
+				else
+				{
+					pk.why = String.format(java.util.Locale.ENGLISH, "%.0f%% of tasks (no speed estimate)", 100 * row.chance);
+				}
+				// a value to sort by: how often it comes up times how fast it is; then how often; blocked and
+				// not-yet-given tasks last
+				pk.recommendedScore = pk.recommended ? 10 + row.chance * row.xpHour : !row.assignable ? -2
+					: row.verdict != null ? -1 : row.chance;
+				extend.add(pk);
+			}
+			else if (unlocksHere.contains(r.name.toLowerCase(java.util.Locale.ROOT)))
+			{
+				pk.why = "adds a task to " + master + "'s list";
+				taskUnlocks.add(pk);
+			}
+			else
+			{
+				other.add(pk);
+			}
+		}
+		extend.sort((x, y) -> Double.compare(y.recommendedScore, x.recommendedScore));
+		other.sort(Comparator.comparingInt(x -> x.reward.cost));
+		taskUnlocks.sort(Comparator.comparingInt(x -> x.reward.cost));
+		p.picks.addAll(extend);
+		p.picks.addAll(taskUnlocks);
+		p.picks.addAll(other);
+		// tasks until each can be afforded, buying the recommended ones not owned in this order
+		int have = a.slayerPoints != null ? a.slayerPoints : 0;
+		int spent = 0;
+		for (PointsPick pk : p.picks)
+		{
+			if (Boolean.TRUE.equals(pk.owned))
+			{
+				continue;
+			}
+			int need = spent + pk.reward.cost - have;
+			pk.tasks = need <= 0 ? 0 : table == null || table[0] <= 0 ? -1 : tasksFor(table, a.slayerStreak != null ? a.slayerStreak : 0, need);
+			if (pk.recommended)
+			{
+				spent += pk.reward.cost;
+			}
+		}
+		return p;
+	}
+
+	private static int tasksFor(int[] table, int streak, int points)
+	{
+		int n = 0;
+		int got = 0;
+		while (got < points && n < 5000)
+		{
+			n++;
+			got += pointsFor(table, streak + n - 1, 1);
+		}
+		return n;
+	}
+
+	private static String singular(String s)
+	{
+		return s.endsWith("ies") ? s.substring(0, s.length() - 3) + "y" : s.endsWith("s") ? s.substring(0, s.length() - 1) : s;
+	}
+
 	/** One purchase in a budget plan. */
 	public static class SpendPick
 	{
@@ -211,7 +376,7 @@ public class SlayerAdvisor
 	 * Which of a master's tasks to block and skip. You can be given a task only if you meet its requirements
 	 * (and own its unlock); the chance of each is its weight over the total. The slowest tasks for your own
 	 * gear (Slayer XP an hour, from the DPS) that come up often are the ones to block; the next few, to skip.
-	 * Tasks that need an unlock count as not unlocked: the plugin can't see your Slayer rewards.
+	 * Tasks that need an unlock count only when the game says you have it.
 	 */
 	public List<BlockRow> blockAdvice(String master, Account a, ToLongFunction<String> price, int blocks)
 	{
@@ -241,7 +406,7 @@ public class SlayerAdvisor
 					}
 				}
 			}
-			if (e.getValue().unlock != null)
+			if (e.getValue().unlock != null && !hasReward(a, e.getValue().unlock))
 			{
 				missing.add("the " + e.getValue().unlock + " unlock");
 			}

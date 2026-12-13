@@ -1,0 +1,508 @@
+{
+"generated": "2026-12-13T18:35:24Z",
+"source": {
+"name": "OSRS Wiki, Slayer Rewards and Slayer reward point; RuneLite gameval VarbitID",
+"url": "https://oldschool.runescape.wiki/w/Slayer_Rewards",
+"licence": "CC BY-NC-SA 3.0; BSD 2-Clause"
+},
+"rewards": [
+{
+"name": "Gargoyle Smasher",
+"kind": "unlock",
+"cost": 120,
+"notes": "Gargoyles are automatically dealt the finishing blow if the player has a rock hammer in their inventory.",
+"varbit": 4027,
+"varbitName": "SLAYER_AUTOKILL_GARGOYLES"
+},
+{
+"name": "Slug Salter",
+"kind": "unlock",
+"cost": 10,
+"notes": "Rock slugs are automatically dealt the finishing blow if the player has a bag of salt in their inventory.",
+"varbit": 4028,
+"varbitName": "SLAYER_AUTOKILL_ROCKSLUGS"
+},
+{
+"name": "Reptile Freezer",
+"kind": "unlock",
+"cost": 10,
+"notes": "Desert lizards are automatically dealt the finishing blow if the player has an ice cooler in their inventory.",
+"varbit": 4029,
+"varbitName": "SLAYER_AUTOKILL_DESERTLIZARDS"
+},
+{
+"name": "'Shroom Sprayer",
+"kind": "unlock",
+"cost": 110,
+"notes": "Mutated zygomites are automatically dealt the finishing blow if the player has fungicide spray and fungicide in their inventory."
+},
+{
+"name": "Malevolent Masquerade",
+"kind": "unlock",
+"cost": 400,
+"notes": "Learn to assemble a Slayer helmet, which requires level 55 Crafting."
+},
+{
+"name": "Ring Bling",
+"kind": "unlock",
+"cost": 150,
+"notes": "Learn to craft a Slayer ring, which requires level 75 Crafting."
+},
+{
+"name": "Broader Fletching",
+"kind": "unlock",
+"cost": 300,
+"notes": "Learn to fletch broad arrows (level 52 Fletching), broad bolts (level 55 Fletching), and amethyst broad bolts (level 76 Fletching)."
+},
+{
+"name": "Seeing Red",
+"kind": "unlock",
+"cost": 50,
+"notes": "Konar, Duradel, and Nieve will be able to assign you red dragons as your task.",
+"varbit": 2462,
+"varbitName": "SLAYER_UNLOCK_REDDRAGONS"
+},
+{
+"name": "Watch the Birdie",
+"kind": "unlock",
+"cost": 80,
+"notes": "Konar, Duradel, Nieve, Chaeldar, and Krystilia will be able to assign you Aviansie as your task. Requires level 60 Agility or 60 Strength to unlock.",
+"varbit": 4095,
+"varbitName": "SLAYER_UNLOCK_AVIANSIES"
+},
+{
+"name": "Hot Stuff",
+"kind": "unlock",
+"cost": 100,
+"notes": "Duradel, Nieve, and Chaeldar will be able to assign TzHaar as your task. You will be offered a chance to slay TzTok-Jad.",
+"varbit": 4691,
+"varbitName": "SLAYER_UNLOCK_TZHAAR"
+},
+{
+"name": "Like a Boss",
+"kind": "unlock",
+"cost": 200,
+"notes": "Main article: Boss Slayer Konar, Duradel, Krystilia, and Nieve will be able to assign various boss monsters as your task."
+},
+{
+"name": "Reptile Got Ripped",
+"kind": "unlock",
+"cost": 75,
+"notes": "Konar, Duradel, Nieve, and Chaeldar will be able to assign Lizardmen as your task.",
+"varbit": 4996,
+"varbitName": "SLAYER_UNLOCK_LIZARDMEN"
+},
+{
+"name": "Bigger and Badder",
+"kind": "unlock",
+"cost": 50,
+"notes": "Certain Slayer monsters will have the chance of spawning a superior version whilst on a Slayer task."
+},
+{
+"name": "Duly Noted",
+"kind": "unlock",
+"cost": 200,
+"notes": "Mithril dragons drop mithril bars in banknote form while killed on assignment."
+},
+{
+"name": "Stop the Wyvern",
+"kind": "unlock",
+"cost": 500,
+"notes": "Stops you getting Fossil Island Wyvern tasks, without counting towards your blocked task limit. This does not cancel a current fossil wyvern task."
+},
+{
+"name": "Double Trouble",
+"kind": "unlock",
+"cost": 500,
+"notes": "Slaying Dusk and Dawn now counts for two kills towards your task rather than one."
+},
+{
+"name": "Basilocked",
+"kind": "unlock",
+"cost": 80,
+"notes": "Konar, Duradel, and Nieve will be able to assign Basilisks as your task.",
+"varbit": 9456,
+"varbitName": "SLAYER_UNLOCK_BASILISK"
+},
+{
+"name": "Actual Vampyre Slayer",
+"kind": "unlock",
+"cost": 80,
+"notes": "Konar, Duradel, Nieve, and Chaeldar will be able to assign Vampyres as your task.",
+"varbit": 10388,
+"varbitName": "SLAYER_UNLOCK_VAMPYRES"
+},
+{
+"name": "Task Storage",
+"kind": "unlock",
+"cost": 500,
+"notes": "Gain the ability to store your task. Once unlocked the operation is controlled by the tasks tab of the reward option. You can freely swap between your current task and stored task by using the reward talk option on any slayer master."
+},
+{
+"name": "I Wildy More Slayer",
+"kind": "unlock",
+"cost": 0,
+"notes": "Krystilia will be able to assign Jellies, Dust Devils, Nechryaels, and Abyssal Demons as your task."
+},
+{
+"name": "Warped Reality",
+"kind": "unlock",
+"cost": 60,
+"notes": "Konar, Duradel, Nieve, and Chaeldar will be able to assign Warped creatures as your task."
+},
+{
+"name": "Lured In",
+"kind": "unlock",
+"cost": 80,
+"notes": "Nieve and Duradel will be able to assign Aquanites as your task."
+},
+{
+"name": "Wings Spread",
+"kind": "unlock",
+"cost": 80,
+"notes": "Nieve and Duradel will be able to assign Gryphons as your task."
+},
+{
+"name": "Chance of Heavy Frost",
+"kind": "unlock",
+"cost": 100,
+"notes": "Weighting increased from 5 to 8 for Frost dragon tasks from Nieve and Duradel."
+},
+{
+"name": "Need More Darkness",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of dark beasts assigned is increased to 110-135.",
+"varbit": 4031,
+"varbitName": "SLAYER_LONGER_DARKBEASTS"
+},
+{
+"name": "Ankou Very Much",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of ankou assigned is increased to 91-150.",
+"varbit": 4085,
+"varbitName": "SLAYER_LONGER_ANKOU"
+},
+{
+"name": "Suq-a-nother One",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of suqahs assigned is increased to 186-250.",
+"varbit": 4086,
+"varbitName": "SLAYER_LONGER_SUQAH"
+},
+{
+"name": "Fire & Darkness",
+"kind": "extend",
+"cost": 50,
+"notes": "Number of black dragons assigned is increased to 40-60.",
+"varbit": 4087,
+"varbitName": "SLAYER_LONGER_BLACKDRAGONS"
+},
+{
+"name": "Pedal to the Metals",
+"kind": "extend",
+"cost": 200,
+"notes": "Number of metal dragons assigned is increased to 150-200.",
+"varbit": 4088,
+"varbitName": "SLAYER_LONGER_METALDRAGONS"
+},
+{
+"name": "Spiritual Fervour",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of spiritual creatures assigned is increased to 181-250."
+},
+{
+"name": "Augment my Abbies",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of abyssal demons assigned is increased to 200-250.",
+"varbit": 4090,
+"varbitName": "SLAYER_LONGER_ABYSSALDEMONS"
+},
+{
+"name": "It's Dark in Here",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of black demons assigned is increased to 200-250.",
+"varbit": 4091,
+"varbitName": "SLAYER_LONGER_BLACKDEMONS"
+},
+{
+"name": "Greater Challenge",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of greater demons assigned is increased to 200-250.",
+"varbit": 4092,
+"varbitName": "SLAYER_LONGER_GREATERDEMONS"
+},
+{
+"name": "Bleed Me Dry",
+"kind": "extend",
+"cost": 75,
+"notes": "Number of bloodveld assigned is increased to 200-250.",
+"varbit": 4746,
+"varbitName": "SLAYER_LONGER_BLOODVELD"
+},
+{
+"name": "Smell Ya Later",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of aberrant spectres assigned is increased to 200-250.",
+"varbit": 4747,
+"varbitName": "SLAYER_LONGER_ABERRANTSPECTRES"
+},
+{
+"name": "Birds of a Feather",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of aviansie assigned is increased to 200-250.",
+"varbit": 4748,
+"varbitName": "SLAYER_LONGER_AVIANSIES"
+},
+{
+"name": "Horrorific",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of cave horrors assigned is increased to 200-250.",
+"varbit": 4750,
+"varbitName": "SLAYER_LONGER_CAVEHORRORS"
+},
+{
+"name": "To Dust You Shall Return",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of dust devils assigned is increased to 200-250.",
+"varbit": 4751,
+"varbitName": "SLAYER_LONGER_DUSTDEVILS"
+},
+{
+"name": "Wyver-nother One",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of Skeletal Wyverns assigned is increased to 50-75.",
+"varbit": 4752,
+"varbitName": "SLAYER_LONGER_SKELETALWYVERNS"
+},
+{
+"name": "Get Smashed",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of gargoyles assigned is increased to 200-250.",
+"varbit": 4753,
+"varbitName": "SLAYER_LONGER_GARGOYLES"
+},
+{
+"name": "Nechs Please",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of nechryael assigned is increased to 200-250.",
+"varbit": 4754,
+"varbitName": "SLAYER_LONGER_NECHRYAEL"
+},
+{
+"name": "Krack On",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of cave kraken assigned is increased to 150-200.",
+"varbit": 4755,
+"varbitName": "SLAYER_LONGER_CAVEKRAKEN"
+},
+{
+"name": "Get Scabaright on It",
+"kind": "extend",
+"cost": 50,
+"notes": "Number of scabarites assigned is increased to 130-170.",
+"varbit": 5359,
+"varbitName": "SLAYER_LONGER_SCABARITES"
+},
+{
+"name": "Wyver-nother Two",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of Fossil Island Wyverns assigned is increased to 55-75."
+},
+{
+"name": "Basilonger",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of basilisks assigned is increased to 200-250.",
+"varbit": 9455,
+"varbitName": "SLAYER_LONGER_BASILISK"
+},
+{
+"name": "More at Stake",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of vampyres assigned is increased to 200-250.",
+"varbit": 10389,
+"varbitName": "SLAYER_LONGER_VAMPYRES"
+},
+{
+"name": "Revenenenenenants",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of revenants assigned is increased to 100-150.",
+"varbit": 14822,
+"varbitName": "SLAYER_LONGER_REVENANTS"
+},
+{
+"name": "More eyes than sense",
+"kind": "extend",
+"cost": 150,
+"notes": "Number of araxytes assigned is increased to 200-250.",
+"varbit": 11022,
+"varbitName": "SLAYER_LONGER_ARAXYTES"
+},
+{
+"name": "Un-restraining Order",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of custodian stalkers assigned is increased to 200-250."
+},
+{
+"name": "Let's Stay All Aquanite",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of aquanites assigned is increased to 150-200.",
+"varbit": 19603,
+"varbitName": "SLAYER_LONGER_AQUANITES"
+},
+{
+"name": "Can of Wyrms",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of wyrms assigned is increased to 200-250.",
+"varbit": 19602,
+"varbitName": "SLAYER_LONGER_WYRMS"
+},
+{
+"name": "Gryphon and on",
+"kind": "extend",
+"cost": 50,
+"notes": "Number of gryphons assigned is increased by 80."
+},
+{
+"name": "I see Dragons",
+"kind": "extend",
+"cost": 100,
+"notes": "Number of frost dragons assigned is increased to 180-240"
+}
+],
+"pointsPerTask": {
+"Turael": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Aya": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Spria": [
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Mazchna": [
+6,
+30,
+90,
+150,
+210,
+300
+],
+"Achtryn": [
+6,
+30,
+90,
+150,
+210,
+300
+],
+"Vannaka": [
+8,
+40,
+120,
+200,
+280,
+400
+],
+"Chaeldar": [
+10,
+50,
+150,
+250,
+350,
+500
+],
+"Nieve": [
+12,
+60,
+180,
+300,
+420,
+600
+],
+"Steve": [
+12,
+60,
+180,
+300,
+420,
+600
+],
+"Duradel": [
+15,
+75,
+225,
+375,
+525,
+750
+],
+"Kuradal": [
+15,
+75,
+225,
+375,
+525,
+750
+],
+"Konar quo Maten": [
+18,
+90,
+270,
+450,
+630,
+900
+],
+"Krystilia": [
+25,
+125,
+375,
+625,
+875,
+1250
+],
+"Mortimer": [
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
