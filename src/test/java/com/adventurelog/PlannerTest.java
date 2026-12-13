@@ -87,6 +87,21 @@ public class PlannerTest
 	}
 
 	@Test
+	public void boughtItemStillNeedsItsQuestToWear()
+	{
+		// the Wiki's Monkey Madness I rewards: "Ability to buy and wield the Dragon scimitar"
+		assertTrue(planner.wearQuests("Dragon scimitar").contains("MONKEY_MADNESS_I"));
+		assertTrue(planner.wearQuests("Rune platebody").contains("DRAGON_SLAYER_I"));
+		assertTrue(planner.wearQuests("Ultor ring").contains("DESERT_TREASURE_II"));
+		assertTrue(planner.wearQuests("Abyssal whip").isEmpty());
+		Route r = planner.planItem("Dragon scimitar", new Account(), price);
+		assertTrue(r.quests.stream().anyMatch(q -> q.key.equals("MONKEY_MADNESS_I")));
+		Account done = new Account();
+		done.done.add("MONKEY_MADNESS_I");
+		assertTrue(planner.planItem("Dragon scimitar", done, price).todo().isEmpty());
+	}
+
+	@Test
 	public void ultorRingNeedsBothBosses()
 	{
 		Route r = planner.planItem("Ultor ring", new Account(), price);

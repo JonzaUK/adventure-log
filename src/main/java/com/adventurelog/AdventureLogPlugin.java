@@ -522,25 +522,37 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		Skill[] skills = Skill.values();
 		for (Map.Entry<String, GameData.Bonuses> e : data.gear.entrySet())
 		{
-			Integer id = e.getValue().id;
-			if (id == null)
+			readWear(e.getKey(), e.getValue().id, skills);
+		}
+		// items you can pick as a goal, and anything a quest unlocks for wearing
+		for (Map.Entry<String, GameData.Price> e : data.prices.entrySet())
+		{
+			if (!data.wearReqs.containsKey(e.getKey()) && (data.items.containsKey(e.getKey()) || data.wearQuests.containsKey(e.getKey())))
 			{
-				continue;
+				readWear(e.getKey(), e.getValue().id, skills);
 			}
-			ItemComposition item = itemManager.getItemComposition(id);
-			Map<String, Integer> req = new HashMap<>();
-			for (int[] p : STAT_REQ_PARAMS)
-			{
-				int skill = item.getIntValue(p[0]);
-				int level = item.getIntValue(p[1]);
-				if (level > 1 && skill >= 0 && skill < skills.length && !"Overall".equals(skills[skill].getName()))
-				{
-					req.merge(skills[skill].getName(), level, Math::max);
-				}
-			}
-			data.wearReqs.put(e.getKey(), req);
 		}
 		log.debug("Read wear requirements for {} items", data.wearReqs.size());
+	}
+
+	private void readWear(String name, Integer id, Skill[] skills)
+	{
+		if (id == null || id <= 0)
+		{
+			return;
+		}
+		ItemComposition item = itemManager.getItemComposition(id);
+		Map<String, Integer> req = new HashMap<>();
+		for (int[] p : STAT_REQ_PARAMS)
+		{
+			int skill = item.getIntValue(p[0]);
+			int level = item.getIntValue(p[1]);
+			if (level > 1 && skill >= 0 && skill < skills.length && !"Overall".equals(skills[skill].getName()))
+			{
+				req.merge(skills[skill].getName(), level, Math::max);
+			}
+		}
+		data.wearReqs.put(name, req);
 	}
 
 	/** The area Konar assigned the task in, or null. */

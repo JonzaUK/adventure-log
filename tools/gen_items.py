@@ -45,10 +45,18 @@ def write_prices(names):
               open(os.path.join(ROOT, "data", "prices.json"), "w"), indent=0, ensure_ascii=False)
     print(f"wrote data/prices.json: {len(out)} of {len(names)} referenced items are on the GE")
 
+def add_prices(extra):
+    """Add items to data/prices.json (keeping everything already there), e.g. gear another generator found."""
+    path = os.path.join(ROOT, "data", "prices.json")
+    have = set(json.load(open(path))["prices"]) if os.path.exists(path) else set()
+    if not set(extra) - have: return
+    write_prices(have | set(extra))
+
 def main():
     if "--prices-only" in sys.argv:
         items = json.load(open(os.path.join(ROOT, "data", "items.json")))["items"]
-        names = set(items)
+        path = os.path.join(ROOT, "data", "prices.json")
+        names = set(items) | (set(json.load(open(path))["prices"]) if os.path.exists(path) else set())
         for it in items.values():
             for r in it["recipes"]: names |= {m["item"] for m in r["materials"]}
         return write_prices(names)

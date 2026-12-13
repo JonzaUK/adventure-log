@@ -264,6 +264,15 @@ public class AdventureLogView extends JPanel
 				allGoals.add(new Goal("item", k, k));
 			}
 		});
+		// items a quest unlocks for wearing are goals too (e.g. the dragon scimitar)
+		java.util.Set<String> listed = new java.util.HashSet<>();
+		allGoals.forEach(g -> listed.add(g.name));
+		data.wearQuests.keySet().forEach(n -> {
+			if (listed.add(n))
+			{
+				allGoals.add(new Goal("item", n, n));
+			}
+		});
 		allGoals.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
 		search.setToolTipText("Search quests, diaries, bosses and items");
 		Osrs.field(search);
@@ -417,8 +426,15 @@ public class AdventureLogView extends JPanel
 		if (buy > 0)
 		{
 			JPanel quick = Ui.card(Ui.PARCHMENT);
+			List<String> wear = advisor.wearNeeds(g.key, account);
 			quick.add(Ui.label("<html><b>Quickest route:</b> buy it for about " + Ui.gp(buy) + " on the Grand Exchange."
-				+ (account.owns(g.key) ? " You already have one." : "") + " The steps below are for getting it yourself.</html>", Ui.body(), Ui.TEXT));
+				+ (account.owns(g.key) ? " You already have one." : "") + "</html>", Ui.body(), Ui.TEXT));
+			if (!wear.isEmpty())
+			{
+				quick.add(Ui.label("To wear it you'll need " + String.join(", ", wear) + ".", Ui.body(), Ui.BAD));
+			}
+			quick.add(Ui.label(wear.isEmpty() ? "The steps below are for getting it yourself."
+				: "The steps below cover what wearing it needs, and getting it yourself.", Ui.small(), Ui.DIM));
 			routeBody.add(quick);
 			routeBody.add(Ui.gap(6));
 		}

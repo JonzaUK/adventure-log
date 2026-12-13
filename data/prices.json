@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T00:54:45Z",
+"generated": "2026-12-13T10:00:41Z",
 "source": {
 "name": "OSRS Wiki real-time prices",
 "url": "https://prices.runescape.wiki/api/v1/osrs/latest",
@@ -8,81 +8,81 @@
 "prices": {
 "Abyssal bludgeon": {
 "id": 13263,
-"price": 9666501,
-"high": 9789652,
-"low": 9543351,
+"price": 9592855,
+"high": 9779504,
+"low": 9406206,
 "limit": 8,
 "members": true
 },
 "Abyssal dagger": {
 "id": 13265,
-"price": 874799,
-"high": 902487,
-"low": 847112,
+"price": 944993,
+"high": 949986,
+"low": 940000,
 "limit": 8,
 "members": true
 },
 "Abyssal dagger (p)": {
 "id": 13267,
-"price": 961137,
-"high": 1003274,
-"low": 919000,
+"price": 973534,
+"high": 1029000,
+"low": 918068,
 "limit": 8,
 "members": true
 },
 "Abyssal dagger (p+)": {
 "id": 13269,
-"price": 904156,
-"high": 926312,
+"price": 946000,
+"high": 1010000,
 "low": 882000,
 "limit": 8,
 "members": true
 },
 "Abyssal dagger (p++)": {
 "id": 13271,
-"price": 973358,
-"high": 987026,
-"low": 959691,
+"price": 956021,
+"high": 967531,
+"low": 944511,
 "limit": 8,
 "members": true
 },
 "Abyssal whip": {
 "id": 4151,
-"price": 754283,
-"high": 762338,
-"low": 746229,
+"price": 764759,
+"high": 769134,
+"low": 760384,
 "limit": 70,
 "members": true
 },
 "Accursed sceptre (u)": {
 "id": 27662,
-"price": 1784021,
-"high": 1810462,
-"low": 1757580,
+"price": 1763018,
+"high": 1787200,
+"low": 1738836,
 "limit": 8,
 "members": true
 },
 "Achey tree logs": {
 "id": 2862,
-"price": 564,
-"high": 785,
-"low": 344,
+"price": 698,
+"high": 1054,
+"low": 342,
 "limit": 13000,
 "members": true
 },
 "Adamant arrow": {
 "id": 890,
-"price": 19,
-"high": 20,
+"price": 20,
+"high": 21,
 "low": 19,
 "limit": 11000,
 "members": false
 },
 "Adamant arrow(p)": {
 "id": 891,
-"price": 177,
+"price": 358,
 "high": 169,
-"low": 185,
+"low": 548,
 "limit": 11000,
 "members": true
 },
@@ -97,7 +97,7 @@
 "Adamant arrow(p++)": {
 "id": 5626,
 "price": 16,
-"high": 16,
+"high": 17,
 "low": 16,
 "limit": 11000,
 "members": true
@@ -105,23 +105,23 @@
 "Adamant arrowtips": {
 "id": 43,
 "price": 100,
-"high": 106,
-"low": 95,
+"high": 104,
+"low": 96,
 "limit": 10000,
 "members": true
 },
 "Adamant bolts": {
 "id": 9143,
-"price": 95,
-"high": 100,
-"low": 91,
+"price": 90,
+"high": 98,
+"low": 82,
 "limit": 11000,
 "members": true
 },
 "Adamant bolts (p)": {
 "id": 9290,
-"price": 494,
-"high": 600,
+"price": 388,
+"high": 388,
 "low": 388,
 "limit": 11000,
 "members": true
@@ -136,48 +136,64 @@
 },
 "Adamant bolts (p++)": {
 "id": 9304,
-"price": 550,
-"high": 700,
+"price": 515,
+"high": 631,
 "low": 400,
 "limit": 11000,
 "members": true
 },
 "Adamant bolts(unf)": {
 "id": 9380,
-"price": 137,
-"high": 145,
-"low": 129,
+"price": 155,
+"high": 159,
+"low": 151,
 "limit": 13000,
+"members": true
+},
+"Adamant boots": {
+"id": 4129,
+"price": 1132,
+"high": 1480,
+"low": 785,
+"limit": 125,
 "members": true
 },
 "Adamant brutal": {
 "id": 4798,
-"price": 356,
-"high": 405,
-"low": 307,
+"price": 324,
+"high": 345,
+"low": 303,
 "limit": 11000,
 "members": true
 },
+"Adamant chainbody": {
+"id": 1111,
+"price": 2679,
+"high": 2845,
+"low": 2514,
+"limit": 125,
+"members": false
+},
 "Adamant dart": {
 "id": 810,
-"price": 30,
-"high": 31,
-"low": 30,
+"price": 29,
+"high": 30,
+"low": 29,
 "limit": 11000,
 "members": true
 },
 "Adamant dart tip": {
 "id": 823,
-"price": 180,
-"high": 181,
-"low": 180,
+"price": 189,
+"high": 190,
+"low": 189,
 "limit": 20000,
 "members": true
 },
 "Adamant dart(p)": {
 "id": 816,
-"price": 22,
-"high": 23,
+"price": 21,
+"high": 22,
 "low": 21,
 "limit": 11000,
 "members": true
@@ -192,82 +208,138 @@
 },
 "Adamant dart(p++)": {
 "id": 5640,
-"price": 264,
-"high": 449,
+"price": 260,
+"high": 441,
 "low": 80,
 "limit": 11000,
 "members": true
 },
+"Adamant full helm": {
+"id": 1161,
+"price": 1914,
+"high": 1975,
+"low": 1854,
+"limit": 125,
+"members": false
+},
+"Adamant kiteshield": {
+"id": 1199,
+"price": 3080,
+"high": 3120,
+"low": 3041,
+"limit": 125,
+"members": false
+},
+"Adamant platebody": {
+"id": 1123,
+"price": 9387,
+"high": 9400,
+"low": 9375,
+"limit": 125,
+"members": false
+},
+"Adamant platelegs": {
+"id": 1073,
+"price": 3576,
+"high": 3625,
+"low": 3528,
+"limit": 125,
+"members": false
+},
+"Adamant plateskirt": {
+"id": 1091,
+"price": 3603,
+"high": 3894,
+"low": 3313,
+"limit": 125,
+"members": false
+},
+"Adamant scimitar": {
+"id": 1331,
+"price": 1346,
+"high": 1543,
+"low": 1150,
+"limit": 125,
+"members": false
+},
 "Adamantite bar": {
 "id": 2361,
-"price": 1778,
-"high": 1782,
-"low": 1775,
+"price": 1757,
+"high": 1765,
+"low": 1750,
 "limit": 10000,
 "members": false
 },
 "Adamantite nails": {
 "id": 4823,
-"price": 117,
-"high": 122,
-"low": 113,
+"price": 172,
+"high": 194,
+"low": 150,
 "limit": 13000,
 "members": true
 },
 "Adamantite ore": {
 "id": 449,
-"price": 573,
-"high": 580,
-"low": 566,
+"price": 596,
+"high": 598,
+"low": 594,
 "limit": 4500,
 "members": false
 },
 "Aether catalyst": {
 "id": 30771,
-"price": 362,
-"high": 365,
-"low": 360,
+"price": 366,
+"high": 371,
+"low": 361,
 "limit": 25000,
 "members": true
 },
 "Aether rune": {
 "id": 30843,
-"price": 791,
-"high": 793,
-"low": 790,
+"price": 779,
+"high": 778,
+"low": 780,
 "limit": 25000,
 "members": true
 },
 "Ahrim's hood": {
 "id": 4708,
-"price": 188824,
-"high": 201789,
-"low": 175859,
+"price": 190470,
+"high": 203918,
+"low": 177023,
 "limit": 15,
 "members": true
 },
 "Ahrim's robeskirt": {
 "id": 4714,
-"price": 1248857,
-"high": 1267303,
-"low": 1230411,
+"price": 1270158,
+"high": 1286132,
+"low": 1254184,
 "limit": 15,
 "members": true
 },
 "Ahrim's robetop": {
 "id": 4712,
-"price": 1182141,
-"high": 1199000,
-"low": 1165283,
+"price": 1185286,
+"high": 1201538,
+"low": 1169034,
 "limit": 15,
 "members": true
 },
 "Ahrim's staff": {
 "id": 4710,
-"price": 135810,
-"high": 135860,
-"low": 135760,
+"price": 117000,
+"high": 123000,
+"low": 111000,
 "limit": 15,
+"members": true
+},
+"Air battlestaff": {
+"id": 1397,
+"price": 8836,
+"high": 8830,
+"low": 8843,
+"limit": 18000,
 "members": true
 },
 "Air rune": {
@@ -280,17 +352,17 @@
 },
 "Amethyst": {
 "id": 21347,
-"price": 2777,
-"high": 2820,
-"low": 2734,
+"price": 2724,
+"high": 2744,
+"low": 2704,
 "limit": 13000,
 "members": true
 },
 "Amethyst arrow": {
 "id": 21326,
-"price": 134,
-"high": 135,
-"low": 134,
+"price": 135,
+"high": 136,
+"low": 135,
 "limit": 11000,
 "members": true
 },
@@ -312,57 +384,57 @@
 },
 "Amethyst arrow(p++)": {
 "id": 21336,
-"price": 684,
-"high": 697,
-"low": 672,
+"price": 652,
+"high": 696,
+"low": 608,
 "limit": 11000,
 "members": true
 },
 "Amethyst arrowtips": {
 "id": 21350,
-"price": 183,
-"high": 185,
-"low": 182,
+"price": 188,
+"high": 190,
+"low": 187,
 "limit": 10000,
 "members": true
 },
 "Amethyst bolt tips": {
 "id": 21338,
-"price": 135,
+"price": 141,
 "high": 150,
-"low": 121,
+"low": 132,
 "limit": 11000,
 "members": true
 },
 "Amethyst broad bolts": {
 "id": 21316,
-"price": 151,
-"high": 158,
-"low": 145,
+"price": 156,
+"high": 166,
+"low": 147,
 "limit": 11000,
 "members": true
 },
 "Amethyst dart": {
 "id": 25849,
 "price": 170,
-"high": 175,
-"low": 166,
+"high": 170,
+"low": 170,
 "limit": 11000,
 "members": true
 },
 "Amethyst dart tip": {
 "id": 25853,
-"price": 362,
-"high": 365,
-"low": 360,
+"price": 358,
+"high": 360,
+"low": 356,
 "limit": 11000,
 "members": true
 },
 "Amethyst dart(p)": {
 "id": 25851,
-"price": 213,
-"high": 247,
-"low": 180,
+"price": 249,
+"high": 317,
+"low": 181,
 "limit": 11000,
 "members": true
 },
@@ -376,73 +448,129 @@
 },
 "Amethyst dart(p++)": {
 "id": 25857,
-"price": 735,
-"high": 860,
-"low": 611,
+"price": 418,
+"high": 480,
+"low": 356,
 "limit": 11000,
 "members": true
 },
+"Amulet of accuracy": {
+"id": 1478,
+"price": 2943,
+"high": 2714,
+"low": 3172,
+"limit": 5,
+"members": false
+},
 "Amulet of avarice": {
 "id": 22557,
-"price": 326209,
-"high": 330715,
-"low": 321703,
+"price": 377276,
+"high": 383383,
+"low": 371170,
 "limit": 8,
 "members": true
 },
 "Amulet of fury": {
 "id": 6585,
-"price": 2214575,
-"high": 2237305,
-"low": 2191845,
+"price": 2244046,
+"high": 2277506,
+"low": 2210587,
 "limit": 8,
 "members": true
+},
+"Amulet of glory": {
+"id": 1704,
+"price": 11882,
+"high": 11895,
+"low": 11870,
+"limit": 10000,
+"members": true
+},
+"Amulet of magic": {
+"id": 1727,
+"price": 692,
+"high": 750,
+"low": 635,
+"limit": 125,
+"members": false
+},
+"Amulet of power": {
+"id": 1731,
+"price": 2352,
+"high": 2354,
+"low": 2350,
+"limit": 125,
+"members": false
 },
 "Amulet of rancour": {
 "id": 29801,
-"price": 45145233,
-"high": 45157249,
-"low": 45133217,
+"price": 45466694,
+"high": 45999993,
+"low": 44933396,
 "limit": 8,
 "members": true
 },
+"Amulet of sight": {
+"id": 34762,
+"price": 2287,
+"high": 2265,
+"low": 2310,
+"limit": null,
+"members": true
+},
+"Amulet of strength": {
+"id": 1725,
+"price": 1379,
+"high": 1379,
+"low": 1380,
+"limit": 125,
+"members": false
+},
 "Amulet of torture": {
 "id": 19553,
-"price": 17189913,
-"high": 17389794,
-"low": 16990032,
+"price": 17154126,
+"high": 17243845,
+"low": 17064407,
 "limit": 8,
+"members": true
+},
+"Amulet of water": {
+"id": 34413,
+"price": 147570,
+"high": 158736,
+"low": 136405,
+"limit": null,
 "members": true
 },
 "Ancestral hat": {
 "id": 21018,
-"price": 38959000,
-"high": 39393000,
-"low": 38525000,
+"price": 39073059,
+"high": 39500000,
+"low": 38646118,
 "limit": 8,
 "members": true
 },
 "Ancestral robe bottom": {
 "id": 21024,
-"price": 59415003,
-"high": 60386330,
-"low": 58443677,
+"price": 57564842,
+"high": 58129684,
+"low": 57000000,
 "limit": 8,
 "members": true
 },
 "Ancestral robe top": {
 "id": 21021,
-"price": 90666768,
-"high": 92399996,
-"low": 88933540,
+"price": 88597269,
+"high": 88774538,
+"low": 88420000,
 "limit": 8,
 "members": true
 },
 "Ancient brew(1)": {
 "id": 26346,
-"price": 528,
+"price": 579,
 "high": 557,
-"low": 500,
+"low": 601,
 "limit": 2000,
 "members": true
 },
@@ -464,32 +592,48 @@
 },
 "Ancient brew(4)": {
 "id": 26340,
-"price": 2209,
-"high": 2318,
-"low": 2100,
+"price": 2383,
+"high": 2440,
+"low": 2326,
 "limit": 2000,
+"members": true
+},
+"Ancient ceremonial boots": {
+"id": 26229,
+"price": 23135,
+"high": 23570,
+"low": 22700,
+"limit": 8,
 "members": true
 },
 "Ancient crystal": {
 "id": 21804,
-"price": 152052,
-"high": 155550,
-"low": 148555,
+"price": 149585,
+"high": 150277,
+"low": 148893,
 "limit": 250,
+"members": true
+},
+"Ancient d'hide shield": {
+"id": 23197,
+"price": 68996,
+"high": 71000,
+"low": 66992,
+"limit": 8,
 "members": true
 },
 "Ancient effigy": {
 "id": 22302,
-"price": 8097000,
+"price": 8055545,
 "high": 8200000,
-"low": 7994000,
+"low": 7911090,
 "limit": 250,
 "members": true
 },
 "Ancient emblem": {
 "id": 21807,
-"price": 499450,
-"high": 500000,
+"price": 499188,
+"high": 499475,
 "low": 498901,
 "limit": 250,
 "members": true
@@ -504,73 +648,89 @@
 },
 "Ancient godsword": {
 "id": 26233,
-"price": 27981134,
-"high": 28397154,
-"low": 27565115,
+"price": 27788584,
+"high": 28185822,
+"low": 27391347,
 "limit": 8,
 "members": true
 },
 "Ancient hilt": {
 "id": 26370,
-"price": 25905048,
+"price": 25910548,
 "high": 25033096,
-"low": 26777000,
+"low": 26788000,
 "limit": null,
+"members": true
+},
+"Ancient mace": {
+"id": 11061,
+"price": 7000,
+"high": 9000,
+"low": 5000,
+"limit": 8,
 "members": true
 },
 "Ancient medallion": {
 "id": 22299,
-"price": 4095304,
-"high": 4194608,
-"low": 3996000,
+"price": 3954962,
+"high": 3994865,
+"low": 3915060,
 "limit": 250,
 "members": true
 },
 "Ancient relic": {
 "id": 22305,
-"price": 15983692,
+"price": 15943916,
 "high": 15981897,
-"low": 15985487,
+"low": 15905936,
 "limit": 250,
 "members": true
 },
 "Ancient staff": {
 "id": 4675,
-"price": 60508,
-"high": 61517,
-"low": 59500,
+"price": 60965,
+"high": 61406,
+"low": 60524,
 "limit": 70,
 "members": true
 },
 "Ancient statuette": {
 "id": 21813,
-"price": 1997017,
+"price": 1946913,
 "high": 1997055,
-"low": 1996979,
+"low": 1896771,
 "limit": 250,
 "members": true
 },
 "Ancient totem": {
 "id": 21810,
-"price": 1003369,
-"high": 1006738,
-"low": 1000000,
+"price": 998404,
+"high": 999007,
+"low": 997801,
 "limit": 250,
+"members": true
+},
+"Ancient wyvern shield": {
+"id": 21634,
+"price": 26046626,
+"high": 26244958,
+"low": 25848294,
+"limit": 8,
 "members": true
 },
 "Annihilation weapon scroll": {
 "id": 33012,
-"price": 8929420,
-"high": 9275000,
-"low": 8583841,
+"price": 9055900,
+"high": 9398000,
+"low": 8713801,
 "limit": 5,
 "members": true
 },
 "Anti-dragon shield": {
 "id": 1540,
-"price": 190,
-"high": 254,
-"low": 126,
+"price": 112,
+"high": 113,
+"low": 112,
 "limit": 125,
 "members": false
 },
@@ -584,193 +744,225 @@
 },
 "Anti-venom(2)": {
 "id": 12909,
-"price": 3682,
-"high": 3774,
-"low": 3590,
+"price": 5726,
+"high": 6321,
+"low": 5131,
 "limit": 2000,
 "members": true
 },
 "Anti-venom(3)": {
 "id": 12907,
-"price": 7950,
+"price": 7946,
 "high": 9000,
-"low": 6900,
+"low": 6893,
 "limit": 2000,
 "members": true
 },
 "Anti-venom(4)": {
 "id": 12905,
-"price": 9989,
-"high": 10050,
-"low": 9929,
+"price": 9678,
+"high": 9800,
+"low": 9556,
 "limit": 2000,
 "members": true
 },
 "Anti-venom+(1)": {
 "id": 12919,
-"price": 3401,
+"price": 3701,
 "high": 3771,
-"low": 3031,
+"low": 3631,
 "limit": 2000,
 "members": true
 },
 "Anti-venom+(2)": {
 "id": 12917,
-"price": 6532,
-"high": 7265,
-"low": 5800,
+"price": 6866,
+"high": 7871,
+"low": 5862,
 "limit": 2000,
 "members": true
 },
 "Anti-venom+(3)": {
 "id": 12915,
-"price": 8740,
-"high": 9558,
-"low": 7923,
+"price": 6856,
+"high": 8712,
+"low": 5000,
 "limit": 2000,
 "members": true
 },
 "Anti-venom+(4)": {
 "id": 12913,
-"price": 13258,
-"high": 13332,
-"low": 13185,
+"price": 13076,
+"high": 13240,
+"low": 12912,
 "limit": 2000,
 "members": true
 },
 "Antidote++(1)": {
 "id": 5958,
-"price": 1791,
+"price": 1792,
 "high": 1998,
-"low": 1585,
+"low": 1586,
 "limit": 4000,
 "members": true
 },
 "Antidote++(2)": {
 "id": 5956,
-"price": 4132,
-"high": 4982,
-"low": 3282,
+"price": 3402,
+"high": 3405,
+"low": 3400,
 "limit": 4000,
 "members": true
 },
 "Antidote++(3)": {
 "id": 5954,
-"price": 6193,
-"high": 6728,
-"low": 5658,
+"price": 5926,
+"high": 6188,
+"low": 5664,
 "limit": 4000,
 "members": true
 },
 "Antidote++(4)": {
 "id": 5952,
-"price": 8083,
-"high": 8116,
-"low": 8050,
+"price": 8220,
+"high": 8237,
+"low": 8203,
 "limit": 4000,
+"members": true
+},
+"Antler guard": {
+"id": 31081,
+"price": 283589,
+"high": 289486,
+"low": 277692,
+"limit": null,
+"members": true
+},
+"Aquanite hopper": {
+"id": 32879,
+"price": 811821,
+"high": 854186,
+"low": 769457,
+"limit": null,
+"members": true
+},
+"Aranea boots": {
+"id": 29806,
+"price": 686720,
+"high": 694576,
+"low": 678864,
+"limit": 8,
 "members": true
 },
 "Araxyte venom sac": {
 "id": 29784,
-"price": 940,
-"high": 941,
-"low": 940,
+"price": 903,
+"high": 905,
+"low": 901,
 "limit": 11000,
 "members": true
 },
 "Arcane prayer scroll": {
 "id": 21079,
-"price": 2483391,
-"high": 2531811,
-"low": 2434971,
+"price": 2487000,
+"high": 2574000,
+"low": 2400000,
 "limit": 5,
 "members": true
 },
 "Arcane sigil": {
 "id": 12827,
-"price": 109669477,
-"high": 111080000,
-"low": 108258954,
+"price": 109765576,
+"high": 110410104,
+"low": 109121048,
 "limit": 5,
 "members": true
 },
 "Arcane spirit shield": {
 "id": 12825,
-"price": 109700639,
-"high": 110632040,
-"low": 108769238,
+"price": 109694170,
+"high": 111170749,
+"low": 108217592,
 "limit": 8,
+"members": true
+},
+"Archer helm": {
+"id": 3749,
+"price": 41698,
+"high": 43175,
+"low": 40222,
+"limit": 70,
 "members": true
 },
 "Archer icon": {
 "id": 28298,
-"price": 2259832,
-"high": 2486994,
+"price": 2258832,
+"high": 2484994,
 "low": 2032670,
 "limit": null,
 "members": true
 },
 "Archers ring": {
 "id": 6733,
-"price": 1925500,
-"high": 1953244,
-"low": 1897757,
+"price": 2016570,
+"high": 2056513,
+"low": 1976627,
 "limit": 8,
 "members": true
 },
 "Ardeaglais teleport": {
 "id": 34033,
-"price": 34937,
-"high": 36074,
-"low": 33800,
+"price": 36313,
+"high": 36244,
+"low": 36383,
 "limit": null,
 "members": true
 },
 "Armadyl chainskirt": {
 "id": 11830,
-"price": 24252065,
-"high": 24393130,
-"low": 24111000,
+"price": 24886743,
+"high": 25500000,
+"low": 24273486,
 "limit": 8,
 "members": true
 },
 "Armadyl chestplate": {
 "id": 11828,
-"price": 32323483,
-"high": 32541069,
-"low": 32105897,
+"price": 32532771,
+"high": 33000000,
+"low": 32065542,
 "limit": 8,
 "members": true
 },
 "Armadyl crossbow": {
 "id": 11785,
-"price": 25792789,
-"high": 26000000,
-"low": 25585579,
+"price": 26347356,
+"high": 26494712,
+"low": 26200000,
 "limit": 8,
 "members": true
 },
 "Armadyl godsword": {
 "id": 11802,
-"price": 7120345,
-"high": 7233732,
-"low": 7006959,
+"price": 6936013,
+"high": 7092026,
+"low": 6780000,
 "limit": 8,
 "members": true
 },
 "Armadyl godsword ornament kit": {
 "id": 20068,
-"price": 106501,
-"high": 148000,
-"low": 65003,
+"price": 105084,
+"high": 145000,
+"low": 65169,
 "limit": 4,
 "members": true
 },
 "Armadyl helmet": {
 "id": 11826,
-"price": 8252386,
-"high": 8387624,
-"low": 8117148,
+"price": 8169713,
+"high": 8314418,
+"low": 8025009,
 "limit": 8,
 "members": true
 },
@@ -782,19 +974,27 @@
 "limit": 10000,
 "members": true
 },
+"Armadyl robe legs": {
+"id": 12255,
+"price": 15412,
+"high": 14299,
+"low": 16525,
+"limit": 8,
+"members": true
+},
 "Armadylean plate": {
 "id": 27269,
-"price": 8313484,
-"high": 8476968,
-"low": 8150000,
+"price": 6738060,
+"high": 8476120,
+"low": 5000000,
 "limit": null,
 "members": true
 },
 "Armageddon weapon scroll": {
 "id": 29625,
-"price": 9070451,
-"high": 9523462,
-"low": 8617441,
+"price": 9687500,
+"high": 9975000,
+"low": 9400000,
 "limit": 5,
 "members": true
 },
@@ -808,161 +1008,161 @@
 },
 "Ascension bolts": {
 "id": 34684,
-"price": 77,
-"high": 79,
-"low": 75,
+"price": 81,
+"high": 82,
+"low": 80,
 "limit": 11000,
 "members": true
 },
 "Ascension crossbows": {
 "id": 34681,
-"price": 184552475,
-"high": 186613291,
-"low": 182491659,
+"price": 183612562,
+"high": 185500000,
+"low": 181725125,
 "limit": null,
 "members": true
 },
 "Ascension shards": {
 "id": 34669,
-"price": 737,
-"high": 749,
-"low": 726,
+"price": 727,
+"high": 730,
+"low": 724,
 "limit": 30000,
 "members": true
 },
 "Astral rune": {
 "id": 9075,
-"price": 134,
-"high": 135,
-"low": 133,
+"price": 136,
+"high": 137,
+"low": 136,
 "limit": 25000,
 "members": true
 },
 "Atlatl dart": {
 "id": 28991,
-"price": 173,
-"high": 177,
-"low": 170,
+"price": 183,
+"high": 189,
+"low": 178,
 "limit": 11000,
 "members": true
 },
 "Atlatl dart shaft": {
 "id": 31004,
-"price": 64,
+"price": 67,
 "high": 69,
-"low": 60,
+"low": 65,
 "limit": 11000,
 "members": true
 },
 "Atlatl dart tips": {
 "id": 30998,
-"price": 70,
-"high": 75,
-"low": 65,
+"price": 73,
+"high": 76,
+"low": 70,
 "limit": 10000,
 "members": true
 },
 "Avantoe": {
 "id": 261,
-"price": 1862,
-"high": 1886,
+"price": 1865,
+"high": 1891,
 "low": 1839,
 "limit": 13000,
 "members": true
 },
 "Avantoe potion (unf)": {
 "id": 103,
-"price": 2106,
-"high": 2146,
-"low": 2067,
+"price": 2111,
+"high": 2159,
+"low": 2063,
 "limit": 10000,
 "members": true
 },
 "Avernic defender hilt": {
 "id": 22477,
-"price": 30444800,
-"high": 30483650,
-"low": 30405951,
+"price": 30110240,
+"high": 30625480,
+"low": 29595000,
 "limit": 8,
 "members": true
 },
 "Avernic treads": {
 "id": 31088,
-"price": 139590598,
-"high": 140520182,
-"low": 138661014,
+"price": 140030123,
+"high": 141676068,
+"low": 138384178,
 "limit": 8,
 "members": true
 },
 "Awakener's orb": {
 "id": 28334,
-"price": 188529,
-"high": 188529,
-"low": 188529,
+"price": 189852,
+"high": 190655,
+"low": 189049,
 "limit": 50,
 "members": true
 },
 "Ball of wool": {
 "id": 1759,
-"price": 60,
-"high": 62,
-"low": 59,
+"price": 59,
+"high": 61,
+"low": 57,
 "limit": 13000,
 "members": false
 },
 "Bandos boots": {
 "id": 11836,
-"price": 796071,
-"high": 815690,
-"low": 776453,
+"price": 797647,
+"high": 797647,
+"low": 797647,
 "limit": 8,
 "members": true
 },
 "Bandos chestplate": {
 "id": 11832,
-"price": 17552014,
-"high": 17683028,
-"low": 17421000,
+"price": 17633349,
+"high": 17755511,
+"low": 17511188,
 "limit": 8,
 "members": true
 },
 "Bandos godsword": {
 "id": 11804,
-"price": 14906179,
-"high": 15067789,
-"low": 14744569,
+"price": 14907267,
+"high": 14929408,
+"low": 14885126,
 "limit": 8,
 "members": true
 },
 "Bandos godsword ornament kit": {
 "id": 20071,
-"price": 1170301,
-"high": 1268167,
-"low": 1072436,
+"price": 1372852,
+"high": 1469705,
+"low": 1276000,
 "limit": 4,
 "members": true
 },
 "Bandos hilt": {
 "id": 11812,
-"price": 14231580,
+"price": 14098307,
 "high": 14196493,
-"low": 14266668,
+"low": 14000122,
 "limit": 10000,
 "members": true
 },
 "Bandos tassets": {
 "id": 11834,
-"price": 11709975,
-"high": 11845028,
-"low": 11574923,
+"price": 11606987,
+"high": 11668672,
+"low": 11545303,
 "limit": 8,
 "members": true
 },
 "Bandosian components": {
 "id": 26394,
-"price": 5908429,
-"high": 6070858,
-"low": 5746000,
+"price": 6161000,
+"high": 6400000,
+"low": 5922000,
 "limit": null,
 "members": true
 },
@@ -984,50 +1184,58 @@
 },
 "Bastion potion(3)": {
 "id": 22464,
-"price": 9997,
-"high": 9255,
-"low": 10740,
+"price": 9433,
+"high": 9742,
+"low": 9124,
 "limit": 2000,
 "members": true
 },
 "Battlemage potion(3)": {
 "id": 22452,
-"price": 9037,
-"high": 8597,
-"low": 9477,
+"price": 6285,
+"high": 3974,
+"low": 8597,
 "limit": 2000,
 "members": true
 },
 "Battlestaff": {
 "id": 1391,
-"price": 7766,
-"high": 7781,
-"low": 7752,
+"price": 7778,
+"high": 7777,
+"low": 7780,
 "limit": 11000,
 "members": true
 },
 "Bellator ring": {
 "id": 28316,
-"price": 16917748,
-"high": 17187960,
-"low": 16647536,
+"price": 17271594,
+"high": 17543182,
+"low": 17000006,
 "limit": null,
 "members": true
 },
 "Belle's folly": {
 "id": 31248,
-"price": 69307,
-"high": 70000,
-"low": 68614,
+"price": 68171,
+"high": 71000,
+"low": 65343,
 "limit": 15,
 "members": true
 },
 "Belle's folly (tarnished)": {
 "id": 31245,
-"price": 65000,
-"high": 70000,
-"low": 60000,
+"price": 64690,
+"high": 66958,
+"low": 62422,
 "limit": null,
+"members": true
+},
+"Berserker helm": {
+"id": 3751,
+"price": 41511,
+"high": 42800,
+"low": 40222,
+"limit": 70,
 "members": true
 },
 "Berserker icon": {
@@ -1040,25 +1248,25 @@
 },
 "Berserker necklace": {
 "id": 11128,
-"price": 2181117,
-"high": 2192190,
-"low": 2170044,
+"price": 2145571,
+"high": 2150620,
+"low": 2140522,
 "limit": 70,
 "members": true
 },
 "Berserker necklace ornament kit": {
 "id": 23237,
-"price": 4992,
-"high": 5338,
+"price": 5323,
+"high": 6000,
 "low": 4647,
 "limit": 4,
 "members": true
 },
 "Berserker ring": {
 "id": 6737,
-"price": 3538174,
-"high": 3581128,
-"low": 3495221,
+"price": 3529749,
+"high": 3593399,
+"low": 3466099,
 "limit": 8,
 "members": true
 },
@@ -1068,6 +1276,46 @@
 "high": 4599,
 "low": 1801,
 "limit": 11000,
+"members": true
+},
+"Black chinchompa": {
+"id": 11959,
+"price": 3889,
+"high": 3900,
+"low": 3878,
+"limit": 11000,
+"members": true
+},
+"Black d'hide body": {
+"id": 2503,
+"price": 7512,
+"high": 7525,
+"low": 7500,
+"limit": 70,
+"members": true
+},
+"Black d'hide chaps": {
+"id": 2497,
+"price": 4170,
+"high": 4450,
+"low": 3891,
+"limit": 70,
+"members": true
+},
+"Black d'hide shield": {
+"id": 22284,
+"price": 20009,
+"high": 20704,
+"low": 19314,
+"limit": 125,
+"members": true
+},
+"Black d'hide vambraces": {
+"id": 2491,
+"price": 1423,
+"high": 1746,
+"low": 1100,
+"limit": 70,
 "members": true
 },
 "Black feather": {
@@ -1080,106 +1328,170 @@
 },
 "Black mask": {
 "id": 8921,
-"price": 935321,
-"high": 955975,
-"low": 914667,
+"price": 961081,
+"high": 978143,
+"low": 944019,
 "limit": 70,
 "members": true
 },
 "Black nails": {
 "id": 4821,
-"price": 1659,
+"price": 1434,
 "high": 1539,
-"low": 1779,
+"low": 1330,
 "limit": 13000,
 "members": true
 },
+"Black robe": {
+"id": 581,
+"price": 550,
+"high": 570,
+"low": 530,
+"limit": 125,
+"members": false
+},
 "Black tourmaline core": {
 "id": 21730,
-"price": 303149,
-"high": 281299,
-"low": 325000,
+"price": 370110,
+"high": 400000,
+"low": 340221,
 "limit": 5,
 "members": true
 },
 "Blade of Saeldor (inactive)": {
 "id": 23997,
-"price": 77386358,
-"high": 78431698,
-"low": 76341019,
+"price": 76791913,
+"high": 77950000,
+"low": 75633826,
 "limit": 8,
 "members": true
 },
 "Blessed spirit shield": {
 "id": 12831,
-"price": 884668,
-"high": 907560,
-"low": 861777,
+"price": 880954,
+"high": 900000,
+"low": 861909,
 "limit": 8,
 "members": true
 },
 "Blood Moon chestplate": {
 "id": 29022,
-"price": 3077802,
-"high": 3119234,
-"low": 3036371,
+"price": 3058731,
+"high": 3068462,
+"low": 3049000,
 "limit": 15,
 "members": true
 },
 "Blood Moon helm": {
 "id": 29028,
-"price": 789971,
-"high": 799935,
-"low": 780007,
+"price": 796850,
+"high": 804145,
+"low": 789555,
 "limit": 15,
 "members": true
 },
 "Blood Moon tassets": {
 "id": 29025,
-"price": 7043260,
-"high": 7074949,
-"low": 7011572,
+"price": 6932399,
+"high": 6952799,
+"low": 6912000,
 "limit": 15,
 "members": true
 },
 "Blood rune": {
 "id": 565,
-"price": 304,
-"high": 309,
-"low": 300,
+"price": 302,
+"high": 305,
+"low": 299,
 "limit": 25000,
+"members": true
+},
+"Bloodbark body": {
+"id": 25404,
+"price": 212441,
+"high": 229202,
+"low": 195681,
+"limit": 70,
+"members": true
+},
+"Bloodbark boots": {
+"id": 25410,
+"price": 38575,
+"high": 40000,
+"low": 37150,
+"limit": null,
+"members": true
+},
+"Bloodbark gauntlets": {
+"id": 25407,
+"price": 16500,
+"high": 25000,
+"low": 8001,
+"limit": 70,
+"members": true
+},
+"Bloodbark helm": {
+"id": 25413,
+"price": 111448,
+"high": 102803,
+"low": 120093,
+"limit": null,
+"members": true
+},
+"Bloodbark legs": {
+"id": 25416,
+"price": 212098,
+"high": 222216,
+"low": 201980,
+"limit": 70,
 "members": true
 },
 "Blue Moon chestplate": {
 "id": 29013,
-"price": 1011844,
-"high": 1024688,
-"low": 999000,
+"price": 1050889,
+"high": 1069079,
+"low": 1032700,
 "limit": 15,
 "members": true
 },
 "Blue Moon helm": {
 "id": 29019,
-"price": 692000,
-"high": 700000,
-"low": 684000,
+"price": 697990,
+"high": 707180,
+"low": 688801,
 "limit": 15,
 "members": true
 },
 "Blue Moon spear": {
 "id": 28988,
-"price": 228368,
-"high": 230736,
-"low": 226000,
+"price": 217242,
+"high": 217563,
+"low": 216921,
 "limit": 15,
 "members": true
 },
 "Blue Moon tassets": {
 "id": 29016,
-"price": 3169031,
-"high": 3226062,
-"low": 3112000,
+"price": 3121883,
+"high": 3186626,
+"low": 3057141,
 "limit": 15,
+"members": true
+},
+"Blue d'hide body": {
+"id": 2499,
+"price": 4921,
+"high": 4922,
+"low": 4921,
+"limit": 125,
+"members": true
+},
+"Blue d'hide chaps": {
+"id": 2493,
+"price": 2244,
+"high": 2339,
+"low": 2150,
+"limit": 125,
 "members": true
 },
 "Blue feather": {
@@ -1189,6 +1501,22 @@
 "low": 40,
 "limit": 8000,
 "members": true
+},
+"Blue wizard hat": {
+"id": 579,
+"price": 341,
+"high": 365,
+"low": 317,
+"limit": 125,
+"members": false
+},
+"Blue wizard robe": {
+"id": 577,
+"price": 891,
+"high": 1008,
+"low": 775,
+"limit": 125,
+"members": false
 },
 "Body rune": {
 "id": 559,
@@ -1200,73 +1528,105 @@
 },
 "Bolt of cotton": {
 "id": 31478,
-"price": 767,
-"high": 880,
-"low": 654,
+"price": 750,
+"high": 845,
+"low": 655,
 "limit": 13000,
 "members": true
 },
 "Bolt rack": {
 "id": 4740,
-"price": 63,
-"high": 74,
-"low": 53,
+"price": 29,
+"high": 39,
+"low": 20,
 "limit": 11000,
+"members": true
+},
+"Bone dagger": {
+"id": 8872,
+"price": 3554,
+"high": 4108,
+"low": 3000,
+"limit": 70,
+"members": true
+},
+"Boots of Brimstone": {
+"id": 22951,
+"price": 140831,
+"high": 142997,
+"low": 138665,
+"limit": 70,
+"members": true
+},
+"Boots of stone": {
+"id": 23037,
+"price": 625,
+"high": 1000,
+"low": 250,
+"limit": 125,
 "members": true
 },
 "Bottomless compost bucket": {
 "id": 22994,
-"price": 303945,
+"price": 302102,
 "high": 307648,
-"low": 300242,
+"low": 296556,
 "limit": 5,
 "members": true
 },
 "Bow of Faerdhinen (inactive)": {
 "id": 25862,
-"price": 76392183,
-"high": 76764061,
-"low": 76020305,
+"price": 76998120,
+"high": 77500000,
+"low": 76496240,
 "limit": null,
 "members": true
 },
 "Bow string": {
 "id": 1777,
-"price": 119,
-"high": 120,
-"low": 118,
+"price": 106,
+"high": 110,
+"low": 102,
 "limit": 13000,
+"members": true
+},
+"Bracelet of slaughter": {
+"id": 21183,
+"price": 1869,
+"high": 1920,
+"low": 1819,
+"limit": 15000,
 "members": true
 },
 "Brimstone ring": {
 "id": 22975,
-"price": 1355026,
-"high": 1390891,
-"low": 1319162,
+"price": 1385204,
+"high": 1405408,
+"low": 1365000,
 "limit": 8,
 "members": true
 },
 "Broad arrowheads": {
 "id": 11874,
-"price": 39,
+"price": 49,
 "high": 56,
-"low": 22,
+"low": 43,
 "limit": 7000,
 "members": true
 },
 "Broad bolts": {
 "id": 11875,
-"price": 56,
-"high": 58,
-"low": 54,
+"price": 51,
+"high": 54,
+"low": 49,
 "limit": 7000,
 "members": true
 },
 "Broken antler": {
 "id": 31086,
-"price": 6696,
-"high": 7185,
-"low": 6208,
+"price": 7260,
+"high": 7537,
+"low": 6983,
 "limit": null,
 "members": true
 },
@@ -1312,9 +1672,9 @@
 },
 "Bronze bar": {
 "id": 2349,
-"price": 77,
-"high": 79,
-"low": 76,
+"price": 78,
+"high": 81,
+"low": 75,
 "limit": 10000,
 "members": false
 },
@@ -1322,7 +1682,7 @@
 "id": 877,
 "price": 3,
 "high": 4,
-"low": 3,
+"low": 2,
 "limit": 7000,
 "members": false
 },
@@ -1352,8 +1712,8 @@
 },
 "Bronze bolts (unf)": {
 "id": 9375,
-"price": 11,
-"high": 12,
+"price": 19,
+"high": 29,
 "low": 10,
 "limit": 13000,
 "members": true
@@ -1361,24 +1721,24 @@
 "Bronze brutal": {
 "id": 4773,
 "price": 142,
-"high": 136,
+"high": 135,
 "low": 149,
 "limit": 11000,
 "members": true
 },
 "Bronze dart": {
 "id": 806,
-"price": 15,
-"high": 16,
-"low": 14,
+"price": 20,
+"high": 21,
+"low": 19,
 "limit": 7000,
 "members": true
 },
 "Bronze dart tip": {
 "id": 819,
-"price": 38,
+"price": 43,
 "high": 45,
-"low": 32,
+"low": 42,
 "limit": 13000,
 "members": true
 },
@@ -1408,9 +1768,9 @@
 },
 "Bronze nails": {
 "id": 4819,
-"price": 2,
-"high": 3,
-"low": 2,
+"price": 3,
+"high": 4,
+"low": 3,
 "limit": 13000,
 "members": true
 },
@@ -1424,328 +1784,400 @@
 },
 "Bryophyta's essence": {
 "id": 22372,
-"price": 4897500,
+"price": 4897501,
 "high": 4925000,
-"low": 4870000,
+"low": 4870002,
 "limit": 100,
 "members": false
 },
 "Bryophyta's staff (uncharged)": {
 "id": 22368,
-"price": 5104664,
-"high": 5164910,
-"low": 5044419,
+"price": 5018587,
+"high": 5099465,
+"low": 4937709,
 "limit": 8,
 "members": false
 },
 "Bucket of water": {
 "id": 1929,
-"price": 33,
-"high": 35,
-"low": 32,
+"price": 35,
+"high": 36,
+"low": 35,
 "limit": 13000,
 "members": false
 },
+"Burning claws": {
+"id": 29577,
+"price": 3046368,
+"high": 3096992,
+"low": 2995744,
+"limit": 8,
+"members": true
+},
 "Burnt page": {
 "id": 20718,
-"price": 4918,
-"high": 5079,
-"low": 4757,
+"price": 4815,
+"high": 4886,
+"low": 4745,
 "limit": 11000,
 "members": true
 },
 "Cadantine": {
 "id": 265,
-"price": 1995,
-"high": 1999,
-"low": 1991,
+"price": 1976,
+"high": 1976,
+"low": 1976,
 "limit": 11000,
 "members": true
 },
 "Cadantine blood potion (unf)": {
 "id": 22443,
-"price": 7317,
-"high": 10000,
-"low": 4635,
+"price": 10050,
+"high": 10398,
+"low": 9703,
 "limit": 10000,
 "members": true
 },
 "Cadantine potion (unf)": {
 "id": 107,
-"price": 2322,
-"high": 2344,
-"low": 2300,
+"price": 2299,
+"high": 2312,
+"low": 2286,
 "limit": 10000,
 "members": true
 },
 "Celastrus bark": {
 "id": 22935,
-"price": 7901,
-"high": 7901,
-"low": 7901,
+"price": 7767,
+"high": 7784,
+"low": 7750,
 "limit": 12000,
 "members": true
 },
 "Chaos rune": {
 "id": 562,
-"price": 101,
-"high": 102,
+"price": 102,
+"high": 104,
 "low": 100,
 "limit": 18000,
 "members": false
 },
 "Chasm teleport scroll": {
 "id": 30775,
-"price": 27506,
-"high": 27604,
-"low": 27408,
+"price": 28089,
+"high": 28886,
+"low": 27292,
 "limit": null,
+"members": true
+},
+"Chinchompa": {
+"id": 10033,
+"price": 1066,
+"high": 1100,
+"low": 1033,
+"limit": 7000,
 "members": true
 },
 "Chromium ingot": {
 "id": 28276,
-"price": 41023,
-"high": 42045,
-"low": 40001,
+"price": 42553,
+"high": 46607,
+"low": 38500,
 "limit": 8,
 "members": true
 },
 "Claws of Callisto": {
 "id": 27667,
-"price": 48250,
+"price": 48300,
 "high": 50000,
-"low": 46500,
+"low": 46601,
 "limit": null,
+"members": true
+},
+"Climbing boots": {
+"id": 3105,
+"price": 640,
+"high": 693,
+"low": 588,
+"limit": 200,
+"members": true
+},
+"Coif": {
+"id": 1169,
+"price": 82,
+"high": 90,
+"low": 75,
+"limit": 125,
+"members": false
+},
+"Combat bracelet": {
+"id": 11126,
+"price": 12052,
+"high": 12073,
+"low": 12032,
+"limit": 10000,
 "members": true
 },
 "Confliction gauntlets": {
 "id": 31106,
-"price": 57458380,
-"high": 57607110,
-"low": 57309651,
+"price": 57980380,
+"high": 58739395,
+"low": 57221366,
 "limit": null,
 "members": true
 },
 "Cosmic rune": {
 "id": 564,
-"price": 105,
-"high": 107,
-"low": 104,
+"price": 107,
+"high": 109,
+"low": 106,
 "limit": 18000,
 "members": false
 },
 "Cow slippers": {
 "id": 33093,
-"price": 4294,
-"high": 4589,
-"low": 4000,
+"price": 4833,
+"high": 5500,
+"low": 4167,
 "limit": 4,
 "members": true
 },
 "Craw's bow (u)": {
 "id": 22547,
-"price": 11990423,
-"high": 12144856,
-"low": 11835991,
+"price": 11569962,
+"high": 11575180,
+"low": 11564744,
 "limit": 8,
 "members": true
 },
 "Crimson kisten": {
 "id": 33631,
-"price": 40528471,
-"high": 41100000,
-"low": 39956943,
+"price": 40801622,
+"high": 40848564,
+"low": 40754680,
 "limit": 5,
 "members": true
 },
 "Crushed infernal shale": {
 "id": 30848,
-"price": 1630,
-"high": 1630,
-"low": 1630,
+"price": 1622,
+"high": 1649,
+"low": 1595,
 "limit": 25000,
 "members": true
 },
 "Crystal armour seed": {
 "id": 23956,
-"price": 4922897,
-"high": 4993898,
-"low": 4851896,
+"price": 4915824,
+"high": 4980645,
+"low": 4851004,
 "limit": 100,
 "members": true
 },
 "Crystal tool seed": {
 "id": 23953,
-"price": 19587920,
-"high": 19850195,
-"low": 19325645,
+"price": 19421996,
+"high": 19750000,
+"low": 19093992,
 "limit": 100,
 "members": true
 },
 "Crystal weapon seed": {
 "id": 4207,
-"price": 342674,
-"high": 347653,
-"low": 337695,
+"price": 360409,
+"high": 369697,
+"low": 351121,
 "limit": 70,
+"members": true
+},
+"Dagon'hai hat": {
+"id": 24288,
+"price": 153990,
+"high": 154981,
+"low": 153000,
+"limit": null,
+"members": true
+},
+"Dagon'hai robe bottom": {
+"id": 24294,
+"price": 415341,
+"high": 439987,
+"low": 390696,
+"limit": null,
+"members": true
+},
+"Dagon'hai robe top": {
+"id": 24291,
+"price": 368982,
+"high": 389329,
+"low": 348635,
+"limit": null,
 "members": true
 },
 "Death rune": {
 "id": 560,
-"price": 214,
-"high": 218,
+"price": 213,
+"high": 215,
 "low": 211,
 "limit": 25000,
 "members": false
 },
 "Demon tear": {
 "id": 31111,
-"price": 277,
-"high": 287,
-"low": 268,
+"price": 281,
+"high": 284,
+"low": 279,
 "limit": 13000,
 "members": true
 },
 "Demonic axe ornament kit": {
 "id": 33305,
-"price": 1796008,
-"high": 1819412,
-"low": 1772605,
+"price": 1793317,
+"high": 1903000,
+"low": 1683634,
 "limit": null,
 "members": true
 },
 "Demonic trident ornament kit": {
 "id": 33311,
-"price": 732967,
-"high": 850000,
-"low": 615934,
+"price": 799924,
+"high": 862994,
+"low": 736855,
 "limit": null,
+"members": true
+},
+"Devout boots": {
+"id": 22954,
+"price": 861283,
+"high": 886308,
+"low": 836258,
+"limit": 70,
 "members": true
 },
 "Dexterous prayer scroll": {
 "id": 21034,
-"price": 13508922,
-"high": 13600000,
-"low": 13417844,
+"price": 13619224,
+"high": 13861442,
+"low": 13377007,
 "limit": 5,
 "members": true
 },
 "Dharok's greataxe": {
 "id": 4718,
-"price": 1433544,
-"high": 1450533,
-"low": 1416555,
+"price": 1463281,
+"high": 1491661,
+"low": 1434902,
 "limit": 15,
 "members": true
 },
 "Dharok's helm": {
 "id": 4716,
-"price": 365067,
-"high": 424999,
-"low": 305136,
+"price": 395295,
+"high": 410584,
+"low": 380007,
 "limit": 15,
 "members": true
 },
 "Dharok's platebody": {
 "id": 4720,
-"price": 668417,
-"high": 678889,
-"low": 657946,
+"price": 679003,
+"high": 700000,
+"low": 658007,
 "limit": 15,
 "members": true
 },
 "Dharok's platelegs": {
 "id": 4722,
-"price": 674870,
-"high": 687519,
-"low": 662222,
+"price": 678673,
+"high": 697000,
+"low": 660346,
 "limit": 15,
 "members": true
 },
 "Diabolic worms": {
 "id": 30773,
-"price": 2526,
-"high": 2572,
-"low": 2480,
+"price": 2625,
+"high": 2574,
+"low": 2676,
 "limit": 8000,
 "members": true
 },
 "Diamond": {
 "id": 1601,
-"price": 1711,
-"high": 1715,
-"low": 1707,
+"price": 1656,
+"high": 1658,
+"low": 1655,
 "limit": 11000,
 "members": false
 },
 "Diamond ascension bolts": {
 "id": 34690,
-"price": 318,
-"high": 319,
-"low": 317,
+"price": 316,
+"high": 317,
+"low": 315,
 "limit": 11000,
 "members": true
 },
 "Diamond ascension bolts (e)": {
 "id": 34696,
-"price": 394,
-"high": 399,
-"low": 390,
+"price": 408,
+"high": 409,
+"low": 407,
 "limit": 11000,
 "members": true
 },
 "Diamond bolt tips": {
 "id": 9192,
-"price": 167,
-"high": 168,
-"low": 166,
+"price": 174,
+"high": 175,
+"low": 173,
 "limit": 11000,
 "members": true
 },
 "Diamond bolts": {
 "id": 9340,
-"price": 257,
-"high": 263,
-"low": 251,
+"price": 278,
+"high": 282,
+"low": 275,
 "limit": 11000,
 "members": true
 },
 "Diamond bolts (e)": {
 "id": 9243,
-"price": 127,
-"high": 128,
-"low": 127,
+"price": 116,
+"high": 117,
+"low": 115,
 "limit": 11000,
 "members": true
 },
 "Diamond dragon bolts": {
 "id": 21969,
-"price": 2564,
-"high": 2619,
-"low": 2510,
+"price": 2498,
+"high": 2555,
+"low": 2442,
 "limit": 11000,
 "members": true
 },
 "Diamond dragon bolts (e)": {
 "id": 21946,
-"price": 2633,
-"high": 2652,
-"low": 2615,
+"price": 2601,
+"high": 2661,
+"low": 2541,
 "limit": 11000,
 "members": true
 },
 "Dinh's bulwark": {
 "id": 21015,
-"price": 9723729,
-"high": 9890451,
-"low": 9557007,
+"price": 9590453,
+"high": 9635931,
+"low": 9544976,
 "limit": 8,
 "members": true
 },
 "Divine bastion potion(3)": {
 "id": 24638,
-"price": 10815,
-"high": 11628,
+"price": 11781,
+"high": 13561,
 "low": 10002,
 "limit": 2000,
 "members": true
@@ -1760,25 +2192,25 @@
 },
 "Draconic visage": {
 "id": 11286,
-"price": 2851683,
-"high": 2902366,
-"low": 2801000,
+"price": 2758722,
+"high": 2767444,
+"low": 2750000,
 "limit": 5,
 "members": true
 },
 "Dragon 2h sword": {
 "id": 7158,
-"price": 130869,
-"high": 132195,
-"low": 129543,
+"price": 130891,
+"high": 131283,
+"low": 130500,
 "limit": 8,
 "members": true
 },
 "Dragon arrow": {
 "id": 11212,
-"price": 2652,
-"high": 2659,
-"low": 2646,
+"price": 2581,
+"high": 2600,
+"low": 2562,
 "limit": 11000,
 "members": true
 },
@@ -1792,41 +2224,49 @@
 },
 "Dragon arrow(p+)": {
 "id": 11228,
-"price": 2477,
-"high": 2420,
+"price": 3069,
+"high": 3604,
 "low": 2535,
 "limit": 11000,
 "members": true
 },
 "Dragon arrow(p++)": {
 "id": 11229,
-"price": 2444,
-"high": 2940,
-"low": 1948,
+"price": 2742,
+"high": 2786,
+"low": 2699,
 "limit": 11000,
 "members": true
 },
 "Dragon arrowtips": {
 "id": 11237,
-"price": 2586,
-"high": 2606,
-"low": 2566,
+"price": 2690,
+"high": 2749,
+"low": 2631,
 "limit": 10000,
 "members": true
 },
 "Dragon axe": {
 "id": 6739,
-"price": 69915,
-"high": 70000,
-"low": 69831,
+"price": 68868,
+"high": 69373,
+"low": 68363,
 "limit": 40,
+"members": true
+},
+"Dragon battleaxe": {
+"id": 1377,
+"price": 119122,
+"high": 119122,
+"low": 119122,
+"limit": 70,
 "members": true
 },
 "Dragon bolts": {
 "id": 21905,
-"price": 2336,
-"high": 2368,
-"low": 2304,
+"price": 2302,
+"high": 2338,
+"low": 2267,
 "limit": 11000,
 "members": true
 },
@@ -1840,8 +2280,8 @@
 },
 "Dragon bolts (p+)": {
 "id": 21926,
-"price": 1147,
-"high": 1,
+"price": 2131,
+"high": 1968,
 "low": 2294,
 "limit": 11000,
 "members": true
@@ -1856,154 +2296,194 @@
 },
 "Dragon bolts (unf)": {
 "id": 21930,
-"price": 2218,
-"high": 2243,
-"low": 2193,
+"price": 2300,
+"high": 2300,
+"low": 2300,
 "limit": 13000,
 "members": true
 },
 "Dragon boots": {
 "id": 11840,
-"price": 189592,
-"high": 192507,
-"low": 186678,
+"price": 184075,
+"high": 187699,
+"low": 180452,
 "limit": 70,
 "members": true
 },
 "Dragon chainbody": {
 "id": 3140,
-"price": 162848,
-"high": 165696,
-"low": 160000,
+"price": 164269,
+"high": 167298,
+"low": 161240,
 "limit": 70,
 "members": true
 },
 "Dragon chainbody ornament kit": {
 "id": 12534,
-"price": 2811,
-"high": 2823,
-"low": 2800,
+"price": 2326,
+"high": 2652,
+"low": 2000,
 "limit": 4,
 "members": true
 },
 "Dragon claws": {
 "id": 13652,
-"price": 31084911,
-"high": 31285057,
-"low": 30884766,
+"price": 31045559,
+"high": 31411849,
+"low": 30679270,
 "limit": 8,
+"members": true
+},
+"Dragon crossbow": {
+"id": 21902,
+"price": 426242,
+"high": 429140,
+"low": 423344,
+"limit": 70,
+"members": true
+},
+"Dragon dagger": {
+"id": 1215,
+"price": 17199,
+"high": 17115,
+"low": 17283,
+"limit": 70,
 "members": true
 },
 "Dragon dart": {
 "id": 11230,
-"price": 978,
-"high": 983,
-"low": 973,
+"price": 988,
+"high": 1006,
+"low": 971,
 "limit": 11000,
 "members": true
 },
 "Dragon dart tip": {
 "id": 11232,
-"price": 1147,
-"high": 1139,
-"low": 1155,
+"price": 1155,
+"high": 1153,
+"low": 1157,
 "limit": 11000,
 "members": true
 },
 "Dragon dart(p)": {
 "id": 11231,
-"price": 907,
-"high": 1005,
+"price": 961,
+"high": 1112,
 "low": 810,
 "limit": 11000,
 "members": true
 },
 "Dragon dart(p+)": {
 "id": 11233,
-"price": 1028,
-"high": 1300,
-"low": 757,
+"price": 1014,
+"high": 1273,
+"low": 755,
 "limit": 11000,
 "members": true
 },
 "Dragon dart(p++)": {
 "id": 11234,
-"price": 1390,
-"high": 1416,
-"low": 1365,
+"price": 1382,
+"high": 1398,
+"low": 1366,
 "limit": 11000,
 "members": true
 },
 "Dragon felling axe": {
 "id": 28217,
-"price": 1991336,
-"high": 2028224,
-"low": 1954449,
+"price": 2031519,
+"high": 2037939,
+"low": 2025100,
 "limit": null,
+"members": true
+},
+"Dragon halberd": {
+"id": 3204,
+"price": 149289,
+"high": 149579,
+"low": 149000,
+"limit": 70,
 "members": true
 },
 "Dragon harpoon": {
 "id": 21028,
-"price": 1594557,
-"high": 1621682,
-"low": 1567432,
+"price": 1644067,
+"high": 1670144,
+"low": 1617990,
 "limit": 5,
 "members": true
 },
 "Dragon hunter crossbow": {
 "id": 21012,
-"price": 30883572,
-"high": 31254579,
-"low": 30512566,
+"price": 31290098,
+"high": 31480196,
+"low": 31100000,
 "limit": 8,
 "members": true
 },
 "Dragon hunter lance": {
 "id": 22978,
-"price": 43088998,
-"high": 43263278,
-"low": 42914718,
+"price": 43342772,
+"high": 43859352,
+"low": 42826193,
 "limit": 8,
 "members": true
 },
 "Dragon hunter wand": {
 "id": 30070,
-"price": 11432434,
-"high": 11550000,
-"low": 11314869,
+"price": 11527803,
+"high": 11676364,
+"low": 11379243,
 "limit": 8,
 "members": true
 },
 "Dragon knife": {
 "id": 22804,
-"price": 2789,
-"high": 2800,
-"low": 2778,
+"price": 2681,
+"high": 2712,
+"low": 2651,
 "limit": 11000,
 "members": true
 },
 "Dragon knife(p)": {
 "id": 22806,
-"price": 3582,
-"high": 3450,
-"low": 3714,
+"price": 4455,
+"high": 6178,
+"low": 2732,
 "limit": 7000,
 "members": true
 },
 "Dragon knife(p+)": {
 "id": 22808,
-"price": 2579,
-"high": 2658,
+"price": 2513,
+"high": 2526,
 "low": 2500,
 "limit": 7000,
 "members": true
 },
 "Dragon knife(p++)": {
 "id": 22810,
-"price": 3259,
-"high": 3323,
-"low": 3195,
+"price": 3267,
+"high": 3348,
+"low": 3187,
 "limit": 7000,
+"members": true
+},
+"Dragon longsword": {
+"id": 1305,
+"price": 59300,
+"high": 59400,
+"low": 59200,
+"limit": 70,
+"members": true
+},
+"Dragon mace": {
+"id": 1434,
+"price": 29375,
+"high": 29550,
+"low": 29201,
+"limit": 70,
 "members": true
 },
 "Dragon metal lump": {
@@ -2016,258 +2496,378 @@
 },
 "Dragon metal shard": {
 "id": 22097,
-"price": 1628263,
+"price": 1628763,
 "high": 1746527,
-"low": 1510000,
+"low": 1511000,
 "limit": 50,
 "members": true
 },
 "Dragon pickaxe": {
 "id": 11920,
-"price": 504287,
-"high": 509502,
-"low": 499072,
+"price": 529282,
+"high": 538536,
+"low": 520028,
 "limit": 40,
 "members": true
 },
 "Dragon pickaxe upgrade kit": {
 "id": 12800,
-"price": 985902,
-"high": 1024866,
-"low": 946939,
+"price": 988562,
+"high": 1027124,
+"low": 950000,
 "limit": 50,
 "members": true
 },
 "Dragon platebody": {
 "id": 21892,
-"price": 1993172,
-"high": 2043004,
-"low": 1943340,
+"price": 1895695,
+"high": 1918999,
+"low": 1872392,
 "limit": 70,
 "members": true
 },
 "Dragon platebody ornament kit": {
 "id": 22236,
-"price": 5547701,
+"price": 5425691,
 "high": 5620402,
-"low": 5475000,
+"low": 5230981,
 "limit": 4,
+"members": true
+},
+"Dragon platelegs": {
+"id": 4087,
+"price": 163112,
+"high": 165225,
+"low": 161000,
+"limit": 70,
+"members": true
+},
+"Dragon plateskirt": {
+"id": 4585,
+"price": 162794,
+"high": 164590,
+"low": 160999,
+"limit": 70,
 "members": true
 },
 "Dragon scale dust": {
 "id": 241,
-"price": 70,
-"high": 74,
-"low": 67,
+"price": 67,
+"high": 69,
+"low": 65,
 "limit": 13000,
+"members": true
+},
+"Dragon scimitar": {
+"id": 4587,
+"price": 60097,
+"high": 60995,
+"low": 59200,
+"limit": 70,
+"members": true
+},
+"Dragon shortsword": {
+"id": 21009,
+"price": 52194,
+"high": 53500,
+"low": 50888,
+"limit": 70,
+"members": true
+},
+"Dragon sq shield": {
+"id": 1187,
+"price": 303217,
+"high": 303217,
+"low": 303217,
+"limit": 70,
 "members": true
 },
 "Dragon thrownaxe": {
 "id": 20849,
-"price": 341,
-"high": 343,
+"price": 346,
+"high": 353,
 "low": 340,
 "limit": 11000,
 "members": true
 },
+"Dragon warhammer": {
+"id": 13576,
+"price": 12610112,
+"high": 12768999,
+"low": 12451225,
+"limit": 8,
+"members": true
+},
 "Dragonbone necklace": {
 "id": 22111,
-"price": 84956,
-"high": 93879,
-"low": 76034,
+"price": 80318,
+"high": 83767,
+"low": 76870,
 "limit": 8,
 "members": true
 },
 "Dragonfire shield": {
 "id": 11284,
-"price": 2538914,
-"high": 2549995,
-"low": 2527834,
+"price": 2577807,
+"high": 2598629,
+"low": 2556985,
 "limit": 8,
 "members": true
 },
 "Dragonfire ward": {
 "id": 22003,
-"price": 10734352,
-"high": 10811673,
-"low": 10657031,
+"price": 10835415,
+"high": 10960545,
+"low": 10710286,
 "limit": 8,
 "members": true
 },
 "Dragonstone": {
 "id": 1615,
-"price": 10775,
-"high": 10883,
-"low": 10668,
+"price": 10790,
+"high": 10855,
+"low": 10725,
 "limit": 11000,
 "members": true
 },
 "Dragonstone bolt tips": {
 "id": 9193,
-"price": 325,
-"high": 330,
-"low": 320,
+"price": 327,
+"high": 324,
+"low": 330,
 "limit": 11000,
 "members": true
 },
 "Dragonstone bolts": {
 "id": 9341,
-"price": 410,
-"high": 417,
-"low": 404,
+"price": 426,
+"high": 432,
+"low": 420,
 "limit": 11000,
 "members": true
 },
 "Dragonstone bolts (e)": {
 "id": 9244,
-"price": 369,
+"price": 366,
 "high": 373,
-"low": 365,
+"low": 360,
 "limit": 11000,
 "members": true
 },
 "Dragonstone dragon bolts": {
 "id": 21971,
-"price": 2962,
-"high": 2970,
-"low": 2955,
+"price": 2797,
+"high": 2815,
+"low": 2780,
 "limit": 11000,
 "members": true
 },
 "Dragonstone dragon bolts (e)": {
 "id": 21948,
-"price": 2117,
-"high": 2143,
-"low": 2091,
+"price": 2175,
+"high": 2229,
+"low": 2121,
 "limit": 11000,
 "members": true
 },
 "Dual macuahuitl": {
 "id": 28997,
-"price": 4028233,
-"high": 4062598,
-"low": 3993869,
+"price": 4044612,
+"high": 4105891,
+"low": 3983334,
 "limit": 15,
 "members": true
 },
 "Dwarf weed": {
 "id": 267,
-"price": 1247,
-"high": 1265,
-"low": 1230,
+"price": 1264,
+"high": 1279,
+"low": 1250,
 "limit": 11000,
 "members": true
 },
 "Dwarf weed potion (unf)": {
 "id": 109,
-"price": 1575,
-"high": 1591,
-"low": 1560,
+"price": 1568,
+"high": 1585,
+"low": 1551,
 "limit": 10000,
+"members": true
+},
+"Dwarven helmet": {
+"id": 11200,
+"price": 35792,
+"high": 36734,
+"low": 34850,
+"limit": 50,
 "members": true
 },
 "Earmuffs": {
 "id": 4166,
-"price": 108,
-"high": 156,
+"price": 156,
+"high": 252,
 "low": 61,
 "limit": 70,
 "members": true
 },
 "Earth rune": {
 "id": 557,
-"price": 4,
-"high": 5,
-"low": 4,
+"price": 5,
+"high": 6,
+"low": 5,
 "limit": 50000,
 "members": false
 },
 "Earth talisman": {
 "id": 1440,
-"price": 614,
-"high": 624,
-"low": 605,
+"price": 634,
+"high": 649,
+"low": 619,
 "limit": 11000,
 "members": false
 },
+"Earthbound tecpatl": {
+"id": 30957,
+"price": 109722,
+"high": 130000,
+"low": 89445,
+"limit": null,
+"members": true
+},
 "Echo ahrim's ornament kit": {
 "id": 30451,
-"price": 164430,
-"high": 179904,
+"price": 165478,
+"high": 182000,
 "low": 148957,
 "limit": null,
 "members": true
 },
 "Echo crystal": {
 "id": 28942,
-"price": 947362,
-"high": 947078,
-"low": 947647,
+"price": 998947,
+"high": 997892,
+"low": 1000003,
 "limit": 8,
 "members": true
 },
 "Echo virtus ornament kit": {
 "id": 30443,
-"price": 961022,
+"price": 953663,
 "high": 984946,
-"low": 937099,
+"low": 922381,
 "limit": null,
 "members": true
 },
 "Eclipse Moon chestplate": {
 "id": 29004,
-"price": 1890525,
-"high": 1918051,
-"low": 1863000,
+"price": 1897881,
+"high": 1922342,
+"low": 1873420,
 "limit": 15,
 "members": true
 },
 "Eclipse Moon helm": {
 "id": 29010,
-"price": 823021,
-"high": 834931,
-"low": 811111,
+"price": 803227,
+"high": 829909,
+"low": 776546,
 "limit": 15,
 "members": true
 },
 "Eclipse Moon tassets": {
 "id": 29007,
-"price": 2343378,
-"high": 2375722,
-"low": 2311035,
+"price": 2341001,
+"high": 2359256,
+"low": 2322746,
 "limit": 15,
 "members": true
 },
 "Eclipse atlatl": {
 "id": 29000,
-"price": 355956,
-"high": 361446,
-"low": 350466,
+"price": 353508,
+"high": 355963,
+"low": 351054,
 "limit": 15,
+"members": true
+},
+"Efaritay's aid": {
+"id": 21140,
+"price": 1925,
+"high": 1950,
+"low": 1900,
+"limit": 15000,
+"members": true
+},
+"Elder chaos hood": {
+"id": 20595,
+"price": 231075,
+"high": 244999,
+"low": 217152,
+"limit": 8,
+"members": true
+},
+"Elder chaos robe": {
+"id": 20520,
+"price": 233113,
+"high": 243481,
+"low": 222745,
+"limit": 8,
+"members": true
+},
+"Elder chaos top": {
+"id": 20517,
+"price": 238843,
+"high": 253443,
+"low": 224243,
+"limit": 8,
 "members": true
 },
 "Elder maul": {
 "id": 21003,
-"price": 80475375,
-"high": 81445977,
-"low": 79504773,
+"price": 79462322,
+"high": 80429644,
+"low": 78495000,
 "limit": 8,
 "members": true
 },
 "Eldritch orb": {
 "id": 24517,
-"price": 71950000,
-"high": 71900000,
-"low": 72000000,
+"price": 72324610,
+"high": 73239182,
+"low": 71410038,
 "limit": 8,
+"members": true
+},
+"Elemental amulet": {
+"id": 34428,
+"price": 921245,
+"high": 948853,
+"low": 893638,
+"limit": null,
+"members": true
+},
+"Elemental shield": {
+"id": 2890,
+"price": 933,
+"high": 994,
+"low": 873,
+"limit": 70,
 "members": true
 },
 "Elidinis' ward": {
 "id": 25985,
-"price": 3197681,
-"high": 3253515,
-"low": 3141848,
+"price": 3343153,
+"high": 3391929,
+"low": 3294377,
 "limit": 8,
+"members": true
+},
+"Elven gloves": {
+"id": 24006,
+"price": 8427,
+"high": 11300,
+"low": 5555,
+"limit": null,
 "members": true
 },
 "Elysian sigil": {
@@ -2280,49 +2880,49 @@
 },
 "Elysian spirit shield": {
 "id": 12817,
-"price": 378997247,
-"high": 379994495,
-"low": 378000000,
+"price": 376918885,
+"high": 377500000,
+"low": 376337771,
 "limit": 8,
 "members": true
 },
 "Emerald": {
 "id": 1605,
-"price": 434,
-"high": 442,
-"low": 426,
+"price": 429,
+"high": 435,
+"low": 423,
 "limit": 13000,
 "members": false
 },
 "Emerald bolt tips": {
 "id": 9190,
-"price": 55,
-"high": 55,
+"price": 57,
+"high": 59,
 "low": 56,
 "limit": 11000,
 "members": true
 },
 "Emerald bolts": {
 "id": 9338,
-"price": 71,
-"high": 69,
-"low": 73,
+"price": 74,
+"high": 77,
+"low": 71,
 "limit": 11000,
 "members": true
 },
 "Emerald bolts (e)": {
 "id": 9241,
-"price": 13,
+"price": 14,
 "high": 15,
-"low": 12,
+"low": 14,
 "limit": 11000,
 "members": true
 },
 "Emerald dragon bolts": {
 "id": 21965,
-"price": 1989,
-"high": 2588,
-"low": 1390,
+"price": 1690,
+"high": 2000,
+"low": 1381,
 "limit": 11000,
 "members": true
 },
@@ -2336,8 +2936,8 @@
 },
 "Empty plant pot": {
 "id": 5350,
-"price": 12,
-"high": 13,
+"price": 14,
+"high": 17,
 "low": 11,
 "limit": 10000,
 "members": true
@@ -2352,114 +2952,130 @@
 },
 "Enhanced crystal weapon seed": {
 "id": 25859,
-"price": 80320347,
-"high": 80853761,
-"low": 79786933,
+"price": 81843000,
+"high": 82975000,
+"low": 80711000,
 "limit": 70,
 "members": true
 },
 "Ensouled dragon head": {
 "id": 13511,
-"price": 7461,
-"high": 7598,
-"low": 7325,
+"price": 7449,
+"high": 7464,
+"low": 7435,
 "limit": 7500,
 "members": true
 },
 "Ent branch": {
 "id": 31032,
-"price": 5982,
-"high": 6115,
-"low": 5850,
+"price": 5824,
+"high": 5940,
+"low": 5708,
 "limit": null,
 "members": true
 },
 "Etched araxyte fang": {
 "id": 33534,
-"price": 27517781,
-"high": 27700000,
-"low": 27335563,
+"price": 27486484,
+"high": 27739399,
+"low": 27233569,
 "limit": null,
 "members": true
 },
 "Etched elder venator fang": {
 "id": 33636,
-"price": 89910641,
-"high": 91000000,
-"low": 88821282,
+"price": 90013684,
+"high": 90500000,
+"low": 89527369,
 "limit": null,
 "members": true
 },
 "Eternal boots": {
 "id": 13235,
-"price": 4018649,
-"high": 4070897,
-"low": 3966402,
+"price": 4173791,
+"high": 4230849,
+"low": 4116734,
 "limit": 15,
 "members": true
 },
 "Eternal crystal": {
 "id": 13227,
-"price": 2740500,
-"high": 2800000,
-"low": 2681000,
+"price": 2724134,
+"high": 2745000,
+"low": 2703269,
 "limit": 15,
+"members": true
+},
+"Expeditious bracelet": {
+"id": 21177,
+"price": 1217,
+"high": 1218,
+"low": 1216,
+"limit": 15000,
 "members": true
 },
 "Extended anti-venom+(1)": {
 "id": 29833,
-"price": 3890,
+"price": 3930,
 "high": 4160,
-"low": 3621,
+"low": 3700,
 "limit": 2000,
 "members": true
 },
 "Extended anti-venom+(2)": {
 "id": 29830,
-"price": 7216,
-"high": 7677,
-"low": 6755,
+"price": 8932,
+"high": 9000,
+"low": 8864,
 "limit": 2000,
 "members": true
 },
 "Extended anti-venom+(3)": {
 "id": 29827,
-"price": 11593,
-"high": 11614,
-"low": 11572,
+"price": 13456,
+"high": 15299,
+"low": 11614,
 "limit": 2000,
 "members": true
 },
 "Extended anti-venom+(4)": {
 "id": 29824,
-"price": 15608,
-"high": 15700,
-"low": 15517,
+"price": 16842,
+"high": 17220,
+"low": 16464,
 "limit": 2000,
 "members": true
 },
 "Eye of Ayak (uncharged)": {
 "id": 31115,
-"price": 30255971,
-"high": 30556917,
-"low": 29955025,
+"price": 30663335,
+"high": 31081376,
+"low": 30245294,
 "limit": 8,
 "members": true
 },
 "Facemask": {
 "id": 4164,
-"price": 1674,
+"price": 1210,
 "high": 2000,
-"low": 1348,
+"low": 420,
 "limit": 70,
 "members": true
 },
 "Fangs of Venenatis": {
 "id": 27670,
-"price": 60099,
-"high": 75799,
-"low": 44400,
+"price": 52630,
+"high": 59341,
+"low": 45920,
 "limit": 8,
+"members": true
+},
+"Farseer helm": {
+"id": 3755,
+"price": 38944,
+"high": 39000,
+"low": 38888,
+"limit": 70,
 "members": true
 },
 "Feather": {
@@ -2472,369 +3088,473 @@
 },
 "Fedora": {
 "id": 11990,
-"price": 10517,
-"high": 13034,
+"price": 13689,
+"high": 19379,
 "low": 8000,
 "limit": 4,
 "members": true
 },
 "Felling axe handle": {
 "id": 28177,
-"price": 1897500,
-"high": 1935000,
-"low": 1860000,
+"price": 1905337,
+"high": 1949499,
+"low": 1861175,
 "limit": null,
 "members": false
 },
 "Filled plant pot": {
 "id": 5354,
-"price": 4,
-"high": 5,
-"low": 4,
+"price": 3,
+"high": 4,
+"low": 3,
 "limit": 2000,
 "members": true
 },
 "Fire element staff crown": {
 "id": 30631,
-"price": 3189375,
-"high": 3227751,
-"low": 3151000,
+"price": 3150431,
+"high": 3175000,
+"low": 3125862,
 "limit": 8,
 "members": true
 },
 "Fire rune": {
 "id": 554,
-"price": 5,
-"high": 6,
-"low": 5,
+"price": 4,
+"high": 5,
+"low": 4,
 "limit": 50000,
 "members": false
 },
 "Fire talisman": {
 "id": 1442,
-"price": 1753,
-"high": 1754,
+"price": 1759,
+"high": 1765,
 "low": 1753,
 "limit": 11000,
 "members": false
 },
 "Flighted ogre arrow": {
 "id": 2865,
-"price": 165,
+"price": 170,
 "high": 188,
-"low": 143,
+"low": 153,
 "limit": 7000,
 "members": true
 },
 "Forgotten brew(1)": {
 "id": 27638,
-"price": 669,
+"price": 695,
 "high": 713,
-"low": 625,
+"low": 678,
 "limit": null,
 "members": true
 },
 "Forgotten brew(2)": {
 "id": 27635,
-"price": 1581,
+"price": 1530,
 "high": 1810,
-"low": 1352,
+"low": 1250,
 "limit": null,
 "members": true
 },
 "Forgotten brew(3)": {
 "id": 27632,
-"price": 2577,
+"price": 2479,
 "high": 3000,
-"low": 2154,
+"low": 1958,
 "limit": null,
 "members": true
 },
 "Forgotten brew(4)": {
 "id": 27629,
-"price": 3175,
-"high": 3250,
-"low": 3100,
+"price": 3069,
+"high": 3134,
+"low": 3005,
 "limit": 2000,
+"members": true
+},
+"Frog-leather boots": {
+"id": 10958,
+"price": 3147,
+"high": 5899,
+"low": 395,
+"limit": 70,
 "members": true
 },
 "Frozen tear": {
 "id": 29895,
-"price": 181,
-"high": 194,
-"low": 169,
+"price": 217,
+"high": 220,
+"low": 214,
 "limit": 13000,
 "members": true
 },
 "Frozen whip mix": {
 "id": 12769,
-"price": 1808262,
+"price": 1839828,
 "high": 1616522,
-"low": 2000003,
+"low": 2063135,
 "limit": 4,
 "members": true
 },
 "Ghrazi rapier": {
 "id": 22324,
-"price": 17403453,
-"high": 17718811,
-"low": 17088095,
+"price": 17499142,
+"high": 17750000,
+"low": 17248285,
 "limit": 8,
 "members": true
 },
+"Gilded d'hide vambraces": {
+"id": 23261,
+"price": 5548065,
+"high": 5546130,
+"low": 5550000,
+"limit": 8,
+"members": false
+},
 "Glacial temotli": {
 "id": 29889,
-"price": 52749,
-"high": 55999,
-"low": 49500,
+"price": 53235,
+"high": 56500,
+"low": 49970,
 "limit": 15,
 "members": true
 },
 "Godsword blade": {
 "id": 11798,
-"price": 486101,
-"high": 489925,
-"low": 482277,
+"price": 445000,
+"high": 480000,
+"low": 410000,
 "limit": 10000,
 "members": true
 },
 "Godsword shard 1": {
 "id": 11818,
-"price": 175500,
+"price": 176500,
 "high": 200000,
-"low": 151001,
+"low": 153000,
 "limit": 11000,
 "members": true
 },
 "Godsword shard 2": {
 "id": 11820,
-"price": 153952,
-"high": 156895,
+"price": 170857,
+"high": 190704,
 "low": 151010,
 "limit": 11000,
 "members": true
 },
 "Godsword shard 3": {
 "id": 11822,
-"price": 156500,
+"price": 157000,
 "high": 161000,
-"low": 152001,
+"low": 153000,
 "limit": 11000,
 "members": true
 },
 "Gold bar": {
 "id": 2357,
-"price": 98,
-"high": 101,
-"low": 96,
+"price": 101,
+"high": 102,
+"low": 101,
 "limit": 10000,
 "members": false
 },
 "Gold leaf": {
 "id": 8784,
-"price": 136694,
-"high": 136999,
-"low": 136390,
+"price": 136875,
+"high": 137400,
+"low": 136350,
 "limit": 11000,
 "members": true
 },
 "Gold ore": {
 "id": 444,
-"price": 130,
+"price": 131,
 "high": 132,
-"low": 129,
+"low": 130,
 "limit": 30000,
 "members": false
 },
 "Granite (5kg)": {
 "id": 6983,
-"price": 306,
-"high": 409,
+"price": 308,
+"high": 413,
 "low": 203,
 "limit": 100,
 "members": true
 },
+"Granite body": {
+"id": 10564,
+"price": 48904,
+"high": 50609,
+"low": 47200,
+"limit": 70,
+"members": true
+},
+"Granite boots": {
+"id": 21643,
+"price": 343477,
+"high": 356339,
+"low": 330615,
+"limit": 70,
+"members": true
+},
 "Granite gloves": {
 "id": 21736,
-"price": 36366,
-"high": 40000,
-"low": 32733,
+"price": 27066,
+"high": 26932,
+"low": 27200,
 "limit": 8,
 "members": true
 },
 "Granite hammer": {
 "id": 21742,
-"price": 6886947,
-"high": 6941963,
-"low": 6831931,
+"price": 6743232,
+"high": 6836464,
+"low": 6650000,
 "limit": 8,
+"members": true
+},
+"Granite helm": {
+"id": 10589,
+"price": 37549,
+"high": 49999,
+"low": 25100,
+"limit": 70,
+"members": true
+},
+"Granite legs": {
+"id": 6809,
+"price": 76254,
+"high": 98989,
+"low": 53520,
+"limit": 70,
 "members": true
 },
 "Granite ring": {
 "id": 21739,
-"price": 17522,
+"price": 17998,
 "high": 17537,
-"low": 17507,
+"low": 18460,
+"limit": 70,
+"members": true
+},
+"Granite shield": {
+"id": 3122,
+"price": 38403,
+"high": 39607,
+"low": 37200,
 "limit": 70,
 "members": true
 },
 "Grapes": {
 "id": 1987,
-"price": 57,
-"high": 58,
+"price": 58,
+"high": 60,
 "low": 56,
 "limit": 20000,
 "members": false
 },
+"Green d'hide body": {
+"id": 1135,
+"price": 4294,
+"high": 4339,
+"low": 4250,
+"limit": 125,
+"members": false
+},
+"Green d'hide chaps": {
+"id": 1099,
+"price": 2243,
+"high": 2299,
+"low": 2187,
+"limit": 125,
+"members": false
+},
+"Green d'hide shield": {
+"id": 22275,
+"price": 4335,
+"high": 5995,
+"low": 2675,
+"limit": 125,
+"members": true
+},
+"Green d'hide vambraces": {
+"id": 1065,
+"price": 1406,
+"high": 1497,
+"low": 1316,
+"limit": 125,
+"members": false
+},
 "Grimy cadantine": {
 "id": 215,
-"price": 1834,
+"price": 1836,
 "high": 1843,
-"low": 1826,
+"low": 1830,
 "limit": 11000,
 "members": true
 },
 "Grimy dwarf weed": {
 "id": 217,
-"price": 1198,
-"high": 1198,
-"low": 1198,
+"price": 1204,
+"high": 1222,
+"low": 1187,
 "limit": 11000,
 "members": true
 },
 "Grimy huasca": {
 "id": 30094,
-"price": 8172,
+"price": 8119,
 "high": 8174,
-"low": 8170,
+"low": 8065,
 "limit": null,
 "members": true
 },
 "Grimy irit leaf": {
 "id": 209,
-"price": 1050,
-"high": 1061,
-"low": 1040,
+"price": 1057,
+"high": 1073,
+"low": 1042,
 "limit": 13000,
 "members": true
 },
 "Grimy lantadyme": {
 "id": 2485,
-"price": 1167,
-"high": 1176,
-"low": 1159,
+"price": 1156,
+"high": 1170,
+"low": 1143,
 "limit": 11000,
 "members": true
 },
 "Grimy torstol": {
 "id": 219,
-"price": 3173,
-"high": 3250,
-"low": 3097,
+"price": 3171,
+"high": 3193,
+"low": 3150,
 "limit": 11000,
 "members": true
 },
 "Gryphon feather": {
 "id": 31235,
-"price": 30,
+"price": 31,
 "high": 33,
-"low": 27,
+"low": 30,
 "limit": 11000,
 "members": true
 },
 "Guam leaf": {
 "id": 249,
-"price": 258,
-"high": 265,
-"low": 251,
+"price": 279,
+"high": 280,
+"low": 278,
 "limit": 13000,
 "members": true
 },
 "Guam potion (unf)": {
 "id": 91,
-"price": 439,
-"high": 450,
-"low": 429,
+"price": 425,
+"high": 448,
+"low": 402,
 "limit": 10000,
 "members": true
 },
 "Guardian boots": {
 "id": 21733,
-"price": 1170747,
-"high": 1219494,
-"low": 1122000,
+"price": 1224913,
+"high": 1244652,
+"low": 1205175,
 "limit": 8,
 "members": true
 },
 "Guthan's chainskirt": {
 "id": 4730,
-"price": 214120,
-"high": 206469,
+"price": 225885,
+"high": 229999,
 "low": 221772,
 "limit": 15,
 "members": true
 },
 "Guthan's helm": {
 "id": 4724,
-"price": 163519,
-"high": 167033,
-"low": 160005,
+"price": 177692,
+"high": 180000,
+"low": 175384,
 "limit": 15,
 "members": true
 },
 "Guthan's platebody": {
 "id": 4728,
-"price": 290900,
-"high": 326800,
-"low": 255000,
+"price": 307581,
+"high": 320000,
+"low": 295162,
 "limit": 15,
 "members": true
 },
 "Guthan's warspear": {
 "id": 4726,
-"price": 79502,
-"high": 84000,
-"low": 75005,
+"price": 76359,
+"high": 76414,
+"low": 76304,
 "limit": 15,
+"members": true
+},
+"Guthix stole": {
+"id": 10472,
+"price": 4150,
+"high": 5000,
+"low": 3300,
+"limit": 8,
 "members": true
 },
 "Hair": {
 "id": 10814,
-"price": 291,
-"high": 464,
+"price": 141,
+"high": 164,
 "low": 118,
 "limit": 13000,
 "members": true
 },
 "Hallowfell": {
 "id": 34027,
-"price": 1836787,
-"high": 1858313,
-"low": 1815262,
+"price": 1727657,
+"high": 1782987,
+"low": 1672328,
 "limit": 100,
 "members": true
 },
+"Hardleather body": {
+"id": 1131,
+"price": 16,
+"high": 20,
+"low": 13,
+"limit": 125,
+"members": false
+},
 "Harmonised orb": {
 "id": 24511,
-"price": 296331500,
-"high": 297663000,
-"low": 295000000,
+"price": 298791550,
+"high": 301083100,
+"low": 296500000,
 "limit": 8,
 "members": true
 },
 "Harralander": {
 "id": 255,
-"price": 342,
-"high": 351,
-"low": 334,
+"price": 385,
+"high": 400,
+"low": 371,
 "limit": 13000,
 "members": true
 },
 "Harralander potion (unf)": {
 "id": 97,
-"price": 513,
-"high": 525,
-"low": 501,
+"price": 503,
+"high": 515,
+"low": 491,
 "limit": 10000,
 "members": true
 },
@@ -2842,143 +3562,199 @@
 "id": 53,
 "price": 12,
 "high": 13,
-"low": 12,
+"low": 11,
 "limit": 11000,
 "members": true
 },
 "Headless atlatl dart": {
 "id": 31010,
-"price": 88,
-"high": 95,
-"low": 81,
+"price": 84,
+"high": 85,
+"low": 84,
 "limit": 11000,
+"members": true
+},
+"Heavy ballista": {
+"id": 19481,
+"price": 887675,
+"high": 902057,
+"low": 873293,
+"limit": 8,
+"members": true
+},
+"Helm of Neitiznot": {
+"id": 10828,
+"price": 31918,
+"high": 31989,
+"low": 31847,
+"limit": 70,
 "members": true
 },
 "Hill giant club": {
 "id": 20756,
-"price": 865972,
-"high": 881944,
+"price": 865894,
+"high": 881789,
 "low": 850000,
 "limit": 125,
 "members": false
 },
+"Holy blessing": {
+"id": 20220,
+"price": 2088,
+"high": 2677,
+"low": 1500,
+"limit": 5,
+"members": true
+},
 "Holy elixir": {
 "id": 12833,
-"price": 804329,
+"price": 771260,
 "high": 822521,
-"low": 786138,
+"low": 720000,
 "limit": 5,
+"members": true
+},
+"Holy sandals": {
+"id": 12598,
+"price": 780491,
+"high": 828654,
+"low": 732328,
+"limit": 4,
+"members": true
+},
+"Holy symbol": {
+"id": 1718,
+"price": 388,
+"high": 455,
+"low": 321,
+"limit": 125,
+"members": false
+},
+"Holy wraps": {
+"id": 19997,
+"price": 415273,
+"high": 426545,
+"low": 404002,
+"limit": 4,
 "members": true
 },
 "Horn of Bran": {
 "id": 34679,
-"price": 210272002,
-"high": 213000000,
-"low": 207544005,
+"price": 206000002,
+"high": 207000000,
+"low": 205000005,
 "limit": null,
 "members": true
 },
 "Huasca": {
 "id": 30097,
-"price": 8382,
-"high": 8384,
-"low": 8380,
+"price": 8147,
+"high": 8174,
+"low": 8120,
 "limit": null,
 "members": true
 },
 "Huasca potion (unf)": {
 "id": 30100,
-"price": 8755,
-"high": 8800,
-"low": 8710,
+"price": 8650,
+"high": 8700,
+"low": 8600,
 "limit": 10000,
 "members": true
 },
 "Huasca seed": {
 "id": 30088,
-"price": 52807,
-"high": 54029,
-"low": 51586,
+"price": 52250,
+"high": 52500,
+"low": 52000,
 "limit": 200,
 "members": true
 },
 "Hueycoatl hide": {
 "id": 30085,
-"price": 417502,
-"high": 420000,
-"low": 415004,
+"price": 415555,
+"high": 419999,
+"low": 411111,
 "limit": null,
 "members": true
 },
 "Hueycoatl hide body": {
 "id": 30076,
-"price": 1284728,
-"high": 1300408,
-"low": 1269049,
+"price": 1295017,
+"high": 1313035,
+"low": 1277000,
 "limit": null,
 "members": true
 },
 "Hueycoatl hide chaps": {
 "id": 30079,
-"price": 858582,
-"high": 882463,
-"low": 834701,
+"price": 839020,
+"high": 859041,
+"low": 819000,
 "limit": null,
 "members": true
 },
 "Hueycoatl hide coif": {
 "id": 30073,
-"price": 790003,
-"high": 791878,
-"low": 788128,
+"price": 825197,
+"high": 835999,
+"low": 814396,
 "limit": null,
 "members": true
 },
 "Hueycoatl hide vambraces": {
 "id": 30082,
-"price": 410748,
+"price": 417970,
 "high": 417967,
-"low": 403530,
+"low": 417974,
 "limit": null,
+"members": true
+},
+"Hunters' sunlight crossbow": {
+"id": 28869,
+"price": 5914,
+"high": 6929,
+"low": 4900,
+"limit": 70,
 "members": true
 },
 "Hydra leather": {
 "id": 22983,
-"price": 8480802,
-"high": 8576163,
-"low": 8385441,
+"price": 8340500,
+"high": 8500000,
+"low": 8181000,
 "limit": 15,
 "members": true
 },
 "Hydra tail": {
 "id": 22988,
-"price": 59089,
-"high": 62029,
-"low": 56150,
+"price": 62699,
+"high": 65824,
+"low": 59574,
 "limit": 15,
 "members": true
 },
 "Hydra's claw": {
 "id": 22966,
-"price": 41500000,
-"high": 41500000,
-"low": 41500001,
+"price": 41650507,
+"high": 42000000,
+"low": 41301015,
 "limit": 15,
 "members": true
 },
 "Ice element staff crown": {
 "id": 30628,
-"price": 2847842,
-"high": 2884685,
-"low": 2811000,
+"price": 2932506,
+"high": 2945000,
+"low": 2920012,
 "limit": 8,
 "members": true
 },
 "Imbued heart": {
 "id": 20724,
-"price": 66188504,
-"high": 67213000,
-"low": 65164008,
+"price": 65889500,
+"high": 66779000,
+"low": 65000000,
 "limit": 8,
 "members": true
 },
@@ -2992,57 +3768,113 @@
 },
 "Infinity boots": {
 "id": 6920,
-"price": 1166380,
-"high": 1229032,
-"low": 1103729,
+"price": 1150061,
+"high": 1179123,
+"low": 1121000,
 "limit": 125,
+"members": true
+},
+"Infinity bottoms": {
+"id": 6924,
+"price": 2112678,
+"high": 2219519,
+"low": 2005837,
+"limit": 125,
+"members": true
+},
+"Infinity gloves": {
+"id": 6922,
+"price": 835386,
+"high": 868809,
+"low": 801964,
+"limit": 125,
+"members": true
+},
+"Infinity hat": {
+"id": 6918,
+"price": 1847041,
+"high": 1920176,
+"low": 1773907,
+"limit": 125,
+"members": true
+},
+"Infinity top": {
+"id": 6916,
+"price": 1266648,
+"high": 1308654,
+"low": 1224642,
+"limit": 125,
+"members": true
+},
+"Initiate cuisse": {
+"id": 5576,
+"price": 6187,
+"high": 7494,
+"low": 4881,
+"limit": 125,
+"members": true
+},
+"Initiate hauberk": {
+"id": 5575,
+"price": 6044,
+"high": 7089,
+"low": 5000,
+"limit": 125,
+"members": true
+},
+"Inoculation bracelet": {
+"id": 11088,
+"price": 1114,
+"high": 1151,
+"low": 1078,
+"limit": 10000,
 "members": true
 },
 "Inquisitor's great helm": {
 "id": 24419,
-"price": 86463278,
-"high": 86776556,
-"low": 86150000,
+"price": 87569460,
+"high": 88772999,
+"low": 86365921,
 "limit": 8,
 "members": true
 },
 "Inquisitor's hauberk": {
 "id": 24420,
-"price": 118009752,
-"high": 119499499,
-"low": 116520006,
+"price": 117363325,
+"high": 118000000,
+"low": 116726650,
 "limit": 8,
 "members": true
 },
 "Inquisitor's mace": {
 "id": 24417,
-"price": 129285974,
-"high": 130571949,
-"low": 128000000,
+"price": 130336247,
+"high": 132000000,
+"low": 128672494,
 "limit": 8,
 "members": true
 },
 "Inquisitor's plateskirt": {
 "id": 24421,
-"price": 113853759,
-"high": 115274494,
-"low": 112433025,
+"price": 112073579,
+"high": 112905876,
+"low": 111241283,
 "limit": 8,
 "members": true
 },
 "Irit leaf": {
 "id": 259,
-"price": 1177,
+"price": 1180,
 "high": 1191,
-"low": 1163,
+"low": 1170,
 "limit": 13000,
 "members": true
 },
 "Irit potion (unf)": {
 "id": 101,
-"price": 1445,
-"high": 1455,
-"low": 1435,
+"price": 1467,
+"high": 1467,
+"low": 1467,
 "limit": 10000,
 "members": true
 },
@@ -3088,16 +3920,16 @@
 },
 "Iron bar": {
 "id": 2351,
-"price": 118,
-"high": 119,
-"low": 118,
+"price": 117,
+"high": 118,
+"low": 117,
 "limit": 10000,
 "members": false
 },
 "Iron bolts": {
 "id": 9140,
-"price": 20,
-"high": 22,
+"price": 18,
+"high": 19,
 "low": 18,
 "limit": 7000,
 "members": true
@@ -3136,17 +3968,17 @@
 },
 "Iron brutal": {
 "id": 4778,
-"price": 125,
-"high": 200,
+"price": 95,
+"high": 141,
 "low": 50,
 "limit": 11000,
 "members": true
 },
 "Iron dart": {
 "id": 807,
-"price": 7,
+"price": 6,
 "high": 7,
-"low": 7,
+"low": 6,
 "limit": 7000,
 "members": true
 },
@@ -3160,8 +3992,8 @@
 },
 "Iron dart tip": {
 "id": 820,
-"price": 49,
-"high": 50,
+"price": 52,
+"high": 55,
 "low": 49,
 "limit": 13000,
 "members": true
@@ -3192,40 +4024,40 @@
 },
 "Jade": {
 "id": 1611,
-"price": 227,
+"price": 229,
 "high": 237,
-"low": 218,
+"low": 221,
 "limit": 13000,
 "members": true
 },
 "Jade bolt tips": {
 "id": 9187,
 "price": 7,
-"high": 7,
+"high": 8,
 "low": 7,
 "limit": 11000,
 "members": true
 },
 "Jade dragon bolts": {
 "id": 21957,
-"price": 1806,
-"high": 2212,
+"price": 1775,
+"high": 2150,
 "low": 1400,
 "limit": 11000,
 "members": true
 },
 "Jade dragon bolts (e)": {
 "id": 21934,
-"price": 942,
-"high": 994,
-"low": 890,
+"price": 1043,
+"high": 1200,
+"low": 887,
 "limit": 11000,
 "members": true
 },
 "Jar of Chemicals": {
 "id": 23064,
-"price": 34374,
-"high": 40991,
+"price": 33878,
+"high": 39998,
 "low": 27758,
 "limit": 4,
 "members": true
@@ -3240,9 +4072,9 @@
 },
 "Jar of Decay": {
 "id": 22106,
-"price": 35812,
+"price": 41709,
 "high": 39624,
-"low": 32000,
+"low": 43794,
 "limit": 4,
 "members": true
 },
@@ -3256,73 +4088,73 @@
 },
 "Jar of Dreams": {
 "id": 24495,
-"price": 852500,
-"high": 955000,
-"low": 750000,
+"price": 593492,
+"high": 730684,
+"low": 456301,
 "limit": 4,
 "members": true
 },
 "Jar of Eyes": {
 "id": 23525,
-"price": 46477,
-"high": 58808,
-"low": 34147,
+"price": 22678,
+"high": 25357,
+"low": 20000,
 "limit": 4,
 "members": true
 },
 "Jar of Miasma": {
 "id": 13277,
-"price": 72889,
-"high": 80000,
-"low": 65778,
+"price": 29991,
+"high": 30326,
+"low": 29656,
 "limit": 4,
 "members": true
 },
 "Jar of Sand": {
 "id": 12885,
-"price": 477000,
+"price": 558504,
 "high": 634000,
-"low": 320000,
+"low": 483008,
 "limit": 5,
 "members": true
 },
 "Jar of Smoke": {
 "id": 25524,
-"price": 122956,
+"price": 120673,
 "high": 150000,
-"low": 95913,
+"low": 91346,
 "limit": 4,
 "members": true
 },
 "Jar of Souls": {
 "id": 13245,
-"price": 70000,
-"high": 60000,
-"low": 80000,
+"price": 105265,
+"high": 170000,
+"low": 40530,
 "limit": 4,
 "members": true
 },
 "Jar of Spirits": {
 "id": 25521,
-"price": 105683,
-"high": 123298,
+"price": 107534,
+"high": 127000,
 "low": 88069,
 "limit": 4,
 "members": true
 },
 "Jar of Stone": {
 "id": 21745,
-"price": 690000,
-"high": 800000,
-"low": 580000,
+"price": 672668,
+"high": 639035,
+"low": 706301,
 "limit": 4,
 "members": true
 },
 "Jar of Swamp": {
 "id": 12936,
-"price": 51241,
-"high": 65000,
-"low": 37483,
+"price": 36241,
+"high": 37483,
+"low": 35000,
 "limit": 4,
 "members": true
 },
@@ -3336,169 +4168,233 @@
 },
 "Jug of water": {
 "id": 1937,
-"price": 21,
-"high": 22,
+"price": 22,
+"high": 23,
 "low": 21,
 "limit": 13000,
 "members": false
 },
 "Jug of wine": {
 "id": 1993,
-"price": 4,
-"high": 5,
-"low": 4,
+"price": 3,
+"high": 4,
+"low": 3,
 "limit": 6000,
 "members": false
 },
 "Justiciar chestguard": {
 "id": 22327,
-"price": 9535717,
-"high": 9668742,
-"low": 9402693,
+"price": 9160021,
+"high": 9270043,
+"low": 9050000,
 "limit": 8,
 "members": true
 },
 "Justiciar faceguard": {
 "id": 22326,
-"price": 9124698,
-"high": 9147373,
-"low": 9102023,
+"price": 9299087,
+"high": 9388175,
+"low": 9210000,
 "limit": 8,
 "members": true
 },
 "Justiciar legguards": {
 "id": 22328,
-"price": 8946894,
-"high": 9078990,
-"low": 8814798,
+"price": 8975000,
+"high": 9000000,
+"low": 8950000,
 "limit": 8,
 "members": true
 },
 "Karil's coif": {
 "id": 4732,
-"price": 54291,
-"high": 54474,
-"low": 54108,
+"price": 61088,
+"high": 64999,
+"low": 57178,
 "limit": 15,
 "members": true
 },
 "Karil's crossbow": {
 "id": 4734,
-"price": 101500,
-"high": 107000,
-"low": 96001,
+"price": 96482,
+"high": 96965,
+"low": 96000,
 "limit": 15,
 "members": true
 },
 "Karil's leatherskirt": {
 "id": 4738,
-"price": 399138,
-"high": 412243,
-"low": 386034,
+"price": 411674,
+"high": 416852,
+"low": 406497,
 "limit": 15,
 "members": true
 },
 "Karil's leathertop": {
 "id": 4736,
-"price": 757479,
-"high": 769411,
-"low": 745548,
+"price": 751502,
+"high": 764999,
+"low": 738005,
 "limit": 15,
 "members": true
 },
 "Key master teleport": {
 "id": 13249,
-"price": 24326,
-"high": 24700,
-"low": 23952,
+"price": 26131,
+"high": 27558,
+"low": 24704,
 "limit": null,
 "members": true
 },
 "Kodai insignia": {
 "id": 21043,
-"price": 41701224,
-"high": 42513448,
-"low": 40889000,
+"price": 40836772,
+"high": 41118544,
+"low": 40555000,
 "limit": 8,
 "members": true
 },
 "Kodai wand": {
 "id": 21006,
-"price": 47509640,
-"high": 48143189,
-"low": 46876092,
+"price": 47650000,
+"high": 47800000,
+"low": 47500000,
 "limit": 8,
 "members": true
 },
 "Kraken tentacle": {
 "id": 12004,
-"price": 157773,
-"high": 162000,
-"low": 153547,
+"price": 163537,
+"high": 168069,
+"low": 159005,
 "limit": 70,
 "members": true
 },
 "Kwuarm": {
 "id": 263,
-"price": 2055,
-"high": 2060,
-"low": 2050,
+"price": 2115,
+"high": 2120,
+"low": 2110,
 "limit": 13000,
 "members": true
 },
 "Kwuarm potion (unf)": {
 "id": 105,
-"price": 2347,
-"high": 2350,
-"low": 2345,
+"price": 2409,
+"high": 2424,
+"low": 2395,
 "limit": 10000,
 "members": true
 },
 "Lantadyme": {
 "id": 2481,
-"price": 1272,
-"high": 1295,
-"low": 1249,
+"price": 1256,
+"high": 1265,
+"low": 1247,
 "limit": 11000,
 "members": true
 },
 "Lantadyme potion (unf)": {
 "id": 2483,
-"price": 1572,
-"high": 1614,
+"price": 1535,
+"high": 1540,
 "low": 1530,
 "limit": 10000,
 "members": true
 },
 "Lava rune": {
 "id": 4699,
-"price": 47,
-"high": 48,
-"low": 47,
+"price": 53,
+"high": 55,
+"low": 51,
 "limit": 18000,
 "members": true
 },
 "Law rune": {
 "id": 563,
-"price": 117,
-"high": 118,
+"price": 118,
+"high": 120,
 "low": 116,
 "limit": 18000,
 "members": false
 },
+"Leaf-bladed battleaxe": {
+"id": 20727,
+"price": 66314,
+"high": 71628,
+"low": 61000,
+"limit": 70,
+"members": true
+},
+"Leaf-bladed sword": {
+"id": 11902,
+"price": 39988,
+"high": 39988,
+"low": 39988,
+"limit": 70,
+"members": true
+},
+"Leather body": {
+"id": 1129,
+"price": 22,
+"high": 24,
+"low": 20,
+"limit": 125,
+"members": false
+},
+"Leather boots": {
+"id": 1061,
+"price": 67,
+"high": 84,
+"low": 50,
+"limit": 125,
+"members": false
+},
+"Leather chaps": {
+"id": 1095,
+"price": 6,
+"high": 7,
+"low": 5,
+"limit": 125,
+"members": false
+},
+"Leather cowl": {
+"id": 1167,
+"price": 9,
+"high": 10,
+"low": 8,
+"limit": 125,
+"members": false
+},
+"Leather gloves": {
+"id": 1059,
+"price": 13,
+"high": 15,
+"low": 11,
+"limit": 125,
+"members": false
+},
+"Leather vambraces": {
+"id": 1063,
+"price": 37,
+"high": 45,
+"low": 30,
+"limit": 125,
+"members": false
+},
 "Lightbearer": {
 "id": 25975,
-"price": 3640986,
-"high": 3646992,
-"low": 3634981,
+"price": 3595981,
+"high": 3649638,
+"low": 3542324,
 "limit": 8,
 "members": true
 },
 "Limestone brick": {
 "id": 3420,
-"price": 647,
-"high": 750,
-"low": 545,
+"price": 446,
+"high": 489,
+"low": 404,
 "limit": 10000,
 "members": true
 },
@@ -3510,51 +4406,67 @@
 "limit": 15000,
 "members": false
 },
+"Mage's book": {
+"id": 6889,
+"price": 4926524,
+"high": 4993791,
+"low": 4859257,
+"limit": 15,
+"members": true
+},
 "Magic fang": {
 "id": 12932,
-"price": 2389809,
+"price": 2394202,
 "high": 2404064,
-"low": 2375555,
+"low": 2384340,
 "limit": 5,
 "members": true
 },
 "Magic logs": {
 "id": 1513,
-"price": 685,
-"high": 697,
-"low": 673,
+"price": 679,
+"high": 682,
+"low": 676,
 "limit": 12000,
 "members": true
 },
 "Magic roots": {
 "id": 6051,
-"price": 7844,
-"high": 7936,
-"low": 7753,
+"price": 7815,
+"high": 8061,
+"low": 7569,
 "limit": 11000,
+"members": true
+},
+"Magic shortbow": {
+"id": 861,
+"price": 766,
+"high": 800,
+"low": 733,
+"limit": 18000,
 "members": true
 },
 "Magus ring": {
 "id": 28313,
-"price": 21116728,
-"high": 21402693,
-"low": 20830763,
+"price": 21360359,
+"high": 21627749,
+"low": 21092969,
 "limit": null,
 "members": true
 },
 "Mahogany plank": {
 "id": 8782,
-"price": 1815,
-"high": 1820,
-"low": 1811,
+"price": 1760,
+"high": 1763,
+"low": 1757,
 "limit": 13000,
 "members": true
 },
 "Malediction shard 1": {
 "id": 11931,
-"price": 710685,
-"high": 716368,
-"low": 705003,
+"price": 720534,
+"high": 720000,
+"low": 721069,
 "limit": 10000,
 "members": true
 },
@@ -3568,129 +4480,153 @@
 },
 "Malediction shard 3": {
 "id": 11933,
-"price": 263094,
+"price": 277594,
 "high": 275186,
-"low": 251003,
+"low": 280002,
 "limit": 10000,
 "members": true
 },
 "Malediction ward": {
 "id": 11924,
-"price": 1783250,
-"high": 1806497,
-"low": 1760003,
+"price": 1832506,
+"high": 1853245,
+"low": 1811768,
 "limit": 8,
 "members": true
 },
 "Maple logs": {
 "id": 1517,
-"price": 7,
-"high": 8,
-"low": 7,
+"price": 8,
+"high": 9,
+"low": 8,
 "limit": 15000,
+"members": false
+},
+"Maple shortbow": {
+"id": 853,
+"price": 176,
+"high": 190,
+"low": 163,
+"limit": 18000,
 "members": false
 },
 "Marble block": {
 "id": 8786,
-"price": 330347,
-"high": 334468,
-"low": 326227,
+"price": 330655,
+"high": 336000,
+"low": 325310,
 "limit": 11000,
 "members": true
 },
 "Marrentill": {
 "id": 251,
-"price": 240,
-"high": 244,
-"low": 236,
+"price": 238,
+"high": 239,
+"low": 238,
 "limit": 13000,
 "members": true
 },
 "Marrentill potion (unf)": {
 "id": 93,
-"price": 233,
-"high": 255,
-"low": 211,
+"price": 270,
+"high": 327,
+"low": 214,
 "limit": 10000,
 "members": true
 },
 "Masori body": {
 "id": 27229,
-"price": 53745688,
-"high": 54414376,
-"low": 53077000,
+"price": 53940533,
+"high": 54538189,
+"low": 53342877,
 "limit": 8,
 "members": true
 },
 "Masori body (f)": {
 "id": 27238,
-"price": 87552548,
-"high": 88005097,
-"low": 87100000,
+"price": 88134524,
+"high": 88929571,
+"low": 87339477,
 "limit": 8,
 "members": true
 },
 "Masori chaps": {
 "id": 27232,
-"price": 33230830,
-"high": 33669154,
-"low": 32792506,
+"price": 33676594,
+"high": 33909012,
+"low": 33444177,
 "limit": 8,
 "members": true
 },
 "Masori chaps (f)": {
 "id": 27241,
-"price": 57441944,
-"high": 57752318,
-"low": 57131571,
+"price": 57823130,
+"high": 58745000,
+"low": 56901261,
 "limit": 8,
 "members": true
 },
 "Masori mask": {
 "id": 27226,
-"price": 15019394,
-"high": 15038789,
-"low": 15000000,
+"price": 14994669,
+"high": 15000000,
+"low": 14989339,
 "limit": 8,
 "members": true
 },
 "Masori mask (f)": {
 "id": 27235,
-"price": 22764529,
-"high": 22986780,
-"low": 22542279,
+"price": 22450262,
+"high": 22769573,
+"low": 22130951,
 "limit": 8,
 "members": true
 },
 "Master wand": {
 "id": 6914,
-"price": 5938306,
-"high": 6028140,
-"low": 5848473,
+"price": 6227282,
+"high": 6401548,
+"low": 6053016,
 "limit": 70,
 "members": true
 },
 "Mind rune": {
 "id": 558,
-"price": 2,
-"high": 3,
-"low": 2,
+"price": 3,
+"high": 4,
+"low": 3,
 "limit": 18000,
 "members": false
 },
+"Mind shield": {
+"id": 9731,
+"price": 33656,
+"high": 38892,
+"low": 28420,
+"limit": 70,
+"members": true
+},
+"Mirror shield": {
+"id": 4156,
+"price": 5995,
+"high": 6893,
+"low": 5098,
+"limit": 40,
+"members": true
+},
 "Mith grapple": {
 "id": 9419,
-"price": 1738,
-"high": 1840,
-"low": 1637,
+"price": 1636,
+"high": 2039,
+"low": 1234,
 "limit": 11000,
 "members": true
 },
 "Mith grapple (unf)": {
 "id": 9418,
-"price": 7284,
+"price": 7450,
 "high": 10000,
-"low": 4569,
+"low": 4900,
 "limit": 11000,
 "members": true
 },
@@ -3712,8 +4648,8 @@
 },
 "Mithril arrow(p)": {
 "id": 889,
-"price": 41,
-"high": 81,
+"price": 66,
+"high": 131,
 "low": 1,
 "limit": 7000,
 "members": true
@@ -3736,17 +4672,17 @@
 },
 "Mithril arrowtips": {
 "id": 42,
-"price": 49,
+"price": 50,
 "high": 52,
-"low": 46,
+"low": 48,
 "limit": 10000,
 "members": true
 },
 "Mithril bar": {
 "id": 2359,
-"price": 863,
-"high": 875,
-"low": 851,
+"price": 866,
+"high": 873,
+"low": 859,
 "limit": 10000,
 "members": false
 },
@@ -3792,32 +4728,40 @@
 },
 "Mithril brutal": {
 "id": 4793,
-"price": 226,
-"high": 230,
+"price": 232,
+"high": 242,
 "low": 222,
 "limit": 11000,
 "members": true
 },
+"Mithril chainbody": {
+"id": 1109,
+"price": 948,
+"high": 953,
+"low": 943,
+"limit": 125,
+"members": false
+},
 "Mithril dart": {
 "id": 809,
-"price": 6,
-"high": 6,
+"price": 7,
+"high": 8,
 "low": 7,
 "limit": 7000,
 "members": true
 },
 "Mithril dart tip": {
 "id": 822,
-"price": 98,
-"high": 100,
-"low": 97,
+"price": 101,
+"high": 102,
+"low": 100,
 "limit": 20000,
 "members": true
 },
 "Mithril dart(p)": {
 "id": 815,
-"price": 180,
-"high": 160,
+"price": 184,
+"high": 169,
 "low": 200,
 "limit": 7000,
 "members": true
@@ -3838,147 +4782,291 @@
 "limit": 7000,
 "members": true
 },
+"Mithril full helm": {
+"id": 1159,
+"price": 558,
+"high": 640,
+"low": 477,
+"limit": 125,
+"members": false
+},
+"Mithril kiteshield": {
+"id": 1197,
+"price": 1171,
+"high": 1200,
+"low": 1143,
+"limit": 125,
+"members": false
+},
 "Mithril nails": {
 "id": 4822,
-"price": 66,
-"high": 67,
-"low": 66,
+"price": 58,
+"high": 60,
+"low": 57,
 "limit": 13000,
+"members": true
+},
+"Mithril plateskirt": {
+"id": 1085,
+"price": 1688,
+"high": 1692,
+"low": 1684,
+"limit": 125,
+"members": false
+},
+"Mithril scimitar": {
+"id": 1329,
+"price": 415,
+"high": 449,
+"low": 382,
+"limit": 125,
+"members": false
+},
+"Mixed hide boots": {
+"id": 29286,
+"price": 19757,
+"high": 20060,
+"low": 19454,
+"limit": 100,
+"members": true
+},
+"Mixed hide cape": {
+"id": 29289,
+"price": 17751,
+"high": 18500,
+"low": 17002,
+"limit": 100,
+"members": true
+},
+"Mixed hide legs": {
+"id": 29283,
+"price": 26130,
+"high": 26230,
+"low": 26031,
+"limit": 100,
+"members": true
+},
+"Mixed hide top": {
+"id": 29280,
+"price": 22010,
+"high": 22220,
+"low": 21800,
+"limit": 100,
 "members": true
 },
 "Mokhaiotl waystone": {
 "id": 31099,
-"price": 41381,
-"high": 42000,
-"low": 40762,
+"price": 39444,
+"high": 40101,
+"low": 38788,
 "limit": 100,
 "members": true
 },
 "Mole claw": {
 "id": 7416,
-"price": 3765,
-"high": 3779,
-"low": 3752,
+"price": 4551,
+"high": 4602,
+"low": 4500,
 "limit": 50,
 "members": true
 },
 "Mole skin": {
 "id": 7418,
-"price": 3714,
-"high": 3828,
-"low": 3600,
+"price": 4111,
+"high": 4219,
+"low": 4004,
 "limit": 50,
 "members": true
 },
 "Molten glass": {
 "id": 1775,
-"price": 91,
-"high": 92,
-"low": 90,
+"price": 95,
+"high": 97,
+"low": 94,
 "limit": 13000,
+"members": true
+},
+"Monk's robe": {
+"id": 542,
+"price": 262,
+"high": 350,
+"low": 175,
+"limit": 125,
+"members": false
+},
+"Monk's robe top": {
+"id": 544,
+"price": 435,
+"high": 520,
+"low": 350,
+"limit": 125,
+"members": false
+},
+"Moonlight antler bolts": {
+"id": 28878,
+"price": 108,
+"high": 110,
+"low": 106,
+"limit": 11000,
 "members": true
 },
 "Mud battlestaff": {
 "id": 6562,
-"price": 23000,
-"high": 24500,
-"low": 21500,
+"price": 21995,
+"high": 22234,
+"low": 21756,
 "limit": 8,
+"members": true
+},
+"Mystic boots": {
+"id": 4097,
+"price": 15589,
+"high": 23959,
+"low": 7219,
+"limit": 125,
+"members": true
+},
+"Mystic fire staff": {
+"id": 1401,
+"price": 24976,
+"high": 25198,
+"low": 24755,
+"limit": 18000,
+"members": true
+},
+"Mystic hat": {
+"id": 4089,
+"price": 9911,
+"high": 10650,
+"low": 9172,
+"limit": 125,
 "members": true
 },
 "Mystic mud staff": {
 "id": 6563,
-"price": 48989,
-"high": 52479,
-"low": 45500,
+"price": 43930,
+"high": 57850,
+"low": 30010,
 "limit": 8,
+"members": true
+},
+"Mystic robe bottom": {
+"id": 4093,
+"price": 47292,
+"high": 47585,
+"low": 47000,
+"limit": 125,
+"members": true
+},
+"Mystic robe top": {
+"id": 4091,
+"price": 72338,
+"high": 73439,
+"low": 71238,
+"limit": 125,
 "members": true
 },
 "Mystic smoke staff": {
 "id": 12000,
-"price": 1887677,
-"high": 1914359,
-"low": 1860995,
+"price": 1913315,
+"high": 1938094,
+"low": 1888536,
 "limit": 8,
 "members": true
 },
 "Mystic steam staff": {
 "id": 11789,
-"price": 57144,
-"high": 58232,
-"low": 56056,
+"price": 49115,
+"high": 58231,
+"low": 40000,
 "limit": 8,
 "members": true
 },
 "Nature rune": {
 "id": 561,
-"price": 147,
-"high": 149,
-"low": 146,
+"price": 146,
+"high": 147,
+"low": 145,
 "limit": 18000,
 "members": false
 },
+"Necklace of Fangs": {
+"id": 34401,
+"price": 30119,
+"high": 32238,
+"low": 28000,
+"limit": null,
+"members": true
+},
 "Necklace of anguish": {
 "id": 19547,
-"price": 17033709,
-"high": 17267419,
-"low": 16800000,
+"price": 17195002,
+"high": 17390000,
+"low": 17000004,
 "limit": 8,
 "members": true
 },
 "Necklace of rupture": {
 "id": 33639,
-"price": 108584565,
-"high": 109883000,
-"low": 107286130,
+"price": 108749999,
+"high": 109499998,
+"low": 108000000,
 "limit": 8,
+"members": true
+},
+"Neitiznot shield": {
+"id": 10826,
+"price": 1937,
+"high": 2675,
+"low": 1200,
+"limit": 70,
 "members": true
 },
 "Nightmare staff": {
 "id": 24422,
-"price": 17112160,
-"high": 17336729,
-"low": 16887592,
+"price": 17761654,
+"high": 17980695,
+"low": 17542614,
 "limit": 8,
 "members": true
 },
 "Nihil dust": {
 "id": 26368,
-"price": 3522,
-"high": 3619,
-"low": 3426,
+"price": 3456,
+"high": 3541,
+"low": 3371,
 "limit": 11000,
 "members": true
 },
 "Nihil horn": {
 "id": 26372,
-"price": 280349534,
-"high": 280000000,
-"low": 280699069,
+"price": 283192500,
+"high": 285920000,
+"low": 280465000,
 "limit": null,
 "members": true
 },
 "Nihil shard": {
 "id": 26231,
-"price": 3197,
-"high": 3297,
-"low": 3097,
+"price": 3272,
+"high": 3383,
+"low": 3161,
 "limit": 30000,
 "members": true
 },
 "Nose peg": {
 "id": 4168,
-"price": 462,
-"high": 849,
-"low": 75,
+"price": 632,
+"high": 770,
+"low": 495,
 "limit": 70,
 "members": true
 },
 "Noxious halberd": {
 "id": 29796,
-"price": 30639666,
-"high": 30977443,
-"low": 30301889,
+"price": 30255355,
+"high": 30618443,
+"low": 29892267,
 "limit": 8,
 "members": true
 },
@@ -3990,123 +5078,155 @@
 "limit": 15000,
 "members": false
 },
+"Oak shortbow": {
+"id": 843,
+"price": 26,
+"high": 50,
+"low": 3,
+"limit": 18000,
+"members": false
+},
 "Oathplate chest": {
 "id": 30753,
-"price": 72643087,
-"high": 73717474,
-"low": 71568701,
+"price": 72860936,
+"high": 73499994,
+"low": 72221879,
 "limit": null,
 "members": true
 },
 "Oathplate helm": {
 "id": 30750,
-"price": 70900000,
-"high": 71600000,
-"low": 70200000,
+"price": 71617725,
+"high": 72757178,
+"low": 70478273,
 "limit": null,
 "members": true
 },
 "Oathplate legs": {
 "id": 30756,
-"price": 72795011,
-"high": 73788599,
-"low": 71801424,
+"price": 72894220,
+"high": 73873524,
+"low": 71914916,
 "limit": null,
 "members": true
 },
 "Oathplate shards": {
 "id": 30765,
-"price": 148275,
-"high": 148500,
-"low": 148050,
+"price": 146424,
+"high": 146798,
+"low": 146051,
 "limit": null,
 "members": true
 },
 "Obligator (uncharged)": {
 "id": 34717,
-"price": 1896150000,
-"high": 1898300000,
-"low": 1894000000,
+"price": 1902333334,
+"high": 1906666669,
+"low": 1898000000,
 "limit": 8,
+"members": true
+},
+"Obsidian helmet": {
+"id": 21298,
+"price": 575999,
+"high": 581999,
+"low": 570000,
+"limit": 70,
+"members": true
+},
+"Obsidian platebody": {
+"id": 21301,
+"price": 979991,
+"high": 989840,
+"low": 970143,
+"limit": 70,
+"members": true
+},
+"Obsidian platelegs": {
+"id": 21304,
+"price": 777528,
+"high": 787477,
+"low": 767579,
+"limit": 70,
 "members": true
 },
 "Occult necklace": {
 "id": 12002,
-"price": 302189,
-"high": 307212,
-"low": 297166,
+"price": 312499,
+"high": 314999,
+"low": 310000,
 "limit": 8,
 "members": true
 },
 "Occult ornament kit": {
 "id": 20065,
-"price": 2156841,
-"high": 2213433,
-"low": 2100250,
+"price": 2144852,
+"high": 2202443,
+"low": 2087261,
 "limit": 4,
 "members": true
 },
 "Odium shard 1": {
 "id": 11928,
-"price": 764825,
-"high": 763650,
-"low": 766000,
+"price": 779446,
+"high": 788888,
+"low": 770004,
 "limit": 10000,
 "members": true
 },
 "Odium shard 2": {
 "id": 11929,
-"price": 494478,
-"high": 503884,
+"price": 507738,
+"high": 530404,
 "low": 485073,
 "limit": 10000,
 "members": true
 },
 "Odium shard 3": {
 "id": 11930,
-"price": 218846,
-"high": 219269,
-"low": 218423,
+"price": 227906,
+"high": 230809,
+"low": 225003,
 "limit": 10000,
 "members": true
 },
 "Odium ward": {
 "id": 11926,
-"price": 1653927,
-"high": 1679844,
-"low": 1628010,
+"price": 1680244,
+"high": 1701469,
+"low": 1659020,
 "limit": 8,
 "members": true
 },
 "Ogre arrow": {
 "id": 2866,
-"price": 137,
-"high": 147,
-"low": 127,
+"price": 134,
+"high": 140,
+"low": 128,
 "limit": 7000,
 "members": true
 },
 "Ogre arrow shaft": {
 "id": 2864,
-"price": 101,
-"high": 116,
+"price": 91,
+"high": 96,
 "low": 87,
 "limit": 7000,
 "members": true
 },
 "Onyx": {
 "id": 6573,
-"price": 2204991,
-"high": 2243609,
-"low": 2166373,
+"price": 2201056,
+"high": 2237107,
+"low": 2165005,
 "limit": 11000,
 "members": true
 },
 "Onyx amulet": {
 "id": 6581,
-"price": 2297343,
+"price": 2298175,
 "high": 2529350,
-"low": 2065336,
+"low": 2067000,
 "limit": 10000,
 "members": true
 },
@@ -4120,17 +5240,17 @@
 },
 "Onyx ascension bolts": {
 "id": 34702,
-"price": 8836,
-"high": 8870,
-"low": 8802,
+"price": 8838,
+"high": 8875,
+"low": 8801,
 "limit": null,
 "members": true
 },
 "Onyx ascension bolts (e)": {
 "id": 34708,
-"price": 9095,
-"high": 9105,
-"low": 9085,
+"price": 9085,
+"high": 9085,
+"low": 9086,
 "limit": 11000,
 "members": true
 },
@@ -4138,23 +5258,23 @@
 "id": 9194,
 "price": 8558,
 "high": 8564,
-"low": 8552,
+"low": 8553,
 "limit": 11000,
 "members": true
 },
 "Onyx bolts": {
 "id": 9342,
-"price": 8455,
-"high": 8510,
-"low": 8401,
+"price": 8665,
+"high": 8665,
+"low": 8665,
 "limit": 11000,
 "members": true
 },
 "Onyx bolts (e)": {
 "id": 9245,
-"price": 8504,
-"high": 8509,
-"low": 8500,
+"price": 8573,
+"high": 8675,
+"low": 8471,
 "limit": 11000,
 "members": true
 },
@@ -4176,9 +5296,9 @@
 },
 "Onyx dragon bolts (e)": {
 "id": 21950,
-"price": 9040,
-"high": 9279,
-"low": 8801,
+"price": 9059,
+"high": 9291,
+"low": 8828,
 "limit": 11000,
 "members": true
 },
@@ -4200,17 +5320,17 @@
 },
 "Opal": {
 "id": 1609,
-"price": 173,
-"high": 174,
-"low": 172,
+"price": 165,
+"high": 172,
+"low": 158,
 "limit": 13000,
 "members": true
 },
 "Opal bolt tips": {
 "id": 45,
-"price": 48,
-"high": 42,
-"low": 55,
+"price": 31,
+"high": 33,
+"low": 30,
 "limit": 11000,
 "members": true
 },
@@ -4224,25 +5344,25 @@
 },
 "Opal bolts (e)": {
 "id": 9236,
-"price": 38,
-"high": 47,
-"low": 30,
+"price": 15,
+"high": 5,
+"low": 25,
 "limit": 11000,
 "members": true
 },
 "Opal dragon bolts": {
 "id": 21955,
-"price": 2613,
+"price": 2614,
 "high": 2649,
-"low": 2577,
+"low": 2580,
 "limit": 11000,
 "members": true
 },
 "Opal dragon bolts (e)": {
 "id": 21932,
-"price": 2691,
-"high": 2725,
-"low": 2658,
+"price": 2636,
+"high": 2671,
+"low": 2602,
 "limit": 11000,
 "members": true
 },
@@ -4256,9 +5376,9 @@
 },
 "Osmumten's fang": {
 "id": 26219,
-"price": 13658551,
-"high": 13826647,
-"low": 13490455,
+"price": 13586127,
+"high": 13683099,
+"low": 13489155,
 "limit": 8,
 "members": true
 },
@@ -4272,138 +5392,226 @@
 },
 "Oyster pearls": {
 "id": 413,
-"price": 614,
-"high": 724,
-"low": 504,
+"price": 533,
+"high": 559,
+"low": 508,
 "limit": 11000,
+"members": true
+},
+"Peaceful blessing": {
+"id": 20226,
+"price": 2366,
+"high": 2380,
+"low": 2353,
+"limit": 5,
 "members": true
 },
 "Pearl bolt tips": {
 "id": 46,
-"price": 6,
-"high": 7,
+"price": 7,
+"high": 8,
 "low": 6,
 "limit": 11000,
 "members": true
 },
 "Pearl bolts": {
 "id": 880,
-"price": 32,
-"high": 32,
-"low": 32,
+"price": 35,
+"high": 34,
+"low": 36,
 "limit": 11000,
 "members": true
 },
 "Pearl bolts (e)": {
 "id": 9238,
-"price": 13,
-"high": 20,
+"price": 6,
+"high": 6,
 "low": 6,
 "limit": 11000,
 "members": true
 },
 "Pearl dragon bolts": {
 "id": 21959,
-"price": 1805,
-"high": 2110,
+"price": 1734,
+"high": 1968,
 "low": 1501,
 "limit": 11000,
 "members": true
 },
 "Pearl dragon bolts (e)": {
 "id": 21936,
-"price": 2247,
-"high": 2700,
+"price": 2047,
+"high": 2300,
 "low": 1794,
 "limit": 11000,
 "members": true
 },
 "Pegasian boots": {
 "id": 13237,
-"price": 35484998,
-"high": 35769997,
-"low": 35200000,
+"price": 35239409,
+"high": 35488818,
+"low": 34990000,
 "limit": 15,
 "members": true
 },
 "Pegasian crystal": {
 "id": 13229,
-"price": 69004,
-"high": 75000,
+"price": 67223,
+"high": 71438,
 "low": 63009,
 "limit": 15,
 "members": true
 },
 "Poison ivy berries": {
 "id": 6018,
-"price": 193,
-"high": 197,
-"low": 190,
+"price": 173,
+"high": 176,
+"low": 170,
 "limit": 11000,
 "members": true
 },
 "Potato cactus": {
 "id": 3138,
-"price": 47,
-"high": 48,
+"price": 46,
+"high": 47,
 "low": 46,
 "limit": 11000,
 "members": true
 },
 "Prayer potion(4)": {
 "id": 2434,
-"price": 7913,
-"high": 7986,
-"low": 7841,
+"price": 7930,
+"high": 8000,
+"low": 7860,
 "limit": 2000,
 "members": true
 },
 "Primordial boots": {
 "id": 13239,
-"price": 16189332,
-"high": 16287921,
-"low": 16090744,
+"price": 16410033,
+"high": 16596102,
+"low": 16223964,
 "limit": 15,
 "members": true
 },
 "Primordial crystal": {
 "id": 13231,
-"price": 15685549,
-"high": 15739098,
-"low": 15632000,
+"price": 15859000,
+"high": 16000000,
+"low": 15718000,
 "limit": 15,
+"members": true
+},
+"Proselyte cuisse": {
+"id": 9676,
+"price": 5200,
+"high": 5338,
+"low": 5063,
+"limit": 70,
+"members": true
+},
+"Proselyte hauberk": {
+"id": 9674,
+"price": 6380,
+"high": 6761,
+"low": 6000,
+"limit": 70,
+"members": true
+},
+"Proselyte sallet": {
+"id": 9672,
+"price": 4130,
+"high": 4359,
+"low": 3901,
+"limit": 70,
+"members": true
+},
+"Proselyte tasset": {
+"id": 9678,
+"price": 5435,
+"high": 5570,
+"low": 5301,
+"limit": 70,
 "members": true
 },
 "Pure essence": {
 "id": 7936,
-"price": 1,
-"high": 2,
-"low": 1,
+"price": 2,
+"high": 3,
+"low": 2,
 "limit": 30000,
 "members": false
 },
 "Ranarr potion (unf)": {
 "id": 99,
-"price": 5334,
-"high": 5369,
-"low": 5300,
+"price": 5353,
+"high": 5382,
+"low": 5325,
 "limit": 10000,
 "members": true
 },
 "Ranarr weed": {
 "id": 257,
-"price": 5017,
-"high": 5020,
-"low": 5014,
+"price": 5005,
+"high": 5010,
+"low": 5000,
 "limit": 11000,
 "members": true
 },
 "Ranger boots": {
 "id": 2577,
-"price": 35406404,
-"high": 35899829,
-"low": 34912979,
+"price": 35474350,
+"high": 36000000,
+"low": 34948701,
 "limit": 8,
+"members": true
+},
+"Ranger gloves": {
+"id": 19994,
+"price": 153702,
+"high": 178000,
+"low": 129404,
+"limit": 8,
+"members": true
+},
+"Red cape": {
+"id": 1007,
+"price": 143,
+"high": 210,
+"low": 76,
+"limit": 150,
+"members": false
+},
+"Red chinchompa": {
+"id": 10034,
+"price": 1378,
+"high": 1400,
+"low": 1356,
+"limit": 7000,
+"members": true
+},
+"Red d'hide body": {
+"id": 2501,
+"price": 5719,
+"high": 5727,
+"low": 5711,
+"limit": 70,
+"members": true
+},
+"Red d'hide chaps": {
+"id": 2495,
+"price": 2452,
+"high": 2455,
+"low": 2450,
+"limit": 70,
+"members": true
+},
+"Red d'hide vambraces": {
+"id": 2489,
+"price": 1917,
+"high": 1922,
+"low": 1913,
+"limit": 70,
 "members": true
 },
 "Red feather": {
@@ -4416,129 +5624,169 @@
 },
 "Red spiders' eggs": {
 "id": 223,
-"price": 146,
-"high": 148,
+"price": 145,
+"high": 146,
 "low": 145,
 "limit": 13000,
 "members": false
 },
 "Red topaz": {
 "id": 1613,
-"price": 1020,
-"high": 997,
-"low": 1044,
+"price": 925,
+"high": 948,
+"low": 902,
 "limit": 11000,
 "members": true
 },
 "Redwood logs": {
 "id": 19669,
-"price": 732,
-"high": 738,
-"low": 726,
+"price": 782,
+"high": 784,
+"low": 780,
 "limit": 12000,
 "members": true
 },
 "Regen bracelet": {
 "id": 11133,
-"price": 2206514,
-"high": 2238049,
-"low": 2174979,
+"price": 2196622,
+"high": 2208531,
+"low": 2184714,
 "limit": 70,
 "members": true
 },
 "Revenant ether": {
 "id": 21820,
-"price": 173,
-"high": 176,
-"low": 171,
+"price": 175,
+"high": 177,
+"low": 174,
 "limit": 30000,
 "members": true
 },
 "Ring of 3rd Age": {
 "id": 23185,
-"price": 1241994,
-"high": 1283988,
-"low": 1200000,
+"price": 1334919,
+"high": 1371590,
+"low": 1298248,
 "limit": 4,
 "members": false
 },
+"Ring of life": {
+"id": 2570,
+"price": 1762,
+"high": 1800,
+"low": 1725,
+"limit": 10000,
+"members": true
+},
+"Ring of recoil": {
+"id": 2550,
+"price": 825,
+"high": 835,
+"low": 815,
+"limit": 15000,
+"members": true
+},
 "Ring of stone": {
 "id": 6583,
-"price": 702893,
-"high": 759801,
-"low": 645986,
+"price": 678383,
+"high": 758770,
+"low": 597997,
 "limit": 70,
 "members": true
 },
 "Ring of the gods": {
 "id": 12601,
-"price": 1013970,
-"high": 1027941,
-"low": 1000000,
+"price": 997734,
+"high": 1024970,
+"low": 970498,
 "limit": 8,
+"members": true
+},
+"Ring of wealth": {
+"id": 2572,
+"price": 11791,
+"high": 11849,
+"low": 11733,
+"limit": 10000,
+"members": true
+},
+"Robin Hood hat": {
+"id": 2581,
+"price": 2297708,
+"high": 2331502,
+"low": 2263914,
+"limit": 8,
+"members": true
+},
+"Rock-shell gloves": {
+"id": 6151,
+"price": 818,
+"high": 1303,
+"low": 334,
+"limit": 125,
 "members": true
 },
 "Rondache": {
 "id": 34719,
-"price": 10466684,
-"high": 10633368,
-"low": 10300000,
+"price": 10466800,
+"high": 10614090,
+"low": 10319510,
 "limit": 8,
 "members": true
 },
 "Rope": {
 "id": 954,
-"price": 77,
-"high": 77,
-"low": 77,
+"price": 72,
+"high": 80,
+"low": 65,
 "limit": 250,
 "members": false
 },
 "Ruby": {
 "id": 1603,
-"price": 824,
-"high": 838,
-"low": 811,
+"price": 852,
+"high": 865,
+"low": 840,
 "limit": 13000,
 "members": false
 },
 "Ruby bolt tips": {
 "id": 9191,
-"price": 109,
-"high": 110,
-"low": 108,
+"price": 103,
+"high": 107,
+"low": 100,
 "limit": 11000,
 "members": true
 },
 "Ruby bolts": {
 "id": 9339,
-"price": 211,
-"high": 217,
-"low": 205,
+"price": 223,
+"high": 227,
+"low": 220,
 "limit": 11000,
 "members": true
 },
 "Ruby bolts (e)": {
 "id": 9242,
-"price": 199,
-"high": 204,
-"low": 195,
+"price": 196,
+"high": 198,
+"low": 194,
 "limit": 11000,
 "members": true
 },
 "Ruby dragon bolts": {
 "id": 21967,
-"price": 2553,
-"high": 2561,
-"low": 2546,
+"price": 2528,
+"high": 2546,
+"low": 2510,
 "limit": 11000,
 "members": true
 },
 "Ruby dragon bolts (e)": {
 "id": 21944,
-"price": 2650,
-"high": 2671,
-"low": 2629,
+"price": 2705,
+"high": 2719,
+"low": 2692,
 "limit": 11000,
 "members": true
 },
@@ -4546,7 +5794,7 @@
 "id": 892,
 "price": 40,
 "high": 41,
-"low": 40,
+"low": 39,
 "limit": 11000,
 "members": true
 },
@@ -4560,73 +5808,97 @@
 },
 "Rune arrow(p+)": {
 "id": 5621,
-"price": 168,
-"high": 322,
+"price": 125,
+"high": 235,
 "low": 15,
 "limit": 11000,
 "members": true
 },
 "Rune arrow(p++)": {
 "id": 5627,
-"price": 128,
-"high": 236,
-"low": 20,
+"price": 169,
+"high": 297,
+"low": 41,
 "limit": 11000,
 "members": true
 },
 "Rune arrowtips": {
 "id": 44,
-"price": 281,
-"high": 284,
+"price": 284,
+"high": 290,
 "low": 278,
 "limit": 10000,
 "members": true
 },
+"Rune boots": {
+"id": 4131,
+"price": 7229,
+"high": 7600,
+"low": 6859,
+"limit": 70,
+"members": true
+},
 "Rune brutal": {
 "id": 4803,
-"price": 1017,
-"high": 1050,
-"low": 985,
+"price": 1012,
+"high": 1064,
+"low": 961,
 "limit": 11000,
+"members": true
+},
+"Rune chainbody": {
+"id": 1113,
+"price": 29820,
+"high": 29861,
+"low": 29779,
+"limit": 70,
+"members": false
+},
+"Rune crossbow": {
+"id": 9185,
+"price": 9222,
+"high": 9500,
+"low": 8944,
+"limit": 70,
 "members": true
 },
 "Rune dart": {
 "id": 811,
-"price": 296,
-"high": 306,
-"low": 286,
+"price": 302,
+"high": 303,
+"low": 301,
 "limit": 11000,
 "members": true
 },
 "Rune dart tip": {
 "id": 824,
-"price": 973,
-"high": 976,
-"low": 970,
+"price": 1008,
+"high": 1022,
+"low": 994,
 "limit": 11000,
 "members": true
 },
 "Rune dart(p)": {
 "id": 817,
-"price": 235,
+"price": 236,
 "high": 231,
-"low": 240,
+"low": 242,
 "limit": 11000,
 "members": true
 },
 "Rune dart(p+)": {
 "id": 5634,
-"price": 250,
-"high": 300,
+"price": 348,
+"high": 496,
 "low": 201,
 "limit": 11000,
 "members": true
 },
 "Rune dart(p++)": {
 "id": 5641,
-"price": 742,
+"price": 737,
 "high": 847,
-"low": 637,
+"low": 628,
 "limit": 11000,
 "members": true
 },
@@ -4634,47 +5906,111 @@
 "id": 1436,
 "price": 13,
 "high": 14,
-"low": 12,
+"low": 13,
 "limit": 20000,
 "members": false
 },
+"Rune full helm": {
+"id": 1163,
+"price": 20649,
+"high": 20900,
+"low": 20398,
+"limit": 70,
+"members": false
+},
+"Rune kiteshield": {
+"id": 1201,
+"price": 32200,
+"high": 32600,
+"low": 31800,
+"limit": 70,
+"members": false
+},
+"Rune knife": {
+"id": 868,
+"price": 81,
+"high": 84,
+"low": 79,
+"limit": 11000,
+"members": true
+},
 "Rune mace": {
 "id": 1432,
-"price": 8253,
+"price": 8432,
 "high": 8473,
-"low": 8033,
+"low": 8391,
 "limit": 70,
 "members": false
 },
 "Rune nails": {
 "id": 4824,
-"price": 793,
-"high": 791,
-"low": 795,
+"price": 801,
+"high": 820,
+"low": 783,
 "limit": 13000,
 "members": true
 },
+"Rune platebody": {
+"id": 1127,
+"price": 38774,
+"high": 39198,
+"low": 38350,
+"limit": 70,
+"members": false
+},
+"Rune platelegs": {
+"id": 1079,
+"price": 38200,
+"high": 38350,
+"low": 38050,
+"limit": 70,
+"members": false
+},
+"Rune plateskirt": {
+"id": 1093,
+"price": 37963,
+"high": 38077,
+"low": 37850,
+"limit": 70,
+"members": false
+},
 "Rune pouch note": {
 "id": 24587,
-"price": 4797104,
-"high": 4866998,
-"low": 4727210,
+"price": 4841802,
+"high": 4938436,
+"low": 4745169,
 "limit": 40,
 "members": true
 },
+"Rune scimitar": {
+"id": 1333,
+"price": 15178,
+"high": 15200,
+"low": 15157,
+"limit": 70,
+"members": false
+},
+"Rune shortsword": {
+"id": 1289,
+"price": 12312,
+"high": 12373,
+"low": 12252,
+"limit": 70,
+"members": false
+},
 "Runite bar": {
 "id": 2363,
-"price": 12144,
-"high": 12159,
-"low": 12130,
+"price": 12120,
+"high": 12123,
+"low": 12118,
 "limit": 10000,
 "members": false
 },
 "Runite bolts": {
 "id": 9144,
 "price": 61,
-"high": 62,
-"low": 60,
+"high": 64,
+"low": 58,
 "limit": 11000,
 "members": true
 },
@@ -4696,41 +6032,41 @@
 },
 "Runite bolts (p++)": {
 "id": 9305,
-"price": 640,
+"price": 682,
 "high": 740,
-"low": 540,
+"low": 624,
 "limit": 11000,
 "members": true
 },
 "Runite bolts (unf)": {
 "id": 9381,
-"price": 106,
-"high": 110,
-"low": 102,
+"price": 107,
+"high": 111,
+"low": 103,
 "limit": 13000,
 "members": true
 },
 "Runite ore": {
 "id": 451,
-"price": 10343,
-"high": 10383,
-"low": 10304,
+"price": 10320,
+"high": 10327,
+"low": 10313,
 "limit": 4500,
 "members": false
 },
 "Sanguinesti staff (uncharged)": {
 "id": 22481,
-"price": 13826097,
-"high": 13999999,
-"low": 13652196,
+"price": 13985449,
+"high": 14185410,
+"low": 13785489,
 "limit": 8,
 "members": true
 },
 "Sapphire": {
 "id": 1607,
-"price": 223,
-"high": 225,
-"low": 222,
+"price": 224,
+"high": 229,
+"low": 220,
 "limit": 13000,
 "members": false
 },
@@ -4744,129 +6080,137 @@
 },
 "Sapphire bolts": {
 "id": 9337,
-"price": 30,
-"high": 32,
+"price": 29,
+"high": 30,
 "low": 28,
 "limit": 11000,
 "members": true
 },
 "Sapphire bolts (e)": {
 "id": 9240,
-"price": 38,
-"high": 50,
-"low": 27,
+"price": 46,
+"high": 59,
+"low": 34,
 "limit": 11000,
 "members": true
 },
 "Sapphire dragon bolts": {
 "id": 21963,
-"price": 2548,
-"high": 2578,
-"low": 2519,
+"price": 2455,
+"high": 2500,
+"low": 2410,
 "limit": 11000,
 "members": true
 },
 "Sapphire dragon bolts (e)": {
 "id": 21940,
-"price": 2689,
-"high": 2697,
-"low": 2681,
+"price": 2649,
+"high": 2680,
+"low": 2619,
 "limit": 11000,
 "members": true
 },
 "Sarachnis cudgel": {
 "id": 23528,
-"price": 75044,
-"high": 76337,
+"price": 77356,
+"high": 80961,
 "low": 73751,
 "limit": 70,
 "members": true
 },
+"Saradomin d'hide boots": {
+"id": 19933,
+"price": 97412,
+"high": 104323,
+"low": 90501,
+"limit": 8,
+"members": true
+},
 "Saradomin godsword": {
 "id": 11806,
-"price": 23346232,
-"high": 23616313,
-"low": 23076152,
+"price": 23393086,
+"high": 23649000,
+"low": 23137172,
 "limit": 8,
 "members": true
 },
 "Saradomin godsword ornament kit": {
 "id": 20074,
-"price": 4679086,
-"high": 4868173,
-"low": 4490000,
+"price": 4940852,
+"high": 4990000,
+"low": 4891704,
 "limit": 4,
 "members": true
 },
 "Saradomin hilt": {
 "id": 11814,
-"price": 22833334,
-"high": 23000000,
-"low": 22666669,
+"price": 21500000,
+"high": 21850000,
+"low": 21150000,
 "limit": 10000,
 "members": true
 },
 "Saradomin sword": {
 "id": 11838,
-"price": 99470,
-"high": 105053,
-"low": 93888,
+"price": 94884,
+"high": 94676,
+"low": 95093,
 "limit": 8,
 "members": true
 },
 "Saradomin's light": {
 "id": 13256,
-"price": 41303,
-"high": 56000,
-"low": 26606,
+"price": 27841,
+"high": 28975,
+"low": 26707,
 "limit": 5,
 "members": true
 },
 "Saradomin's tear": {
 "id": 12804,
-"price": 4865883,
-"high": 5086200,
-"low": 4645566,
+"price": 4850000,
+"high": 5000000,
+"low": 4700000,
 "limit": 50,
 "members": true
 },
 "Saturated heart": {
 "id": 27641,
-"price": 68987706,
-"high": 69236186,
-"low": 68739226,
+"price": 68509951,
+"high": 68790827,
+"low": 68229076,
 "limit": 8,
 "members": true
 },
 "Scythe of Vitur (uncharged)": {
 "id": 22486,
-"price": 987767378,
-"high": 990000000,
-"low": 985534756,
+"price": 989136056,
+"high": 992626695,
+"low": 985645417,
 "limit": 8,
 "members": true
 },
 "Searing page": {
 "id": 28931,
-"price": 16209,
-"high": 16299,
-"low": 16120,
+"price": 15870,
+"high": 16212,
+"low": 15528,
 "limit": 11000,
 "members": true
 },
 "Seeking adamant arrow": {
 "id": 33577,
-"price": 97,
-"high": 110,
+"price": 100,
+"high": 115,
 "low": 85,
 "limit": null,
 "members": true
 },
 "Seeking amethyst arrow": {
 "id": 33589,
-"price": 502,
-"high": 510,
-"low": 494,
+"price": 504,
+"high": 508,
+"low": 501,
 "limit": null,
 "members": true
 },
@@ -4880,9 +6224,9 @@
 },
 "Seeking dragon arrow": {
 "id": 33595,
-"price": 3052,
+"price": 3060,
 "high": 3079,
-"low": 3025,
+"low": 3042,
 "limit": 11000,
 "members": true
 },
@@ -4896,8 +6240,8 @@
 },
 "Seeking mithril arrow": {
 "id": 33571,
-"price": 250,
-"high": 400,
+"price": 273,
+"high": 446,
 "low": 101,
 "limit": null,
 "members": true
@@ -4920,65 +6264,65 @@
 },
 "Seercull": {
 "id": 6724,
-"price": 40854,
-"high": 43699,
+"price": 42567,
+"high": 47125,
 "low": 38010,
 "limit": 8,
 "members": true
 },
 "Seers icon": {
 "id": 28304,
-"price": 667533,
-"high": 695067,
+"price": 754710,
+"high": 869420,
 "low": 640000,
 "limit": null,
 "members": true
 },
 "Seers ring": {
 "id": 6731,
-"price": 604195,
-"high": 618104,
-"low": 590287,
+"price": 658064,
+"high": 669500,
+"low": 646629,
 "limit": 8,
 "members": true
 },
 "Serpentine helm (uncharged)": {
 "id": 12929,
-"price": 2429723,
-"high": 2460583,
-"low": 2398864,
+"price": 2383588,
+"high": 2388235,
+"low": 2378941,
 "limit": 8,
 "members": true
 },
 "Serpentine visage": {
 "id": 12927,
-"price": 2381947,
-"high": 2381519,
-"low": 2382375,
+"price": 2440501,
+"high": 2500000,
+"low": 2381003,
 "limit": 5,
 "members": true
 },
 "Shattered relics variety ornament kit": {
 "id": 26421,
-"price": 493574,
-"high": 517308,
-"low": 469840,
+"price": 514449,
+"high": 541945,
+"low": 486953,
 "limit": 5,
 "members": true
 },
 "Silk": {
 "id": 950,
-"price": 7,
-"high": 10,
-"low": 4,
+"price": 10,
+"high": 11,
+"low": 9,
 "limit": 18000,
 "members": false
 },
 "Silver bar": {
 "id": 2355,
-"price": 105,
-"high": 107,
-"low": 103,
+"price": 100,
+"high": 101,
+"low": 100,
 "limit": 10000,
 "members": false
 },
@@ -5016,17 +6360,17 @@
 },
 "Silver bolts (unf)": {
 "id": 9382,
-"price": 4,
-"high": 7,
+"price": 5,
+"high": 9,
 "low": 2,
 "limit": 13000,
 "members": true
 },
 "Skeletal visage": {
 "id": 22006,
-"price": 10578781,
-"high": 10820563,
-"low": 10337000,
+"price": 10834479,
+"high": 11300000,
+"low": 10368959,
 "limit": 5,
 "members": true
 },
@@ -5038,163 +6382,219 @@
 "limit": 8,
 "members": true
 },
+"Slayer's staff": {
+"id": 4170,
+"price": 22027,
+"high": 23000,
+"low": 21055,
+"limit": 70,
+"members": true
+},
 "Smoke battlestaff": {
 "id": 11998,
-"price": 1811521,
-"high": 1866042,
-"low": 1757000,
+"price": 1856560,
+"high": 1950000,
+"low": 1763121,
 "limit": 8,
 "members": true
 },
 "Smouldering stone": {
 "id": 13233,
-"price": 3561219,
-"high": 3565310,
-"low": 3557128,
+"price": 3570384,
+"high": 3657131,
+"low": 3483638,
 "limit": 5,
+"members": true
+},
+"Snakeskin bandana": {
+"id": 6326,
+"price": 113,
+"high": 155,
+"low": 71,
+"limit": 125,
+"members": true
+},
+"Snakeskin boots": {
+"id": 6328,
+"price": 324,
+"high": 399,
+"low": 250,
+"limit": 125,
 "members": true
 },
 "Snapdragon": {
 "id": 3000,
-"price": 6496,
-"high": 6500,
+"price": 6494,
+"high": 6497,
 "low": 6492,
 "limit": 11000,
 "members": true
 },
 "Snapdragon potion (unf)": {
 "id": 3004,
-"price": 6873,
-"high": 6873,
-"low": 6874,
+"price": 6845,
+"high": 6890,
+"low": 6800,
 "limit": 10000,
 "members": true
 },
 "Soaked page": {
 "id": 25578,
-"price": 3094,
-"high": 3174,
-"low": 3014,
+"price": 3051,
+"high": 3159,
+"low": 2944,
 "limit": 11000,
 "members": true
 },
 "Soft clay": {
 "id": 1761,
-"price": 86,
-"high": 89,
-"low": 84,
+"price": 84,
+"high": 85,
+"low": 83,
 "limit": 13000,
 "members": false
 },
 "Soiled page": {
 "id": 30068,
-"price": 2243,
-"high": 2309,
-"low": 2178,
+"price": 2533,
+"high": 2558,
+"low": 2508,
 "limit": 11000,
 "members": true
 },
 "Soul rune": {
 "id": 566,
-"price": 317,
-"high": 318,
-"low": 316,
+"price": 326,
+"high": 328,
+"low": 325,
 "limit": 25000,
 "members": true
 },
 "Soulflame horn": {
 "id": 30759,
-"price": 1372783,
-"high": 1391446,
-"low": 1354120,
+"price": 1378710,
+"high": 1397155,
+"low": 1360265,
 "limit": 5,
 "members": true
 },
 "Soulreaper axe": {
 "id": 28338,
-"price": 306860299,
-"high": 309265579,
-"low": 304455020,
+"price": 311033981,
+"high": 312802384,
+"low": 309265579,
 "limit": 5,
 "members": true
 },
 "Spectral sigil": {
 "id": 12823,
-"price": 16495500,
+"price": 16523500,
 "high": 16990000,
-"low": 16001000,
+"low": 16057000,
 "limit": 5,
 "members": true
 },
 "Spectral spirit shield": {
 "id": 12821,
-"price": 17490615,
-"high": 17712742,
-"low": 17268488,
+"price": 17287081,
+"high": 17493240,
+"low": 17080922,
 "limit": 8,
 "members": true
 },
 "Spider cave teleport": {
 "id": 29782,
-"price": 33451,
-"high": 33924,
-"low": 32979,
+"price": 28815,
+"high": 27220,
+"low": 30410,
 "limit": null,
+"members": true
+},
+"Spiked manacles": {
+"id": 23389,
+"price": 284494,
+"high": 297453,
+"low": 271535,
+"limit": 8,
 "members": true
 },
 "Spiny helmet": {
 "id": 4551,
-"price": 1000,
-"high": 1500,
+"price": 764,
+"high": 1028,
 "low": 500,
 "limit": 125,
 "members": true
 },
 "Spirit shield": {
 "id": 12829,
-"price": 70534,
-"high": 74615,
-"low": 66453,
+"price": 73937,
+"high": 71388,
+"low": 76486,
 "limit": 8,
+"members": true
+},
+"Splitbark boots": {
+"id": 3393,
+"price": 7250,
+"high": 7500,
+"low": 7000,
+"limit": 70,
 "members": true
 },
 "Staff of Balance": {
 "id": 24144,
-"price": 21488885,
-"high": 21800000,
-"low": 21177771,
+"price": 21601010,
+"high": 22000000,
+"low": 21202020,
 "limit": null,
 "members": true
 },
 "Staff of Light": {
 "id": 22296,
-"price": 4258409,
-"high": 4318727,
-"low": 4198092,
+"price": 4258594,
+"high": 4334859,
+"low": 4182329,
 "limit": 8,
 "members": true
 },
+"Staff of air": {
+"id": 1381,
+"price": 852,
+"high": 876,
+"low": 828,
+"limit": 125,
+"members": false
+},
+"Staff of earth": {
+"id": 1385,
+"price": 729,
+"high": 749,
+"low": 710,
+"limit": 125,
+"members": false
+},
 "Staff of the Dead": {
 "id": 11791,
-"price": 4395883,
-"high": 4468740,
-"low": 4323026,
+"price": 4414993,
+"high": 4529524,
+"low": 4300463,
 "limit": 8,
 "members": true
 },
 "Stamina potion(4)": {
 "id": 12625,
-"price": 2941,
-"high": 2981,
-"low": 2901,
+"price": 2900,
+"high": 2937,
+"low": 2863,
 "limit": 2000,
 "members": true
 },
 "Steam battlestaff": {
 "id": 11787,
-"price": 23479,
-"high": 24292,
-"low": 22667,
+"price": 28000,
+"high": 29000,
+"low": 27000,
 "limit": 8,
 "members": true
 },
@@ -5208,8 +6608,8 @@
 },
 "Steel arrow": {
 "id": 886,
-"price": 6,
-"high": 7,
+"price": 7,
+"high": 8,
 "low": 6,
 "limit": 7000,
 "members": false
@@ -5242,23 +6642,23 @@
 "id": 41,
 "price": 20,
 "high": 21,
-"low": 19,
+"low": 20,
 "limit": 10000,
 "members": true
 },
 "Steel bar": {
 "id": 2353,
-"price": 532,
-"high": 540,
-"low": 524,
+"price": 531,
+"high": 539,
+"low": 523,
 "limit": 10000,
 "members": false
 },
 "Steel bolts": {
 "id": 9141,
-"price": 65,
+"price": 70,
 "high": 74,
-"low": 56,
+"low": 67,
 "limit": 7000,
 "members": true
 },
@@ -5272,8 +6672,8 @@
 },
 "Steel bolts (p+)": {
 "id": 9295,
-"price": 274,
-"high": 257,
+"price": 302,
+"high": 313,
 "low": 291,
 "limit": 11000,
 "members": true
@@ -5288,48 +6688,56 @@
 },
 "Steel bolts (unf)": {
 "id": 9378,
-"price": 58,
-"high": 60,
-"low": 57,
+"price": 52,
+"high": 66,
+"low": 39,
 "limit": 13000,
 "members": true
 },
 "Steel brutal": {
 "id": 4783,
-"price": 179,
-"high": 218,
-"low": 141,
+"price": 107,
+"high": 135,
+"low": 80,
 "limit": 11000,
 "members": true
 },
 "Steel cannonball": {
 "id": 2,
-"price": 215,
+"price": 214,
 "high": 220,
-"low": 211,
+"low": 209,
 "limit": 11000,
 "members": true
+},
+"Steel chainbody": {
+"id": 1105,
+"price": 267,
+"high": 340,
+"low": 194,
+"limit": 125,
+"members": false
 },
 "Steel dart": {
 "id": 808,
 "price": 3,
 "high": 4,
-"low": 3,
+"low": 2,
 "limit": 7000,
 "members": true
 },
 "Steel dart tip": {
 "id": 821,
-"price": 79,
-"high": 81,
-"low": 78,
+"price": 80,
+"high": 82,
+"low": 79,
 "limit": 13000,
 "members": true
 },
 "Steel dart(p)": {
 "id": 814,
-"price": 838,
-"high": 1500,
+"price": 111,
+"high": 45,
 "low": 177,
 "limit": 7000,
 "members": true
@@ -5350,123 +6758,187 @@
 "limit": 7000,
 "members": true
 },
+"Steel full helm": {
+"id": 1157,
+"price": 197,
+"high": 284,
+"low": 110,
+"limit": 125,
+"members": false
+},
+"Steel kiteshield": {
+"id": 1193,
+"price": 303,
+"high": 392,
+"low": 215,
+"limit": 125,
+"members": false
+},
 "Steel nails": {
 "id": 1539,
 "price": 24,
 "high": 25,
-"low": 24,
+"low": 23,
 "limit": 13000,
+"members": false
+},
+"Steel plateskirt": {
+"id": 1083,
+"price": 383,
+"high": 400,
+"low": 366,
+"limit": 125,
 "members": false
 },
 "Steel ring": {
 "id": 30895,
-"price": 156631,
-"high": 169762,
-"low": 143500,
+"price": 151448,
+"high": 152598,
+"low": 150298,
 "limit": null,
 "members": true
 },
+"Steel scimitar": {
+"id": 1325,
+"price": 118,
+"high": 117,
+"low": 120,
+"limit": 125,
+"members": false
+},
 "Stripy feather": {
 "id": 10087,
-"price": 22,
-"high": 24,
-"low": 21,
+"price": 26,
+"high": 30,
+"low": 22,
 "limit": 8000,
 "members": true
+},
+"Studded body": {
+"id": 1133,
+"price": 477,
+"high": 485,
+"low": 470,
+"limit": 125,
+"members": false
+},
+"Studded chaps": {
+"id": 1097,
+"price": 366,
+"high": 375,
+"low": 358,
+"limit": 125,
+"members": false
 },
 "Stymphike feather": {
 "id": 33651,
 "price": 54,
-"high": 61,
-"low": 48,
+"high": 58,
+"low": 50,
 "limit": null,
+"members": true
+},
+"Sulphur blades": {
+"id": 29084,
+"price": 42533,
+"high": 43300,
+"low": 41766,
+"limit": 15,
 "members": true
 },
 "Sunfire fanatic chausses": {
 "id": 28939,
-"price": 2055349,
-"high": 2119420,
-"low": 1991278,
+"price": 1960318,
+"high": 2061227,
+"low": 1859409,
 "limit": null,
 "members": true
 },
 "Sunfire fanatic cuirass": {
 "id": 28936,
-"price": 1398247,
-"high": 1415883,
-"low": 1380611,
+"price": 1393172,
+"high": 1443646,
+"low": 1342698,
 "limit": null,
 "members": true
 },
 "Sunfire fanatic helm": {
 "id": 28933,
-"price": 764560,
-"high": 773620,
-"low": 755501,
+"price": 697509,
+"high": 729673,
+"low": 665345,
 "limit": null,
 "members": true
 },
 "Sunfire rune": {
 "id": 28929,
-"price": 102,
-"high": 105,
-"low": 100,
+"price": 105,
+"high": 106,
+"low": 105,
 "limit": 18000,
 "members": true
 },
 "Sunfire splinters": {
 "id": 28924,
-"price": 238,
-"high": 242,
-"low": 235,
+"price": 237,
+"high": 238,
+"low": 236,
 "limit": 30000,
+"members": true
+},
+"Sunlight antler bolts": {
+"id": 28872,
+"price": 117,
+"high": 120,
+"low": 115,
+"limit": 11000,
 "members": true
 },
 "Super restore(4)": {
 "id": 3024,
-"price": 8524,
-"high": 8598,
-"low": 8450,
+"price": 8417,
+"high": 8459,
+"low": 8376,
 "limit": 2000,
 "members": true
 },
 "Tanzanite fang": {
 "id": 12922,
-"price": 7040374,
-"high": 7148913,
-"low": 6931835,
+"price": 6921415,
+"high": 6931831,
+"low": 6911000,
 "limit": 5,
 "members": true
 },
 "Tarromin": {
 "id": 253,
-"price": 478,
-"high": 485,
-"low": 471,
+"price": 468,
+"high": 480,
+"low": 456,
 "limit": 13000,
 "members": true
 },
 "Tarromin potion (unf)": {
 "id": 95,
-"price": 466,
+"price": 470,
 "high": 492,
-"low": 440,
+"low": 448,
 "limit": 10000,
 "members": true
 },
 "Teak plank": {
 "id": 8780,
-"price": 829,
+"price": 827,
 "high": 833,
-"low": 825,
+"low": 822,
 "limit": 13000,
 "members": true
 },
 "Thammaron's sceptre (u)": {
 "id": 22552,
-"price": 1653731,
-"high": 1673801,
-"low": 1633662,
+"price": 1742621,
+"high": 1829000,
+"low": 1656242,
 "limit": 8,
 "members": true
 },
@@ -5480,65 +6952,81 @@
 },
 "Toadflax": {
 "id": 2998,
-"price": 2032,
-"high": 2062,
-"low": 2002,
+"price": 2045,
+"high": 2060,
+"low": 2030,
 "limit": 13000,
 "members": true
 },
 "Toadflax potion (unf)": {
 "id": 3002,
-"price": 2369,
-"high": 2424,
-"low": 2314,
+"price": 2226,
+"high": 2242,
+"low": 2210,
 "limit": 10000,
+"members": true
+},
+"Toktz-ket-xil": {
+"id": 6524,
+"price": 243098,
+"high": 248282,
+"low": 237914,
+"limit": 70,
+"members": true
+},
+"Toktz-xil-ul": {
+"id": 6522,
+"price": 2763,
+"high": 2900,
+"low": 2627,
+"limit": 11000,
 "members": true
 },
 "Tome of Earth (empty)": {
 "id": 30066,
-"price": 804317,
-"high": 815451,
-"low": 793183,
+"price": 803932,
+"high": 817865,
+"low": 790000,
 "limit": 15,
 "members": true
 },
 "Tome of Fire (empty)": {
 "id": 20716,
-"price": 1135136,
-"high": 1150272,
-"low": 1120000,
+"price": 1150698,
+"high": 1155168,
+"low": 1146228,
 "limit": 15,
 "members": true
 },
 "Tome of Water (empty)": {
 "id": 25576,
-"price": 348421,
-"high": 350000,
-"low": 346842,
+"price": 383274,
+"high": 391816,
+"low": 374733,
 "limit": 15,
 "members": true
 },
 "Tonalztics of Ralos (uncharged)": {
 "id": 28919,
-"price": 122544394,
-"high": 124500000,
-"low": 120588788,
+"price": 123016134,
+"high": 123898000,
+"low": 122134268,
 "limit": null,
 "members": true
 },
 "Topaz bolt tips": {
 "id": 9188,
-"price": 88,
-"high": 90,
-"low": 87,
+"price": 92,
+"high": 94,
+"low": 91,
 "limit": 11000,
 "members": true
 },
 "Topaz bolts": {
 "id": 9336,
-"price": 152,
-"high": 155,
-"low": 150,
+"price": 167,
+"high": 178,
+"low": 156,
 "limit": 11000,
 "members": true
 },
@@ -5552,369 +7040,377 @@
 },
 "Topaz dragon bolts": {
 "id": 21961,
-"price": 2106,
+"price": 765,
 "high": 1478,
-"low": 2734,
+"low": 52,
 "limit": 11000,
 "members": true
 },
 "Topaz dragon bolts (e)": {
 "id": 21938,
-"price": 1032,
-"high": 1234,
+"price": 914,
+"high": 999,
 "low": 830,
 "limit": 11000,
 "members": true
 },
 "Torag's hammers": {
 "id": 4747,
-"price": 96896,
-"high": 98987,
-"low": 94806,
+"price": 96671,
+"high": 95342,
+"low": 98000,
 "limit": 15,
 "members": true
 },
 "Torag's helm": {
 "id": 4745,
-"price": 154826,
-"high": 164555,
-"low": 145097,
+"price": 164700,
+"high": 173400,
+"low": 156000,
 "limit": 15,
 "members": true
 },
 "Torag's platebody": {
 "id": 4749,
-"price": 282000,
-"high": 290000,
-"low": 274000,
+"price": 314229,
+"high": 328290,
+"low": 300168,
 "limit": 15,
 "members": true
 },
 "Torag's platelegs": {
 "id": 4751,
-"price": 228818,
-"high": 249499,
-"low": 208137,
+"price": 256021,
+"high": 263077,
+"low": 248965,
 "limit": 15,
 "members": true
 },
 "Tormented bracelet": {
 "id": 19544,
-"price": 16960338,
-"high": 17116955,
-"low": 16803722,
+"price": 17099500,
+"high": 17299000,
+"low": 16900000,
 "limit": 8,
 "members": true
 },
 "Tormented synapse": {
 "id": 29580,
-"price": 32801883,
-"high": 33033180,
-"low": 32570587,
+"price": 33260850,
+"high": 33720000,
+"low": 32801701,
 "limit": 5,
 "members": true
 },
 "Torn prayer scroll": {
 "id": 21047,
-"price": 47978,
+"price": 47850,
 "high": 49000,
-"low": 46957,
+"low": 46700,
 "limit": 5,
 "members": true
 },
 "Torstol": {
 "id": 269,
-"price": 3248,
-"high": 3280,
-"low": 3217,
+"price": 3234,
+"high": 3266,
+"low": 3202,
 "limit": 11000,
 "members": true
 },
 "Torstol potion (unf)": {
 "id": 111,
-"price": 3512,
-"high": 3607,
-"low": 3418,
+"price": 3538,
+"high": 3557,
+"low": 3519,
 "limit": 10000,
 "members": true
 },
 "Torva full helm": {
 "id": 26382,
-"price": 175103566,
-"high": 177139366,
-"low": 173067767,
+"price": 172668593,
+"high": 174887186,
+"low": 170450000,
 "limit": 8,
 "members": true
 },
 "Torva full helm (damaged)": {
 "id": 26376,
-"price": 165083331,
-"high": 164999997,
-"low": 165166666,
+"price": 165949500,
+"high": 166000000,
+"low": 165899000,
 "limit": 8,
 "members": true
 },
 "Torva platebody": {
 "id": 26384,
-"price": 142093383,
-"high": 143000000,
-"low": 141186767,
+"price": 140853222,
+"high": 141892333,
+"low": 139814111,
 "limit": 8,
 "members": true
 },
 "Torva platebody (damaged)": {
 "id": 26378,
-"price": 128150677,
-"high": 128112354,
-"low": 128189000,
+"price": 128294444,
+"high": 130000000,
+"low": 126588888,
 "limit": 8,
 "members": true
 },
 "Torva platelegs": {
 "id": 26386,
-"price": 90607500,
-"high": 91000000,
-"low": 90215000,
+"price": 91100935,
+"high": 92201869,
+"low": 90000001,
 "limit": 8,
 "members": true
 },
 "Torva platelegs (damaged)": {
 "id": 26380,
-"price": 78390000,
-"high": 78990000,
-"low": 77790000,
+"price": 78042721,
+"high": 78000000,
+"low": 78085442,
 "limit": 8,
 "members": true
 },
 "Toxic blowpipe (empty)": {
 "id": 12924,
-"price": 7125963,
-"high": 7213446,
-"low": 7038480,
+"price": 6994318,
+"high": 7063636,
+"low": 6925000,
 "limit": 8,
 "members": true
 },
 "Toxic staff (uncharged)": {
 "id": 12902,
-"price": 6928887,
-"high": 7012722,
-"low": 6845052,
+"price": 6786653,
+"high": 6850000,
+"low": 6723306,
 "limit": 8,
 "members": true
 },
 "Trailblazer reloaded blowpipe ornament kit": {
 "id": 28690,
-"price": 1401970,
-"high": 1461357,
-"low": 1342584,
+"price": 1728530,
+"high": 1975877,
+"low": 1481184,
 "limit": null,
 "members": true
 },
 "Trailblazer reloaded bulwark ornament kit": {
 "id": 28684,
-"price": 4030960,
-"high": 4110961,
-"low": 3950960,
+"price": 4200811,
+"high": 4339379,
+"low": 4062244,
 "limit": 4,
 "members": true
 },
 "Trailblazer tool ornament kit": {
 "id": 25090,
-"price": 460943,
-"high": 489487,
+"price": 484200,
+"high": 536001,
 "low": 432400,
 "limit": 5,
 "members": true
 },
 "Treasonous ring": {
 "id": 12605,
-"price": 84672,
-"high": 85541,
-"low": 83803,
+"price": 78307,
+"high": 79613,
+"low": 77001,
 "limit": 8,
 "members": true
 },
 "Tumeken's shadow (uncharged)": {
 "id": 27277,
-"price": 747288888,
-"high": 750000000,
-"low": 744577777,
+"price": 757333210,
+"high": 760000000,
+"low": 754666420,
 "limit": 8,
 "members": true
 },
 "Twinflame staff": {
 "id": 30634,
-"price": 6186302,
-"high": 6251514,
-"low": 6121091,
+"price": 6350000,
+"high": 6450000,
+"low": 6250000,
 "limit": 8,
 "members": true
 },
 "Twisted bow": {
 "id": 20997,
-"price": 1383594502,
-"high": 1387000005,
-"low": 1380189000,
+"price": 1384990411,
+"high": 1386515702,
+"low": 1383465120,
 "limit": 8,
 "members": true
 },
 "Twisted buckler": {
 "id": 21000,
-"price": 7949377,
-"high": 8062129,
-"low": 7836625,
+"price": 7803108,
+"high": 7925509,
+"low": 7680708,
 "limit": 8,
 "members": true
 },
 "Tyrannical ring": {
 "id": 12603,
-"price": 103431,
-"high": 110106,
-"low": 96757,
+"price": 113220,
+"high": 126330,
+"low": 100111,
 "limit": 8,
 "members": true
 },
 "Ultor ring": {
 "id": 28307,
-"price": 96564203,
-"high": 97582156,
-"low": 95546250,
+"price": 96508861,
+"high": 97777420,
+"low": 95240302,
 "limit": null,
 "members": true
 },
 "Uncharged toxic trident": {
 "id": 12900,
-"price": 2457356,
-"high": 2512541,
-"low": 2402171,
+"price": 2469280,
+"high": 2505543,
+"low": 2433018,
 "limit": 8,
 "members": true
 },
 "Uncharged toxic trident (e)": {
 "id": 22294,
-"price": 4039816,
-"high": 4193403,
-"low": 3886230,
+"price": 4039712,
+"high": 4049594,
+"low": 4029830,
 "limit": 8,
 "members": true
 },
 "Uncharged trident": {
 "id": 11908,
-"price": 42021,
-"high": 40997,
-"low": 43046,
+"price": 42272,
+"high": 43981,
+"low": 40564,
 "limit": 8,
 "members": true
 },
 "Uncharged trident (e)": {
 "id": 22290,
-"price": 1429156,
-"high": 1428313,
-"low": 1430000,
+"price": 1525000,
+"high": 1700000,
+"low": 1350000,
 "limit": 8,
 "members": true
 },
 "Uncut onyx": {
 "id": 6571,
-"price": 2140002,
-"high": 2139981,
-"low": 2140024,
+"price": 2185319,
+"high": 2185639,
+"low": 2185000,
 "limit": 11000,
 "members": true
 },
 "Uncut zenyte": {
 "id": 19496,
-"price": 16974803,
-"high": 17444000,
+"price": 16652803,
+"high": 16800000,
 "low": 16505606,
 "limit": 10000,
 "members": true
 },
 "Unfinished broad bolts": {
 "id": 11876,
-"price": 54,
+"price": 55,
 "high": 56,
-"low": 53,
+"low": 55,
 "limit": 7000,
+"members": true
+},
+"Unholy symbol": {
+"id": 1724,
+"price": 113,
+"high": 152,
+"low": 75,
+"limit": 125,
 "members": true
 },
 "Ursine chainmace (u)": {
 "id": 27657,
-"price": 3019602,
-"high": 3044801,
-"low": 2994404,
+"price": 3103584,
+"high": 3139370,
+"low": 3067799,
 "limit": 8,
 "members": true
 },
 "Venator bow (uncharged)": {
 "id": 27612,
-"price": 69242374,
-"high": 70063161,
-"low": 68421587,
+"price": 68224329,
+"high": 69159866,
+"low": 67288793,
 "limit": 8,
 "members": true
 },
 "Venator ring": {
 "id": 28310,
-"price": 59342493,
-"high": 59784986,
-"low": 58900000,
+"price": 59281769,
+"high": 59983418,
+"low": 58580121,
 "limit": null,
 "members": true
 },
 "Venator shard": {
 "id": 27614,
-"price": 13562882,
-"high": 13595760,
-"low": 13530005,
+"price": 13435000,
+"high": 13500000,
+"low": 13370000,
 "limit": 8,
 "members": true
 },
 "Verac's brassard": {
 "id": 4757,
-"price": 166640,
-"high": 166722,
+"price": 175754,
+"high": 184950,
 "low": 166558,
 "limit": 15,
 "members": true
 },
 "Verac's flail": {
 "id": 4755,
-"price": 97000,
-"high": 100000,
-"low": 94000,
+"price": 94435,
+"high": 95561,
+"low": 93310,
 "limit": 15,
 "members": true
 },
 "Verac's helm": {
 "id": 4753,
-"price": 136101,
-"high": 138000,
-"low": 134202,
+"price": 126853,
+"high": 130000,
+"low": 123706,
 "limit": 15,
 "members": true
 },
 "Verac's plateskirt": {
 "id": 4759,
-"price": 270700,
-"high": 278999,
-"low": 262402,
+"price": 270210,
+"high": 273765,
+"low": 266656,
 "limit": 15,
 "members": true
 },
 "Vial": {
 "id": 229,
-"price": 2,
-"high": 2,
-"low": 2,
+"price": 3,
+"high": 4,
+"low": 3,
 "limit": 13000,
 "members": false
 },
 "Vial of blood": {
 "id": 22446,
-"price": 7439,
-"high": 7563,
-"low": 7315,
+"price": 7300,
+"high": 7489,
+"low": 7111,
 "limit": 13000,
 "members": true
 },
@@ -5928,162 +7424,218 @@
 },
 "Viggora's chainmace (u)": {
 "id": 22542,
-"price": 2940642,
-"high": 2980171,
-"low": 2901113,
+"price": 2915969,
+"high": 2952969,
+"low": 2878969,
 "limit": 8,
 "members": true
 },
 "Virtus mask": {
 "id": 26241,
-"price": 3533644,
-"high": 3584147,
-"low": 3483142,
+"price": 3546978,
+"high": 3543951,
+"low": 3550006,
 "limit": 8,
 "members": true
 },
 "Virtus robe bottom": {
 "id": 26245,
-"price": 18423703,
-"high": 18547407,
-"low": 18300000,
+"price": 18374050,
+"high": 18722901,
+"low": 18025200,
 "limit": 8,
 "members": true
 },
 "Virtus robe top": {
 "id": 26243,
-"price": 27985591,
-"high": 28200000,
-"low": 27771183,
+"price": 28930552,
+"high": 28930552,
+"low": 28930552,
 "limit": 8,
 "members": true
 },
 "Voidwaker": {
 "id": 27690,
-"price": 31530000,
-"high": 31560000,
-"low": 31500000,
+"price": 31737460,
+"high": 32113558,
+"low": 31361363,
 "limit": 70,
 "members": true
 },
 "Voidwaker blade": {
 "id": 27684,
-"price": 863000,
+"price": 863500,
 "high": 949000,
-"low": 777000,
+"low": 778000,
 "limit": 8,
 "members": true
 },
 "Voidwaker gem": {
 "id": 27687,
-"price": 28691218,
+"price": 28708768,
 "high": 28877436,
-"low": 28505000,
+"low": 28540100,
 "limit": 8,
 "members": true
 },
 "Voidwaker hilt": {
 "id": 27681,
-"price": 578846,
-"high": 584591,
+"price": 586049,
+"high": 598997,
 "low": 573101,
 "limit": 8,
 "members": true
 },
 "Volatile orb": {
 "id": 24514,
-"price": 17753403,
-"high": 17804437,
-"low": 17702369,
+"price": 17905301,
+"high": 18237918,
+"low": 17572684,
 "limit": 8,
 "members": true
 },
 "Volcanic whip mix": {
 "id": 12771,
-"price": 1945765,
-"high": 2181530,
-"low": 1710000,
+"price": 1962385,
+"high": 1982271,
+"low": 1942500,
 "limit": 4,
+"members": true
+},
+"War blessing": {
+"id": 20232,
+"price": 3671,
+"high": 3683,
+"low": 3659,
+"limit": 5,
 "members": true
 },
 "Ward upgrade kit": {
 "id": 12802,
-"price": 1272764,
-"high": 1345678,
-"low": 1199850,
+"price": 1238394,
+"high": 1321234,
+"low": 1155555,
 "limit": 50,
+"members": true
+},
+"Warrior helm": {
+"id": 3753,
+"price": 40864,
+"high": 41507,
+"low": 40222,
+"limit": 70,
 "members": true
 },
 "Warrior icon": {
 "id": 28301,
-"price": 59984,
-"high": 64969,
+"price": 77500,
+"high": 100000,
 "low": 55000,
 "limit": null,
 "members": true
 },
 "Warrior ring": {
 "id": 6735,
-"price": 60670,
-"high": 66000,
-"low": 55340,
+"price": 55389,
+"high": 59779,
+"low": 51000,
 "limit": 8,
 "members": true
 },
 "Water rune": {
 "id": 555,
-"price": 5,
-"high": 6,
-"low": 5,
+"price": 4,
+"high": 5,
+"low": 4,
 "limit": 50000,
 "members": false
 },
 "Weapon poison": {
 "id": 187,
-"price": 51,
-"high": 51,
-"low": 51,
+"price": 74,
+"high": 80,
+"low": 69,
 "limit": 2000,
 "members": true
 },
 "Weapon poison(+)": {
 "id": 5937,
-"price": 405,
-"high": 405,
+"price": 448,
+"high": 491,
 "low": 405,
 "limit": 2000,
 "members": true
 },
 "Weapon poison(++)": {
 "id": 5940,
-"price": 1150,
-"high": 1300,
-"low": 1000,
+"price": 1120,
+"high": 1176,
+"low": 1064,
 "limit": 2000,
 "members": true
 },
 "Webweaver bow (u)": {
 "id": 27652,
-"price": 11895149,
-"high": 12208798,
-"low": 11581501,
+"price": 11724418,
+"high": 11877777,
+"low": 11571059,
 "limit": null,
+"members": true
+},
+"White boots": {
+"id": 6619,
+"price": 2096,
+"high": 2118,
+"low": 2075,
+"limit": 125,
+"members": true
+},
+"White gloves": {
+"id": 6629,
+"price": 746,
+"high": 1000,
+"low": 493,
+"limit": 125,
 "members": true
 },
 "Willow logs": {
 "id": 1519,
-"price": 23,
-"high": 24,
+"price": 24,
+"high": 25,
 "low": 23,
 "limit": 15000,
 "members": false
 },
+"Willow shortbow": {
+"id": 849,
+"price": 102,
+"high": 105,
+"low": 100,
+"limit": 18000,
+"members": false
+},
 "Wine of Zamorak": {
 "id": 245,
-"price": 991,
-"high": 991,
-"low": 991,
+"price": 1020,
+"high": 1046,
+"low": 994,
 "limit": 11000,
+"members": false
+},
+"Wizard boots": {
+"id": 2579,
+"price": 111708,
+"high": 123416,
+"low": 100000,
+"limit": 8,
+"members": true
+},
+"Wizard hat": {
+"id": 1017,
+"price": 561,
+"high": 749,
+"low": 374,
+"limit": 125,
 "members": false
 },
 "Wolf bones": {
@@ -6096,9 +7648,9 @@
 },
 "Wolfbone arrowtips": {
 "id": 2861,
-"price": 116,
-"high": 127,
-"low": 106,
+"price": 109,
+"high": 115,
+"low": 103,
 "limit": 7000,
 "members": true
 },
@@ -6109,6 +7661,30 @@
 "low": 24,
 "limit": 13000,
 "members": false
+},
+"Xerician hat": {
+"id": 13385,
+"price": 5040,
+"high": 5529,
+"low": 4551,
+"limit": 125,
+"members": true
+},
+"Xerician robe": {
+"id": 13389,
+"price": 6169,
+"high": 7499,
+"low": 4840,
+"limit": 125,
+"members": true
+},
+"Xerician top": {
+"id": 13387,
+"price": 5476,
+"high": 5498,
+"low": 5454,
+"limit": 125,
+"members": true
 },
 "Yellow feather": {
 "id": 10090,
@@ -6128,16 +7704,16 @@
 },
 "Yew shortbow": {
 "id": 857,
-"price": 314,
-"high": 326,
-"low": 303,
+"price": 302,
+"high": 315,
+"low": 289,
 "limit": 18000,
 "members": true
 },
 "Yew shortbow (u)": {
 "id": 68,
-"price": 140,
-"high": 142,
+"price": 148,
+"high": 159,
 "low": 138,
 "limit": 10000,
 "members": true
@@ -6152,81 +7728,97 @@
 },
 "Zamorak godsword": {
 "id": 11808,
-"price": 15667699,
-"high": 15948888,
-"low": 15386510,
+"price": 15688819,
+"high": 15727638,
+"low": 15650000,
 "limit": 8,
 "members": true
 },
 "Zamorak godsword ornament kit": {
 "id": 20077,
-"price": 321964,
-"high": 371837,
-"low": 272091,
+"price": 330998,
+"high": 363827,
+"low": 298169,
 "limit": 4,
 "members": true
 },
 "Zamorak hilt": {
 "id": 11816,
-"price": 14423125,
+"price": 14257627,
 "high": 14015250,
-"low": 14831000,
+"low": 14500005,
 "limit": 10000,
 "members": true
 },
+"Zamorak monk bottom": {
+"id": 1033,
+"price": 3225,
+"high": 3448,
+"low": 3003,
+"limit": 15,
+"members": false
+},
+"Zamorak monk top": {
+"id": 1035,
+"price": 418,
+"high": 586,
+"low": 250,
+"limit": 15,
+"members": false
+},
 "Zamorak's grapes": {
 "id": 20749,
-"price": 1820,
-"high": 1776,
-"low": 1864,
+"price": 1812,
+"high": 1890,
+"low": 1734,
 "limit": 11000,
 "members": true
 },
 "Zamorakian hasta": {
 "id": 11889,
-"price": 945894,
-"high": 958455,
-"low": 933333,
+"price": 894346,
+"high": 900685,
+"low": 888008,
 "limit": 8,
 "members": true
 },
 "Zamorakian spear": {
 "id": 11824,
-"price": 740967,
-"high": 749932,
-"low": 732002,
+"price": 737033,
+"high": 747874,
+"low": 726192,
 "limit": 8,
 "members": true
 },
 "Zaryte crossbow": {
 "id": 26374,
-"price": 310993787,
-"high": 314066178,
-"low": 307921396,
+"price": 311343918,
+"high": 314685000,
+"low": 308002836,
 "limit": 8,
 "members": true
 },
 "Zaryte vambraces": {
 "id": 26235,
-"price": 83481510,
-"high": 84612981,
-"low": 82350040,
+"price": 84144074,
+"high": 85000000,
+"low": 83288149,
 "limit": 7,
 "members": true
 },
 "Zenyte": {
 "id": 19493,
-"price": 16554444,
-"high": 16800000,
+"price": 16654444,
+"high": 17000000,
 "low": 16308888,
 "limit": 11000,
 "members": true
 },
 "Zenyte amulet": {
 "id": 19541,
-"price": 16919749,
-"high": 16500000,
-"low": 17339498,
+"price": 16782249,
+"high": 17339498,
+"low": 16225000,
 "limit": 8,
 "members": true
 },
@@ -6240,57 +7832,73 @@
 },
 "Zenyte bracelet": {
 "id": 19532,
-"price": 17345524,
-"high": 18000000,
+"price": 17289746,
+"high": 17888444,
 "low": 16691049,
 "limit": 8,
 "members": true
 },
 "Zenyte necklace": {
 "id": 19535,
-"price": 16762777,
+"price": 16666500,
 "high": 17000000,
-"low": 16525555,
+"low": 16333000,
 "limit": 8,
 "members": true
 },
 "Zenyte ring": {
 "id": 19538,
-"price": 18979334,
-"high": 20000000,
-"low": 17958668,
+"price": 16555110,
+"high": 17000000,
+"low": 16110220,
 "limit": 8,
 "members": true
 },
 "Zenyte shard": {
 "id": 19529,
-"price": 14675002,
+"price": 14687500,
 "high": 14700000,
-"low": 14650005,
+"low": 14675000,
 "limit": 11000,
+"members": true
+},
+"Zombie axe": {
+"id": 28810,
+"price": 1001861,
+"high": 1018998,
+"low": 984724,
+"limit": null,
+"members": true
+},
+"Zombie helmet": {
+"id": 30321,
+"price": 159414,
+"high": 160964,
+"low": 157865,
+"limit": 50,
 "members": true
 },
 "Zorya's tome (uncharged)": {
 "id": 34727,
-"price": 19667606,
-"high": 19750000,
-"low": 19585213,
+"price": 18767768,
+"high": 18995536,
+"low": 18540000,
 "limit": 8,
 "members": true
 },
 "Zul-andra teleport": {
 "id": 12938,
-"price": 18009,
-"high": 18299,
-"low": 17719,
+"price": 18407,
+"high": 18969,
+"low": 17846,
 "limit": 10000,
 "members": true
 },
 "Zulrah's scales": {
 "id": 12934,
-"price": 124,
+"price": 123,
 "high": 126,
-"low": 122,
+"low": 121,
 "limit": 30000,
 "members": true
 }

@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T02:10:07+00:00",
+"generated": "2026-12-13T10:00:40+00:00",
 "source": {
 "name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses",
 "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
@@ -1271,9 +1271,6 @@
 },
 "Elemental shield": {
 "slot": "shield",
-"quests": [
-"ELEMENTAL_WORKSHOP_II"
-],
 "id": 2890
 },
 "Dragonfire shield": {
@@ -3816,5 +3813,124 @@
 "level": 95,
 "damage": 24
 }
+],
+"wearQuests": {
+"Archer helm": [
+"THE_FREMENNIK_TRIALS"
+],
+"Barrows gloves": [
+"RECIPE_FOR_DISASTER_FINALE"
+],
+"Bellator ring": [
+"DESERT_TREASURE_II"
+],
+"Berserker helm": [
+"THE_FREMENNIK_TRIALS"
+],
+"Book of Darkness": [
+"HORROR_FROM_THE_DEEP"
+],
+"Book of Law": [
+"HORROR_FROM_THE_DEEP"
+],
+"Cape of Legends": [
+"LEGENDS_QUEST"
+],
+"Climbing boots": [
+"DEATH_PLATEAU"
+],
+"Crystal bow": [
+"ROVING_ELVES"
+],
+"Crystal halberd": [
+"WESTERN_HARD"
+],
+"Crystal shield": [
+"ROVING_ELVES"
+],
+"Dragon battleaxe": [
+"HEROES_QUEST"
+],
+"Dragon dagger": [
+"LOST_CITY"
+],
+"Dragon halberd": [
+"REGICIDE"
+],
+"Dragon longsword": [
+"LOST_CITY"
+],
+"Dragon mace": [
+"HEROES_QUEST"
+],
+"Dragon platebody": [
+"DRAGON_SLAYER_I"
+],
+"Dragon scimitar": [
+"MONKEY_MADNESS_I"
+],
+"Dragon sq shield": [
+"LEGENDS_QUEST"
+],
+"Elemental shield": [
+"ELEMENTAL_WORKSHOP_I"
+],
+"Farseer helm": [
+"THE_FREMENNIK_TRIALS"
+],
+"Green d'hide body": [
+"DRAGON_SLAYER_I"
+],
+"Heavy ballista": [
+"MONKEY_MADNESS_II"
+],
+"Helm of Neitiznot": [
+"THE_FREMENNIK_ISLES"
+],
+"Inoculation bracelet": [
+"ZOGRE_FLESH_EATERS"
+],
+"Magus ring": [
+"DESERT_TREASURE_II"
+],
+"Mind shield": [
+"ELEMENTAL_WORKSHOP_II"
+],
+"Neitiznot faceguard": [
+"THE_FREMENNIK_EXILES"
+],
+"Neitiznot shield": [
+"THE_FREMENNIK_ISLES"
+],
+"Proselyte cuisse": [
+"THE_SLUG_MENACE"
+],
+"Proselyte hauberk": [
+"THE_SLUG_MENACE"
+],
+"Proselyte sallet": [
+"THE_SLUG_MENACE"
+],
+"Proselyte tasset": [
+"THE_SLUG_MENACE"
+],
+"Ring of shadows": [
+"DESERT_TREASURE_II"
+],
+"Rune platebody": [
+"DRAGON_SLAYER_I"
+],
+"Sunspear": [
+"THE_BLOOD_MOON_RISES"
+],
+"Ultor ring": [
+"DESERT_TREASURE_II"
+],
+"Venator ring": [
+"DESERT_TREASURE_II"
+],
+"Warrior helm": [
+"THE_FREMENNIK_TRIALS"
 ]
+}
 }

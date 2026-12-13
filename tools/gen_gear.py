@@ -16,6 +16,68 @@ FIELDS = {"stab_attack_bonus": "stab", "slash_attack_bonus": "slash", "crush_att
 
 def q(s): return s.replace("\\", "\\\\").replace("'", "\\'")
 
+# A reward line that gives the ability to wear something: "Ability to buy and wield the [[Dragon scimitar]]",
+# "The ability to equip a [[green d'hide body]], [[rune platebody]], and [[dragon platebody]]". Not lines that
+# only mention wearing in passing ("... while wearing [[Vyre noble clothing]]", "... which when equipped").
+WEAR_LINE = re.compile(r"\b(?:abilit(?:y|ies)|able|can|allows?)\b([^.;\n]{0,50}?)\b(?:wield|equip|wear)\w*\b", re.I)
+WEAR_NOT = re.compile(r"\b(?:while|when|without|which|not)\b", re.I)
+SKILLS = {"attack", "strength", "defence", "ranged", "prayer", "magic", "runecraft", "construction", "hitpoints", "agility",
+          "herblore", "thieving", "crafting", "fletching", "slayer", "hunter", "mining", "smithing", "fishing", "cooking",
+          "firemaking", "woodcutting", "farming", "sailing"}
+
+
+def wear_quests(qs, qidx, extra_names):
+    """Items a quest must be done to wear, from each quest's rewards on the Wiki (its {{Quest rewards}} box)."""
+    universe = {m["name"].lower(): m["name"] for m in wiki.prices("mapping")}
+    for n in extra_names: universe.setdefault(n.lower(), n)
+    items = json.load(open(os.path.join(ROOT, "data", "items.json")))
+    for n in items.get("items", items): universe.setdefault(n.lower(), n)
+    titles = [(k, v.get("gameName") or v["name"]) for k, v in qs.items() if not v.get("hidden") and v["kind"] != "diary"]
+    found, groups = {}, {}
+
+    def resolve(link):
+        l = link.strip().lower()
+        return universe.get(l) or (universe.get(l[:-1]) if l.endswith("s") else None)
+
+    for i in range(0, len(titles), 50):
+        batch = titles[i:i + 50]
+        d = wiki.api(action="query", prop="revisions", rvprop="content", rvslots="main", redirects=1, titles="|".join(t for _, t in batch))
+        back = {r["to"]: r["from"] for r in d["query"].get("redirects", [])}
+        norm = {r["to"]: r["from"] for r in d["query"].get("normalized", [])}
+        by_title = {t: k for k, t in batch}
+        for page in d["query"]["pages"].values():
+            if "revisions" not in page: continue
+            t = back.get(page["title"], page["title"])
+            key = by_title.get(norm.get(t, t))
+            m = re.search(r"\|\s*rewards\s*=(.*?)(?:\n\|\s*\w+\s*=|\n\}\})", page["revisions"][0]["slots"]["main"]["*"], re.S)
+            if not key or not m: continue
+            for line in m.group(1).split("\n"):
+                line = re.sub(r"\([^()]*\)", "", line)  # "(with level 60 [[Attack]])"
+                w = WEAR_LINE.search(line)
+                if not w or WEAR_NOT.search(w.group(1)): continue
+                links = [l for l in re.findall(r"\[\[([^\]|#]+)", line[w.end():]) if l.strip().lower() not in SKILLS]
+                if not links:  # "An [[elemental shield]], as well as the ability to make and wield them"
+                    links = [l for l in re.findall(r"\[\[([^\]|#]+)", line[:w.start()]) if l.strip().lower() not in SKILLS]
+                for l in links:
+                    n = resolve(l)
+                    if n: found.setdefault(n, [])
+                    if n and key not in found[n]: found[n].append(key)
+                    if not n: groups.setdefault(l.strip(), []).append(key)
+    # A link to a group of items ("[[ancient rings]]"): the items in that page's Grand Exchange table
+    for g, keys in groups.items():
+        try:
+            text = wiki.raw(g[0].upper() + g[1:])
+        except Exception:
+            continue
+        for n in re.findall(r"\{\{CostLine\|([^|}]+)", text):
+            n = resolve(n)
+            if not n: continue
+            found.setdefault(n, [])
+            for k in keys:
+                if k not in found[n]: found[n].append(k)
+    return found
+
+
 def main():
     slayer = json.load(open(os.path.join(ROOT, "data", "slayer.json")))
     names = set()
@@ -45,6 +107,7 @@ def main():
     # Only quest links within a few words after a completion phrase count.
     qs = json.load(open(os.path.join(ROOT, "data", "quests.json")))["quests"]
     qidx = quest_index(qs)
+    known = {m["name"].lower() for m in wiki.prices("mapping")} | {n.lower() for n in names}  # item names
     for k, v in qs.items():  # a quest split into parts (Recipe for Disaster) is done when its last part is
         g = v.get("gameName") or ""
         if " - " in g and k.endswith("_FINALE"): qidx.setdefault(g.split(" - ")[0].lower(), k)
@@ -61,6 +124,7 @@ def main():
         for page in d["query"]["pages"].values():
             if "revisions" not in page: continue
             text = page["revisions"][0]["slots"]["main"]["*"]
+            name = back.get(page["title"], page["title"])
             lead = re.sub(r"\{\{(?:[^{}]|\{\{[^{}]*\}\})*\}\}", "", text.split("\n==")[0])  # opening paragraphs, templates removed
             found = []
             lead = re.sub(r"\([^()]*\)", "", lead)  # asides, e.g. "(or less after the Elite diary)"
@@ -69,10 +133,18 @@ def main():
                 for m in phrase.finditer(sentence):
                     if re.search(r"\]\]s?\s+(?:obtained|received|bought|purchased|unlocked|given|made)\s*$", sentence[:m.start()], re.I):
                         continue  # about another linked item ("[[Ava's device]]s obtained upon completion of ...")
+                    later = [l for l in re.findall(r"\[\[([^\]|#]+)", sentence[m.end():]) if l.strip().lower() in known]
+                    if any(l.strip().lower() not in (name.lower(), name.lower() + "s") for l in later):
+                        continue  # about another item ("Upon completion of [[X]], players can equip the [[mind shield]]")
                     k = qidx.get(m.group(1).strip().lower())
                     if k and k not in found: found.append(k)
-            name = back.get(page["title"], page["title"])
             if found and name in out: out[name]["quests"] = found
+
+    wear = wear_quests(qs, qidx, names)
+    for n, e in out.items():  # the item-page sentences above count too
+        for k in e.get("quests", []):
+            wear.setdefault(n, [])
+            if k not in wear[n]: wear[n].append(k)
 
     # Elemental combat spells (standard spellbook), for monsters with an elemental weakness
     spells = []
@@ -99,9 +171,12 @@ def main():
     data = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "source": {"name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses", "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
                        "licence": "CC BY-NC-SA 3.0"},
-            "items": out, "missing": missing, "spells": spells}
+            "items": out, "missing": missing, "spells": spells, "wearQuests": dict(sorted(wear.items()))}
     json.dump(data, open(os.path.join(ROOT, "data", "gear.json"), "w"), indent=0, ensure_ascii=False)
-    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells, {sum(1 for e in out.values() if 'id' in e)} item ids, {sum(1 for e in out.values() if 'quests' in e)} with quest requirements")
+    # prices (and item ids) for the quest-locked items too, so they can be planned as goals and bought
+    from gen_items import add_prices
+    add_prices(set(wear) | set(out))
+    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells, {sum(1 for e in out.values() if 'id' in e)} item ids, {sum(1 for e in out.values() if 'quests' in e)} with quest requirements, {len(wear)} items that need a quest to wear")
 
 if __name__ == "__main__":
     main()

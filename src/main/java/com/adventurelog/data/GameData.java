@@ -15,6 +15,8 @@ public class GameData
 	public Map<String, Price> prices = Collections.emptyMap();
 	/** Combat bonuses of recommended gear, by item name. */
 	public Map<String, Bonuses> gear = Collections.emptyMap();
+	/** Quests that must be done to wear an item, from the quests' rewards and the items' Wiki pages. */
+	public Map<String, List<String>> wearQuests = Collections.emptyMap();
 
 	/** Elemental combat spells of the standard spellbook, lowest level first. */
 	public List<Spell> spells = Collections.emptyList();

@@ -153,7 +153,43 @@ public class Planner
 		r.type = "obtain";
 		r.item = name;
 		r.qty = 1;
-		return plan(name, Collections.singletonList(r), null, a, price);
+		List<Req> reqs = new ArrayList<>();
+		reqs.add(r);
+		// and what it takes to wear it, so a bought item is not shown as ready when you cannot use it
+		for (String q : wearQuests(name))
+		{
+			if (data.quests.containsKey(q))
+			{
+				Req w = new Req();
+				w.type = "quest";
+				w.quest = q;
+				reqs.add(w);
+			}
+		}
+		Map<String, Integer> levels = data.wearReqs.get(name);
+		if (levels != null)
+		{
+			levels.forEach((skill, level) -> {
+				Req w = new Req();
+				w.type = "skill";
+				w.skill = skill;
+				w.level = level;
+				reqs.add(w);
+			});
+		}
+		return plan(name, reqs, null, a, price);
+	}
+
+	/** Quests that must be done to wear an item (from the generated data, both sources merged). */
+	public List<String> wearQuests(String item)
+	{
+		Set<String> out = new java.util.LinkedHashSet<>(data.wearQuests.getOrDefault(item, Collections.emptyList()));
+		GameData.Bonuses g = data.gear.get(item);
+		if (g != null)
+		{
+			out.addAll(g.quests);
+		}
+		return new ArrayList<>(out);
 	}
 
 	public String describe(Req r)

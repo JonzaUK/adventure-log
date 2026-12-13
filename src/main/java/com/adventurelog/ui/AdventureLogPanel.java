@@ -219,6 +219,14 @@ public class AdventureLogPanel extends PluginPanel
 				allGoals.add(new Goal("item", k, k + " (item)"));
 			}
 		});
+		java.util.Set<String> listed = new java.util.HashSet<>();
+		allGoals.forEach(g -> listed.add(g.kind + ":" + g.key));
+		data.wearQuests.keySet().forEach(n -> {
+			if (listed.add("item:" + n))
+			{
+				allGoals.add(new Goal("item", n, n + " (item)"));
+			}
+		});
 		allGoals.sort((a, b) -> a.label.compareToIgnoreCase(b.label));
 	}
 

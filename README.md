@@ -37,7 +37,7 @@ The **Adventure Log** button in the sidebar opens two tabs:
 **Open in window** (top of the sidebar) opens the same planner in its own, larger window, with item
 and skill icons from the game. The Route planner tab has the prototype's goal filters (All, Quests, Bosses, Items, Diaries) with a Ready or
 Locked mark on each goal, a summary of quests left, levels to train and how far along you are, the
-"buy it on the Grand Exchange" shortcut for items, the next step, level tiles, the quests in
+"buy it on the Grand Exchange" shortcut for items (saying what you still need to wear it), the next step, level tiles, the quests in
 order and the items with their icons and prices. The Slayer tab shows an equipment-screen view of the
 suggested set: switch between **Yours**, **Budget** and **Best**, hover a slot for its price and what
 it needs, and compare the three sets' DPS side by side. Pictures: `./gradlew test` saves them to
@@ -92,9 +92,11 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   you own; *Budget* spends your budget slot by slot, weapon first, on the best-ranked item you can
   afford; *Best* is the top of the ranking. Gear you lack the levels to wear is left out of *Yours*
   and *Budget*, and *Best* says what it needs. Level requirements are read in the client from the
-  game's own item data (its `statreq` item params). Quest requirements come from the item's Wiki page:
-  `gen_gear.py` reads its opening paragraph for "after completing [[Quest]]"-style sentences about
-  getting or wielding it (14 items so far, each checked by hand). For an untradeable item you don't
+  game's own item data (its `statreq` item params). Quest requirements come from two Wiki sources,
+  merged by `gen_gear.py`: each quest's rewards box ("Ability to buy and wield the [[Dragon scimitar]]",
+  "The ability to equip a [[rune platebody]]"; a link to a group such as [[ancient rings]] counts for
+  the items in that page's Grand Exchange table), and the opening paragraph of each recommended item's
+  page ("requires completion of the [[Hard Western Provinces Diary]] to wield"). 39 items so far. For an untradeable item you don't
   own, its route (boss drop, recipe) adds the quests that lead to it. Items you already own are only
   checked for levels.
 - **DPS**: each set gets a rough damage-per-second against the task's monster, using the standard
@@ -129,7 +131,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   spot the route data reaches and marked as such. Shortest Path's tables miss a few quest gates;
   the ones found so far are in `tools/access_fixes.tsv`.
 - Slayer gear: the Wiki has recommended-equipment tables for 40 of the 91 tasks. Quest requirements
-  for gear are found only where the item's page states them in a recognisable sentence, so some are missed. 72 of the 593 recommended items (mostly
+  for wearing gear are found only where a quest's rewards or the item's page state them in a
+  recognisable sentence, so some may be missed. Quests needed to *use* rather than wear something
+  (Ancient Magicks for Desert Treasure I) aren't covered. The web page doesn't check wear
+  requirements; the plugin does. 72 of the 593 recommended items (mostly
   generic names such as "Barrows equipment") have no bonuses table and count as zero in the DPS.
 - Quest points: Hiscores don't include them, so the page counts QP from quests known to be done
   (a minimum) unless you type your total in.

@@ -330,15 +330,11 @@ public class SlayerAdvisor
 	public List<String> wearNeeds(String item, Account a, Set<String> done)
 	{
 		List<String> out = new ArrayList<>();
-		GameData.Bonuses g = data.gear.get(item);
-		if (g != null)
+		for (String q : planner.wearQuests(item))
 		{
-			for (String q : g.quests)
+			if (!done.contains(q) && data.quests.containsKey(q))
 			{
-				if (!done.contains(q) && data.quests.containsKey(q))
-				{
-					out.add(questName(q));
-				}
+				out.add(questName(q));
 			}
 		}
 		Map<String, Integer> req = data.wearReqs.get(item);

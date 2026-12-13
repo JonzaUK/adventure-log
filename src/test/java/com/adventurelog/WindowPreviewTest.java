@@ -155,6 +155,8 @@ public class WindowPreviewTest
 			v[0].selectGoal("Ultor ring");
 		});
 		save(v[0], new File(dir, "window-item.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Dragon scimitar"));
+		save(v[0], new File(dir, "window-buy-locked.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].showTab(1));
 		save(v[0], new File(dir, "window-slayer.png"));
 		SwingUtilities.invokeAndWait(() -> click(v[0], "Yours"));
