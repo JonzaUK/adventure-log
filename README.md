@@ -34,6 +34,13 @@ The **Adventure Log** button in the sidebar opens two tabs:
   not known), with the area Konar picked starred. "Show path" hands the spot to the
   [Shortest Path](https://github.com/Skretzo/shortest-path) plugin if you have it installed.
 
+**Open in window** (top of the sidebar) opens the same planner in its own, larger window, with item
+and skill icons from the game. The Route planner tab shows the next step, level tiles, the quests in
+order and the items with their icons and prices. The Slayer tab shows an equipment-screen view of the
+suggested set: switch between **Yours**, **Budget** and **Best**, hover a slot for its price and what
+it needs, and compare the three sets' DPS side by side. Pictures: `./gradlew test` saves them to
+`build/preview/` (the test uses the Wiki's item images in place of the game's).
+
 ## Layout
 
 | Path | What it is |

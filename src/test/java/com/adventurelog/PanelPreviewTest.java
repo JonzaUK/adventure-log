@@ -59,6 +59,20 @@ public class PanelPreviewTest
 				public void openInCalculator(com.google.gson.JsonObject payload)
 				{
 				}
+
+				public BufferedImage itemImage(String item, Runnable onLoaded)
+				{
+					return null;
+				}
+
+				public BufferedImage skillIcon(String skill)
+				{
+					return null;
+				}
+
+				public void openWindow()
+				{
+				}
 			});
 			panel[0].update(a, "Abyssal demons", "Catacombs of Kourend", true);
 			find(panel[0], JTextField.class).setText("Dragon Slayer II");

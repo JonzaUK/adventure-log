@@ -119,6 +119,12 @@ public class AdventureLogPanel extends PluginPanel
 		tabs.addTab("Slayer", slayerTab);
 		add(tabs, BorderLayout.CENTER);
 
+		javax.swing.JButton pop = new javax.swing.JButton("Open in window");
+		pop.setToolTipText("A larger view with item icons and an equipment screen for each gear set");
+		pop.setFocusPainted(false);
+		pop.addActionListener(e -> actions.openWindow());
+		add(pop, BorderLayout.NORTH);
+
 		search.getDocument().addDocumentListener(new DocumentListener()
 		{
 			public void insertUpdate(DocumentEvent e)

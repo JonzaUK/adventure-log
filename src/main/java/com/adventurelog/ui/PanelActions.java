@@ -14,4 +14,16 @@ public interface PanelActions
 
 	/** Send these gear sets to the Wiki DPS calculator (only when the player has turned that on) and open the result. */
 	void openInCalculator(com.google.gson.JsonObject payload);
+
+	/**
+	 * An item's in-game icon, or null if the item's id is not known. The image may still be loading:
+	 * onLoaded runs (on the Swing thread) once it has been drawn.
+	 */
+	java.awt.image.BufferedImage itemImage(String item, Runnable onLoaded);
+
+	/** A skill's icon, or null. */
+	java.awt.image.BufferedImage skillIcon(String skill);
+
+	/** Open the large Adventure Log window. */
+	void openWindow();
 }

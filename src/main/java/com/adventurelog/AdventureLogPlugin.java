@@ -26,6 +26,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -61,6 +62,10 @@ import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.game.SkillIconManager;
+import net.runelite.client.util.AsyncBufferedImage;
+import com.adventurelog.ui.AdventureLogView;
+import javax.swing.JFrame;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 
@@ -110,8 +115,17 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	@Inject
 	private OkHttpClient okHttpClient;
 
+	@Inject
+	private SkillIconManager skillIconManager;
+
 	private GameData data;
 	private AdventureLogPanel panel;
+	private AdventureLogView view;
+	private JFrame window;
+	private SlayerAdvisor advisor;
+	private Planner planner;
+	/** Item ids of everything seen in the player's containers, by name, for icons. */
+	private final Map<String, Integer> seenIds = new java.util.concurrent.ConcurrentHashMap<>();
 	private NavigationButton navButton;
 
 	/** Item name -> quantity, per container (bank, worn, inventory). */
@@ -134,8 +148,9 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	protected void startUp() throws Exception
 	{
 		data = DataLoader.load(gson);
-		Planner planner = new Planner(data);
-		panel = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, this::price, this);
+		planner = new Planner(data);
+		advisor = new SlayerAdvisor(data, planner);
+		panel = new AdventureLogPanel(data, planner, advisor, config, this::price, this);
 		navButton = NavigationButton.builder()
 			.tooltip("Adventure Log")
 			.icon(icon())
@@ -159,6 +174,79 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		account = new Account();
 		task = null;
 		panel = null;
+		JFrame w = window;
+		window = null;
+		view = null;
+		if (w != null)
+		{
+			SwingUtilities.invokeLater(w::dispose);
+		}
+	}
+
+	private Integer itemId(String name)
+	{
+		Integer id = seenIds.get(name);
+		if (id == null)
+		{
+			GameData.Bonuses b = data.gear.get(name);
+			if (b != null && b.id != null)
+			{
+				id = b.id;
+			}
+		}
+		if (id == null)
+		{
+			GameData.Price p = data.prices.get(name);
+			if (p != null)
+			{
+				id = p.id;
+			}
+		}
+		return id;
+	}
+
+	@Override
+	public BufferedImage itemImage(String item, Runnable onLoaded)
+	{
+		Integer id = data == null || item == null ? null : itemId(item);
+		if (id == null || id <= 0)
+		{
+			return null;
+		}
+		AsyncBufferedImage img = itemManager.getImage(id);
+		img.onLoaded(() -> SwingUtilities.invokeLater(onLoaded));
+		return img;
+	}
+
+	@Override
+	public BufferedImage skillIcon(String skill)
+	{
+		try
+		{
+			return skillIconManager.getSkillImage(Skill.valueOf(skill.toUpperCase(Locale.ROOT)), true);
+		}
+		catch (IllegalArgumentException e)
+		{
+			return null;
+		}
+	}
+
+	@Override
+	public void openWindow()
+	{
+		if (data == null)
+		{
+			return;
+		}
+		if (window == null)
+		{
+			view = new AdventureLogView(data, planner, advisor, config, this::price, this);
+			view.update(account, task, taskArea);
+			window = AdventureLogView.frame(view, icon());
+		}
+		view.showTab(0);
+		window.setVisible(true);
+		window.toFront();
 	}
 
 	/** Live Grand Exchange price, or -1 for an item that cannot be traded. */
@@ -263,7 +351,14 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		AdventureLogPanel p = panel;
 		if (p != null)
 		{
-			SwingUtilities.invokeLater(() -> p.update(a, current, area, newTask && config.followTask()));
+			SwingUtilities.invokeLater(() -> {
+				p.update(a, current, area, newTask && config.followTask());
+				AdventureLogView v = view;
+				if (v != null)
+				{
+					v.update(a, current, area);
+				}
+			});
 		}
 	}
 
@@ -280,7 +375,9 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			{
 				continue;
 			}
-			String n = itemManager.getItemComposition(itemManager.canonicalize(it.getId())).getName();
+			int id = itemManager.canonicalize(it.getId());
+			String n = itemManager.getItemComposition(id).getName();
+			seenIds.putIfAbsent(n, id);
 			out.merge(n, it.getQuantity(), Integer::sum);
 		}
 		return out;
