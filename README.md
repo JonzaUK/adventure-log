@@ -146,14 +146,8 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   you can cast. Effects counted: Slayer helmet / black mask, salve amulets, void, dragon hunter lance
   and crossbow, arclight, keris, obsidian, inquisitor's, crystal armour, the twisted bow, powered
   staves (tridents, sanguinesti, Tumeken's shadow) and elemental weaknesses. Special attacks and bolt
-  effects aren't. Each set shows DPS, max hit, accuracy and a rough time per kill. The Wiki
-  calculator stays as an optional link, opened on the
-  task's monster. With the setting **Send gear to DPS calculator** turned on (off by default, with a
-  warning), an "Open these sets in the DPS calculator" link sends the three sets, your combat levels
-  and the monster to the calculator's server (tools.runescape.wiki), which makes a share link that
-  opens with everything filled in. Nothing is sent unless you click it. The request format follows
-  the calculator's open-source import code (serialization version 13); it has not been tried against
-  the live server yet.
+  effects aren't. Each set shows DPS, max hit, accuracy and a rough time per kill, all inside the
+  plugin: there's no link out to the Wiki calculator, and nothing is sent anywhere.
 - **Elemental weakness**: the strongest standard spell of that element your Magic level allows, and the next one up.
 - **Diaries and miniquests** not in RuneLite's quest list are read from the game variable Quest Helper
   uses for each, resolved to ids from RuneLite's gameval tables.
@@ -192,7 +186,7 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 5. ~~Diary completion in the plugin; world map markers; Shortest Path hand-off; gear set comparison~~.
 6. ~~Equipment level requirements; DPS per set~~.
 7. ~~Quest requirements for gear; DPS calculator opens on the monster~~.
-8. ~~Opt-in gear hand-off to the DPS calculator~~ (needs a live test).
+8. ~~Opt-in gear hand-off to the DPS calculator~~, later removed: the plugin has its own DPS engine and makes no network calls.
 9. ~~Several goals planned together~~.
 10. ~~Quest reward items as goals~~ (e.g. Barrows gloves → Recipe for Disaster, Ectophial → Ghosts Ahoy).
 11. ~~Our own DPS engine~~ (prayers, potions, styles, common set and weapon effects).

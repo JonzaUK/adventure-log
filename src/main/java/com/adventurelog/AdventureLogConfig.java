@@ -115,21 +115,6 @@ public interface AdventureLogConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "sendToDpsCalculator",
-		name = "Send gear to DPS calculator",
-		description = "Adds a link that sends your three suggested gear sets, your combat levels and the task's monster to the"
-			+ " OSRS Wiki DPS calculator's server (tools.runescape.wiki), which makes a share link and opens it."
-			+ " Nothing is sent unless you click that link.",
-		warning = "This sends your gear sets and combat levels to the OSRS Wiki DPS calculator's server, a third party"
-			+ " not controlled by RuneLite, when you click \"Open in DPS calculator\". Turn it on?",
-		position = 4
-	)
-	default boolean sendToDpsCalculator()
-	{
-		return false;
-	}
-
-	@ConfigItem(
 		keyName = "notifyGoalReady",
 		name = "Notify when a goal is ready",
 		description = "A notification when one of your goals (My goals, or the goal you picked last) becomes something you can do now.",

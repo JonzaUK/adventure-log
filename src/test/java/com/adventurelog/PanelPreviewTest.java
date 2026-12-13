@@ -55,9 +55,6 @@ public class PanelPreviewTest
 				{
 				}
 
-				public void openInCalculator(com.google.gson.JsonObject payload)
-				{
-				}
 
 				public BufferedImage itemImage(String item, Runnable onLoaded)
 				{

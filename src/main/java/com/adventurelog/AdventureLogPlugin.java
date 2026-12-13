@@ -9,19 +9,7 @@ import com.adventurelog.ui.NextStepOverlay;
 import com.adventurelog.slayer.SlayerAdvisor;
 import com.adventurelog.ui.AdventureLogPanel;
 import com.adventurelog.ui.PanelActions;
-import com.adventurelog.slayer.DpsCalcLink;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import java.io.IOException;
-import net.runelite.client.util.LinkBrowser;
-import okhttp3.Call;
-import okhttp3.Callback;
-import okhttp3.MediaType;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
-import okhttp3.ResponseBody;
 import com.google.gson.reflect.TypeToken;
 import com.google.inject.Provides;
 import java.awt.Color;
@@ -176,9 +164,6 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 
 	@Inject
 	private WorldMapPointManager worldMapPointManager;
-
-	@Inject
-	private OkHttpClient okHttpClient;
 
 	@Inject
 	private SkillIconManager skillIconManager;
@@ -948,45 +933,6 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		Map<String, Object> data = new HashMap<>();
 		data.put("target", new WorldPoint(x, y, plane));
 		clientThread.invokeLater(() -> eventBus.post(new PluginMessage("shortestpath", "path", data)));
-	}
-
-	@Override
-	public void openInCalculator(JsonObject payload)
-	{
-		if (!config.sendToDpsCalculator())
-		{
-			return; // only ever sent once the player has turned this on
-		}
-		Request request = new Request.Builder()
-			.url(DpsCalcLink.API)
-			.post(RequestBody.create(MediaType.parse("application/json"), gson.toJson(payload)))
-			.build();
-		okHttpClient.newCall(request).enqueue(new Callback()
-		{
-			@Override
-			public void onFailure(Call call, IOException e)
-			{
-				log.debug("DPS calculator link failed", e);
-			}
-
-			@Override
-			public void onResponse(Call call, Response response) throws IOException
-			{
-				try (ResponseBody body = response.body())
-				{
-					if (!response.isSuccessful() || body == null)
-					{
-						log.debug("DPS calculator link failed: HTTP {}", response.code());
-						return;
-					}
-					JsonObject r = gson.fromJson(body.string(), JsonObject.class);
-					if (r != null && r.has("data") && r.get("data").isJsonPrimitive())
-					{
-						LinkBrowser.browse(DpsCalcLink.PAGE + r.get("data").getAsString());
-					}
-				}
-			}
-		});
 	}
 
 	/** A world map marker for a Slayer location; its own class so the plugin can remove just its own markers. */

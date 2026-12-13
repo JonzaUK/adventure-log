@@ -5,7 +5,6 @@ import com.adventurelog.data.GameData;
 import com.adventurelog.plan.Account;
 import com.adventurelog.plan.Planner;
 import com.adventurelog.plan.Route;
-import com.adventurelog.slayer.DpsCalcLink;
 import com.adventurelog.slayer.SlayerAdvisor;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -1527,21 +1526,6 @@ public class AdventureLogView extends JPanel
 			}
 		}
 
-		JPanel links = Ui.row(12);
-		String calcUrl = "https://tools.runescape.wiki/osrs-dps/" + (ad.monster != null && ad.monster.npcId != null ? "?monster=" + ad.monster.npcId : "");
-		links.add(Ui.link("Wiki DPS calculator", calcUrl, Ui.body()));
-		if (config.sendToDpsCalculator())
-		{
-			com.google.gson.JsonObject payload = DpsCalcLink.payload(ad, account, data);
-			if (payload != null)
-			{
-				JToggleButton send = Osrs.button("Open these sets in the DPS calculator");
-				send.setToolTipText("Sends the three sets, your combat levels and the monster to the Wiki calculator's server");
-				send.addActionListener(e -> actions.openInCalculator(payload));
-				links.add(send);
-			}
-		}
-		out.add(links);
 		return out;
 	}
 

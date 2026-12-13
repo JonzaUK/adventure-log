@@ -10,7 +10,7 @@ client guidelines.
 | No third-party dependencies (each would need the Hub maintainers to verify it) | Done: only RuneLite's own client |
 | Java 11 | Done: `options.release.set(11)` |
 | No reflection, threads, processes or file writes of its own | Done: settings and the bank go through `ConfigManager` (per account) |
-| Network only through RuneLite's injected `OkHttpClient`, and only when the player asks | Done: the one call (sending gear to the Wiki DPS calculator) is off by default, behind a warning |
+| Network only through RuneLite's injected `OkHttpClient`, and only when the player asks | Done: the plugin makes no network calls at all; prices come from RuneLite's `ItemManager` |
 | No automation, no menu changes, no input | Done: a planner only; "Show path" hands a point to the Shortest Path plugin through `PluginMessage` |
 | No debug output | Done |
 | `icon.png` at most 48×72 | Done (48×48) |
