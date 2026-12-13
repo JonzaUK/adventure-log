@@ -261,6 +261,7 @@ public class AdventureLogPanel extends PluginPanel
 		h.append("<h2>").append(esc(r.goal)).append("</h2>");
 		List<Route.QuestStep> todo = r.todo();
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
+		Route.XpPlan xpPlan = planner.planXpQuests(r, account, price, qpPlan);
 		long membersQuests = todo.stream().filter(q -> data.quests.get(q.key).members).count();
 		if (Boolean.FALSE.equals(account.members) && membersQuests > 0)
 		{
@@ -298,6 +299,18 @@ public class AdventureLogPanel extends PluginPanel
 					.append(s.boostable ? " <span class=dim>(boost ok)</span>" : "").append("</td></tr>");
 			}
 			h.append("</table>");
+		}
+		if (xpPlan != null)
+		{
+			h.append("<h3>Quests that cut the training</h3><ul>");
+			for (Route.XpQuest xq : xpPlan.quests)
+			{
+				StringBuilder gv = new StringBuilder();
+				xq.gives.forEach((skill, x) -> gv.append(gv.length() > 0 ? ", " : "").append(Math.round(x)).append(' ').append(skill));
+				h.append("<li><a href='").append(wiki(xq.quest().name)).append("'>").append(esc(xq.quest().name)).append("</a> <span class=ok>")
+					.append(gv).append(" XP</span>").append(xq.chain.size() > 1 ? " <span class=dim>(" + (xq.chain.size() - 1) + " quests first)</span>" : "").append("</li>");
+			}
+			h.append("</ul>");
 		}
 		if (r.qp != null && !r.qp.met())
 		{

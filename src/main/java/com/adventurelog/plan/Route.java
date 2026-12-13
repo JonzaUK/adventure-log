@@ -19,6 +19,29 @@ public class Route
 	/** Quests on the route whose rewards let you choose the skill (lamps etc.): "Quest: reward". Not counted. */
 	public final List<String> xpChoices = new ArrayList<>();
 
+	/** Quests off the route whose XP rewards replace some of the training (see Planner.planXpQuests). */
+	public static class XpPlan
+	{
+		public final List<XpQuest> quests = new ArrayList<>();
+		/** For each skill to train: the level to train to once these quests are done too. */
+		public final java.util.Map<String, Integer> trainAfter = new java.util.LinkedHashMap<>();
+	}
+
+	public static class XpQuest
+	{
+		/** The quest and any prerequisites it needs first, prerequisites first. */
+		public final List<QuestStep> chain = new ArrayList<>();
+		/** XP the chain gives in the skills you need to train. */
+		public final java.util.Map<String, Double> gives = new java.util.LinkedHashMap<>();
+		/** Also in the quest points list. */
+		public boolean alsoForQp;
+
+		public QuestStep quest()
+		{
+			return chain.get(chain.size() - 1);
+		}
+	}
+
 	/** Quests picked to earn the quest points a route needs (see Planner.planQuestPoints). */
 	public static class QpPlan
 	{

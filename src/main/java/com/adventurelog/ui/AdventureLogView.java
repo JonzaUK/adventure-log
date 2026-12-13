@@ -17,6 +17,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.image.BufferedImage;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -422,6 +423,7 @@ public class AdventureLogView extends JPanel
 		List<Route.QuestStep> todo = r.todo();
 		boolean met = met(r);
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
+		Route.XpPlan xpPlan = planner.planXpQuests(r, account, price, qpPlan);
 		routeBody.add(summary(r, todo, qpPlan));
 		long membersQuests = todo.stream().filter(q -> data.quests.get(q.key).members).count();
 		if (Boolean.FALSE.equals(account.members) && membersQuests > 0)
@@ -529,6 +531,10 @@ public class AdventureLogView extends JPanel
 			routeBody.add(t);
 		}
 
+		if (xpPlan != null)
+		{
+			routeBody.add(xpSection(r, xpPlan));
+		}
 		if (qpPlan != null && !qpPlan.quests.isEmpty())
 		{
 			routeBody.add(qpSection(r, qpPlan));
@@ -636,6 +642,51 @@ public class AdventureLogView extends JPanel
 	}
 
 	/** The prototype's summary: quests left, levels to train, bosses to kill and how far along the route you are. */
+	/** Quests off the route whose XP rewards replace some of the training. */
+	private JPanel xpSection(Route r, Route.XpPlan p)
+	{
+		JPanel out = Ui.column();
+		out.add(Ui.section("Quests that cut the training (" + p.quests.size() + ")"));
+		List<String> after = new ArrayList<>();
+		for (Route.SkillNeed sk : r.skills)
+		{
+			Integer t = p.trainAfter.get(sk.skill);
+			if (t != null && t < sk.train)
+			{
+				after.add(sk.skill + " " + sk.train + " → " + (t <= sk.have ? "none" : String.valueOf(t)));
+			}
+		}
+		out.add(Ui.text("Quicker than grinding: their XP rewards mean training less. With them, train " + String.join(", ", after) + ".",
+			Ui.small(), Ui.DIM));
+		out.add(Ui.gap(4));
+		for (Route.XpQuest xq : p.quests)
+		{
+			Route.QuestStep q = xq.quest();
+			JPanel row = Ui.card(xq.chain.get(0).ready ? Ui.OK : Ui.EDGE);
+			JPanel line = Ui.row(6);
+			line.add(Ui.link(q.name, Ui.wiki(q.name), Ui.body()));
+			xq.gives.forEach((skill, x) -> line.add(Ui.chip("+" + NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(x)) + " " + skill, Ui.OK, Ui.CARD_HI)));
+			if (xq.alsoForQp)
+			{
+				line.add(Ui.chip("also for quest points", Ui.GOLD, Ui.CARD_HI));
+			}
+			row.add(line);
+			if (xq.chain.size() > 1)
+			{
+				List<String> first = new ArrayList<>();
+				xq.chain.subList(0, xq.chain.size() - 1).forEach(c -> first.add(c.name));
+				row.add(Ui.text("Do first: " + String.join(", ", first), Ui.small(), Ui.DIM));
+			}
+			else if (!q.ready && !q.missing.isEmpty())
+			{
+				row.add(Ui.text("Needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
+			}
+			out.add(row);
+			out.add(Ui.gap(3));
+		}
+		return out;
+	}
+
 	/** The quests picked to earn the quest points the route needs. */
 	private JPanel qpSection(Route r, Route.QpPlan p)
 	{

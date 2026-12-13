@@ -174,6 +174,27 @@ public class PlannerTest
 	}
 
 	@Test
+	public void questsOffTheRouteCutTheTraining()
+	{
+		// Monkey Madness I needs 25 Agility; on a fresh account short quests that give Agility XP beat grinding it
+		Account a = fresh(true);
+		Route r = planner.planQuest("MONKEY_MADNESS_I", a, price);
+		Route.XpPlan p = planner.planXpQuests(r, a, price, planner.planQuestPoints(r, a, price));
+		assertTrue(p != null && !p.quests.isEmpty());
+		assertTrue(p.trainAfter.get("Agility") < 25);
+		for (Route.XpQuest xq : p.quests)
+		{
+			assertTrue(xq.gives.containsKey("Agility"));
+			assertTrue(xq.chain.size() <= 4);
+			assertTrue(r.quests.stream().noneMatch(q -> q.key.equals(xq.quest().key))); // not already on the route
+		}
+		// nothing suggested when there's nothing to train
+		Account done = fresh(true);
+		done.levels.put("Agility", 30);
+		assertTrue(planner.planXpQuests(planner.planQuest("MONKEY_MADNESS_I", done, price), done, price, null) == null);
+	}
+
+	@Test
 	public void ultorRingNeedsBothBosses()
 	{
 		Route r = planner.planItem("Ultor ring", new Account(), price);

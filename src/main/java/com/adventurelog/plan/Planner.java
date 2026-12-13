@@ -84,6 +84,165 @@ public class Planner
 	}
 
 	/**
+	 * Quests not on the route whose fixed XP rewards cut the training the route still needs: on a fresh
+	 * account Waterfall Quest's 13,750 Attack and Strength XP is quicker than training both to 30. Picked
+	 * for the most training saved (as a share of each skill's remaining XP) for the least effort, until
+	 * little is left to gain. Null when there's nothing to train.
+	 */
+	public Route.XpPlan planXpQuests(Route route, Account a, ToLongFunction<String> price, Route.QpPlan qp)
+	{
+		Map<String, Double> left = new LinkedHashMap<>(); // XP still to train, by skill
+		Map<String, Double> need = new HashMap<>();
+		for (Route.SkillNeed s : route.skills)
+		{
+			if (!s.met())
+			{
+				double x = xpForLevel(s.train) - startXp(a, s.skill);
+				if (x > 0)
+				{
+					left.put(s.skill, x);
+					need.put(s.skill, x);
+				}
+			}
+		}
+		if (left.isEmpty())
+		{
+			return null;
+		}
+		Set<String> done = impliedDone(a);
+		Set<String> taken = new HashSet<>();
+		route.quests.forEach(q -> taken.add(q.key));
+		Set<String> inQp = new HashSet<>();
+		if (qp != null)
+		{
+			qp.quests.forEach(q -> inQp.add(q.key));
+		}
+		Map<String, Route> routes = new LinkedHashMap<>();
+		for (Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+		{
+			GameData.Quest q = e.getValue();
+			if (q.hidden || done.contains(e.getKey()) || taken.contains(e.getKey()) || (Boolean.FALSE.equals(a.members) && q.members)
+				|| q.xpReward.keySet().stream().noneMatch(left::containsKey))
+			{
+				continue;
+			}
+			Route r = planQuest(e.getKey(), a, price);
+			// not a quest that leads through the goal, and nothing members-only for a free account
+			if (r.quests.stream().anyMatch(s -> s.name.equals(route.goal))
+				|| (Boolean.FALSE.equals(a.members) && r.quests.stream().anyMatch(s -> data.quests.get(s.key).members)))
+			{
+				continue;
+			}
+			routes.put(e.getKey(), r);
+		}
+		Route.XpPlan plan = new Route.XpPlan();
+		while (plan.quests.size() < 8)
+		{
+			String best = null;
+			double bestScore = 0;
+			for (Map.Entry<String, Route> e : routes.entrySet())
+			{
+				if (taken.contains(e.getKey()))
+				{
+					continue;
+				}
+				Route r = e.getValue();
+				double saved = 0;
+				double cost = 0;
+				int fresh = 0;
+				for (Route.QuestStep s : r.quests)
+				{
+					if (s.done || taken.contains(s.key))
+					{
+						continue;
+					}
+					fresh++;
+					GameData.Quest q = data.quests.get(s.key);
+					cost += effort(q);
+					for (Map.Entry<String, Double> x : q.xpReward.entrySet())
+					{
+						Double l = left.get(x.getKey());
+						// XP in a skill the chain needs above the level you're training to anyway saves nothing
+						int target = route.skills.stream().filter(m -> m.skill.equals(x.getKey())).mapToInt(m -> m.train).findFirst().orElse(0);
+						boolean needsIt = r.skills.stream().anyMatch(n -> n.skill.equals(x.getKey()) && !n.met() && n.train > target);
+						if (l != null && l > 0 && !needsIt)
+						{
+							saved += Math.min(l, x.getValue()) / need.get(x.getKey());
+						}
+					}
+				}
+				if (fresh > 4)
+				{
+					continue; // a long chain of quests is not a shortcut
+				}
+				for (Route.SkillNeed s : r.skills)
+				{
+					// training it would need beyond what the route needs anyway
+					Route.SkillNeed mine = route.skills.stream().filter(m -> m.skill.equals(s.skill)).findFirst().orElse(null);
+					int already = mine != null ? Math.max(mine.train, s.have) : s.have;
+					cost += Math.max(0, s.train - already);
+				}
+				if (r.qp != null && !r.qp.met() && (qp == null || qp.base + qp.gain < r.qp.need))
+				{
+					cost += 10;
+				}
+				double score = saved / Math.max(cost, 0.5);
+				if (saved >= 0.05 && score >= 0.04 && score > bestScore)
+				{
+					best = e.getKey();
+					bestScore = score;
+				}
+			}
+			if (best == null)
+			{
+				break;
+			}
+			Route.XpQuest xq = new Route.XpQuest();
+			Route chosen = routes.get(best);
+			for (Route.QuestStep s : chosen.quests)
+			{
+				if (!s.done && taken.add(s.key))
+				{
+					xq.chain.add(s);
+					for (Map.Entry<String, Double> x : data.quests.get(s.key).xpReward.entrySet())
+					{
+						int target = route.skills.stream().filter(m -> m.skill.equals(x.getKey())).mapToInt(m -> m.train).findFirst().orElse(0);
+						boolean needsIt = chosen.skills.stream().anyMatch(n -> n.skill.equals(x.getKey()) && !n.met() && n.train > target);
+						if (left.containsKey(x.getKey()) && !needsIt)
+						{
+							xq.gives.merge(x.getKey(), x.getValue(), Double::sum);
+							left.merge(x.getKey(), -x.getValue(), Double::sum);
+						}
+					}
+				}
+			}
+			taken.add(best);
+			xq.alsoForQp = inQp.contains(best);
+			plan.quests.add(xq);
+		}
+		if (plan.quests.isEmpty())
+		{
+			return null;
+		}
+		for (Route.SkillNeed s : route.skills)
+		{
+			Double l = left.get(s.skill);
+			if (l != null)
+			{
+				// the level whose XP, plus these rewards, still meets the requirement
+				double target = xpForLevel(s.train) - (need.get(s.skill) - Math.max(0, l));
+				int lvl = levelForXp(target);
+				if (xpForLevel(lvl) < target)
+				{
+					lvl++;
+				}
+				plan.trainAfter.put(s.skill, Math.max(s.have, Math.min(lvl, s.train)));
+			}
+		}
+		return plan;
+	}
+
+	/**
 	 * When a route needs more quest points than you have, pick quests to earn them: the ones that give the
 	 * most quest points for the least effort (difficulty, levels to train, prerequisite quests), together
 	 * with their prerequisites. Members quests are left out for a free-to-play account. Null when the
