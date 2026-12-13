@@ -24,10 +24,18 @@ public class GameData
 		public String name;
 		public String element;
 		public int level;
+		public Integer damage;
 	}
+
+	/**
+	 * Wear requirements of recommended gear (item name -> skill -> level), read at run time from the
+	 * game's own item data by the plugin. Empty until then, and in tests unless a test fills it.
+	 */
+	public final Map<String, Map<String, Integer>> wearReqs = new java.util.concurrent.ConcurrentHashMap<>();
 
 	public static class Bonuses
 	{
+		public Integer id;
 		public String slot;
 		public int stab;
 		public int slash;

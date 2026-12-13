@@ -497,10 +497,14 @@ public class AdventureLogPanel extends PluginPanel
 				if (!s.bis.equals(s.yours) && !s.bis.equals(s.budget))
 				{
 					h.append("Best: ").append(esc(s.bis));
+					if (!s.bisNeeds.isEmpty())
+					{
+						h.append(" <span class=bad>(needs ").append(esc(String.join(", ", s.bisNeeds))).append(")</span>");
+					}
 				}
 				h.append("</p>");
 			}
-			h.append("<h3>The sets compared</h3><table><tr><th></th><th>Attack</th><th>Strength</th><th>Speed</th></tr>");
+			h.append("<h3>The sets compared</h3><table><tr><th></th><th>Attack</th><th>Str</th><th>DPS</th></tr>");
 			for (SlayerAdvisor.Build b : ad.builds)
 			{
 				if (b.items == 0)
@@ -509,9 +513,13 @@ public class AdventureLogPanel extends PluginPanel
 				}
 				String str = "Magic".equals(b.attackType) ? String.format(Locale.ENGLISH, "+%.0f%%", b.magicDamage) : "+" + b.strength;
 				h.append("<tr><td>").append(b.name).append("</td><td>+").append(b.attack).append(' ').append(b.attackType.toLowerCase(Locale.ROOT))
-					.append("</td><td>").append(str).append("</td><td>").append(b.speed > 0 ? b.speed + "t" : "&ndash;").append("</td></tr>");
+					.append("</td><td>").append(str).append("</td><td>")
+					.append(b.dps != null ? String.format(Locale.ENGLISH, "<b>%.1f</b><br><span class=dim>max %d, %d%%</span>", b.dps.dps, b.dps.maxHit, Math.round(b.dps.accuracy * 100)) : "&ndash;")
+					.append("</td></tr>");
 			}
-			h.append("</table><p class=dim>Equipment bonuses from the Wiki, summed; set effects (Slayer helmet, salve amulet, void) are not included.");
+			ad.builds.stream().filter(b -> b.dps != null).findFirst().ifPresent(b -> h.append("<tr><td colspan=4 class=dim>").append(esc(b.dps.how)).append("</td></tr>"));
+			h.append("</table><p class=dim>Rough DPS on task with your levels, no potions or prayers. Counts the Slayer helmet and salve amulet,"
+				+ " not other set effects or special weapons. Gear you lack the levels to wear is left out of Yours and Budget.");
 			ad.builds.stream().filter(b -> b.known < b.items).findFirst()
 				.ifPresent(b -> h.append(" Some items have no bonuses table and count as zero."));
 			h.append("</p>");

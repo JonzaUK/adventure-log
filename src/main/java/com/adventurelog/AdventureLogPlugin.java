@@ -24,6 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.Item;
+import net.runelite.api.ItemComposition;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
@@ -61,6 +62,11 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 {
 	private static final String BANK_KEY = "ownedItems";
 	private static final int QUEST_REFRESH_TICKS = 50;
+	/**
+	 * Item params holding wear requirements, in pairs (skill, level): the game's statreq1..7 params
+	 * (names from the cache's own param symbols). The skill is a game stat id, the order of {@link Skill}.
+	 */
+	private static final int[][] STAT_REQ_PARAMS = {{434, 436}, {435, 437}, {191, 613}, {579, 614}, {610, 615}, {611, 616}, {612, 617}};
 
 	@Inject
 	private Client client;
@@ -97,6 +103,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	private final Map<Integer, Map<String, Integer>> containers = new HashMap<>();
 	private Account account = new Account();
 	private boolean dirty;
+	private boolean wearReqsRead;
 	private boolean questsDirty;
 	private int ticksSinceQuests;
 	private String task;
@@ -220,6 +227,11 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		if (++ticksSinceQuests >= QUEST_REFRESH_TICKS)
 		{
 			questsDirty = true;
+		}
+		if (!wearReqsRead)
+		{
+			readWearRequirements();
+			dirty = true;
 		}
 		if (!dirty && !questsDirty)
 		{
@@ -383,6 +395,34 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			row = rows.get(0);
 		}
 		return (String) client.getDBTableField(row, DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0];
+	}
+
+	/** Wear requirements of every recommended gear item, from the game's item data (client thread). */
+	private void readWearRequirements()
+	{
+		wearReqsRead = true;
+		Skill[] skills = Skill.values();
+		for (Map.Entry<String, GameData.Bonuses> e : data.gear.entrySet())
+		{
+			Integer id = e.getValue().id;
+			if (id == null)
+			{
+				continue;
+			}
+			ItemComposition item = itemManager.getItemComposition(id);
+			Map<String, Integer> req = new HashMap<>();
+			for (int[] p : STAT_REQ_PARAMS)
+			{
+				int skill = item.getIntValue(p[0]);
+				int level = item.getIntValue(p[1]);
+				if (level > 1 && skill >= 0 && skill < skills.length && !"Overall".equals(skills[skill].getName()))
+				{
+					req.merge(skills[skill].getName(), level, Math::max);
+				}
+			}
+			data.wearReqs.put(e.getKey(), req);
+		}
+		log.debug("Read wear requirements for {} items", data.wearReqs.size());
 	}
 
 	/** The area Konar assigned the task in, or null. */

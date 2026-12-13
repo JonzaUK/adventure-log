@@ -45,14 +45,28 @@ def main():
         j = json.loads(r["json"])
         m = re.fullmatch(r"(Wind|Water|Earth|Fire) (Strike|Bolt|Blast|Wave|Surge)", r["page_name"])
         if m and j.get("type") == "Combat" and str(j.get("level", "")).isdigit():
-            spells.append({"name": r["page_name"], "element": m.group(1).replace("Wind", "Air"), "level": int(j["level"])})
+            dmg = re.search(r"\|\s*damage\s*=\s*(\d+)", wiki.raw(r["page_name"]))
+            spells.append({"name": r["page_name"], "element": m.group(1).replace("Wind", "Air"), "level": int(j["level"]),
+                           "damage": int(dmg.group(1)) if dmg else None})
     spells.sort(key=lambda x: x["level"])
+
+    # Item ids, so the plugin can read each item's wear requirements from the game's own item data
+    for i in range(0, len(names), 40):
+        batch = [n for n in names[i:i + 40] if n in out]
+        if not batch: continue
+        cond = ",".join(f"{{'item_name','{q(n)}'}}" for n in batch)
+        for r in wiki.bucket(f"bucket('infobox_item').select('item_name','item_id').where(bucket.Or({cond})).limit(500).run()"):
+            ids = r.get("item_id")
+            ids = ids if isinstance(ids, list) else [ids]
+            ids = [int(x) for x in ids if str(x).strip().isdigit()]
+            e = out.get(r["item_name"])
+            if e is not None and ids and "id" not in e: e["id"] = ids[0]
     data = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "source": {"name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses", "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
                        "licence": "CC BY-NC-SA 3.0"},
             "items": out, "missing": missing, "spells": spells}
     json.dump(data, open(os.path.join(ROOT, "data", "gear.json"), "w"), indent=0, ensure_ascii=False)
-    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells")
+    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells, {sum(1 for e in out.values() if 'id' in e)} item ids")
 
 if __name__ == "__main__":
     main()

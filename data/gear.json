@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T02:02:50+00:00",
+"generated": "2026-12-13T02:06:03+00:00",
 "source": {
 "name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses",
 "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
@@ -10,25 +10,30 @@
 "slot": "weapon",
 "slash": 82,
 "str": 82,
-"speed": 4
+"speed": 4,
+"id": 4151
 },
 "Adamant arrow": {
 "slot": "ammo",
-"rstr": 31
+"rstr": 31,
+"id": 890
 },
 "Adamant bolts": {
 "slot": "ammo",
-"rstr": 100
+"rstr": 100,
+"id": 9143
 },
 "Adamant boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
-"str": 1
+"str": 1,
+"id": 4129
 },
 "Adamant chainbody": {
 "slot": "body",
-"magic": -15
+"magic": -15,
+"id": 1111
 },
 "Adamant defender": {
 "slot": "shield",
@@ -37,32 +42,38 @@
 "crush": 11,
 "ranged": -2,
 "magic": -3,
-"str": 4
+"str": 4,
+"id": 8849
 },
 "Adamant full helm": {
 "slot": "head",
 "ranged": -3,
-"magic": -6
+"magic": -6,
+"id": 1161
 },
 "Adamant kiteshield": {
 "slot": "shield",
 "ranged": -3,
-"magic": -8
+"magic": -8,
+"id": 1199
 },
 "Adamant platebody": {
 "slot": "body",
 "ranged": -15,
-"magic": -30
+"magic": -30,
+"id": 1123
 },
 "Adamant platelegs": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 1073
 },
 "Adamant plateskirt": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 1091
 },
 "Adamant scimitar": {
 "slot": "weapon",
@@ -70,13 +81,15 @@
 "slash": 29,
 "crush": -2,
 "str": 28,
-"speed": 4
+"speed": 4,
+"id": 1331
 },
 "Ahrim's hood": {
 "slot": "head",
 "ranged": -2,
 "magic": 6,
-"mdmg": 1
+"mdmg": 1,
+"id": 4708
 },
 "Ahrim's staff": {
 "slot": "weapon",
@@ -86,7 +99,8 @@
 "magic": 15,
 "str": 68,
 "mdmg": 5,
-"speed": 6
+"speed": 6,
+"id": 4710
 },
 "Air battlestaff": {
 "slot": "weapon",
@@ -95,7 +109,8 @@
 "crush": 28,
 "magic": 12,
 "str": 35,
-"speed": 5
+"speed": 5,
+"id": 1397
 },
 "Amulet of accuracy": {
 "slot": "neck",
@@ -103,7 +118,8 @@
 "slash": 4,
 "crush": 4,
 "ranged": 4,
-"magic": 4
+"magic": 4,
+"id": 1478
 },
 "Amulet of fury": {
 "slot": "neck",
@@ -113,7 +129,8 @@
 "ranged": 10,
 "magic": 10,
 "str": 8,
-"prayer": 5
+"prayer": 5,
+"id": 6585
 },
 "Amulet of glory": {
 "slot": "neck",
@@ -123,11 +140,13 @@
 "ranged": 10,
 "magic": 10,
 "str": 6,
-"prayer": 3
+"prayer": 3,
+"id": 1704
 },
 "Amulet of magic": {
 "slot": "neck",
-"magic": 10
+"magic": 10,
+"id": 1727
 },
 "Amulet of power": {
 "slot": "neck",
@@ -137,11 +156,13 @@
 "ranged": 6,
 "magic": 6,
 "str": 6,
-"prayer": 1
+"prayer": 1,
+"id": 1731
 },
 "Amulet of strength": {
 "slot": "neck",
-"str": 10
+"str": 10,
+"id": 1725
 },
 "Adamant gloves": {
 "slot": "hands",
@@ -150,31 +171,36 @@
 "crush": 7,
 "ranged": 7,
 "magic": 4,
-"str": 7
+"str": 7,
+"id": 7459
 },
 "Ahrim's robetop": {
 "slot": "body",
 "ranged": -10,
 "magic": 30,
-"mdmg": 1
+"mdmg": 1,
+"id": 4712
 },
 "Ahrim's robeskirt": {
 "slot": "legs",
 "ranged": -7,
 "magic": 22,
-"mdmg": 1
+"mdmg": 1,
+"id": 4714
 },
 "Abyssal tentacle": {
 "slot": "weapon",
 "slash": 90,
 "str": 86,
-"speed": 4
+"speed": 4,
+"id": 12006
 },
 "Abyssal bludgeon": {
 "slot": "2h",
 "crush": 102,
 "str": 85,
-"speed": 4
+"speed": 4,
+"id": 13263
 },
 "Abyssal dagger": {
 "slot": "weapon",
@@ -183,7 +209,8 @@
 "crush": -4,
 "magic": 1,
 "str": 75,
-"speed": 4
+"speed": 4,
+"id": 13265
 },
 "Amulet of torture": {
 "slot": "neck",
@@ -191,27 +218,32 @@
 "slash": 15,
 "crush": 15,
 "str": 10,
-"prayer": 2
+"prayer": 2,
+"id": 19553
 },
 "Ancestral hat": {
 "slot": "head",
 "ranged": -2,
 "magic": 8,
-"mdmg": 3
+"mdmg": 3,
+"id": 21018
 },
 "Ancestral robe bottom": {
 "slot": "legs",
 "ranged": -7,
 "magic": 26,
-"mdmg": 3
+"mdmg": 3,
+"id": 21024
 },
 "Amethyst broad bolts": {
 "slot": "ammo",
-"rstr": 115
+"rstr": 115,
+"id": 21316
 },
 "Amethyst arrow": {
 "slot": "ammo",
-"rstr": 55
+"rstr": 55,
+"id": 21326
 },
 "Amulet of blood fury": {
 "slot": "neck",
@@ -221,17 +253,20 @@
 "ranged": 10,
 "magic": 10,
 "str": 8,
-"prayer": 5
+"prayer": 5,
+"id": 24780
 },
 "Accursed sceptre": {
 "slot": "weapon",
 "magic": 22,
-"speed": 4
+"speed": 4,
+"id": 27665
 },
 "Accursed sceptre (a)": {
 "slot": "weapon",
 "magic": 22,
-"speed": 5
+"speed": 5,
+"id": 27679
 },
 "Amulet of rancour": {
 "slot": "neck",
@@ -241,15 +276,18 @@
 "ranged": -8,
 "magic": -6,
 "str": 12,
-"prayer": 2
+"prayer": 2,
+"id": 29801
 },
 "Amulet of water": {
 "slot": "neck",
-"magic": 10
+"magic": 10,
+"id": 34413
 },
 "Amulet of sight": {
 "slot": "neck",
-"ranged": 10
+"ranged": 10,
+"id": 34762
 },
 "Ancient staff": {
 "slot": "weapon",
@@ -259,10 +297,12 @@
 "magic": 15,
 "str": 50,
 "prayer": -1,
-"speed": 4
+"speed": 4,
+"id": 4675
 },
 "Anti-dragon shield": {
-"slot": "shield"
+"slot": "shield",
+"id": 1540
 },
 "Archer helm": {
 "slot": "head",
@@ -270,15 +310,18 @@
 "slash": -5,
 "crush": -5,
 "ranged": 6,
-"magic": -5
+"magic": -5,
+"id": 3749
 },
 "Ava's accumulator": {
 "slot": "cape",
-"ranged": 4
+"ranged": 4,
+"id": 10499
 },
 "Ava's attractor": {
 "slot": "cape",
-"ranged": 2
+"ranged": 2,
+"id": 10498
 },
 "Ancient mace": {
 "slot": "weapon",
@@ -287,7 +330,8 @@
 "crush": 16,
 "str": 14,
 "prayer": 3,
-"speed": 5
+"speed": 5,
+"id": 11061
 },
 "Bandos godsword": {
 "slot": "2h",
@@ -295,33 +339,38 @@
 "crush": 80,
 "str": 132,
 "prayer": 8,
-"speed": 6
+"speed": 6,
+"id": 11804
 },
 "Armadyl crossbow": {
 "slot": "weapon",
 "ranged": 100,
 "prayer": 1,
-"speed": 6
+"speed": 6,
+"id": 11785
 },
 "Bandos chestplate": {
 "slot": "body",
 "ranged": -10,
 "magic": -15,
 "str": 4,
-"prayer": 1
+"prayer": 1,
+"id": 11832
 },
 "Bandos tassets": {
 "slot": "legs",
 "ranged": -7,
 "magic": -21,
 "str": 2,
-"prayer": 1
+"prayer": 1,
+"id": 11834
 },
 "Bandos boots": {
 "slot": "feet",
 "ranged": -3,
 "magic": -5,
-"prayer": 1
+"prayer": 1,
+"id": 11836
 },
 "Armadyl helmet": {
 "slot": "head",
@@ -330,7 +379,8 @@
 "crush": -5,
 "ranged": 10,
 "magic": -5,
-"prayer": 1
+"prayer": 1,
+"id": 11826
 },
 "Armadyl chestplate": {
 "slot": "body",
@@ -339,7 +389,8 @@
 "crush": -7,
 "ranged": 33,
 "magic": -15,
-"prayer": 1
+"prayer": 1,
+"id": 11828
 },
 "Armadyl chainskirt": {
 "slot": "legs",
@@ -348,59 +399,69 @@
 "crush": -6,
 "ranged": 20,
 "magic": -10,
-"prayer": 1
+"prayer": 1,
+"id": 11830
 },
 "Archers ring (i)": {
 "slot": "ring",
-"ranged": 8
+"ranged": 8,
+"id": 25260
 },
 "Armadyl robe legs": {
 "slot": "legs",
 "magic": 4,
-"prayer": 5
+"prayer": 5,
+"id": 12255
 },
 "Arcane spirit shield": {
 "slot": "shield",
 "magic": 20,
 "mdmg": 3,
-"prayer": 3
+"prayer": 3,
+"id": 12825
 },
 "Ardougne cloak 1": {
 "slot": "cape",
 "stab": 2,
 "magic": 2,
-"prayer": 2
+"prayer": 2,
+"id": 13121
 },
 "Ardougne cloak 2": {
 "slot": "cape",
 "stab": 4,
 "magic": 4,
-"prayer": 4
+"prayer": 4,
+"id": 13122
 },
 "Ardougne cloak 3": {
 "slot": "cape",
 "stab": 5,
 "magic": 5,
-"prayer": 5
+"prayer": 5,
+"id": 13123
 },
 "Ardougne cloak 4": {
 "slot": "cape",
 "stab": 6,
 "magic": 6,
-"prayer": 6
+"prayer": 6,
+"id": 13124
 },
 "Arclight": {
 "slot": "weapon",
 "stab": 10,
 "slash": 38,
 "str": 8,
-"speed": 4
+"speed": 4,
+"id": 19675
 },
 "Ancestral robe top": {
 "slot": "body",
 "ranged": -8,
 "magic": 35,
-"mdmg": 3
+"mdmg": 3,
+"id": 21021
 },
 "Ancient wyvern shield": {
 "slot": "shield",
@@ -410,12 +471,14 @@
 "ranged": -10,
 "magic": 15,
 "str": -2,
-"mdmg": 2
+"mdmg": 2,
+"id": 21633
 },
 "Ava's assembler": {
 "slot": "cape",
 "ranged": 8,
-"rstr": 2
+"rstr": 2,
+"id": 22109
 },
 "Avernic defender": {
 "slot": "shield",
@@ -424,7 +487,8 @@
 "crush": 28,
 "ranged": -4,
 "magic": -5,
-"str": 8
+"str": 8,
+"id": 22322
 },
 "Ancient d'hide shield": {
 "slot": "shield",
@@ -433,7 +497,8 @@
 "crush": -11,
 "ranged": 7,
 "magic": -10,
-"prayer": 1
+"prayer": 1,
+"id": 23197
 },
 "Ancient godsword": {
 "slot": "2h",
@@ -441,11 +506,13 @@
 "crush": 80,
 "str": 132,
 "prayer": 8,
-"speed": 6
+"speed": 6,
+"id": 26233
 },
 "Ancient ceremonial boots": {
 "slot": "feet",
-"prayer": 1
+"prayer": 1,
+"id": 26229
 },
 "Ancient sceptre": {
 "slot": "weapon",
@@ -456,17 +523,20 @@
 "str": 60,
 "mdmg": 10,
 "prayer": -1,
-"speed": 4
+"speed": 4,
+"id": 27624
 },
 "Atlatl dart": {
-"slot": "ammo"
+"slot": "ammo",
+"id": 28991
 },
 "Aranea boots": {
 "slot": "feet",
 "ranged": 6,
 "magic": 5,
 "str": 4,
-"prayer": 1
+"prayer": 1,
+"id": 29806
 },
 "Antler guard": {
 "slot": "shield",
@@ -477,7 +547,8 @@
 "magic": 9,
 "str": 5,
 "rstr": 2,
-"prayer": 5
+"prayer": 5,
+"id": 31081
 },
 "Arkan blade": {
 "slot": "weapon",
@@ -485,7 +556,8 @@
 "slash": 70,
 "str": 64,
 "prayer": 1,
-"speed": 4
+"speed": 4,
+"id": 30955
 },
 "Avernic treads (max)": {
 "slot": "feet",
@@ -496,7 +568,8 @@
 "magic": 11,
 "str": 6,
 "rstr": 3,
-"mdmg": 2
+"mdmg": 2,
+"id": 31097
 },
 "Aquanite hopper": {
 "slot": "shield",
@@ -505,32 +578,38 @@
 "crush": -3,
 "ranged": 12,
 "magic": -13,
-"rstr": 1
+"rstr": 1,
+"id": 32879
 },
 "Ascension crossbows": {
 "slot": "2h",
 "ranged": 34,
 "magic": 3,
-"speed": 3
+"speed": 3,
+"id": 34681
 },
 "Ascension bolts": {
 "slot": "ammo",
-"rstr": 53
+"rstr": 53,
+"id": 34684
 },
 "Beacon ring": {
 "slot": "ring",
-"magic": 2
+"magic": 2,
+"id": 11014
 },
 "Berserker helm": {
 "slot": "head",
 "ranged": -5,
 "magic": -5,
-"str": 3
+"str": 3,
+"id": 3751
 },
 "Black mask": {
 "slot": "head",
 "ranged": -1,
-"magic": -3
+"magic": -3,
+"id": 8921
 },
 "Barrows gloves": {
 "slot": "hands",
@@ -539,39 +618,47 @@
 "crush": 12,
 "ranged": 12,
 "magic": 6,
-"str": 12
+"str": 12,
+"id": 7462
 },
 "Black d'hide vambraces": {
 "slot": "hands",
 "ranged": 11,
-"magic": -10
+"magic": -10,
+"id": 2491
 },
 "Black d'hide chaps": {
 "slot": "legs",
 "ranged": 17,
-"magic": -10
+"magic": -10,
+"id": 2497
 },
 "Black d'hide body": {
 "slot": "body",
 "ranged": 30,
-"magic": -15
+"magic": -15,
+"id": 2503
 },
 "Black robe": {
 "slot": "body",
-"magic": 3
+"magic": 3,
+"id": 581
 },
 "Berserker ring (i)": {
 "slot": "ring",
-"str": 8
+"str": 8,
+"id": 25264
 },
 "Black mask (i)": {
-"slot": "head"
+"slot": "head",
+"id": 11784
 },
 "Black chinchompa": {
 "slot": "weapon",
 "ranged": 80,
 "rstr": 30,
-"speed": 4
+"speed": 4,
+"id": 11959
 },
 "Black d'hide shield": {
 "slot": "shield",
@@ -579,19 +666,22 @@
 "slash": -15,
 "crush": -11,
 "ranged": 7,
-"magic": -10
+"magic": -10,
+"id": 22284
 },
 "Blade of Saeldor": {
 "slot": "weapon",
 "stab": 55,
 "slash": 100,
 "str": 93,
-"speed": 4
+"speed": 4,
+"id": 23995
 },
 "Bloodbark body": {
 "slot": "body",
 "magic": 21,
-"mdmg": 1
+"mdmg": 1,
+"id": 25404
 },
 "Blisterwood flail": {
 "slot": "weapon",
@@ -601,11 +691,13 @@
 "magic": 8,
 "str": 46,
 "prayer": 5,
-"speed": 5
+"speed": 5,
+"id": 24699
 },
 "Bloodbark boots": {
 "slot": "feet",
-"magic": 4
+"magic": 4,
+"id": 25410
 },
 "Barronite mace": {
 "slot": "weapon",
@@ -614,30 +706,35 @@
 "crush": 40,
 "str": 40,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 25641
 },
 "Bellator ring": {
 "slot": "ring",
 "slash": 20,
-"str": 6
+"str": 6,
+"id": 28316
 },
 "Blood Moon helm": {
 "slot": "head",
 "ranged": -2,
 "magic": -6,
-"str": 4
+"str": 4,
+"id": 29047
 },
 "Blood Moon chestplate": {
 "slot": "body",
 "ranged": -10,
 "magic": -15,
-"str": 4
+"str": 4,
+"id": 29043
 },
 "Blood Moon tassets": {
 "slot": "legs",
 "ranged": -7,
 "magic": -21,
-"str": 2
+"str": 2,
+"id": 29045
 },
 "Belle's folly": {
 "slot": "weapon",
@@ -645,21 +742,25 @@
 "slash": 78,
 "crush": -3,
 "str": 102,
-"speed": 5
+"speed": 5,
+"id": 31248
 },
 "Blue d'hide body": {
 "slot": "body",
 "ranged": 20,
-"magic": -15
+"magic": -15,
+"id": 2499
 },
 "Blue d'hide chaps": {
 "slot": "legs",
 "ranged": 11,
-"magic": -10
+"magic": -10,
+"id": 2493
 },
 "Bolt rack": {
 "slot": "ammo",
-"rstr": 55
+"rstr": 55,
+"id": 4740
 },
 "Bone dagger": {
 "slot": "weapon",
@@ -668,21 +769,25 @@
 "crush": -4,
 "magic": 1,
 "str": 4,
-"speed": 4
+"speed": 4,
+"id": 8872
 },
 "Cape of Legends": {
-"slot": "cape"
+"slot": "cape",
+"id": 1052
 },
 "Chaos gauntlets": {
 "slot": "hands",
 "stab": 2,
 "slash": 2,
 "crush": 2,
-"str": 2
+"str": 2,
+"id": 777
 },
 "Blue wizard robe": {
 "slot": "body",
-"magic": 3
+"magic": 3,
+"id": 577
 },
 "Book of Balance": {
 "slot": "shield",
@@ -691,55 +796,67 @@
 "crush": 4,
 "ranged": 4,
 "magic": 4,
-"prayer": 5
+"prayer": 5,
+"id": 3844
 },
 "Climbing boots": {
 "slot": "feet",
-"str": 2
+"str": 2,
+"id": 3105
 },
 "Blue wizard hat": {
 "slot": "head",
-"magic": 2
+"magic": 2,
+"id": 579
 },
 "Chinchompa": {
 "slot": "weapon",
 "ranged": 45,
-"speed": 4
+"speed": 4,
+"id": 10033
 },
 "Broad arrows": {
 "slot": "ammo",
-"rstr": 28
+"rstr": 28,
+"id": 4160
 },
 "Broad bolts": {
 "slot": "ammo",
-"rstr": 100
+"rstr": 100,
+"id": 11875
 },
 "Book of Darkness": {
 "slot": "shield",
 "magic": 10,
-"prayer": 5
+"prayer": 5,
+"id": 12612
 },
 "Book of Law": {
 "slot": "shield",
 "ranged": 10,
-"prayer": 5
+"prayer": 5,
+"id": 12610
 },
 "Book of War": {
 "slot": "shield",
 "str": 2,
-"prayer": 5
+"prayer": 5,
+"id": 12608
 },
 "Bracelet of slaughter": {
-"slot": "hands"
+"slot": "hands",
+"id": 21183
 },
 "Boots of stone": {
-"slot": "feet"
+"slot": "feet",
+"id": 23037
 },
 "Boots of Brimstone": {
 "slot": "feet",
 "stab": 3,
 "ranged": 5,
-"magic": 3
+"magic": 3,
+"id": 22951
 },
 "Brimstone ring": {
 "slot": "ring",
@@ -748,7 +865,8 @@
 "crush": 4,
 "ranged": 4,
 "magic": 6,
-"str": 4
+"str": 4,
+"id": 22975
 },
 "Bonecrusher necklace": {
 "slot": "neck",
@@ -758,30 +876,35 @@
 "ranged": 10,
 "magic": 10,
 "str": 2,
-"prayer": 12
+"prayer": 12,
+"id": 22986
 },
 "Bloodbark legs": {
 "slot": "legs",
 "magic": 16,
-"mdmg": 1
+"mdmg": 1,
+"id": 25416
 },
 "Bloodbark helm": {
 "slot": "head",
 "magic": 5,
-"mdmg": 1
+"mdmg": 1,
+"id": 25413
 },
 "Blue cape (Soul Wars)": {
 "slot": "cape"
 },
 "Bloodbark gauntlets": {
 "slot": "hands",
-"magic": 4
+"magic": 4,
+"id": 25407
 },
 "Bow of Faerdhinen": {
 "slot": "2h",
 "ranged": 128,
 "rstr": 106,
-"speed": 5
+"speed": 5,
+"id": 25865
 },
 "Bone mace": {
 "slot": "weapon",
@@ -789,35 +912,41 @@
 "slash": -2,
 "crush": 60,
 "str": 55,
-"speed": 4
+"speed": 4,
+"id": 28792
 },
 "Bone shortbow": {
 "slot": "2h",
 "ranged": 69,
-"speed": 4
+"speed": 4,
+"id": 28794
 },
 "Bone staff": {
 "slot": "weapon",
 "magic": 14,
-"speed": 4
+"speed": 4,
+"id": 28796
 },
 "Blue Moon helm": {
 "slot": "head",
 "magic": 6,
 "str": 3,
-"mdmg": 1
+"mdmg": 1,
+"id": 29041
 },
 "Blue Moon chestplate": {
 "slot": "body",
 "magic": 30,
 "str": 2,
-"mdmg": 1
+"mdmg": 1,
+"id": 29037
 },
 "Blue Moon tassets": {
 "slot": "legs",
 "magic": 22,
 "str": 1,
-"mdmg": 1
+"mdmg": 1,
+"id": 29039
 },
 "Blue Moon spear": {
 "slot": "2h",
@@ -827,14 +956,16 @@
 "magic": 30,
 "str": 71,
 "mdmg": 5,
-"speed": 5
+"speed": 5,
+"id": 28988
 },
 "Burning claws": {
 "slot": "2h",
 "stab": 43,
 "slash": 54,
 "str": 32,
-"speed": 4
+"speed": 4,
+"id": 29577
 },
 "Dragon gloves": {
 "slot": "hands",
@@ -843,12 +974,14 @@
 "crush": 9,
 "ranged": 9,
 "magic": 5,
-"str": 9
+"str": 9,
+"id": 7461
 },
 "Coif": {
 "slot": "head",
 "ranged": 2,
-"magic": -1
+"magic": -1,
+"id": 1169
 },
 "Combat bracelet": {
 "slot": "hands",
@@ -857,22 +990,26 @@
 "crush": 7,
 "ranged": 7,
 "magic": 3,
-"str": 6
+"str": 6,
+"id": 11126
 },
 "Crystal bow": {
 "slot": "2h",
 "ranged": 100,
 "rstr": 78,
-"speed": 5
+"speed": 5,
+"id": 24123
 },
 "Dharok's platebody": {
 "slot": "body",
 "ranged": -10,
-"magic": -30
+"magic": -30,
+"id": 4720
 },
 "Diamond bolts (e)": {
 "slot": "ammo",
-"rstr": 105
+"rstr": 105,
+"id": 9243
 },
 "Dragon 2h sword": {
 "slot": "2h",
@@ -881,11 +1018,13 @@
 "crush": 80,
 "magic": -4,
 "str": 93,
-"speed": 7
+"speed": 7,
+"id": 7158
 },
 "Dragon arrow": {
 "slot": "ammo",
-"rstr": 60
+"rstr": 60,
+"id": 11212
 },
 "Dragon dagger": {
 "slot": "weapon",
@@ -894,12 +1033,14 @@
 "crush": -4,
 "magic": 1,
 "str": 40,
-"speed": 4
+"speed": 4,
+"id": 1215
 },
 "Dragon dart": {
 "slot": "weapon",
 "rstr": 35,
-"speed": 3
+"speed": 3,
+"id": 11230
 },
 "Dragon halberd": {
 "slot": "2h",
@@ -907,18 +1048,21 @@
 "slash": 95,
 "magic": -4,
 "str": 89,
-"speed": 7
+"speed": 7,
+"id": 3204
 },
 "Dharok's platelegs": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 4722
 },
 "Dragon boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
-"str": 4
+"str": 4,
+"id": 11840
 },
 "Dragon defender": {
 "slot": "shield",
@@ -927,7 +1071,8 @@
 "crush": 23,
 "ranged": -2,
 "magic": -3,
-"str": 6
+"str": 6,
+"id": 12954
 },
 "Crystal halberd": {
 "slot": "2h",
@@ -936,12 +1081,14 @@
 "crush": 5,
 "magic": -4,
 "str": 118,
-"speed": 7
+"speed": 7,
+"id": 24125
 },
 "Dharok's helm": {
 "slot": "head",
 "ranged": -1,
-"magic": -3
+"magic": -3,
+"id": 4716
 },
 "Dharok's greataxe": {
 "slot": "2h",
@@ -950,7 +1097,8 @@
 "crush": 95,
 "magic": -4,
 "str": 105,
-"speed": 7
+"speed": 7,
+"id": 4718
 },
 "Dragon claws": {
 "slot": "2h",
@@ -958,59 +1106,71 @@
 "slash": 57,
 "crush": -4,
 "str": 56,
-"speed": 4
+"speed": 4,
+"id": 13652
 },
 "Dinh's bulwark": {
 "slot": "2h",
 "crush": 124,
 "str": 38,
-"speed": 5
+"speed": 5,
+"id": 21015
 },
 "Dragon crossbow": {
 "slot": "weapon",
 "ranged": 94,
-"speed": 6
+"speed": 6,
+"id": 21902
 },
 "Diamond dragon bolts (e)": {
 "slot": "ammo",
-"rstr": 122
+"rstr": 122,
+"id": 21946
 },
 "Craw's bow": {
 "slot": "2h",
 "ranged": 75,
 "rstr": 60,
-"speed": 4
+"speed": 4,
+"id": 22550
 },
 "Devout boots": {
 "slot": "feet",
-"prayer": 5
+"prayer": 5,
+"id": 22954
 },
 "Dagon'hai robe bottom": {
 "slot": "legs",
 "magic": 18,
 "mdmg": 1,
-"prayer": 2
+"prayer": 2,
+"id": 24294
 },
 "Dagon'hai robe top": {
 "slot": "body",
 "magic": 25,
 "mdmg": 1,
-"prayer": 2
+"prayer": 2,
+"id": 24291
 },
 "Dagon'hai hat": {
 "slot": "head",
 "magic": 5,
 "mdmg": 1,
-"prayer": 2
+"prayer": 2,
+"id": 24288
 },
 "Crystal helm": {
-"slot": "head"
+"slot": "head",
+"id": 23971
 },
 "Crystal legs": {
-"slot": "legs"
+"slot": "legs",
+"id": 23979
 },
 "Crystal body": {
-"slot": "body"
+"slot": "body",
+"id": 23975
 },
 "Decorative boots (gold)": {
 "slot": "feet",
@@ -1035,39 +1195,46 @@
 "crush": 65,
 "magic": -4,
 "str": 100,
-"speed": 6
+"speed": 6,
+"id": 27021
 },
 "Dizana's quiver": {
 "slot": "cape",
 "ranged": 18,
-"rstr": 3
+"rstr": 3,
+"id": 28951
 },
 "Confliction gauntlets": {
 "slot": "hands",
 "ranged": -4,
 "magic": 20,
 "mdmg": 7,
-"prayer": 2
+"prayer": 2,
+"id": 31106
 },
 "Crimson kisten": {
 "slot": "2h",
 "crush": 80,
 "str": 56,
-"speed": 4
+"speed": 4,
+"id": 33631
 },
 "Diamond ascension bolts (e)": {
 "slot": "ammo",
-"rstr": 58
+"rstr": 58,
+"id": 34696
 },
 "Dragon platelegs": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 4087
 },
 "Dragon plateskirt": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 4585
 },
 "Dragon scimitar": {
 "slot": "weapon",
@@ -1075,16 +1242,19 @@
 "slash": 67,
 "crush": -2,
 "str": 66,
-"speed": 4
+"speed": 4,
+"id": 4587
 },
 "Elemental shield": {
-"slot": "shield"
+"slot": "shield",
+"id": 2890
 },
 "Dragonfire shield": {
 "slot": "shield",
 "ranged": -5,
 "magic": -10,
-"str": 7
+"str": 7,
+"id": 11283
 },
 "Dragon mace": {
 "slot": "weapon",
@@ -1093,29 +1263,35 @@
 "crush": 60,
 "str": 55,
 "prayer": 5,
-"speed": 4
+"speed": 4,
+"id": 1434
 },
 "Dwarven helmet": {
 "slot": "head",
 "crush": 6,
 "ranged": -2,
-"magic": -2
+"magic": -2,
+"id": 11200
 },
 "Dragonstone bolts (e)": {
 "slot": "ammo",
-"rstr": 117
+"rstr": 117,
+"id": 9244
 },
 "Elysian spirit shield": {
 "slot": "shield",
-"prayer": 3
+"prayer": 3,
+"id": 12817
 },
 "Elite void robe": {
 "slot": "legs",
-"prayer": 3
+"prayer": 3,
+"id": 13073
 },
 "Elite void top": {
 "slot": "body",
-"prayer": 3
+"prayer": 3,
+"id": 13072
 },
 "Dragon warhammer": {
 "slot": "weapon",
@@ -1124,28 +1300,33 @@
 "crush": 95,
 "magic": -4,
 "str": 85,
-"speed": 6
+"speed": 6,
+"id": 13576
 },
 "Elder chaos top": {
 "slot": "body",
 "magic": 10,
-"mdmg": 1
+"mdmg": 1,
+"id": 20517
 },
 "Elder chaos robe": {
 "slot": "legs",
 "magic": 6,
-"mdmg": 1
+"mdmg": 1,
+"id": 20520
 },
 "Elder chaos hood": {
 "slot": "head",
 "magic": 5,
-"mdmg": 1
+"mdmg": 1,
+"id": 20595
 },
 "Elder maul": {
 "slot": "2h",
 "crush": 135,
 "str": 147,
-"speed": 6
+"speed": 6,
+"id": 21003
 },
 "Dragon shortsword": {
 "slot": "weapon",
@@ -1153,25 +1334,30 @@
 "slash": 55,
 "crush": -2,
 "str": 63,
-"speed": 4
+"speed": 4,
+"id": 21009
 },
 "Dragon hunter crossbow": {
 "slot": "weapon",
 "ranged": 95,
-"speed": 6
+"speed": 6,
+"id": 21012
 },
 "Dragon thrownaxe": {
 "slot": "weapon",
 "ranged": 36,
 "rstr": 47,
-"speed": 5
+"speed": 5,
+"id": 20849
 },
 "Efaritay's aid": {
-"slot": "ring"
+"slot": "ring",
+"id": 21140
 },
 "Dragonstone dragon bolts (e)": {
 "slot": "ammo",
-"rstr": 122
+"rstr": 122,
+"id": 21948
 },
 "Dragonbone necklace": {
 "slot": "neck",
@@ -1181,7 +1367,8 @@
 "ranged": 10,
 "magic": 10,
 "str": 2,
-"prayer": 12
+"prayer": 12,
+"id": 22111
 },
 "Dragonfire ward": {
 "slot": "shield",
@@ -1191,13 +1378,15 @@
 "ranged": 15,
 "magic": -10,
 "str": -2,
-"rstr": 8
+"rstr": 8,
+"id": 22002
 },
 "Dragon knife": {
 "slot": "weapon",
 "ranged": 28,
 "rstr": 30,
-"speed": 3
+"speed": 3,
+"id": 22804
 },
 "Dragon hunter lance": {
 "slot": "weapon",
@@ -1205,35 +1394,41 @@
 "slash": 65,
 "crush": 65,
 "str": 70,
-"speed": 4
+"speed": 4,
+"id": 22978
 },
 "Elven gloves": {
-"slot": "hands"
+"slot": "hands",
+"id": 24006
 },
 "Eldritch Nightmare staff": {
 "slot": "weapon",
 "magic": 16,
 "mdmg": 15,
-"speed": 5
+"speed": 5,
+"id": 24425
 },
 "Elidinis' ward": {
 "slot": "shield",
 "magic": 5,
 "mdmg": 3,
-"prayer": 1
+"prayer": 1,
+"id": 25985
 },
 "Elidinis' ward (f)": {
 "slot": "shield",
 "magic": 25,
 "mdmg": 5,
-"prayer": 4
+"prayer": 4,
+"id": 27251
 },
 "Echo boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
 "str": 3,
-"prayer": 4
+"prayer": 4,
+"id": 28945
 },
 "Dual macuahuitl": {
 "slot": "2h",
@@ -1242,37 +1437,43 @@
 "crush": 121,
 "magic": -4,
 "str": 81,
-"speed": 4
+"speed": 4,
+"id": 28997
 },
 "Eclipse Moon helm": {
 "slot": "head",
 "ranged": 8,
 "magic": -6,
-"str": 3
+"str": 3,
+"id": 29035
 },
 "Eclipse Moon chestplate": {
 "slot": "body",
 "ranged": 31,
 "magic": -15,
-"str": 3
+"str": 3,
+"id": 29031
 },
 "Eclipse Moon tassets": {
 "slot": "legs",
 "ranged": 17,
 "magic": -15,
-"str": 1
+"str": 1,
+"id": 29033
 },
 "Eclipse atlatl": {
 "slot": "2h",
 "ranged": 87,
 "str": 40,
-"speed": 4
+"speed": 4,
+"id": 29000
 },
 "Dragon hunter wand": {
 "slot": "weapon",
 "magic": 16,
 "mdmg": 10,
-"speed": 4
+"speed": 4,
+"id": 30070
 },
 "Earthbound tecpatl": {
 "slot": "2h",
@@ -1280,16 +1481,19 @@
 "slash": 11,
 "str": 64,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 30957
 },
 "Elemental amulet": {
 "slot": "neck",
-"magic": 10
+"magic": 10,
+"id": 34428
 },
 "Fancy boots": {
 "slot": "feet",
 "ranged": -1,
-"magic": -3
+"magic": -3,
+"id": 9005
 },
 "Farseer helm": {
 "slot": "head",
@@ -1297,17 +1501,20 @@
 "slash": -5,
 "crush": -5,
 "ranged": -5,
-"magic": 6
+"magic": 6,
+"id": 3755
 },
 "Fighter torso": {
 "slot": "body",
 "magic": -40,
-"str": 4
+"str": 4,
+"id": 10551
 },
 "Fighting boots": {
 "slot": "feet",
 "ranged": -1,
-"magic": -3
+"magic": -3,
+"id": 9006
 },
 "Fire cape": {
 "slot": "cape",
@@ -1317,91 +1524,110 @@
 "ranged": 1,
 "magic": 1,
 "str": 4,
-"prayer": 2
+"prayer": 2,
+"id": 6570
 },
 "Frog-leather boots": {
 "slot": "feet",
 "ranged": 2,
-"magic": -8
+"magic": -8,
+"id": 10958
 },
 "Ghostly boots": {
 "slot": "feet",
-"magic": 2
+"magic": 2,
+"id": 6106
 },
 "Ghostly cloak": {
 "slot": "cape",
-"magic": 5
+"magic": 5,
+"id": 6111
 },
 "Gold helmet": {
-"slot": "head"
+"slot": "head",
+"id": 4567
 },
 "Granite body": {
 "slot": "body",
 "ranged": -5,
-"magic": -22
+"magic": -22,
+"id": 10564
 },
 "Granite helm": {
 "slot": "head",
 "ranged": -7,
-"magic": -9
+"magic": -9,
+"id": 10589
 },
 "Granite legs": {
 "slot": "legs",
 "ranged": -18,
-"magic": -31
+"magic": -31,
+"id": 6809
 },
 "Granite shield": {
 "slot": "shield",
 "ranged": -8,
-"magic": -12
+"magic": -12,
+"id": 3122
 },
 "Green d'hide body": {
 "slot": "body",
 "ranged": 15,
-"magic": -15
+"magic": -15,
+"id": 1135
 },
 "Green d'hide chaps": {
 "slot": "legs",
 "ranged": 8,
-"magic": -10
+"magic": -10,
+"id": 1099
 },
 "Green d'hide vambraces": {
 "slot": "hands",
 "ranged": 8,
-"magic": -10
+"magic": -10,
+"id": 1065
 },
 "Facemask": {
-"slot": "head"
+"slot": "head",
+"id": 4164
 },
 "Granite boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
-"str": 3
+"str": 3,
+"id": 21643
 },
 "Fremennik sea boots 4": {
 "slot": "feet",
 "ranged": 1,
 "magic": 1,
-"str": 1
+"str": 1,
+"id": 13132
 },
 "Falador shield 4": {
 "slot": "shield",
 "ranged": -2,
 "magic": -8,
-"prayer": 5
+"prayer": 5,
+"id": 13120
 },
 "Explorer's ring 4": {
 "slot": "ring",
-"prayer": 1
+"prayer": 1,
+"id": 13128
 },
 "Eternal boots": {
 "slot": "feet",
 "magic": 8,
-"mdmg": 1
+"mdmg": 1,
+"id": 13235
 },
 "Expeditious bracelet": {
-"slot": "hands"
+"slot": "hands",
+"id": 21177
 },
 "Granite gloves": {
 "slot": "hands",
@@ -1410,7 +1636,8 @@
 "crush": 9,
 "ranged": -1,
 "magic": -3,
-"str": 7
+"str": 7,
+"id": 21736
 },
 "Granite hammer": {
 "slot": "weapon",
@@ -1418,17 +1645,20 @@
 "ranged": -1,
 "magic": -3,
 "str": 56,
-"speed": 4
+"speed": 4,
+"id": 21742
 },
 "Guardian boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
 "str": 3,
-"prayer": 2
+"prayer": 2,
+"id": 21733
 },
 "Granite ring (i)": {
-"slot": "ring"
+"slot": "ring",
+"id": 25193
 },
 "Green d'hide shield": {
 "slot": "shield",
@@ -1436,14 +1666,16 @@
 "slash": -15,
 "crush": -11,
 "ranged": 4,
-"magic": -10
+"magic": -10,
+"id": 22275
 },
 "Ghrazi rapier": {
 "slot": "weapon",
 "stab": 100,
 "slash": 55,
 "str": 93,
-"speed": 4
+"speed": 4,
+"id": 22324
 },
 "Ferocious gloves": {
 "slot": "hands",
@@ -1452,24 +1684,28 @@
 "crush": 16,
 "ranged": -16,
 "magic": -16,
-"str": 14
+"str": 14,
+"id": 22981
 },
 "Gilded d'hide vambraces": {
 "slot": "hands",
 "ranged": 8,
-"magic": -10
+"magic": -10,
+"id": 23261
 },
 "Fancier boots": {
 "slot": "feet",
 "ranged": -1,
-"magic": -3
+"magic": -3,
+"id": 28672
 },
 "Emberlight": {
 "slot": "weapon",
 "stab": 63,
 "slash": 70,
 "str": 13,
-"speed": 4
+"speed": 4,
+"id": 29589
 },
 "Glacial temotli": {
 "slot": "2h",
@@ -1477,31 +1713,37 @@
 "crush": 72,
 "str": 64,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 29889
 },
 "Eye of Ayak": {
 "slot": "weapon",
 "magic": 30,
 "prayer": 2,
-"speed": 3
+"speed": 3,
+"id": 31113
 },
 "Helm of Neitiznot": {
 "slot": "head",
 "str": 3,
-"prayer": 3
+"prayer": 3,
+"id": 10828
 },
 "Hitpoints cape": {
 "slot": "cape",
-"prayer": 4
+"prayer": 4,
+"id": 9768
 },
 "Guthan's platebody": {
 "slot": "body",
 "ranged": -10,
-"magic": -30
+"magic": -30,
+"id": 4728
 },
 "Holy symbol": {
 "slot": "neck",
-"prayer": 8
+"prayer": 8,
+"id": 1718
 },
 "Iban's staff": {
 "slot": "weapon",
@@ -1510,74 +1752,89 @@
 "crush": 40,
 "magic": 10,
 "str": 50,
-"speed": 5
+"speed": 5,
+"id": 1410
 },
 "Infinity gloves": {
 "slot": "hands",
-"magic": 5
+"magic": 5,
+"id": 6922
 },
 "Infinity hat": {
 "slot": "head",
 "magic": 6,
-"mdmg": 1
+"mdmg": 1,
+"id": 6918
 },
 "Infinity top": {
 "slot": "body",
 "magic": 22,
-"mdmg": 1
+"mdmg": 1,
+"id": 6916
 },
 "Initiate cuisse": {
 "slot": "legs",
 "ranged": -11,
 "magic": -21,
-"prayer": 5
+"prayer": 5,
+"id": 5576
 },
 "Initiate hauberk": {
 "slot": "body",
 "ranged": -15,
 "magic": -30,
-"prayer": 6
+"prayer": 6,
+"id": 5575
 },
 "Guthix stole": {
 "slot": "neck",
 "magic": 2,
-"prayer": 10
+"prayer": 10,
+"id": 10472
 },
 "Hardleather body": {
 "slot": "body",
 "ranged": 8,
-"magic": -4
+"magic": -4,
+"id": 1131
 },
 "Infinity boots": {
 "slot": "feet",
-"magic": 5
+"magic": 5,
+"id": 6920
 },
 "Guthix cape": {
 "slot": "cape",
-"magic": 10
+"magic": 10,
+"id": 2413
 },
 "Infinity bottoms": {
 "slot": "legs",
 "magic": 17,
-"mdmg": 1
+"mdmg": 1,
+"id": 6924
 },
 "Holy sandals": {
 "slot": "feet",
-"prayer": 3
+"prayer": 3,
+"id": 12598
 },
 "Heavy ballista": {
 "slot": "2h",
 "ranged": 125,
 "rstr": 15,
-"speed": 7
+"speed": 7,
+"id": 19481
 },
 "Holy blessing": {
 "slot": "ammo",
-"prayer": 1
+"prayer": 1,
+"id": 20220
 },
 "Holy wraps": {
 "slot": "hands",
-"prayer": 3
+"prayer": 3,
+"id": 19997
 },
 "Infernal cape": {
 "slot": "cape",
@@ -1587,29 +1844,34 @@
 "ranged": 1,
 "magic": 1,
 "str": 8,
-"prayer": 2
+"prayer": 2,
+"id": 21295
 },
 "Imbued Saradomin cape": {
 "slot": "cape",
 "magic": 15,
-"mdmg": 2
+"mdmg": 2,
+"id": 21791
 },
 "Imbued Guthix cape": {
 "slot": "cape",
 "magic": 15,
-"mdmg": 2
+"mdmg": 2,
+"id": 21793
 },
 "Justiciar faceguard": {
 "slot": "head",
 "ranged": -2,
 "magic": -6,
-"prayer": 2
+"prayer": 2,
+"id": 22326
 },
 "Justiciar chestguard": {
 "slot": "body",
 "ranged": -20,
 "magic": -40,
-"prayer": 4
+"prayer": 4,
+"id": 22327
 },
 "Inquisitor's mace": {
 "slot": "weapon",
@@ -1618,13 +1880,15 @@
 "crush": 102,
 "str": 96,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 24417
 },
 "Harmonised Nightmare staff": {
 "slot": "weapon",
 "magic": 16,
 "mdmg": 15,
-"speed": 5
+"speed": 5,
+"id": 24423
 },
 "Inquisitor's great helm": {
 "slot": "head",
@@ -1632,7 +1896,8 @@
 "ranged": -5,
 "magic": -5,
 "str": 6,
-"prayer": 1
+"prayer": 1,
+"id": 24419
 },
 "Inquisitor's hauberk": {
 "slot": "body",
@@ -1640,7 +1905,8 @@
 "ranged": -10,
 "magic": -11,
 "str": 4,
-"prayer": 2
+"prayer": 2,
+"id": 24420
 },
 "Inquisitor's plateskirt": {
 "slot": "legs",
@@ -1648,36 +1914,42 @@
 "ranged": -5,
 "magic": -9,
 "str": 2,
-"prayer": 2
+"prayer": 2,
+"id": 24421
 },
 "Hunters' sunlight crossbow": {
 "slot": "weapon",
 "ranged": 79,
-"speed": 4
+"speed": 4,
+"id": 28869
 },
 "Hueycoatl hide body": {
 "slot": "body",
 "ranged": 30,
 "magic": -15,
-"prayer": 3
+"prayer": 3,
+"id": 30076
 },
 "Hueycoatl hide chaps": {
 "slot": "legs",
 "ranged": 17,
 "magic": -10,
-"prayer": 2
+"prayer": 2,
+"id": 30079
 },
 "Hueycoatl hide coif": {
 "slot": "head",
 "ranged": 7,
 "magic": -1,
-"prayer": 2
+"prayer": 2,
+"id": 30073
 },
 "Hueycoatl hide vambraces": {
 "slot": "hands",
 "ranged": 11,
 "magic": -10,
-"prayer": 1
+"prayer": 1,
+"id": 30082
 },
 "Hallowfell": {
 "slot": "2h",
@@ -1685,7 +1957,8 @@
 "crush": 25,
 "str": 110,
 "prayer": 4,
-"speed": 6
+"speed": 6,
+"id": 34027
 },
 "Hallowed flail": {
 "slot": "weapon",
@@ -1694,78 +1967,95 @@
 "magic": 10,
 "str": 46,
 "prayer": 6,
-"speed": 4
+"speed": 4,
+"id": 33718
 },
 "Mithril arrow": {
 "slot": "ammo",
-"rstr": 22
+"rstr": 22,
+"id": 888
 },
 "Mithril bolts": {
 "slot": "ammo",
-"rstr": 82
+"rstr": 82,
+"id": 9142
 },
 "Mithril chainbody": {
 "slot": "body",
-"magic": -15
+"magic": -15,
+"id": 1109
 },
 "Mithril full helm": {
 "slot": "head",
 "ranged": -3,
-"magic": -6
+"magic": -6,
+"id": 1159
 },
 "Mithril kiteshield": {
 "slot": "shield",
 "ranged": -3,
-"magic": -8
+"magic": -8,
+"id": 1197
 },
 "Mithril plateskirt": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 1085
 },
 "Karil's coif": {
 "slot": "head",
 "ranged": 7,
-"magic": -1
+"magic": -1,
+"id": 4732
 },
 "Karil's crossbow": {
 "slot": "2h",
 "ranged": 84,
-"speed": 4
+"speed": 4,
+"id": 4734
 },
 "Leather body": {
 "slot": "body",
 "ranged": 2,
-"magic": -2
+"magic": -2,
+"id": 1129
 },
 "Leather boots": {
-"slot": "feet"
+"slot": "feet",
+"id": 1061
 },
 "Lunar ring": {
 "slot": "ring",
-"magic": 2
+"magic": 2,
+"id": 9104
 },
 "Mage's book": {
 "slot": "shield",
 "magic": 15,
-"mdmg": 2
+"mdmg": 2,
+"id": 6889
 },
 "Magic shortbow": {
 "slot": "2h",
 "ranged": 69,
-"speed": 4
+"speed": 4,
+"id": 861
 },
 "Maple shortbow": {
 "slot": "2h",
 "ranged": 29,
-"speed": 4
+"speed": 4,
+"id": 853
 },
 "Mirror shield": {
-"slot": "shield"
+"slot": "shield",
+"id": 4156
 },
 "Leather cowl": {
 "slot": "head",
-"ranged": 1
+"ranged": 1,
+"id": 1167
 },
 "Mithril scimitar": {
 "slot": "weapon",
@@ -1773,10 +2063,12 @@
 "slash": 21,
 "crush": -2,
 "str": 20,
-"speed": 4
+"speed": 4,
+"id": 1329
 },
 "Leather gloves": {
-"slot": "hands"
+"slot": "hands",
+"id": 1059
 },
 "Leaf-bladed spear": {
 "slot": "2h",
@@ -1784,41 +2076,49 @@
 "slash": 42,
 "crush": 36,
 "str": 50,
-"speed": 5
+"speed": 5,
+"id": 4158
 },
 "Mind shield": {
-"slot": "shield"
+"slot": "shield",
+"id": 9731
 },
 "Master wand": {
 "slot": "weapon",
 "magic": 20,
 "mdmg": 10,
-"speed": 4
+"speed": 4,
+"id": 6914
 },
 "Leather chaps": {
 "slot": "legs",
-"ranged": 4
+"ranged": 4,
+"id": 1095
 },
 "Leather vambraces": {
 "slot": "hands",
-"ranged": 4
+"ranged": 4,
+"id": 1063
 },
 "Karil's leathertop": {
 "slot": "body",
 "ranged": 30,
-"magic": -15
+"magic": -15,
+"id": 4736
 },
 "Karil's leatherskirt": {
 "slot": "legs",
 "ranged": 17,
-"magic": -10
+"magic": -10,
+"id": 4738
 },
 "Leaf-bladed sword": {
 "slot": "weapon",
 "stab": 67,
 "slash": 62,
 "str": 50,
-"speed": 4
+"speed": 4,
+"id": 11902
 },
 "Malediction ward": {
 "slot": "shield",
@@ -1827,16 +2127,19 @@
 "crush": -8,
 "ranged": -12,
 "magic": 12,
-"mdmg": 2
+"mdmg": 2,
+"id": 11924
 },
 "Magic shortbow (i)": {
 "slot": "2h",
 "ranged": 75,
-"speed": 4
+"speed": 4,
+"id": 12788
 },
 "Max cape": {
 "slot": "cape",
-"prayer": 4
+"prayer": 4,
+"id": 13280
 },
 "Leaf-bladed battleaxe": {
 "slot": "weapon",
@@ -1844,89 +2147,105 @@
 "slash": 72,
 "crush": 72,
 "str": 92,
-"speed": 5
+"speed": 5,
+"id": 20727
 },
 "Kodai wand": {
 "slot": "weapon",
 "magic": 28,
 "mdmg": 15,
-"speed": 4
+"speed": 4,
+"id": 21006
 },
 "Justiciar legguards": {
 "slot": "legs",
 "ranged": -17,
 "magic": -31,
-"prayer": 4
+"prayer": 4,
+"id": 22328
 },
 "Lightbearer": {
-"slot": "ring"
+"slot": "ring",
+"id": 25975
 },
 "Masori body": {
 "slot": "body",
 "ranged": 43,
 "magic": -4,
-"rstr": 4
+"rstr": 4,
+"id": 27229
 },
 "Masori chaps": {
 "slot": "legs",
 "ranged": 27,
 "magic": -2,
-"rstr": 2
+"rstr": 2,
+"id": 27232
 },
 "Masori mask": {
 "slot": "head",
 "ranged": 12,
 "magic": -1,
-"rstr": 2
+"rstr": 2,
+"id": 27226
 },
 "Masori mask (f)": {
 "slot": "head",
 "ranged": 12,
 "magic": -1,
 "rstr": 2,
-"prayer": 1
+"prayer": 1,
+"id": 27235
 },
 "Masori body (f)": {
 "slot": "body",
 "ranged": 43,
 "magic": -4,
 "rstr": 4,
-"prayer": 1
+"prayer": 1,
+"id": 27238
 },
 "Masori chaps (f)": {
 "slot": "legs",
 "ranged": 27,
 "magic": -2,
 "rstr": 2,
-"prayer": 1
+"prayer": 1,
+"id": 27241
 },
 "Magus ring": {
 "slot": "ring",
 "magic": 15,
-"mdmg": 2
+"mdmg": 2,
+"id": 28313
 },
 "Neitiznot shield": {
 "slot": "shield",
 "ranged": -10,
-"magic": -10
+"magic": -10,
+"id": 10826
 },
 "Moonclan boots": {
 "slot": "feet",
 "ranged": -5,
-"magic": 2
+"magic": 2,
+"id": 9073
 },
 "Oak shortbow": {
 "slot": "2h",
 "ranged": 14,
-"speed": 4
+"speed": 4,
+"id": 843
 },
 "Monk's robe top": {
 "slot": "body",
-"prayer": 6
+"prayer": 6,
+"id": 544
 },
 "Monk's robe": {
 "slot": "legs",
-"prayer": 5
+"prayer": 5,
+"id": 542
 },
 "Mystic fire staff": {
 "slot": "weapon",
@@ -1935,11 +2254,13 @@
 "crush": 40,
 "magic": 14,
 "str": 50,
-"speed": 5
+"speed": 5,
+"id": 1401
 },
 "Mystic robe bottom": {
 "slot": "legs",
-"magic": 15
+"magic": 15,
+"id": 4093
 },
 "Odium ward": {
 "slot": "shield",
@@ -1948,13 +2269,15 @@
 "crush": -12,
 "ranged": 12,
 "magic": -8,
-"rstr": 4
+"rstr": 4,
+"id": 11926
 },
 "Occult necklace": {
 "slot": "neck",
 "magic": 12,
 "mdmg": 5,
-"prayer": 2
+"prayer": 2,
+"id": 12002
 },
 "Mystic smoke staff": {
 "slot": "weapon",
@@ -1963,71 +2286,85 @@
 "crush": 40,
 "magic": 14,
 "str": 50,
-"speed": 5
+"speed": 5,
+"id": 12000
 },
 "Mystic robe top": {
 "slot": "body",
-"magic": 20
+"magic": 20,
+"id": 4091
 },
 "Mystic hat": {
 "slot": "head",
-"magic": 4
+"magic": 4,
+"id": 4089
 },
 "Mystic boots": {
 "slot": "feet",
-"magic": 3
+"magic": 3,
+"id": 4097
 },
 "Pegasian boots": {
 "slot": "feet",
 "ranged": 12,
 "magic": -12,
-"rstr": 1
+"rstr": 1,
+"id": 13237
 },
 "Necklace of anguish": {
 "slot": "neck",
 "ranged": 15,
 "rstr": 5,
-"prayer": 2
+"prayer": 2,
+"id": 19547
 },
 "Peaceful blessing": {
 "slot": "ammo",
-"prayer": 1
+"prayer": 1,
+"id": 20226
 },
 "Obsidian helmet": {
 "slot": "head",
-"str": 3
+"str": 3,
+"id": 21298
 },
 "Obsidian platelegs": {
 "slot": "legs",
-"str": 1
+"str": 1,
+"id": 21304
 },
 "Obsidian platebody": {
 "slot": "body",
-"str": 3
+"str": 3,
+"id": 21301
 },
 "Mythical cape": {
 "slot": "cape",
 "crush": 6,
 "str": 1,
-"prayer": 1
+"prayer": 1,
+"id": 22114
 },
 "Neitiznot faceguard": {
 "slot": "head",
 "str": 6,
-"prayer": 3
+"prayer": 3,
+"id": 24271
 },
 "Nightmare staff": {
 "slot": "weapon",
 "magic": 16,
 "mdmg": 15,
-"speed": 5
+"speed": 5,
+"id": 24422
 },
 "Osmumten's fang": {
 "slot": "weapon",
 "stab": 105,
 "slash": 75,
 "str": 103,
-"speed": 5
+"speed": 5,
+"id": 26219
 },
 "Mixed hide legs": {
 "slot": "legs",
@@ -2035,19 +2372,22 @@
 "slash": -1,
 "crush": -2,
 "ranged": 14,
-"magic": -10
+"magic": -10,
+"id": 29283
 },
 "Mixed hide boots": {
 "slot": "feet",
 "ranged": 5,
 "magic": -10,
-"str": 2
+"str": 2,
+"id": 29286
 },
 "Mixed hide cape": {
 "slot": "cape",
 "ranged": 5,
 "magic": -15,
-"str": 1
+"str": 1,
+"id": 29289
 },
 "Mixed hide top": {
 "slot": "body",
@@ -2056,39 +2396,45 @@
 "crush": -3,
 "ranged": 27,
 "magic": -15,
-"str": 2
+"str": 2,
+"id": 29280
 },
 "Moonlight antler bolts": {
 "slot": "ammo",
-"rstr": 60
+"rstr": 60,
+"id": 28878
 },
 "Noxious halberd": {
 "slot": "2h",
 "stab": 80,
 "slash": 132,
 "str": 142,
-"speed": 5
+"speed": 5,
+"id": 29796
 },
 "Oathplate chest": {
 "slot": "body",
 "slash": 16,
 "ranged": -18,
 "magic": -16,
-"str": 4
+"str": 4,
+"id": 30753
 },
 "Oathplate helm": {
 "slot": "head",
 "slash": 10,
 "ranged": -7,
 "magic": -2,
-"str": 6
+"str": 6,
+"id": 30750
 },
 "Oathplate legs": {
 "slot": "legs",
 "slash": 12,
 "ranged": -14,
 "magic": -12,
-"str": 2
+"str": 2,
+"id": 30756
 },
 "Mooleta": {
 "slot": "shield",
@@ -2097,18 +2443,21 @@
 "crush": 7,
 "ranged": -1,
 "magic": -1,
-"str": 1
+"str": 1,
+"id": 33101
 },
 "Necklace of rupture": {
 "slot": "neck",
 "ranged": 20,
 "rstr": 8,
-"prayer": 3
+"prayer": 3,
+"id": 33639
 },
 "Necklace of Fangs": {
 "slot": "neck",
 "ranged": 12,
-"rstr": 1
+"rstr": 1,
+"id": 34401
 },
 "Obligator": {
 "slot": "2h",
@@ -2117,66 +2466,78 @@
 "crush": 120,
 "str": 40,
 "prayer": 3,
-"speed": 5
+"speed": 5,
+"id": 34715
 },
 "Rune arrow": {
 "slot": "ammo",
-"rstr": 49
+"rstr": 49,
+"id": 892
 },
 "Rune boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
-"str": 2
+"str": 2,
+"id": 4131
 },
 "Rune chainbody": {
 "slot": "body",
-"magic": -15
+"magic": -15,
+"id": 1113
 },
 "Rune crossbow": {
 "slot": "weapon",
 "ranged": 90,
-"speed": 6
+"speed": 6,
+"id": 9185
 },
 "Proselyte cuisse": {
 "slot": "legs",
 "ranged": -11,
 "magic": -21,
-"prayer": 6
+"prayer": 6,
+"id": 9676
 },
 "Proselyte hauberk": {
 "slot": "body",
 "ranged": -15,
 "magic": -30,
-"prayer": 8
+"prayer": 8,
+"id": 9674
 },
 "Proselyte sallet": {
 "slot": "head",
 "ranged": -3,
 "magic": -6,
-"prayer": 4
+"prayer": 4,
+"id": 9672
 },
 "Proselyte tasset": {
 "slot": "legs",
 "ranged": -11,
 "magic": -21,
-"prayer": 6
+"prayer": 6,
+"id": 9678
 },
 "Ranger boots": {
 "slot": "feet",
 "ranged": 8,
-"magic": -10
+"magic": -10,
+"id": 2577
 },
 "Red d'hide body": {
 "slot": "body",
 "ranged": 25,
-"magic": -15
+"magic": -15,
+"id": 2501
 },
 "Red chinchompa": {
 "slot": "weapon",
 "ranged": 70,
 "rstr": 15,
-"speed": 4
+"speed": 4,
+"id": 10034
 },
 "Regen bracelet": {
 "slot": "hands",
@@ -2185,17 +2546,20 @@
 "crush": 8,
 "ranged": 7,
 "magic": 3,
-"str": 7
+"str": 7,
+"id": 11133
 },
 "Ring of dueling": {
 "slot": "ring"
 },
 "Ring of wealth": {
-"slot": "ring"
+"slot": "ring",
+"id": 2572
 },
 "Ruby bolts (e)": {
 "slot": "ammo",
-"rstr": 103
+"rstr": 103,
+"id": 9242
 },
 "Rune defender": {
 "slot": "shield",
@@ -2204,42 +2568,52 @@
 "crush": 18,
 "ranged": -2,
 "magic": -3,
-"str": 5
+"str": 5,
+"id": 8850
 },
 "Red d'hide vambraces": {
 "slot": "hands",
 "ranged": 10,
-"magic": -10
+"magic": -10,
+"id": 2489
 },
 "Red d'hide chaps": {
 "slot": "legs",
 "ranged": 14,
-"magic": -10
+"magic": -10,
+"id": 2495
 },
 "Ranging cape": {
 "slot": "cape",
-"prayer": 4
+"prayer": 4,
+"id": 9756
 },
 "Ring of life": {
-"slot": "ring"
+"slot": "ring",
+"id": 2570
 },
 "Ring of recoil": {
-"slot": "ring"
+"slot": "ring",
+"id": 2550
 },
 "Robin Hood hat": {
 "slot": "head",
 "ranged": 8,
-"magic": -10
+"magic": -10,
+"id": 2581
 },
 "Rock-shell gloves": {
-"slot": "hands"
+"slot": "hands",
+"id": 6151
 },
 "Ring of wealth (i)": {
-"slot": "ring"
+"slot": "ring",
+"id": 12785
 },
 "Ring of the gods (i)": {
 "slot": "ring",
-"prayer": 8
+"prayer": 8,
+"id": 25252
 },
 "Primordial boots": {
 "slot": "feet",
@@ -2248,35 +2622,43 @@
 "crush": 2,
 "ranged": -1,
 "magic": -4,
-"str": 5
+"str": 5,
+"id": 13239
 },
 "Red cape": {
-"slot": "cape"
+"slot": "cape",
+"id": 1007
 },
 "Ring of suffering (i)": {
 "slot": "ring",
-"prayer": 4
+"prayer": 4,
+"id": 19710
 },
 "Ranger gloves": {
 "slot": "hands",
 "ranged": 11,
-"magic": -10
+"magic": -10,
+"id": 19994
 },
 "Ruby dragon bolts (e)": {
 "slot": "ammo",
-"rstr": 122
+"rstr": 122,
+"id": 21944
 },
 "Rada's blessing 2": {
 "slot": "ammo",
-"prayer": 1
+"prayer": 1,
+"id": 22943
 },
 "Rada's blessing 3": {
 "slot": "ammo",
-"prayer": 1
+"prayer": 1,
+"id": 22945
 },
 "Rada's blessing 4": {
 "slot": "ammo",
-"prayer": 2
+"prayer": 2,
+"id": 22947
 },
 "Ring of shadows": {
 "slot": "ring",
@@ -2286,50 +2668,59 @@
 "ranged": 4,
 "magic": 5,
 "str": 2,
-"prayer": 2
+"prayer": 2,
+"id": 28327
 },
 "Rosewood blowpipe": {
 "slot": "2h",
 "ranged": 22,
 "rstr": 6,
-"speed": 3
+"speed": 3,
+"id": 31583
 },
 "Rondache": {
 "slot": "shield",
 "ranged": -8,
 "magic": -5,
-"str": 8
+"str": 8,
+"id": 34719
 },
 "Rune full helm": {
 "slot": "head",
 "ranged": -3,
-"magic": -6
+"magic": -6,
+"id": 1163
 },
 "Rune kiteshield": {
 "slot": "shield",
 "ranged": -3,
-"magic": -8
+"magic": -8,
+"id": 1201
 },
 "Rune knife": {
 "slot": "weapon",
 "ranged": 25,
 "rstr": 24,
-"speed": 3
+"speed": 3,
+"id": 868
 },
 "Rune platebody": {
 "slot": "body",
 "ranged": -15,
-"magic": -30
+"magic": -30,
+"id": 1127
 },
 "Rune platelegs": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 1079
 },
 "Rune plateskirt": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 1093
 },
 "Rune shortsword": {
 "slot": "weapon",
@@ -2337,20 +2728,24 @@
 "slash": 26,
 "crush": -2,
 "str": 39,
-"speed": 4
+"speed": 4,
+"id": 1289
 },
 "Runite bolts": {
 "slot": "ammo",
-"rstr": 115
+"rstr": 115,
+"id": 9144
 },
 "Salve amulet (e)": {
 "slot": "neck",
-"prayer": 3
+"prayer": 3,
+"id": 10588
 },
 "Snakeskin boots": {
 "slot": "feet",
 "ranged": 3,
-"magic": -10
+"magic": -10,
+"id": 6328
 },
 "Rune scimitar": {
 "slot": "weapon",
@@ -2358,7 +2753,8 @@
 "slash": 45,
 "crush": -2,
 "str": 44,
-"speed": 4
+"speed": 4,
+"id": 1333
 },
 "Slayer's staff": {
 "slot": "weapon",
@@ -2367,7 +2763,8 @@
 "crush": 25,
 "magic": 12,
 "str": 35,
-"speed": 4
+"speed": 4,
+"id": 4170
 },
 "Rune gloves": {
 "slot": "hands",
@@ -2376,12 +2773,14 @@
 "crush": 8,
 "ranged": 8,
 "magic": 4,
-"str": 8
+"str": 8,
+"id": 7460
 },
 "Snakeskin bandana": {
 "slot": "head",
 "ranged": 4,
-"magic": -5
+"magic": -5,
+"id": 6326
 },
 "Saradomin godsword": {
 "slot": "2h",
@@ -2389,17 +2788,20 @@
 "crush": 80,
 "str": 132,
 "prayer": 8,
-"speed": 6
+"speed": 6,
+"id": 11806
 },
 "Seers ring (i)": {
 "slot": "ring",
 "magic": 12,
-"mdmg": 0.5
+"mdmg": 0.5,
+"id": 25258
 },
 "Slayer helmet (i)": {
 "slot": "head",
 "ranged": 3,
-"magic": 3
+"magic": 3,
+"id": 25177
 },
 "Saradomin sword": {
 "slot": "2h",
@@ -2407,50 +2809,59 @@
 "crush": 60,
 "str": 82,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 11838
 },
 "Salve amulet(ei)": {
 "slot": "neck",
-"prayer": 3
+"prayer": 3,
+"id": 25278
 },
 "Serpentine helm": {
 "slot": "head",
 "ranged": -5,
 "magic": -5,
-"str": 5
+"str": 5,
+"id": 12931
 },
 "Shayzien helm (5)": {
 "slot": "head",
 "ranged": 4,
-"magic": -6
+"magic": -6,
+"id": 13379
 },
 "Shayzien body (5)": {
 "slot": "body",
 "ranged": 10,
-"magic": -10
+"magic": -10,
+"id": 13381
 },
 "Shayzien greaves (5)": {
 "slot": "legs",
 "ranged": 6,
-"magic": -20
+"magic": -20,
+"id": 13380
 },
 "Shayzien gloves (5)": {
 "slot": "hands",
 "crush": 2,
 "ranged": 6,
 "magic": -1,
-"str": 3
+"str": 3,
+"id": 13377
 },
 "Shayzien boots (5)": {
 "slot": "feet",
 "ranged": 4,
-"magic": -2
+"magic": -2,
+"id": 13378
 },
 "Saradomin d'hide boots": {
 "slot": "feet",
 "ranged": 7,
 "magic": -10,
-"prayer": 1
+"prayer": 1,
+"id": 19933
 },
 "Slayer's staff (e)": {
 "slot": "weapon",
@@ -2459,13 +2870,15 @@
 "crush": 25,
 "magic": 12,
 "str": 35,
-"speed": 4
+"speed": 4,
+"id": 21255
 },
 "Sanguinesti staff": {
 "slot": "weapon",
 "ranged": -4,
 "magic": 25,
-"speed": 4
+"speed": 4,
+"id": 22323
 },
 "Scythe of Vitur": {
 "slot": "2h",
@@ -2474,18 +2887,21 @@
 "crush": 30,
 "magic": -6,
 "str": 75,
-"speed": 5
+"speed": 5,
+"id": 22325
 },
 "Sarachnis cudgel": {
 "slot": "weapon",
 "stab": 30,
 "crush": 70,
 "str": 70,
-"speed": 4
+"speed": 4,
+"id": 23528
 },
 "Soul cape": {
 "slot": "cape",
-"prayer": 8
+"prayer": 8,
+"id": 25346
 },
 "Soulreaper axe": {
 "slot": "2h",
@@ -2493,51 +2909,61 @@
 "slash": 134,
 "crush": 66,
 "str": 125,
-"speed": 5
+"speed": 5,
+"id": 28338
 },
 "Scorching bow": {
 "slot": "2h",
 "ranged": 124,
 "rstr": 40,
-"speed": 5
+"speed": 5,
+"id": 29591
 },
 "Seeking amethyst arrow": {
 "slot": "ammo",
 "ranged": 20,
-"rstr": 55
+"rstr": 55,
+"id": 33589
 },
 "Seeking dragon arrow": {
 "slot": "ammo",
 "ranged": 20,
-"rstr": 60
+"rstr": 60,
+"id": 33595
 },
 "Seeking rune arrow": {
 "slot": "ammo",
 "ranged": 20,
-"rstr": 49
+"rstr": 49,
+"id": 33583
 },
 "Steel full helm": {
 "slot": "head",
 "ranged": -3,
-"magic": -6
+"magic": -6,
+"id": 1157
 },
 "Steel chainbody": {
 "slot": "body",
-"magic": -15
+"magic": -15,
+"id": 1105
 },
 "Steel arrow": {
 "slot": "ammo",
-"rstr": 16
+"rstr": 16,
+"id": 886
 },
 "Steel kiteshield": {
 "slot": "shield",
 "ranged": -3,
-"magic": -8
+"magic": -8,
+"id": 1193
 },
 "Steel plateskirt": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 1083
 },
 "Steel scimitar": {
 "slot": "weapon",
@@ -2545,12 +2971,14 @@
 "slash": 15,
 "crush": -2,
 "str": 14,
-"speed": 4
+"speed": 4,
+"id": 1325
 },
 "Splitbark boots": {
 "slot": "feet",
 "ranged": -1,
-"magic": 2
+"magic": 2,
+"id": 3393
 },
 "Staff of earth": {
 "slot": "weapon",
@@ -2559,7 +2987,8 @@
 "crush": 9,
 "magic": 10,
 "str": 5,
-"speed": 5
+"speed": 5,
+"id": 1385
 },
 "Staff of air": {
 "slot": "weapon",
@@ -2567,39 +2996,46 @@
 "crush": 7,
 "magic": 10,
 "str": 3,
-"speed": 5
+"speed": 5,
+"id": 1381
 },
 "Toktz-ket-xil": {
 "slot": "shield",
 "ranged": -8,
 "magic": -12,
-"str": 5
+"str": 5,
+"id": 6524
 },
 "Toktz-xil-ul": {
 "slot": "weapon",
 "ranged": 69,
 "rstr": 49,
-"speed": 4
+"speed": 4,
+"id": 6522
 },
 "Studded chaps": {
 "slot": "legs",
 "ranged": 6,
-"magic": -5
+"magic": -5,
+"id": 1097
 },
 "Studded body": {
 "slot": "body",
 "ranged": 8,
-"magic": -4
+"magic": -4,
+"id": 1133
 },
 "Torag's platebody": {
 "slot": "body",
 "ranged": -10,
-"magic": -30
+"magic": -30,
+"id": 4749
 },
 "Torag's platelegs": {
 "slot": "legs",
 "ranged": -11,
-"magic": -21
+"magic": -21,
+"id": 4751
 },
 "Staff of the Dead": {
 "slot": "weapon",
@@ -2608,21 +3044,25 @@
 "magic": 17,
 "str": 72,
 "mdmg": 15,
-"speed": 4
+"speed": 4,
+"id": 11791
 },
 "Spectral spirit shield": {
 "slot": "shield",
-"prayer": 3
+"prayer": 3,
+"id": 12821
 },
 "Tormented bracelet": {
 "slot": "hands",
 "magic": 10,
 "mdmg": 5,
-"prayer": 2
+"prayer": 2,
+"id": 19544
 },
 "Tome of Fire": {
 "slot": "shield",
-"magic": 8
+"magic": 8,
+"id": 20714
 },
 "Staff of Light": {
 "slot": "weapon",
@@ -2631,18 +3071,21 @@
 "magic": 17,
 "str": 72,
 "mdmg": 15,
-"speed": 4
+"speed": 4,
+"id": 22296
 },
 "Thammaron's sceptre": {
 "slot": "weapon",
 "magic": 15,
-"speed": 4
+"speed": 4,
+"id": 22555
 },
 "Spiked manacles": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
-"str": 4
+"str": 4,
+"id": 23389
 },
 "Staff of Balance": {
 "slot": "weapon",
@@ -2651,83 +3094,98 @@
 "magic": 17,
 "str": 72,
 "mdmg": 15,
-"speed": 4
+"speed": 4,
+"id": 24144
 },
 "Tome of Water": {
 "slot": "shield",
-"magic": 8
+"magic": 8,
+"id": 25574
 },
 "Torva full helm": {
 "slot": "head",
 "ranged": -5,
 "magic": -5,
 "str": 8,
-"prayer": 1
+"prayer": 1,
+"id": 26382
 },
 "Torva platebody": {
 "slot": "body",
 "ranged": -14,
 "magic": -18,
 "str": 6,
-"prayer": 1
+"prayer": 1,
+"id": 26384
 },
 "Torva platelegs": {
 "slot": "legs",
 "ranged": -11,
 "magic": -24,
 "str": 4,
-"prayer": 1
+"prayer": 1,
+"id": 26386
 },
 "Thammaron's sceptre (a)": {
 "slot": "weapon",
 "magic": 15,
-"speed": 5
+"speed": 5,
+"id": 27788
 },
 "Tonalztics of Ralos": {
 "slot": "weapon",
 "ranged": 115,
 "rstr": 55,
 "prayer": 2,
-"speed": 7
+"speed": 7,
+"id": 28922
 },
 "Sunfire fanatic helm": {
 "slot": "head",
 "ranged": -3,
 "magic": -6,
-"prayer": 6
+"prayer": 6,
+"id": 28933
 },
 "Sunfire fanatic cuirass": {
 "slot": "body",
 "ranged": -15,
 "magic": -30,
-"prayer": 10
+"prayer": 10,
+"id": 28936
 },
 "Sunfire fanatic chausses": {
 "slot": "legs",
 "ranged": -11,
 "magic": -4,
-"prayer": 8
+"prayer": 8,
+"id": 28939
 },
 "Sulphur blades": {
 "slot": "2h",
 "stab": 11,
 "slash": 72,
 "str": 64,
-"speed": 4
+"speed": 4,
+"id": 29084
 },
 "Steel ring": {
-"slot": "ring"
+"slot": "ring",
+"id": 30895
 },
 "Tome of Earth": {
 "slot": "shield",
-"magic": 8
+"magic": 8,
+"id": 30064
 },
 "Sunlight antler bolts": {
 "slot": "ammo",
-"rstr": 55
+"rstr": 55,
+"id": 28872
 },
 "Tortugan shield": {
-"slot": "cape"
+"slot": "cape",
+"id": 31398
 },
 "Sunspear": {
 "slot": "2h",
@@ -2736,16 +3194,20 @@
 "crush": 60,
 "str": 70,
 "prayer": 7,
-"speed": 5
+"speed": 5,
+"id": 33722
 },
 "Void knight robe": {
-"slot": "legs"
+"slot": "legs",
+"id": 8840
 },
 "Void knight top": {
-"slot": "body"
+"slot": "body",
+"id": 8839
 },
 "Void mage helm": {
-"slot": "head"
+"slot": "head",
+"id": 11663
 },
 "Unholy book": {
 "slot": "shield",
@@ -2754,7 +3216,8 @@
 "crush": 8,
 "ranged": 8,
 "magic": 8,
-"prayer": 5
+"prayer": 5,
+"id": 3842
 },
 "Unholy symbol": {
 "slot": "neck",
@@ -2763,57 +3226,69 @@
 "crush": 2,
 "ranged": 2,
 "magic": 2,
-"prayer": 8
+"prayer": 8,
+"id": 1724
 },
 "Verac's plateskirt": {
 "slot": "legs",
 "ranged": -11,
 "magic": -21,
-"prayer": 4
+"prayer": 4,
+"id": 4759
 },
 "Void ranger helm": {
-"slot": "head"
+"slot": "head",
+"id": 11664
 },
 "Verac's brassard": {
 "slot": "body",
 "ranged": -2,
 "magic": -6,
-"prayer": 5
+"prayer": 5,
+"id": 4757
 },
 "Void knight gloves": {
-"slot": "hands"
+"slot": "hands",
+"id": 8842
 },
 "Verac's helm": {
 "slot": "head",
 "ranged": -2,
 "magic": -6,
-"prayer": 3
+"prayer": 3,
+"id": 4753
 },
 "Void melee helm": {
-"slot": "head"
+"slot": "head",
+"id": 11665
 },
 "Warrior ring (i)": {
 "slot": "ring",
-"slash": 8
+"slash": 8,
+"id": 25262
 },
 "Trident of the Seas": {
 "slot": "weapon",
 "magic": 15,
-"speed": 4
+"speed": 4,
+"id": 11907
 },
 "Tyrannical ring (i)": {
 "slot": "ring",
-"crush": 8
+"crush": 8,
+"id": 25254
 },
 "Treasonous ring (i)": {
 "slot": "ring",
-"stab": 8
+"stab": 8,
+"id": 25256
 },
 "Toxic blowpipe": {
 "slot": "2h",
 "ranged": 30,
 "rstr": 20,
-"speed": 3
+"speed": 3,
+"id": 12926
 },
 "Toxic Staff of the Dead": {
 "slot": "weapon",
@@ -2822,22 +3297,26 @@
 "magic": 25,
 "str": 72,
 "mdmg": 15,
-"speed": 4
+"speed": 4,
+"id": 12904
 },
 "Trident of the Swamp": {
 "slot": "weapon",
 "magic": 25,
-"speed": 4
+"speed": 4,
+"id": 12899
 },
 "War blessing": {
 "slot": "ammo",
-"prayer": 1
+"prayer": 1,
+"id": 20232
 },
 "Twisted bow": {
 "slot": "2h",
 "ranged": 70,
 "rstr": 20,
-"speed": 6
+"speed": 6,
+"id": 20997
 },
 "Twisted buckler": {
 "slot": "shield",
@@ -2846,7 +3325,8 @@
 "crush": -7,
 "ranged": 18,
 "magic": -10,
-"rstr": 10
+"rstr": 10,
+"id": 21000
 },
 "Viggora's chainmace": {
 "slot": "weapon",
@@ -2855,43 +3335,50 @@
 "crush": 67,
 "str": 66,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 22545
 },
 "V's shield": {
-"slot": "shield"
+"slot": "shield",
+"id": 24265
 },
 "Volatile Nightmare staff": {
 "slot": "weapon",
 "magic": 16,
 "mdmg": 15,
-"speed": 5
+"speed": 5,
+"id": 24424
 },
 "Virtus mask": {
 "slot": "head",
 "ranged": -3,
 "magic": 8,
 "mdmg": 2,
-"prayer": 1
+"prayer": 1,
+"id": 26241
 },
 "Virtus robe top": {
 "slot": "body",
 "ranged": -11,
 "magic": 35,
 "mdmg": 2,
-"prayer": 2
+"prayer": 2,
+"id": 26243
 },
 "Virtus robe bottom": {
 "slot": "legs",
 "ranged": -9,
 "magic": 26,
 "mdmg": 2,
-"prayer": 1
+"prayer": 1,
+"id": 26245
 },
 "Tumeken's shadow": {
 "slot": "2h",
 "magic": 35,
 "prayer": 1,
-"speed": 5
+"speed": 5,
+"id": 27275
 },
 "Ursine chainmace": {
 "slot": "weapon",
@@ -2900,7 +3387,8 @@
 "crush": 71,
 "str": 74,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 27660
 },
 "Voidwaker": {
 "slot": "weapon",
@@ -2909,27 +3397,32 @@
 "crush": -2,
 "magic": 5,
 "str": 80,
-"speed": 4
+"speed": 4,
+"id": 27690
 },
 "Venator bow": {
 "slot": "2h",
 "ranged": 90,
 "rstr": 25,
-"speed": 5
+"speed": 5,
+"id": 27610
 },
 "Ultor ring": {
 "slot": "ring",
-"str": 12
+"str": 12,
+"id": 28307
 },
 "Venator ring": {
 "slot": "ring",
 "ranged": 10,
-"rstr": 2
+"rstr": 2,
+"id": 28310
 },
 "Warped sceptre": {
 "slot": "weapon",
 "magic": 12,
-"speed": 4
+"speed": 4,
+"id": 28585
 },
 "Twinflame staff": {
 "slot": "weapon",
@@ -2938,49 +3431,59 @@
 "crush": 28,
 "magic": 12,
 "str": 22,
-"speed": 6
+"speed": 6,
+"id": 30634
 },
 "White boots": {
 "slot": "feet",
 "ranged": -1,
 "magic": -3,
-"prayer": 1
+"prayer": 1,
+"id": 6619
 },
 "Willow shortbow": {
 "slot": "2h",
 "ranged": 20,
-"speed": 4
+"speed": 4,
+"id": 849
 },
 "Yew shortbow": {
 "slot": "2h",
 "ranged": 47,
-"speed": 4
+"speed": 4,
+"id": 857
 },
 "Wizard hat": {
 "slot": "head",
-"magic": 2
+"magic": 2,
+"id": 1017
 },
 "Wizard boots": {
 "slot": "feet",
-"magic": 4
+"magic": 4,
+"id": 2579
 },
 "Zamorak cape": {
 "slot": "cape",
-"magic": 10
+"magic": 10,
+"id": 2414
 },
 "White gloves": {
 "slot": "hands",
-"prayer": 1
+"prayer": 1,
+"id": 6629
 },
 "Zamorak monk bottom": {
 "slot": "legs",
 "magic": 2,
-"prayer": 3
+"prayer": 3,
+"id": 1033
 },
 "Zamorak monk top": {
 "slot": "body",
 "magic": 2,
-"prayer": 3
+"prayer": 3,
+"id": 1035
 },
 "Zamorakian hasta": {
 "slot": "weapon",
@@ -2989,19 +3492,23 @@
 "crush": 65,
 "str": 75,
 "prayer": 2,
-"speed": 4
+"speed": 4,
+"id": 11889
 },
 "Xerician hat": {
 "slot": "head",
-"magic": 3
+"magic": 3,
+"id": 13385
 },
 "Xerician top": {
 "slot": "body",
-"magic": 6
+"magic": 6,
+"id": 13387
 },
 "Xerician robe": {
 "slot": "legs",
-"magic": 4
+"magic": 4,
+"id": 13389
 },
 "Dragon bolts": {
 "slot": "ammo",
@@ -3009,15 +3516,18 @@
 },
 "Zealot's robe top": {
 "slot": "body",
-"prayer": 7
+"prayer": 7,
+"id": 25434
 },
 "Zealot's robe bottom": {
 "slot": "legs",
-"prayer": 6
+"prayer": 6,
+"id": 25436
 },
 "Zealot's boots": {
 "slot": "feet",
-"prayer": 1
+"prayer": 1,
+"id": 25440
 },
 "Zaryte vambraces": {
 "slot": "hands",
@@ -3026,19 +3536,22 @@
 "crush": -8,
 "ranged": 18,
 "rstr": 2,
-"prayer": 1
+"prayer": 1,
+"id": 26235
 },
 "Zaryte crossbow": {
 "slot": "weapon",
 "ranged": 110,
 "prayer": 1,
-"speed": 6
+"speed": 6,
+"id": 26374
 },
 "Webweaver bow": {
 "slot": "2h",
 "ranged": 85,
 "rstr": 65,
-"speed": 4
+"speed": 4,
+"id": 27655
 },
 "Zombie axe": {
 "slot": "weapon",
@@ -3046,21 +3559,24 @@
 "slash": 105,
 "crush": 90,
 "str": 107,
-"speed": 5
+"speed": 5,
+"id": 28810
 },
 "Zombie helmet": {
 "slot": "head",
 "crush": 8,
 "ranged": -2,
 "magic": -4,
-"str": 2
+"str": 2,
+"id": 30321
 },
 "Zorya's tome": {
 "slot": "2h",
 "magic": 45,
 "mdmg": 15,
 "prayer": 2,
-"speed": 3
+"speed": 3,
+"id": 34725
 }
 },
 "missing": [
@@ -3141,102 +3657,122 @@
 {
 "name": "Wind Strike",
 "element": "Air",
-"level": 1
+"level": 1,
+"damage": 2
 },
 {
 "name": "Water Strike",
 "element": "Water",
-"level": 5
+"level": 5,
+"damage": 4
 },
 {
 "name": "Earth Strike",
 "element": "Earth",
-"level": 9
+"level": 9,
+"damage": 6
 },
 {
 "name": "Fire Strike",
 "element": "Fire",
-"level": 13
+"level": 13,
+"damage": 8
 },
 {
 "name": "Wind Bolt",
 "element": "Air",
-"level": 17
+"level": 17,
+"damage": 9
 },
 {
 "name": "Water Bolt",
 "element": "Water",
-"level": 23
+"level": 23,
+"damage": 10
 },
 {
 "name": "Earth Bolt",
 "element": "Earth",
-"level": 29
+"level": 29,
+"damage": 11
 },
 {
 "name": "Fire Bolt",
 "element": "Fire",
-"level": 35
+"level": 35,
+"damage": 12
 },
 {
 "name": "Wind Blast",
 "element": "Air",
-"level": 41
+"level": 41,
+"damage": 13
 },
 {
 "name": "Water Blast",
 "element": "Water",
-"level": 47
+"level": 47,
+"damage": 14
 },
 {
 "name": "Earth Blast",
 "element": "Earth",
-"level": 53
+"level": 53,
+"damage": 15
 },
 {
 "name": "Fire Blast",
 "element": "Fire",
-"level": 59
+"level": 59,
+"damage": 16
 },
 {
 "name": "Wind Wave",
 "element": "Air",
-"level": 62
+"level": 62,
+"damage": 17
 },
 {
 "name": "Water Wave",
 "element": "Water",
-"level": 65
+"level": 65,
+"damage": 18
 },
 {
 "name": "Earth Wave",
 "element": "Earth",
-"level": 70
+"level": 70,
+"damage": 19
 },
 {
 "name": "Fire Wave",
 "element": "Fire",
-"level": 75
+"level": 75,
+"damage": 20
 },
 {
 "name": "Wind Surge",
 "element": "Air",
-"level": 81
+"level": 81,
+"damage": 21
 },
 {
 "name": "Water Surge",
 "element": "Water",
-"level": 85
+"level": 85,
+"damage": 22
 },
 {
 "name": "Earth Surge",
 "element": "Earth",
-"level": 90
+"level": 90,
+"damage": 23
 },
 {
 "name": "Fire Surge",
 "element": "Fire",
-"level": 95
+"level": 95,
+"damage": 24
 }
 ]
 }

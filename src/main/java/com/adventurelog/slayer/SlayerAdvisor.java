@@ -85,6 +85,8 @@ public class SlayerAdvisor
 	{
 		public String slot;
 		public String bis;
+		/** Levels still needed to wear the best-in-slot item; empty when none (or not known). */
+		public List<String> bisNeeds = new ArrayList<>();
 		public String yours;
 		public String budget;
 		public long budgetPrice;
@@ -102,6 +104,7 @@ public class SlayerAdvisor
 		public int speed;
 		public int known;
 		public int items;
+		public Dps.Result dps;
 	}
 
 	public static class Advice
@@ -176,9 +179,28 @@ public class SlayerAdvisor
 		{
 			gear(ad, a, budget, price);
 			String fam = family(ad.gear.style);
-			ad.builds.add(build("Yours", fam, ad.slots, 0));
-			ad.builds.add(build("Budget", fam, ad.slots, 1));
-			ad.builds.add(build("Best", fam, ad.slots, 2));
+			GameData.Spell spell = null;
+			for (GameData.Spell sp : data.spells)
+			{
+				boolean weak = ad.monster != null && ad.monster.weakness != null && sp.element.equalsIgnoreCase(ad.monster.weakness);
+				if (sp.level <= a.level("Magic") && sp.damage != null && (spell == null || sp.damage > spell.damage
+					|| sp.damage.equals(spell.damage) && weak))
+				{
+					spell = sp;
+				}
+			}
+			for (int tier = 0; tier < 3; tier++)
+			{
+				Build b = build(new String[]{"Yours", "Budget", "Best"}[tier], fam, ad.slots, tier);
+				if (ad.monster != null && b.items > 0)
+				{
+					final int t = tier;
+					List<String> items = new ArrayList<>();
+					ad.slots.forEach(s -> items.add(t == 0 ? s.yours : t == 1 ? s.budget : s.bis));
+					b.dps = Dps.of(fam, items, ad.monster, a, b, spell);
+				}
+				ad.builds.add(b);
+			}
 		}
 		return ad;
 	}
@@ -296,6 +318,23 @@ public class SlayerAdvisor
 		return h >= 0 ? item.substring(0, h) : item;
 	}
 
+	/** What the account still lacks to wear an item ("75 Attack"), from the game's item data. Empty if it can. */
+	public List<String> wearNeeds(String item, Account a)
+	{
+		List<String> out = new ArrayList<>();
+		Map<String, Integer> req = data.wearReqs.get(item);
+		if (req != null)
+		{
+			req.forEach((skill, level) -> {
+				if (a.level(skill) < level)
+				{
+					out.add(level + " " + skill);
+				}
+			});
+		}
+		return out;
+	}
+
 	private static List<String> names(GameData.GearPick p)
 	{
 		List<String> out = new ArrayList<>();
@@ -328,12 +367,13 @@ public class SlayerAdvisor
 			Slot s = new Slot();
 			s.slot = slotName;
 			s.bis = clean(picks.get(0).item);
+			s.bisNeeds = wearNeeds(s.bis, a);
 			int ownedRank = Integer.MAX_VALUE;
 			for (int i = 0; i < picks.size() && s.yours == null; i++)
 			{
 				for (String n : names(picks.get(i)))
 				{
-					if (a.owns(n))
+					if (a.owns(n) && wearNeeds(n, a).isEmpty())
 					{
 						s.yours = n;
 						ownedRank = i;
@@ -351,7 +391,7 @@ public class SlayerAdvisor
 				for (String n : names(picks.get(i)))
 				{
 					long p = price.applyAsLong(n);
-					if (p >= 0 && p < cost)
+					if (p >= 0 && p < cost && wearNeeds(n, a).isEmpty())
 					{
 						cost = p;
 						cheapest = n;

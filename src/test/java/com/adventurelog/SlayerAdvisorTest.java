@@ -3,6 +3,7 @@ package com.adventurelog;
 import com.adventurelog.data.GameData;
 import com.adventurelog.plan.Account;
 import com.adventurelog.plan.Planner;
+import com.adventurelog.slayer.Dps;
 import com.adventurelog.slayer.SlayerAdvisor;
 import java.util.function.ToLongFunction;
 import org.junit.BeforeClass;
@@ -130,5 +131,55 @@ public class SlayerAdvisorTest
 		assertNotNull(b);
 		assertTrue(b.known > 5);
 		assertTrue(b.strength > 50);
+	}
+
+	@Test
+	public void meleeDpsMatchesHandWorkedExample()
+	{
+		// 99 Attack and Strength, whip alone, aggressive, no boosts, against an abyssal demon (Defence 135, +20 slash)
+		GameData.Monster m = new GameData.Monster();
+		m.defenceLevel = 135;
+		m.defence = new java.util.HashMap<>();
+		m.defence.put("slash", 20);
+		Account a = new Account();
+		a.levels.put("Attack", 99);
+		a.levels.put("Strength", 99);
+		SlayerAdvisor.Build b = new SlayerAdvisor.Build();
+		b.attack = 82;
+		b.attackType = "Slash";
+		b.strength = 82;
+		b.speed = 4;
+		Dps.Result r = Dps.of("Melee", java.util.Collections.singletonList("Abyssal whip"), m, a, b, null);
+		assertEquals(25, r.maxHit);
+		assertEquals(0.6128, r.accuracy, 0.001);
+		assertEquals(3.19, r.dps, 0.01);
+		// a Slayer helmet on task: 7/6 to accuracy and max hit
+		Dps.Result helm = Dps.of("Melee", java.util.Arrays.asList("Abyssal whip", "Slayer helmet (i)"), m, a, b, null);
+		assertEquals(29, helm.maxHit);
+		assertTrue(helm.dps > r.dps);
+	}
+
+	@Test
+	public void gearYouCannotWearIsSkipped()
+	{
+		GameData.SlayerTask t = advisor.find("Abyssal demons");
+		GameData.GearStyle melee = t.styles.stream().filter(s -> s.style.startsWith("Melee")).findFirst().orElse(t.styles.get(0));
+		String weaponName = SlayerAdvisorTest.clean(melee.slots.get("weapon").get(2).item);
+		Account a = new Account();
+		a.owned.put(weaponName, 1);
+		data.wearReqs.put(weaponName, java.util.Collections.singletonMap("Attack", 70));
+		try
+		{
+			a.levels.put("Attack", 60);
+			SlayerAdvisor.Slot low = advisor.advise(t, a, melee.style, 0, price).slots.stream().filter(s -> s.slot.equals("weapon")).findFirst().get();
+			assertTrue(low.yours == null || !low.yours.equals(weaponName));
+			a.levels.put("Attack", 70);
+			SlayerAdvisor.Slot ok = advisor.advise(t, a, melee.style, 0, price).slots.stream().filter(s -> s.slot.equals("weapon")).findFirst().get();
+			assertEquals(weaponName, ok.yours);
+		}
+		finally
+		{
+			data.wearReqs.clear();
+		}
 	}
 }
