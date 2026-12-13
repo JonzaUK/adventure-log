@@ -385,7 +385,7 @@ public class Planner
 			case "obtain":
 				return "Get " + r.item;
 			default:
-				return r.text != null ? r.text : "?";
+				return r.text != null ? r.text.replaceAll("\\s+", " ").trim() : "?";
 		}
 	}
 
@@ -466,7 +466,7 @@ public class Planner
 		void other(String text, String why, boolean met, boolean blocking)
 		{
 			Route.Other o = new Route.Other();
-			o.text = text;
+			o.text = text == null ? null : text.replaceAll("\\s+", " ").trim();
 			o.why = why;
 			o.met = met;
 			o.blocking = blocking;

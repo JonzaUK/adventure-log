@@ -261,6 +261,11 @@ public class AdventureLogPanel extends PluginPanel
 		h.append("<h2>").append(esc(r.goal)).append("</h2>");
 		List<Route.QuestStep> todo = r.todo();
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
+		long membersQuests = todo.stream().filter(q -> data.quests.get(q.key).members).count();
+		if (Boolean.FALSE.equals(account.members) && membersQuests > 0)
+		{
+			h.append("<p class=bad>Needs a members account: ").append(membersQuests).append(" quests on the route are members-only.</p>");
+		}
 		boolean nothing = todo.isEmpty() && r.skills.stream().allMatch(Route.SkillNeed::met)
 			&& (r.qp == null || r.qp.met()) && (r.combat == null || r.combat.met()) && r.others.stream().allMatch(o -> o.met || !o.blocking);
 		if (nothing)
@@ -303,7 +308,7 @@ public class AdventureLogPanel extends PluginPanel
 		}
 		if (qpPlan != null && !qpPlan.quests.isEmpty())
 		{
-			h.append("<h3>First, for quest points (").append(qpPlan.quests.size()).append(")</h3>");
+			h.append("<h3>For quest points (").append(qpPlan.quests.size()).append(")</h3>");
 			h.append("<p class=dim>").append(qpPlan.enough() ? "These bring you to " + (qpPlan.base + qpPlan.gain) + " of " + qpPlan.need + "."
 				: "Only " + (qpPlan.base + qpPlan.gain) + " of " + qpPlan.need + " from quests you can do"
 				+ (Boolean.FALSE.equals(account.members) ? "; the rest need membership." : ".")).append("</p><ol>");

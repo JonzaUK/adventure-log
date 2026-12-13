@@ -423,6 +423,14 @@ public class AdventureLogView extends JPanel
 		boolean met = met(r);
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
 		routeBody.add(summary(r, todo, qpPlan));
+		long membersQuests = todo.stream().filter(q -> data.quests.get(q.key).members).count();
+		if (Boolean.FALSE.equals(account.members) && membersQuests > 0)
+		{
+			JPanel warn = Ui.card(Ui.BAD);
+			warn.add(Ui.text("This goal needs a members account: " + membersQuests + " of the quests on the route are members-only.", Ui.body(), Ui.BAD));
+			routeBody.add(warn);
+			routeBody.add(Ui.gap(6));
+		}
 		long buy = "item".equals(g.kind) && !account.ironman ? price.applyAsLong(g.key) : -1;
 		if (buy > 0)
 		{
@@ -535,8 +543,15 @@ public class AdventureLogView extends JPanel
 				{
 					line.add(Ui.chip("unlocks " + q.unlocks, Ui.PARCHMENT, Ui.CARD_HI));
 				}
-				line.add(q.ready ? Ui.chip("ready", Ui.OK, Ui.CARD_HI) : Ui.label("needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
+				if (q.ready)
+				{
+					line.add(Ui.chip("ready", Ui.OK, Ui.CARD_HI));
+				}
 				row.add(line);
+				if (!q.ready && !q.missing.isEmpty())
+				{
+					row.add(Ui.text("Needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
+				}
 				routeBody.add(row);
 				routeBody.add(Ui.gap(3));
 			}
@@ -584,7 +599,7 @@ public class AdventureLogView extends JPanel
 		if (!also.isEmpty())
 		{
 			routeBody.add(Ui.section("Also needed"));
-			also.forEach(a -> routeBody.add(Ui.label("•  " + a, Ui.body(), Ui.TEXT)));
+			also.forEach(a -> routeBody.add(Ui.text("•  " + a, Ui.body(), Ui.TEXT)));
 		}
 		if (!r.choices.isEmpty())
 		{
@@ -599,12 +614,13 @@ public class AdventureLogView extends JPanel
 	private JPanel qpSection(Route r, Route.QpPlan p)
 	{
 		JPanel out = Ui.column();
-		out.add(Ui.section("First, quests for quest points (" + p.quests.size() + ")"));
-		String from = p.base > r.qp.have ? "You'll have " + p.base + " quest points after the quests on the route. " : "";
-		out.add(Ui.label("<html>" + from + (p.enough()
-			? "These bring you to " + (p.base + p.gain) + " of the " + p.need + " needed for " + Ui.esc(r.qp.why) + ". Picked for the most quest points for the least effort."
+		out.add(Ui.section("Quests for quest points (" + p.quests.size() + ")"));
+		String from = p.base > r.qp.have ? "The quests on the route give you " + p.base + " quest points. " : "";
+		out.add(Ui.text(from + (p.enough()
+			? "Fit these in before " + r.qp.why + ": they bring you to " + (p.base + p.gain) + " of the " + p.need + " needed. "
+			+ "Picked for the most quest points for the least effort; a few need quests from the route first."
 			: "These bring you to " + (p.base + p.gain) + " of " + p.need + ": not enough on their own"
-			+ (Boolean.FALSE.equals(account.members) ? ". The rest need a members account." : ".")) + "</html>",
+			+ (Boolean.FALSE.equals(account.members) ? ". The rest need a members account." : ".")),
 			Ui.small(), p.enough() ? Ui.DIM : Ui.BAD));
 		if (!p.skills.isEmpty())
 		{
@@ -627,8 +643,15 @@ public class AdventureLogView extends JPanel
 			{
 				line.add(Ui.label(gq.difficulty, Ui.small(), Ui.DIM));
 			}
-			line.add(q.ready ? Ui.chip("ready", Ui.OK, Ui.CARD_HI) : Ui.label("needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
+			if (q.ready)
+			{
+				line.add(Ui.chip("ready", Ui.OK, Ui.CARD_HI));
+			}
 			row.add(line);
+			if (!q.ready && !q.missing.isEmpty())
+			{
+				row.add(Ui.text("Needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
+			}
 			out.add(row);
 			out.add(Ui.gap(3));
 		}
@@ -1107,11 +1130,11 @@ public class AdventureLogView extends JPanel
 		card.add(tags);
 		String state = p.access == SlayerAdvisor.Access.OPEN ? "You can get there" + (l.accessApprox ? " (judged from the nearest mapped spot)" : "")
 			: p.access == SlayerAdvisor.Access.LOCKED ? "Needs " + String.join(", ", p.missing) : "Access not known";
-		card.add(Ui.label("<html>" + Ui.esc(state) + "</html>", Ui.small(), accent));
+		card.add(Ui.text(state, Ui.small(), accent));
 		if (l.notes != null)
 		{
 			String n = l.notes.length() > 140 ? l.notes.substring(0, 137) + "…" : l.notes;
-			JLabel notes = Ui.label("<html>" + Ui.esc(n) + "</html>", Ui.small(), Ui.DIM);
+			javax.swing.JTextArea notes = Ui.text(n, Ui.small(), Ui.DIM);
 			notes.setToolTipText("<html><div style='width:300px'>" + Ui.esc(l.notes) + "</div></html>");
 			card.add(notes);
 		}

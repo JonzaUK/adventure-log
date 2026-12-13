@@ -153,12 +153,119 @@ final class Ui
 		return p;
 	}
 
+	/** A left-aligned row that wraps onto more lines when it runs out of width. */
 	static JPanel row(int gap)
 	{
-		JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, gap, 2));
+		JPanel p = new JPanel(new WrapLayout(gap, 2));
 		p.setOpaque(false);
 		p.setAlignmentX(Component.LEFT_ALIGNMENT);
 		return p;
+	}
+
+	/** Plain text that wraps to the width it's given. */
+	static javax.swing.JTextArea text(String text, Font font, Color color)
+	{
+		javax.swing.JTextArea t = new javax.swing.JTextArea(text)
+		{
+			@Override
+			public void setBounds(int x, int y, int w, int h)
+			{
+				boolean resized = w != getWidth();
+				super.setBounds(x, y, w, h);
+				if (resized)
+				{
+					// its height depends on its width, which it only learns here: lay the page out again
+					revalidate();
+				}
+			}
+
+			@Override
+			public Dimension getMaximumSize()
+			{
+				return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
+			}
+		};
+		t.setFont(font);
+		t.setForeground(color);
+		t.setOpaque(false);
+		t.setEditable(false);
+		t.setFocusable(false);
+		t.setLineWrap(true);
+		t.setWrapStyleWord(true);
+		t.setBorder(BorderFactory.createEmptyBorder(1, 2, 1, 2));
+		t.setAlignmentX(Component.LEFT_ALIGNMENT);
+		return t;
+	}
+
+	/**
+	 * FlowLayout that reports the height it really needs when its components wrap onto several lines
+	 * (FlowLayout itself always asks for one line, so the rest gets cut off).
+	 */
+	static final class WrapLayout extends FlowLayout
+	{
+		WrapLayout(int hgap, int vgap)
+		{
+			super(FlowLayout.LEFT, hgap, vgap);
+		}
+
+		@Override
+		public Dimension preferredLayoutSize(java.awt.Container target)
+		{
+			return size(target, true);
+		}
+
+		@Override
+		public Dimension minimumLayoutSize(java.awt.Container target)
+		{
+			Dimension d = size(target, false);
+			d.width -= getHgap() + 1;
+			return d;
+		}
+
+		private Dimension size(java.awt.Container target, boolean preferred)
+		{
+			synchronized (target.getTreeLock())
+			{
+				int width = target.getSize().width;
+				java.awt.Container c = target;
+				while (width == 0 && c.getParent() != null)
+				{
+					c = c.getParent();
+					width = c.getSize().width;
+				}
+				if (width == 0)
+				{
+					width = Integer.MAX_VALUE;
+				}
+				java.awt.Insets in = target.getInsets();
+				int max = width - (in.left + in.right + getHgap() * 2);
+				Dimension out = new Dimension(0, 0);
+				int rowW = 0;
+				int rowH = 0;
+				for (Component m : target.getComponents())
+				{
+					if (!m.isVisible())
+					{
+						continue;
+					}
+					Dimension d = preferred ? m.getPreferredSize() : m.getMinimumSize();
+					if (rowW + d.width > max && rowW > 0)
+					{
+						out.width = Math.max(out.width, rowW);
+						out.height += rowH + getVgap();
+						rowW = 0;
+						rowH = 0;
+					}
+					rowW += d.width + (rowW > 0 ? getHgap() : 0);
+					rowH = Math.max(rowH, d.height);
+				}
+				out.width = Math.max(out.width, rowW);
+				out.height += rowH;
+				out.width += in.left + in.right + getHgap() * 2;
+				out.height += in.top + in.bottom + getVgap() * 2;
+				return out;
+			}
+		}
 	}
 
 	/** A small rounded tag, e.g. "multi" or "70 → 75". */

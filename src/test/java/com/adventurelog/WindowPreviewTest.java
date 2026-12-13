@@ -175,6 +175,15 @@ public class WindowPreviewTest
 			v[0].selectGoal("Dragon Slayer I");
 		});
 		save(v[0], new File(dir, "window-fresh-ds1.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Dragon Slayer II"));
+		save(v[0], new File(dir, "window-fresh-ds2-f2p.png"));
+		fresh.members = true;
+		SwingUtilities.invokeAndWait(() -> {
+			v[0].update(fresh, null, null);
+			v[0].selectGoal("Dragon Slayer II");
+		});
+		save(v[0], new File(dir, "window-fresh-ds2.png"));
+		saveTall(v[0], new File(dir, "window-fresh-ds2-full.png"));
 		assertTrue(new File(dir, "window-slayer.png").length() > 0);
 	}
 
@@ -198,7 +207,10 @@ public class WindowPreviewTest
 	{
 		SwingUtilities.invokeAndWait(() -> {
 			c.setSize(1040, 740);
-			layout(c);
+			for (int i = 0; i < 4; i++)
+			{
+				layout(c);
+			}
 			BufferedImage img = new BufferedImage(c.getWidth(), c.getHeight(), BufferedImage.TYPE_INT_RGB);
 			Graphics2D g = img.createGraphics();
 			g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
@@ -214,8 +226,59 @@ public class WindowPreviewTest
 		});
 	}
 
+	/** The route page at its full height, to see everything on it. */
+	private static void saveTall(AdventureLogView v, File f) throws Exception
+	{
+		SwingUtilities.invokeAndWait(() -> {
+			javax.swing.JScrollPane sp = null;
+			for (Component c : all(v))
+			{
+				if (c instanceof javax.swing.JScrollPane && c.isShowing() || c instanceof javax.swing.JScrollPane && ((javax.swing.JScrollPane) c).getViewport().getView() instanceof javax.swing.JPanel
+					&& ((javax.swing.JScrollPane) c).getViewport().getView().getClass().getSimpleName().equals("TrackWidth") && sp == null)
+				{
+					sp = (javax.swing.JScrollPane) c;
+				}
+			}
+			Component page = sp.getViewport().getView();
+			page.setSize(780, 10);
+			for (int i = 0; i < 4; i++)
+			{
+				// text that wraps needs its width before it knows its height
+				layout(page);
+				page.setSize(780, page.getPreferredSize().height);
+			}
+			layout(page);
+			BufferedImage img = new BufferedImage(page.getWidth(), page.getHeight(), BufferedImage.TYPE_INT_RGB);
+			Graphics2D g = img.createGraphics();
+			page.paint(g);
+			try
+			{
+				ImageIO.write(img, "png", f);
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+		});
+	}
+
+	private static List<Component> all(Component c)
+	{
+		List<Component> out = new java.util.ArrayList<>();
+		out.add(c);
+		if (c instanceof Container)
+		{
+			for (Component k : ((Container) c).getComponents())
+			{
+				out.addAll(all(k));
+			}
+		}
+		return out;
+	}
+
 	private static void layout(Component c)
 	{
+		c.invalidate();
 		c.doLayout();
 		if (c instanceof Container)
 		{
