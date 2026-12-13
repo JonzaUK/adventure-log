@@ -39,6 +39,33 @@ public class GameData
 	/** XP an hour by skill and XP bracket ("main" and "ironman"), from Wise Old Man's efficient rates. */
 	public Map<String, Map<String, List<Rate>>> trainingRates = Collections.emptyMap();
 
+	/** Visible skill boosts you can buy, by skill, strongest first (Wiki "Temporary skill boost"). */
+	public Map<String, List<Boost>> boosts = Collections.emptyMap();
+
+	public static class Boost
+	{
+		public String item;
+		public int min;
+		public int max;
+		/** Exact formula when the Wiki gives one: base + floor(level * pct). */
+		public Integer base;
+		public Double pct;
+
+		/** Levels this boost adds at a base level. A range without a formula is scaled from level 1 to 99. */
+		public int at(int level)
+		{
+			if (base != null && pct != null)
+			{
+				return base + (int) Math.floor(level * pct);
+			}
+			if (max == min)
+			{
+				return min;
+			}
+			return min + (int) Math.floor((max - min) * (Math.max(1, Math.min(99, level)) - 1) / 98.0);
+		}
+	}
+
 	public static class Rate
 	{
 		public int startExp;

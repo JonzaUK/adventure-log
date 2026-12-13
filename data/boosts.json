@@ -1,0 +1,408 @@
+{
+"generated": "2026-12-13T17:47:17Z",
+"source": {
+"name": "OSRS Wiki, Temporary skill boost",
+"url": "https://oldschool.runescape.wiki/w/Temporary_skill_boost",
+"licence": "CC BY-NC-SA 3.0"
+},
+"boosts": {
+"Agility": [
+{
+"item": "Summer pie",
+"min": 5,
+"max": 5
+},
+{
+"item": "Elven dawn",
+"min": 1,
+"max": 1
+},
+{
+"item": "Sunbeam ale",
+"min": 1,
+"max": 1
+}
+],
+"Attack": [
+{
+"item": "Ruby harvest (item)",
+"min": 4,
+"max": 18,
+"base": 4,
+"pct": 0.15
+},
+{
+"item": "Blood pint",
+"min": 2,
+"max": 5,
+"base": 2,
+"pct": 0.04
+},
+{
+"item": "Cup of tea",
+"min": 2,
+"max": 3
+},
+{
+"item": "Jangerberries",
+"min": 2,
+"max": 2
+},
+{
+"item": "Bandit's brew",
+"min": 1,
+"max": 1
+}
+],
+"Construction": [],
+"Cooking": [
+{
+"item": "Chef's delight(m)",
+"min": 2,
+"max": 6,
+"base": 2,
+"pct": 0.05
+},
+{
+"item": "Chef's delight",
+"min": 1,
+"max": 5,
+"base": 1,
+"pct": 0.05
+}
+],
+"Crafting": [
+{
+"item": "Mushroom pie",
+"min": 4,
+"max": 4
+}
+],
+"Defence": [
+{
+"item": "Sapphire glacialis (item)",
+"min": 4,
+"max": 18,
+"base": 4,
+"pct": 0.15
+}
+],
+"Farming": [
+{
+"item": "Garden pie",
+"min": 3,
+"max": 3
+},
+{
+"item": "Mature cider",
+"min": 2,
+"max": 2
+},
+{
+"item": "Cider",
+"min": 1,
+"max": 1
+},
+{
+"item": "Ixcoztic white",
+"min": 1,
+"max": 1
+}
+],
+"Firemaking": [
+{
+"item": "Chilhuac red",
+"min": 1,
+"max": 1
+}
+],
+"Fishing": [
+{
+"item": "Admiral pie",
+"min": 5,
+"max": 5
+},
+{
+"item": "Fish pie",
+"min": 3,
+"max": 3
+},
+{
+"item": "Barnacle blaster",
+"min": 1,
+"max": 1
+}
+],
+"Fletching": [
+{
+"item": "Dragonfruit pie",
+"min": 4,
+"max": 4
+}
+],
+"Herblore": [
+{
+"item": "Botanical pie",
+"min": 4,
+"max": 4
+},
+{
+"item": "Greenman's ale(m)",
+"min": 2,
+"max": 2
+},
+{
+"item": "Chichilihui rosé",
+"min": 1,
+"max": 1
+},
+{
+"item": "Greenman's ale",
+"min": 1,
+"max": 1
+}
+],
+"Hunter": [
+{
+"item": "Trapper's tipple",
+"min": 2,
+"max": 2
+},
+{
+"item": "Blackbird red",
+"min": 1,
+"max": 1
+},
+{
+"item": "Sailor's mirage",
+"min": 1,
+"max": 1
+}
+],
+"Magic": [
+{
+"item": "Steamforge brew",
+"min": 1,
+"max": 1
+}
+],
+"Mining": [
+{
+"item": "Dwarven stout(m)",
+"min": 2,
+"max": 2
+},
+{
+"item": "Dwarven stout",
+"min": 1,
+"max": 1
+},
+{
+"item": "Steamforge brew",
+"min": 1,
+"max": 1
+}
+],
+"Prayer": [],
+"Ranged": [
+{
+"item": "Lizardkicker",
+"min": 4,
+"max": 4
+},
+{
+"item": "Wild pie",
+"min": 4,
+"max": 4
+}
+],
+"Runecraft": [
+{
+"item": "Metztonalli white",
+"min": 1,
+"max": 1
+}
+],
+"Slayer": [
+{
+"item": "Wild pie",
+"min": 5,
+"max": 5
+},
+{
+"item": "Slayer's respite(m)",
+"min": 4,
+"max": 4
+},
+{
+"item": "Slayer's respite",
+"min": 2,
+"max": 2
+},
+{
+"item": "Imperial rosé",
+"min": 1,
+"max": 1
+},
+{
+"item": "Kraken colada",
+"min": 1,
+"max": 1
+}
+],
+"Smithing": [
+{
+"item": "Kovac's grog",
+"min": 4,
+"max": 4
+},
+{
+"item": "Dwarven stout(m)",
+"min": 2,
+"max": 2
+},
+{
+"item": "Dwarven stout",
+"min": 1,
+"max": 1
+}
+],
+"Strength": [
+{
+"item": "Black warlock (item)",
+"min": 4,
+"max": 18,
+"base": 4,
+"pct": 0.15
+},
+{
+"item": "Keg of beer",
+"min": 2,
+"max": 11,
+"base": 2,
+"pct": 0.1
+},
+{
+"item": "Blurberry special",
+"min": 1,
+"max": 6,
+"base": 2,
+"pct": 0.05
+},
+{
+"item": "Choc saturday",
+"min": 1,
+"max": 6,
+"base": 2,
+"pct": 0.05
+},
+{
+"item": "Drunk dragon",
+"min": 1,
+"max": 6,
+"base": 2,
+"pct": 0.05
+},
+{
+"item": "Wizard blizzard",
+"min": 1,
+"max": 6,
+"base": 1,
+"pct": 0.06
+},
+{
+"item": "Beer tankard",
+"min": 2,
+"max": 5
+},
+{
+"item": "Blood pint",
+"min": 2,
+"max": 5,
+"base": 2,
+"pct": 0.04
+},
+{
+"item": "Brandy",
+"min": 1,
+"max": 5,
+"base": 1,
+"pct": 0.05
+},
+{
+"item": "Grog",
+"min": 1,
+"max": 5,
+"base": 1,
+"pct": 0.04
+},
+{
+"item": "Moon-lite",
+"min": 1,
+"max": 5,
+"base": 1,
+"pct": 0.05
+},
+{
+"item": "Short green guy",
+"min": 1,
+"max": 5,
+"base": 1,
+"pct": 0.05
+},
+{
+"item": "Sun-shine",
+"min": 1,
+"max": 5,
+"base": 1,
+"pct": 0.05
+},
+{
+"item": "Beer",
+"min": 1,
+"max": 3,
+"base": 1,
+"pct": 0.02
+},
+{
+"item": "Cooked t-bone steak",
+"min": 2,
+"max": 2
+},
+{
+"item": "Jangerberries",
+"min": 1,
+"max": 1
+},
+{
+"item": "Sunbeam ale",
+"min": 1,
+"max": 1
+}
+],
+"Thieving": [
+{
+"item": "Bandit's brew",
+"min": 1,
+"max": 1
+}
+],
+"Woodcutting": [
+{
+"item": "Axeman's folly(m)",
+"min": 2,
+"max": 2
+},
+{
+"item": "Axeman's folly",
+"min": 1,
+"max": 1
+},
+{
+"item": "Eclipse red",
+"min": 1,
+"max": 1
+}
+]
+}
+}

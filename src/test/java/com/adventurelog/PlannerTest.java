@@ -223,7 +223,7 @@ public class PlannerTest
 		Route r = planner.planQuest("DRAGON_SLAYER_II", a, price);
 		Route.QpPlan qp = planner.planQuestPoints(r, a, price);
 		Route.Journey j = planner.planJourney(r, a, qp, planner.planXpQuests(r, a, price, qp));
-		assertTrue(j.stuck.isEmpty());
+		assertTrue(j.stuck.toString(), j.stuck.isEmpty());
 		Route.Step last = j.steps.get(j.steps.size() - 1);
 		assertEquals("Dragon Slayer II", last.quest.name);
 		assertTrue("the first step is a quest", j.steps.get(0).quest != null);
@@ -262,6 +262,32 @@ public class PlannerTest
 		{
 			assertTrue(n.skill, j.trained.getOrDefault(n.skill, 0) <= n.level - n.have);
 		}
+	}
+
+	/** A boostable requirement a few levels short is planned with a boost you can buy, not training. */
+	@Test
+	public void boostsReplaceTheLastFewLevels()
+	{
+		Account off = fresh(true);
+		off.boosts = false;
+		Account on = fresh(true);
+		int trainedOff = journey("DRAGON_SLAYER_II", off).steps.stream().mapToInt(s -> "train".equals(s.kind) || "final".equals(s.kind)
+			? s.levels.values().stream().mapToInt(v -> v[1] - v[0]).sum() : 0).sum();
+		Route.Journey j = journey("DRAGON_SLAYER_II", on);
+		int trainedOn = j.steps.stream().mapToInt(s -> "train".equals(s.kind) || "final".equals(s.kind)
+			? s.levels.values().stream().mapToInt(v -> v[1] - v[0]).sum() : 0).sum();
+		List<Route.Boost> boosts = new ArrayList<>();
+		j.steps.forEach(s -> boosts.addAll(s.boosts));
+		boosts.forEach(b -> System.out.println("boost: " + b.text()));
+		System.out.println("trained with boosts " + trainedOn + ", without " + trainedOff);
+		assertTrue(!boosts.isEmpty());
+		assertTrue(trainedOn < trainedOff);
+		for (Route.Boost b : boosts)
+		{
+			assertTrue(b.to > b.from);
+			assertTrue(planner.boostFor(b.skill, b.from, b.to) != null);
+		}
+		assertTrue(off.boosts == false && journey("DRAGON_SLAYER_II", off).steps.stream().allMatch(s -> s.boosts.isEmpty()));
 	}
 
 	private Route.Journey journey(String quest, Account a)

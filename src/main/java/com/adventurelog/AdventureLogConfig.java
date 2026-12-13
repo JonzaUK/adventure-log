@@ -146,4 +146,15 @@ public interface AdventureLogConfig extends Config
 	{
 		return true;
 	}
+
+	@ConfigItem(
+		keyName = "useBoosts",
+		name = "Use boosts",
+		description = "For quest requirements that can be boosted, plan to drink or eat a boost you can buy instead of training the last few levels.",
+		position = 11
+	)
+	default boolean useBoosts()
+	{
+		return true;
+	}
 }

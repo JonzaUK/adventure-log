@@ -91,6 +91,10 @@ public class NextStepOverlay extends OverlayPanel
 				.right("qp".equals(st.reason) ? "+" + st.qpGain + " QP" : "xp".equals(st.reason) ? "saves training" : "")
 				.rightColor(GOLD).build());
 			p.getChildren().add(LineComponent.builder().left(st.quest.name).leftColor(Color.WHITE).build());
+			for (Route.Boost b : st.boosts)
+			{
+				p.getChildren().add(LineComponent.builder().left("Boost " + b.skill + " to " + b.to).right(b.item).leftColor(GOLD).rightColor(Color.WHITE).build());
+			}
 			if (!st.levels.isEmpty())
 			{
 				StringBuilder b = new StringBuilder();

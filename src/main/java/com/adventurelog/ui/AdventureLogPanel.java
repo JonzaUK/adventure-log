@@ -558,7 +558,8 @@ public class AdventureLogPanel extends PluginPanel
 				+ (st.levels.isEmpty() ? "" : " <span class=ok>" + esc(st.levelText()) + "</span>")
 				+ st.lamps.entrySet().stream().map(e -> " <span class=gold>lamp: " + java.text.NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(e.getValue())) + " " + e.getKey() + "</span>")
 				.collect(java.util.stream.Collectors.joining())
-				+ (st.lampsKept > 0 ? " <span class=dim>(keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + ")</span>" : "");
+				+ (st.lampsKept > 0 ? " <span class=dim>(keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + ")</span>" : "")
+				+ st.boosts.stream().map(b -> " <span class=gold>" + esc(b.text()) + "</span>").collect(java.util.stream.Collectors.joining());
 		}
 		if ("kill".equals(st.kind) || "item".equals(st.kind))
 		{

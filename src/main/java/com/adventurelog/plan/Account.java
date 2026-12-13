@@ -35,6 +35,8 @@ public class Account
 	/** DPS counts the best offensive prayer you have, and a combat potion (settings). */
 	public boolean dpsPrayers = true;
 	public boolean dpsPotions = true;
+	/** Plan boostable requirements with a boost you can buy instead of training the last few levels. */
+	public boolean boosts = true;
 
 	public int level(String skill)
 	{

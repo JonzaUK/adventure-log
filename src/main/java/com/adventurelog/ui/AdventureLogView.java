@@ -860,6 +860,20 @@ public class AdventureLogView extends JPanel
 			{
 				line.add(Ui.chip("keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + " for later", Ui.DIM, Ui.CARD_HI));
 			}
+			for (Route.Boost b : st.boosts)
+			{
+				JLabel l = Ui.chip("boost " + b.skill + " " + b.from + " → " + b.to + ": " + b.item, Ui.GOLD, Ui.CARD_HI);
+				BufferedImage ic = actions.itemImage(b.item, line::repaint);
+				if (ic != null)
+				{
+					l.setIcon(new ImageIcon(ic.getScaledInstance(16, 14, java.awt.Image.SCALE_SMOOTH)));
+				}
+				long gp = price.applyAsLong(b.item);
+				l.setToolTipText("<html>This requirement can be boosted. Drink or eat a " + Ui.esc(b.item)
+					+ (gp > 0 ? " (about " + Ui.gp(gp) + ")" : "") + " just before you start the quest,<br>instead of training the last "
+					+ (b.to - b.from) + " level" + (b.to - b.from == 1 ? "" : "s") + ". Turn this off with \"Use boosts\" in the plugin's settings.</html>");
+				line.add(l);
+			}
 			return line;
 		}
 		if ("kill".equals(st.kind) || "item".equals(st.kind))

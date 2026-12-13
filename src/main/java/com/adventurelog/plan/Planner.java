@@ -250,6 +250,10 @@ public class Planner
 		final Set<String> started = new HashSet<>();
 		int qp;
 		int combatFloor;
+		/** Use boosts for boostable skill requirements (a setting). */
+		boolean useBoosts;
+		/** Boosts the requirements last checked by gaps() lean on: skill -> level needed. */
+		Map<String, Integer> boosted = new HashMap<>();
 
 		int level(String skill)
 		{
@@ -281,7 +285,18 @@ public class Planner
 					}
 					break;
 				case "skill":
-					if (sim.level(r.skill) < r.level)
+					if (sim.level(r.skill) < r.level && r.boostable && sim.useBoosts && boostTo(r.skill, r.level) < r.level)
+					{
+						// train (if needed) to where a boost you can buy covers the rest
+						int floor = boostTo(r.skill, r.level);
+						sim.boosted.merge(r.skill, r.level, Math::max);
+						if (sim.level(r.skill) < floor)
+						{
+							gaps.merge(r.skill, floor, Math::max);
+							boost.add(r.skill);
+						}
+					}
+					else if (sim.level(r.skill) < r.level)
 					{
 						gaps.merge(r.skill, r.level, Math::max);
 						if (r.boostable)
@@ -312,9 +327,12 @@ public class Planner
 				{
 					Map<String, Integer> best = null;
 					double bestCost = 0;
+					Map<String, Integer> outer = sim.boosted;
+					Map<String, Integer> bestBoosted = null;
 					for (Req o : r.of)
 					{
 						Map<String, Integer> g = new HashMap<>();
+						sim.boosted = new HashMap<>();
 						if (gaps(Collections.singletonList(o), sim, g, new HashSet<>()))
 						{
 							double c = trainCost(g, sim);
@@ -322,14 +340,17 @@ public class Planner
 							{
 								best = g;
 								bestCost = c;
+								bestBoosted = sim.boosted;
 							}
 						}
 					}
+					sim.boosted = outer;
 					if (best == null)
 					{
 						return false;
 					}
 					best.forEach((k, v) -> gaps.merge(k, v, Math::max));
+					bestBoosted.forEach((k, v) -> outer.merge(k, v, Math::max));
 					break;
 				}
 				default:
@@ -337,6 +358,42 @@ public class Planner
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * The lowest level from which a boost you can buy reaches level, or level itself when no boost helps.
+	 * Boosts that grow with your level are worked out at the level you'd drink them at.
+	 */
+	int boostTo(String skill, int level)
+	{
+		List<GameData.Boost> list = data.boosts.get(skill);
+		if (list == null || list.isEmpty())
+		{
+			return level;
+		}
+		int lowest = level;
+		for (GameData.Boost b : list)
+		{
+			for (int from = level - 1; from >= 1 && from + b.at(from) >= level; from--)
+			{
+				lowest = Math.min(lowest, from);
+			}
+		}
+		return lowest;
+	}
+
+	/** The weakest boost you can buy that takes skill from have to need, or null. */
+	public GameData.Boost boostFor(String skill, int have, int need)
+	{
+		GameData.Boost pick = null;
+		for (GameData.Boost b : data.boosts.getOrDefault(skill, Collections.emptyList()))
+		{
+			if (have + b.at(have) >= need && (pick == null || b.at(have) < pick.at(have)))
+			{
+				pick = b;
+			}
+		}
+		return pick;
 	}
 
 	private static double trainCost(Map<String, Integer> gaps, Sim sim)
@@ -367,6 +424,7 @@ public class Planner
 		sim.done.addAll(impliedDone(a));
 		sim.started.addAll(a.started);
 		sim.qp = questPoints(a);
+		sim.useBoosts = a.boosts;
 
 		// the quests to fit in, in order of preference when several can be done
 		Map<String, Route.QuestStep> pool = new LinkedHashMap<>();
@@ -410,12 +468,14 @@ public class Planner
 			String pick = null;
 			Map<String, Integer> pickGaps = null;
 			Set<String> pickBoost = null;
+			Map<String, Integer> pickBoosted = null;
 			double pickCost = 0;
 			for (Map.Entry<String, Route.QuestStep> e : pool.entrySet())
 			{
 				GameData.Quest q = data.quests.get(e.getKey());
 				Map<String, Integer> g = new LinkedHashMap<>();
 				Set<String> boost = new HashSet<>();
+				sim.boosted = new HashMap<>();
 				if (!gaps(q.requires, sim, g, boost))
 				{
 					continue;
@@ -431,6 +491,7 @@ public class Planner
 					pick = e.getKey();
 					pickGaps = g;
 					pickBoost = boost;
+					pickBoosted = sim.boosted;
 					pickCost = c;
 				}
 				if (c == 0)
@@ -466,6 +527,15 @@ public class Planner
 			Route.Step s = new Route.Step();
 			s.quest = q;
 			s.reason = reason.get(pick);
+			for (Map.Entry<String, Integer> b : pickBoosted.entrySet())
+			{
+				int have = sim.level(b.getKey());
+				GameData.Boost item = have < b.getValue() ? boostFor(b.getKey(), have, b.getValue()) : null;
+				if (item != null)
+				{
+					s.boosts.add(new Route.Boost(b.getKey(), have, b.getValue(), item.item));
+				}
+			}
 			if (q.startOnly)
 			{
 				s.kind = "start";
@@ -510,11 +580,18 @@ public class Planner
 		Map<String, Integer> last = new LinkedHashMap<>();
 		Set<String> boost = new HashSet<>();
 		Set<String> lastWhy = new java.util.LinkedHashSet<>();
+		Map<String, Integer> finalBoosts = new LinkedHashMap<>();
 		for (Route.SkillNeed n : route.skills)
 		{
-			if (sim.level(n.skill) < n.level)
+			// a boostable need the quests already planned a boost for (or that one can cover) needs no more training
+			int need = n.boostable && sim.useBoosts ? boostTo(n.skill, n.level) : n.level;
+			if (need < n.level && sim.level(n.skill) < n.level)
 			{
-				last.put(n.skill, n.level);
+				finalBoosts.put(n.skill, n.level);
+			}
+			if (sim.level(n.skill) < need)
+			{
+				last.put(n.skill, need);
 				lastWhy.addAll(n.why);
 				if (n.boostable)
 				{
@@ -529,6 +606,16 @@ public class Planner
 			Route.Step t = train(last, sim, what, boost);
 			t.kind = "final";
 			j.steps.add(t);
+		}
+		// boosts for the goal's own boostable needs go on the step just before it
+		for (Map.Entry<String, Integer> b : finalBoosts.entrySet())
+		{
+			int have = sim.level(b.getKey());
+			GameData.Boost item = have < b.getValue() ? boostFor(b.getKey(), have, b.getValue()) : null;
+			if (item != null && !j.steps.isEmpty())
+			{
+				j.steps.get(j.steps.size() - 1).boosts.add(new Route.Boost(b.getKey(), have, b.getValue(), item.item));
+			}
 		}
 		if (route.combat != null && sim.combat() < route.combat.need)
 		{

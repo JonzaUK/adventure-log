@@ -100,6 +100,10 @@ public class Route
 				{
 					b.append(" (+").append(s.qpGain).append(" QP)");
 				}
+				for (Boost x : s.boosts)
+				{
+					b.append(" (").append(x.text()).append(')');
+				}
 				b.append('\n');
 			}
 			return b.toString();
@@ -138,6 +142,8 @@ public class Route
 		public ItemStep item;
 		/** For a training step: hours at efficient rates (null when a skill on it has no rate). */
 		public Double hours;
+		/** Boosts this quest's requirements lean on: drink or eat them before starting it. */
+		public List<Boost> boosts = new ArrayList<>();
 
 		/** "Attack 1 → 30, Strength 1 → 30". */
 		public String levelText()
@@ -254,6 +260,28 @@ public class Route
 		public boolean ready;
 		public String unlocks;
 		public List<String> missing = new ArrayList<>();
+	}
+
+	/** "Boost Thieving 58 -> 60 with a cup of tea". */
+	public static class Boost
+	{
+		public final String skill;
+		public final int from;
+		public final int to;
+		public final String item;
+
+		public Boost(String skill, int from, int to, String item)
+		{
+			this.skill = skill;
+			this.from = from;
+			this.to = to;
+			this.item = item;
+		}
+
+		public String text()
+		{
+			return "boost " + skill + " " + from + " → " + to + " with " + item;
+		}
 	}
 
 	public static class SkillNeed
