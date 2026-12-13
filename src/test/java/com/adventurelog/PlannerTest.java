@@ -316,6 +316,21 @@ public class PlannerTest
 		assertEquals(null, planner.distance("skill", "Agility:70", "70 Agility", a, price));
 	}
 
+	/** Gear bought with a minigame's points is a goal: earn the points there. */
+	@Test
+	public void minigameRewardsAreGoals()
+	{
+		Account a = fresh(true);
+		Route r = planner.planGoal("item", "Void knight top", a, price);
+		Route.ItemStep st = r.steps.stream().filter(s -> s.item.equals("Void knight top")).findFirst().get();
+		assertEquals("earn", st.how);
+		assertEquals("Void Knights' Reward Options", st.from);
+		assertTrue(st.note, st.note.startsWith("250 Void Knight commendation points"));
+		Route g = planner.planGoal("item", "Graceful hood", a, price);
+		assertEquals("Earn 35 Marks of Grace for Graceful hood (Grace's Graceful Clothing)",
+			planner.journey(g, a, price).steps.stream().filter(s -> "item".equals(s.kind)).findFirst().get().text());
+	}
+
 	private Route.Journey journey(String quest, Account a)
 	{
 		Route r = planner.planQuest(quest, a, price);

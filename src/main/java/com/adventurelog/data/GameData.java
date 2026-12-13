@@ -42,6 +42,27 @@ public class GameData
 	/** Visible skill boosts you can buy, by skill, strongest first (Wiki "Temporary skill boost"). */
 	public Map<String, List<Boost>> boosts = Collections.emptyMap();
 
+	/** Untradeable gear bought with a minigame's or activity's points (Void, Graceful, ...), by item. */
+	public Map<String, ShopReward> shopRewards = Collections.emptyMap();
+
+	public static class ShopReward
+	{
+		public int cost;
+		public String currency;
+		public String shop;
+
+		/** "250 Void Knight commendation points", "35 Marks of grace". */
+		public String costText()
+		{
+			String c = currency;
+			if (cost != 1 && c.startsWith("Mark of "))
+			{
+				c = "Marks of " + c.substring(8);
+			}
+			return java.text.NumberFormat.getIntegerInstance(java.util.Locale.ENGLISH).format(cost) + " " + c;
+		}
+	}
+
 	public static class Boost
 	{
 		public String item;

@@ -294,6 +294,13 @@ public class AdventureLogView extends JPanel
 				allGoals.add(new Goal("item", n, n));
 			}
 		});
+		// and gear bought with a minigame's points (Void, Graceful, ...)
+		data.shopRewards.keySet().forEach(n -> {
+			if (listed.add(n))
+			{
+				allGoals.add(new Goal("item", n, n));
+			}
+		});
 		allGoals.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
 		search.setToolTipText("Search quests, diaries, bosses and items, or type a skill goal like \"70 agility\"");
 		Osrs.field(search);
@@ -735,7 +742,11 @@ public class AdventureLogView extends JPanel
 				{
 					line.add(Ui.label(("claim".equals(s.how) || "reward".equals(s.how) ? "after " : "from ") + s.from, Ui.body(), Ui.DIM));
 				}
-				if (s.note != null)
+				if ("earn".equals(s.how))
+				{
+					line.add(Ui.chip(s.note, Ui.GOLD, Ui.CARD_HI));
+				}
+				else if (s.note != null)
 				{
 					row.setToolTipText(s.note);
 				}

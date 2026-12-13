@@ -1,0 +1,700 @@
+{
+"generated": "2026-12-13T18:13:58Z",
+"source": {
+"name": "OSRS Wiki shop data (storeline bucket)",
+"url": "https://oldschool.runescape.wiki/",
+"licence": "CC BY-NC-SA 3.0"
+},
+"items": {
+"Abyssal lantern": {
+"cost": 1500,
+"currency": "Abyssal pearls",
+"shop": "Temple Supplies"
+},
+"Amy's saw": {
+"cost": 500,
+"currency": "Points",
+"shop": "Mahogany Homes Reward Shop"
+},
+"Ancient halo": {
+"cost": 450,
+"currency": "Points",
+"shop": "Justine's stuff for the Last Shopper Standing"
+},
+"Angler boots": {
+"cost": 50,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Angler hat": {
+"cost": 50,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Angler top": {
+"cost": 50,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Angler waders": {
+"cost": 50,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Armadyl halo": {
+"cost": 450,
+"currency": "Points",
+"shop": "Justine's stuff for the Last Shopper Standing"
+},
+"Bandos halo": {
+"cost": 450,
+"currency": "Points",
+"shop": "Justine's stuff for the Last Shopper Standing"
+},
+"Black naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Black navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Black tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Blue naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Blue navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Blue tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Boots of the Eye": {
+"cost": 250,
+"currency": "Abyssal pearls",
+"shop": "Temple Supplies"
+},
+"Brassica halo": {
+"cost": 450,
+"currency": "Points",
+"shop": "Justine's stuff for the Last Shopper Standing"
+},
+"Broad arrows": {
+"cost": 35,
+"currency": "Points",
+"shop": "Slayer Rewards"
+},
+"Bronze fist flag": {
+"cost": 3000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Brown naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Brown navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Brown tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Carpenter's boots": {
+"cost": 200,
+"currency": "Points",
+"shop": "Mahogany Homes Reward Shop"
+},
+"Carpenter's helmet": {
+"cost": 400,
+"currency": "Points",
+"shop": "Mahogany Homes Reward Shop"
+},
+"Carpenter's shirt": {
+"cost": 800,
+"currency": "Points",
+"shop": "Mahogany Homes Reward Shop"
+},
+"Carpenter's trousers": {
+"cost": 600,
+"currency": "Points",
+"shop": "Mahogany Homes Reward Shop"
+},
+"Castlewars cloak (Saradomin)": {
+"cost": 10,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Castlewars cloak (Zamorak)": {
+"cost": 10,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Castlewars hood (Saradomin)": {
+"cost": 10,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Castlewars hood (Zamorak)": {
+"cost": 10,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Colossal blade": {
+"cost": 5000,
+"currency": "Foundry Reputation",
+"shop": "Giants' Foundry Reward Shop"
+},
+"Cutthroat flag": {
+"cost": 2000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Deadman's cape": {
+"cost": 1,
+"currency": "Blood money",
+"shop": "Nigel"
+},
+"Deadman's chest": {
+"cost": 1,
+"currency": "Blood money",
+"shop": "Nigel"
+},
+"Deadman's legs": {
+"cost": 1,
+"currency": "Blood money",
+"shop": "Nigel"
+},
+"Decorative armour (gold platebody)": {
+"cost": 800,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (gold platelegs)": {
+"cost": 600,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (gold plateskirt)": {
+"cost": 600,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (magic hat)": {
+"cost": 20,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (magic legs)": {
+"cost": 30,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (magic top)": {
+"cost": 40,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (quiver)": {
+"cost": 40,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (ranged legs)": {
+"cost": 30,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (ranged top)": {
+"cost": 40,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (red platebody)": {
+"cost": 8,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (red platelegs)": {
+"cost": 6,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (red plateskirt)": {
+"cost": 6,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (white platebody)": {
+"cost": 80,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (white platelegs)": {
+"cost": 60,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative armour (white plateskirt)": {
+"cost": 60,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative boots (gold)": {
+"cost": 400,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative boots (red)": {
+"cost": 4,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative boots (white)": {
+"cost": 40,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative full helm (gold)": {
+"cost": 500,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative full helm (red)": {
+"cost": 5,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative full helm (white)": {
+"cost": 40,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative helm (gold)": {
+"cost": 400,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative helm (red)": {
+"cost": 4,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative helm (white)": {
+"cost": 40,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative shield (gold)": {
+"cost": 600,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative shield (red)": {
+"cost": 6,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative shield (white)": {
+"cost": 60,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative sword (gold)": {
+"cost": 500,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative sword (red)": {
+"cost": 5,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Decorative sword (white)": {
+"cost": 50,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Farmer's boots": {
+"cost": 50,
+"currency": "Tithe",
+"shop": "Farmer Gricoller's Rewards"
+},
+"Farmer's boro trousers": {
+"cost": 125,
+"currency": "Tithe",
+"shop": "Farmer Gricoller's Rewards"
+},
+"Farmer's jacket": {
+"cost": 150,
+"currency": "Tithe",
+"shop": "Farmer Gricoller's Rewards"
+},
+"Farmer's shirt": {
+"cost": 150,
+"currency": "Tithe",
+"shop": "Farmer Gricoller's Rewards"
+},
+"Farmer's strawhat": {
+"cost": 75,
+"currency": "Tithe",
+"shop": "Farmer Gricoller's Rewards"
+},
+"Fish sack": {
+"cost": 500,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Fletching knife": {
+"cost": 350,
+"currency": "points",
+"shop": "Vale Research Exchange"
+},
+"Forestry boots": {
+"cost": 1250,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Forestry hat": {
+"cost": 1250,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Forestry legs": {
+"cost": 1250,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Forestry top": {
+"cost": 1250,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Frog mask": {
+"cost": 1,
+"currency": "Frog token",
+"shop": "Thessalia"
+},
+"Gilded smile flag": {
+"cost": 2000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Graceful boots": {
+"cost": 40,
+"currency": "Mark of Grace",
+"shop": "Grace's Graceful Clothing"
+},
+"Graceful cape": {
+"cost": 40,
+"currency": "Mark of Grace",
+"shop": "Grace's Graceful Clothing"
+},
+"Graceful gloves": {
+"cost": 30,
+"currency": "Mark of Grace",
+"shop": "Grace's Graceful Clothing"
+},
+"Graceful hood": {
+"cost": 35,
+"currency": "Mark of Grace",
+"shop": "Grace's Graceful Clothing"
+},
+"Graceful legs": {
+"cost": 60,
+"currency": "Mark of Grace",
+"shop": "Grace's Graceful Clothing"
+},
+"Graceful top": {
+"cost": 55,
+"currency": "Mark of Grace",
+"shop": "Grace's Graceful Clothing"
+},
+"Green naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Green navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Green tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Grey naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Grey navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Grey tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Guthix halo": {
+"cost": 75,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Hallowed focus": {
+"cost": 100,
+"currency": "Hallowed mark",
+"shop": "Mysterious Hallowed Goods"
+},
+"Hallowed grapple": {
+"cost": 100,
+"currency": "Hallowed mark",
+"shop": "Mysterious Hallowed Goods"
+},
+"Hallowed hammer": {
+"cost": 100,
+"currency": "Hallowed mark",
+"shop": "Mysterious Hallowed Goods"
+},
+"Hallowed ring": {
+"cost": 250,
+"currency": "Hallowed mark",
+"shop": "Mysterious Hallowed Goods"
+},
+"Hallowed symbol": {
+"cost": 100,
+"currency": "Hallowed mark",
+"shop": "Mysterious Hallowed Goods"
+},
+"Hat of the Eye": {
+"cost": 400,
+"currency": "Abyssal pearls",
+"shop": "Temple Supplies"
+},
+"Heat-proof vessel": {
+"cost": 10000,
+"currency": "Volcanic Mine points",
+"shop": "Petrified Pete's Ore Shop"
+},
+"Log basket": {
+"cost": 5000,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Lucky shot flag": {
+"cost": 4000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Lumberjack boots": {
+"cost": 1000,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Lumberjack hat": {
+"cost": 1200,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Lumberjack legs": {
+"cost": 1300,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Lumberjack top": {
+"cost": 1500,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Mining gloves": {
+"cost": 40,
+"currency": "Unidentified minerals",
+"shop": "Mining Guild Mineral Exchange"
+},
+"Pearl barbarian rod": {
+"cost": 150,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Pearl fishing rod": {
+"cost": 100,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Pearl fly fishing rod": {
+"cost": 120,
+"currency": "Molch pearl",
+"shop": "Alry the Angler's Angling Accessories"
+},
+"Phasmatys flag": {
+"cost": 6000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Purple naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Purple navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Purple tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Red naval shirt": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Red navy slacks": {
+"cost": 1000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Red tricorn hat": {
+"cost": 500,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Robe bottoms of the Eye": {
+"cost": 350,
+"currency": "Abyssal pearls",
+"shop": "Temple Supplies"
+},
+"Robe top of the Eye": {
+"cost": 350,
+"currency": "Abyssal pearls",
+"shop": "Temple Supplies"
+},
+"Saradomin banner": {
+"cost": 100,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Saradomin halo": {
+"cost": 75,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Seren halo": {
+"cost": 450,
+"currency": "Points",
+"shop": "Justine's stuff for the Last Shopper Standing"
+},
+"Smiths boots": {
+"cost": 3500,
+"currency": "Foundry Reputation",
+"shop": "Giants' Foundry Reward Shop"
+},
+"Smiths gloves": {
+"cost": 3500,
+"currency": "Foundry Reputation",
+"shop": "Giants' Foundry Reward Shop"
+},
+"Smiths trousers": {
+"cost": 4000,
+"currency": "Foundry Reputation",
+"shop": "Giants' Foundry Reward Shop"
+},
+"Smiths tunic": {
+"cost": 4000,
+"currency": "Foundry Reputation",
+"shop": "Giants' Foundry Reward Shop"
+},
+"Soul cape": {
+"cost": 2500,
+"currency": "Zeal Tokens",
+"shop": "Soul Wars Reward Shop"
+},
+"Superior mining gloves": {
+"cost": 100,
+"currency": "Unidentified minerals",
+"shop": "Mining Guild Mineral Exchange"
+},
+"Treasure flag": {
+"cost": 5000,
+"currency": "Pieces of eight",
+"shop": "Honest Jimmy's House of Stuff"
+},
+"Twitcher's gloves": {
+"cost": 5000,
+"currency": "Anima-infused bark",
+"shop": "Forestry Shop"
+},
+"Void knight gloves": {
+"cost": 150,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void knight mace": {
+"cost": 250,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void knight robe": {
+"cost": 250,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void knight top": {
+"cost": 250,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void mage helm": {
+"cost": 200,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void melee helm": {
+"cost": 200,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void ranger helm": {
+"cost": 200,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Void seal": {
+"cost": 10,
+"currency": "Void Knight commendation points",
+"shop": "Void Knights' Reward Options"
+},
+"Zamorak banner": {
+"cost": 100,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+},
+"Zamorak halo": {
+"cost": 75,
+"currency": "Castle wars ticket",
+"shop": "Castle Wars Ticket Exchange"
+}
+}
+}

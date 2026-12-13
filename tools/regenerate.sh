@@ -15,6 +15,7 @@ python3 tools/gen_slayer_weights.py   # Wiki Slayer masters' task weights, in da
 python3 tools/gen_diary_tasks.py      # Wiki diary pages -> data/diary_tasks.json
 python3 tools/gen_training_rates.py   # Wise Old Man EHP rates -> data/training_rates.json
 python3 tools/gen_boosts.py           # Wiki skill boosts you can buy -> data/boosts.json
+python3 tools/gen_shop_rewards.py     # Wiki shop data: gear bought with minigame points -> data/shop_rewards.json
 python3 tools/gen_gear.py             # Wiki bonuses of recommended gear + elemental spells -> data/gear.json
 python3 tools/gen_access.py           # Shortest Path routes -> what each Slayer location needs, in data/slayer.json
 node tools/dump_routes.js             # web planner's routes, for the plugin's parity test

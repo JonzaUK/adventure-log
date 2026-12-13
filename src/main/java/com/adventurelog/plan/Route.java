@@ -170,6 +170,8 @@ public class Route
 					return "Get " + n + " (a reward from " + it.from + ")";
 				case "claim":
 					return "Claim " + n + " (after " + it.from + ")";
+				case "earn":
+					return "Earn " + it.note + " for " + n + " (" + it.from + ")";
 				case "gather":
 					return "Gather or get " + n + " yourself";
 				default:

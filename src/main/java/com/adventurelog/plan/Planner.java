@@ -2002,6 +2002,14 @@ public class Planner
 				step.from = data.quests.get(key).name;
 				step.note = ri.text;
 			}
+			else if (!tradeable && data.shopRewards.containsKey(name) && (it == null || it.recipes.isEmpty()))
+			{
+				// bought with a minigame's points: earn them there
+				GameData.ShopReward sr = data.shopRewards.get(name);
+				step.how = "earn";
+				step.from = sr.shop;
+				step.note = sr.costText();
+			}
 			else if (it != null && !it.recipes.isEmpty() && !(depth > 0 && dropsFromBoss))
 			{
 				GameData.Recipe r = it.recipes.get(0);

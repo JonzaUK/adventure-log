@@ -326,6 +326,12 @@ public class AdventureLogPanel extends PluginPanel
 				allGoals.add(new Goal("item", n, n + " (item)"));
 			}
 		});
+		data.shopRewards.keySet().forEach(n -> {
+			if (listed.add("item:" + n))
+			{
+				allGoals.add(new Goal("item", n, n + " (item)"));
+			}
+		});
 		allGoals.sort((a, b) -> a.label.compareToIgnoreCase(b.label));
 	}
 
