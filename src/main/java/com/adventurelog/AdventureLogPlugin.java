@@ -424,6 +424,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 				continue;
 			}
 			a.levels.put(s.getName(), client.getRealSkillLevel(s));
+			a.xp.put(s.getName(), client.getSkillExperience(s));
 		}
 		if (quests || account.done.isEmpty())
 		{

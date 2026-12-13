@@ -9,6 +9,8 @@ import java.util.Set;
 public class Account
 {
 	public final Map<String, Integer> levels = new HashMap<>();
+	/** Exact experience by skill, when known (from the client); otherwise the start of each level is assumed. */
+	public final Map<String, Integer> xp = new HashMap<>();
 	public final Set<String> done = new HashSet<>();
 	public final Set<String> started = new HashSet<>();
 	/** Quest points from the client; null when unknown (then estimated from completed quests). */

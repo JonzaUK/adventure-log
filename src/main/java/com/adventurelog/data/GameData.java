@@ -69,6 +69,10 @@ public class GameData
 		/** For entries not in RuneLite's Quest enum (diaries, some miniquests): the variable that marks them done. */
 		public DoneVar doneVar;
 		public int qpReward;
+		/** Fixed experience the quest gives on completion, by skill. */
+		public Map<String, Double> xpReward = Collections.emptyMap();
+		/** Rewards where you choose the skill (lamps, Legends' Quest), as the Wiki words them. */
+		public List<String> xpChoices = Collections.emptyList();
 		public boolean hidden;
 		public List<String> variants;
 		public List<Req> requires = Collections.emptyList();

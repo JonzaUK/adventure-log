@@ -148,6 +148,32 @@ public class PlannerTest
 	}
 
 	@Test
+	public void questXpCountsTowardsLaterRequirements()
+	{
+		assertEquals(83, Planner.xpForLevel(2));
+		assertEquals(13034431, Planner.xpForLevel(99));
+		assertEquals(30, Planner.levelForXp(13750));
+		// Legends' Quest needs 50 Strength; Waterfall Quest and Dragon Slayer I come earlier on its route
+		// and give 13,750 and 18,650 Strength XP
+		Route r = planner.planQuest("LEGENDS_QUEST", fresh(true), price);
+		Route.SkillNeed str = r.skills.stream().filter(s -> s.skill.equals("Strength")).findFirst().get();
+		assertEquals(50, str.level);
+		assertTrue("train " + str.train, str.train < 50 && str.train > 1);
+		assertTrue(str.helpedBy.contains("Waterfall Quest"));
+		assertTrue(str.helpedBy.contains("Dragon Slayer I"));
+		assertTrue("helped by a quest after Legends' Quest", !str.helpedBy.contains("Legends' Quest"));
+		double gained = str.helpedBy.stream().mapToDouble(n -> data.quests.values().stream().filter(q -> q.name.equals(n))
+			.findFirst().get().xpReward.getOrDefault("Strength", 0.0)).sum();
+		assertTrue(Planner.xpForLevel(str.train) + gained >= Planner.xpForLevel(50));
+		assertTrue(Planner.xpForLevel(str.train - 1) + gained < Planner.xpForLevel(50));
+		// Legends' Quest's reward is a choice of skills: noted, not counted
+		assertTrue(r.xpChoices.stream().anyMatch(c -> c.startsWith("Legends' Quest")));
+		// a quest's own reward doesn't help its own requirements
+		Route ds1 = planner.planQuest("WATERFALL_QUEST", fresh(true), price);
+		ds1.skills.forEach(s -> assertEquals(s.level, s.train));
+	}
+
+	@Test
 	public void ultorRingNeedsBothBosses()
 	{
 		Route r = planner.planItem("Ultor ring", new Account(), price);

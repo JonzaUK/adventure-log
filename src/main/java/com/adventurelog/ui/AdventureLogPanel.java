@@ -293,7 +293,8 @@ public class AdventureLogPanel extends PluginPanel
 			h.append("<h3>Skills to train</h3><table>");
 			for (Route.SkillNeed s : short_)
 			{
-				h.append("<tr><td>").append(s.skill).append("</td><td>").append(s.have).append(" &rarr; <b>").append(s.level).append("</b>")
+				h.append("<tr><td>").append(s.skill).append("</td><td>").append(s.have).append(" &rarr; <b>").append(s.train).append("</b>")
+					.append(s.fromQuests() > 0 ? " <span class=ok>(quests give " + s.level + ")</span>" : "")
 					.append(s.boostable ? " <span class=dim>(boost ok)</span>" : "").append("</td></tr>");
 			}
 			h.append("</table>");

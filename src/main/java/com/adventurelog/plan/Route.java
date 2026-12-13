@@ -16,6 +16,8 @@ public class Route
 	public final List<String> choices = new ArrayList<>();
 	public final List<String> kills = new ArrayList<>();
 	public final List<ItemStep> steps = new ArrayList<>();
+	/** Quests on the route whose rewards let you choose the skill (lamps etc.): "Quest: reward". Not counted. */
+	public final List<String> xpChoices = new ArrayList<>();
 
 	/** Quests picked to earn the quest points a route needs (see Planner.planQuestPoints). */
 	public static class QpPlan
@@ -66,10 +68,23 @@ public class Route
 		public int have;
 		public boolean boostable;
 		public List<String> why = new ArrayList<>();
+		/**
+		 * The level you need to train to yourself, once the experience from the route's quests is counted
+		 * (each requirement against what the quests before it give). Equal to level when quests give none.
+		 */
+		public int train;
+		/** Quests on the route that give experience in this skill before it's needed. */
+		public List<String> helpedBy = new ArrayList<>();
 
 		public boolean met()
 		{
-			return have >= level;
+			return have >= Math.max(1, train);
+		}
+
+		/** Levels the route's quests make up. */
+		public int fromQuests()
+		{
+			return Math.max(0, level - Math.max(train, have));
 		}
 	}
 

@@ -31,6 +31,10 @@ The **Adventure Log** button in the sidebar opens two tabs:
   When a route needs more quest points than you'll have, it adds a "First, quests for quest points"
   list: quests picked for the most quest points for the least effort (difficulty, levels to train,
   prerequisite quests), with their prerequisites, and only free quests on a free-to-play account.
+  Levels to train count the experience the route's quests give: each requirement is weighed against
+  the rewards of the quests before it (in route order), using your exact XP from the client, so
+  "1 → 46 Strength (50 with quest XP)" means training to 46 is enough. Lamps and rewards where you
+  pick the skill (Legends' Quest, Monkey Madness I) are listed but not counted.
 - **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
   be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
   The task's locations are marked on the world map (green: you can get there, red: locked, grey:
@@ -53,6 +57,7 @@ it needs, and compare the three sets' DPS side by side. Pictures: `./gradlew tes
 | `tools/gen_quests.py` | Reads Quest Helper's Java source → `data/quests.json` (quests, miniquests, diaries: prerequisites, skills, QP, combat, QP rewards) |
 | `tools/gen_bosses.py` | OSRS Wiki "Boss" + "Raids" pages and Collection log → `data/bosses.json` (requirements, drops) |
 | `tools/crosscheck.py` | Compares Quest Helper with the Wiki's quest requirements → `data/crosscheck.md`; `--apply` adds Wiki-only prerequisite quests |
+| `tools/gen_quest_rewards.py` | Each quest's rewards box on the Wiki → the experience it gives (`xpReward`), and choose-a-skill rewards and lamps as text (`xpChoices`), added to `data/quests.json` |
 | `tools/gen_items.py` | Wiki recipe Bucket + boss drops → `data/items.json`; Wiki real-time prices → `data/prices.json` |
 | `tools/gen_slayer.py` | Wiki Slayer task pages + `infobox_monster` / `recommended_equipment` buckets → `data/slayer.json` (task requirements, monsters, locations with map pins, ranked gear per style) |
 | `tools/gen_gear.py` | Wiki `infobox_bonuses` for every recommended gear item, and the elemental combat spells → `data/gear.json` |

@@ -490,17 +490,43 @@ public class AdventureLogView extends JPanel
 			grid.setAlignmentX(Component.LEFT_ALIGNMENT);
 			for (Route.SkillNeed s : skills)
 			{
-				grid.add(levelTile(actions.skillIcon(s.skill), s.skill, s.have, s.level, String.join(", ", s.why)));
+				String note = s.fromQuests() > 0 ? s.level + " with quest XP" : null;
+				JPanel tile = levelTile(actions.skillIcon(s.skill), s.skill, s.have, s.train, String.join(", ", s.why), note);
+				if (!s.helpedBy.isEmpty())
+				{
+					tile.setToolTipText("<html>For " + Ui.esc(String.join(", ", s.why)) + "<br>Train to " + s.train + "; the XP from "
+						+ Ui.esc(String.join(", ", s.helpedBy)) + " takes you to " + s.level + ".</html>");
+				}
+				grid.add(tile);
 			}
 			if (r.qp != null && !r.qp.met())
 			{
-				grid.add(levelTile(null, "Quest points", r.qp.have, r.qp.need, r.qp.why));
+				grid.add(levelTile(null, "Quest points", r.qp.have, r.qp.need, r.qp.why, null));
 			}
 			if (r.combat != null && !r.combat.met())
 			{
-				grid.add(levelTile(null, "Combat", r.combat.have, r.combat.need, r.combat.why));
+				grid.add(levelTile(null, "Combat", r.combat.have, r.combat.need, r.combat.why, null));
 			}
 			routeBody.add(grid);
+		}
+		List<String> covered = new ArrayList<>();
+		r.skills.stream().filter(sk -> sk.met() && sk.have < sk.level)
+			.forEach(sk -> covered.add(sk.level + " " + sk.skill + " (" + String.join(", ", sk.helpedBy) + ")"));
+		if (!covered.isEmpty())
+		{
+			routeBody.add(Ui.gap(4));
+			routeBody.add(Ui.text("Quest XP on the route covers: " + String.join("; ", covered) + ".", Ui.small(), Ui.OK));
+		}
+		if (!r.xpChoices.isEmpty())
+		{
+			java.util.Set<String> from = new java.util.LinkedHashSet<>();
+			r.xpChoices.forEach(c -> from.add(c.substring(0, c.indexOf(": "))));
+			javax.swing.JTextArea t = Ui.text("Not counted, since you pick the skill: lamps or XP choices from " + String.join(", ", from)
+				+ ". Hover for details.", Ui.small(), Ui.DIM);
+			StringBuilder tip = new StringBuilder("<html><div style='width:420px'>");
+			r.xpChoices.forEach(c -> tip.append("• ").append(Ui.esc(c)).append("<br>"));
+			t.setToolTipText(tip.append("</div></html>").toString());
+			routeBody.add(t);
 		}
 
 		if (qpPlan != null && !qpPlan.quests.isEmpty())
@@ -626,7 +652,7 @@ public class AdventureLogView extends JPanel
 		{
 			JPanel row = Ui.row(6);
 			row.add(Ui.label("They need:", Ui.small(), Ui.DIM));
-			p.skills.forEach(sk -> row.add(Ui.chip(sk.level + " " + sk.skill, Ui.TEXT, Ui.CARD)));
+			p.skills.forEach(sk -> row.add(Ui.chip(sk.train + " " + sk.skill, Ui.TEXT, Ui.CARD)));
 			out.add(row);
 		}
 		out.add(Ui.gap(4));
@@ -719,7 +745,7 @@ public class AdventureLogView extends JPanel
 		return t;
 	}
 
-	private JPanel levelTile(BufferedImage icon, String name, int have, int need, String why)
+	private JPanel levelTile(BufferedImage icon, String name, int have, int need, String why, String note)
 	{
 		JPanel t = new JPanel(new BorderLayout(6, 0));
 		t.setBackground(Ui.CARD);
@@ -727,10 +753,14 @@ public class AdventureLogView extends JPanel
 		t.setToolTipText(why != null ? "For " + why : null);
 		JLabel i = new JLabel(icon != null ? new ImageIcon(icon) : null);
 		t.add(i, BorderLayout.WEST);
-		JPanel text = new JPanel(new GridLayout(2, 1));
+		JPanel text = new JPanel(new GridLayout(note != null ? 3 : 2, 1));
 		text.setOpaque(false);
 		text.add(Ui.label(name, Ui.small(), Ui.DIM));
 		text.add(Ui.label(have + "  →  " + need, Ui.heading(), Ui.TEXT));
+		if (note != null)
+		{
+			text.add(Ui.label(note, Ui.small(), Ui.OK));
+		}
 		t.add(text, BorderLayout.CENTER);
 		return t;
 	}

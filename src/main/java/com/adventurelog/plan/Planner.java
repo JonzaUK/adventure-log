@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -181,7 +182,7 @@ public class Planner
 				{
 					Route.SkillNeed have = skills.get(s.skill);
 					int from = Math.max(s.have, have != null ? have.level : 0);
-					cost += Math.max(0, s.level - from) / 2.0;
+					cost += Math.max(0, s.train - from) / 2.0;
 				}
 				if (r.combat != null && !r.combat.met())
 				{
@@ -215,7 +216,7 @@ public class Planner
 			for (Route.SkillNeed s : r.skills)
 			{
 				Route.SkillNeed cur = skills.get(s.skill);
-				if (!s.met() && (cur == null || s.level > cur.level))
+				if (!s.met() && (cur == null || s.train > cur.train))
 				{
 					skills.put(s.skill, s);
 				}
@@ -224,6 +225,40 @@ public class Planner
 		plan.skills.addAll(skills.values());
 		plan.skills.sort(Comparator.comparingInt(s -> SKILLS.indexOf(s.skill)));
 		return plan;
+	}
+
+	private static final int[] XP_TABLE = new int[127];
+
+	static
+	{
+		double points = 0;
+		for (int lvl = 1; lvl < XP_TABLE.length; lvl++)
+		{
+			XP_TABLE[lvl] = (int) Math.floor(points / 4);
+			points += Math.floor(lvl + 300 * Math.pow(2, lvl / 7.0));
+		}
+	}
+
+	/** Experience at the start of a level (the game's table). */
+	public static int xpForLevel(int level)
+	{
+		return XP_TABLE[Math.max(1, Math.min(99, level))];
+	}
+
+	public static int levelForXp(double xp)
+	{
+		int lvl = 1;
+		while (lvl < 99 && XP_TABLE[lvl + 1] <= xp)
+		{
+			lvl++;
+		}
+		return lvl;
+	}
+
+	private static double startXp(Account a, String skill)
+	{
+		Integer x = a.xp.get(skill);
+		return x != null ? x : xpForLevel(a.level(skill));
 	}
 
 	/** Everything a done quest needed must also be done. */
@@ -400,6 +435,8 @@ public class Planner
 		final Map<String, Route.SkillNeed> skills = new LinkedHashMap<>();
 		final Set<String> killSeen = new HashSet<>();
 		final Set<String> itemSeen = new HashSet<>();
+		/** Every skill requirement with what needs it, to weigh against quest experience gained before it. */
+		final List<Object[]> skillReqs = new ArrayList<>();
 		int qpNeed;
 		String qpWhy;
 		int cbNeed;
@@ -443,6 +480,7 @@ public class Planner
 
 		void needSkill(String s, int level, String why, boolean boostable)
 		{
+			skillReqs.add(new Object[]{s, level, why});
 			Route.SkillNeed cur = skills.get(s);
 			if (cur == null || level > cur.level)
 			{
@@ -636,6 +674,69 @@ public class Planner
 			out.quests.add(e);
 		}
 
+		/**
+		 * Count the experience the route's quests give. Quests are done in route order, so a requirement
+		 * is helped only by quests before the one that needs it; requirements of the goal itself (a boss,
+		 * an item) come after every quest. The level to train to is the lowest that, with those rewards,
+		 * meets every requirement.
+		 */
+		void questXp()
+		{
+			Map<String, Integer> at = new HashMap<>();
+			List<Route.QuestStep> todo = new ArrayList<>();
+			for (Route.QuestStep q : out.quests)
+			{
+				if (!q.done)
+				{
+					at.put(q.name, todo.size());
+					todo.add(q);
+				}
+			}
+			for (Route.QuestStep q : todo)
+			{
+				GameData.Quest gq = data.quests.get(q.key);
+				for (String c : gq.xpChoices)
+				{
+					out.xpChoices.add(q.name + ": " + c);
+				}
+			}
+			for (Route.SkillNeed s : skills.values())
+			{
+				double base = 0;
+				for (Object[] r : skillReqs)
+				{
+					if (!s.skill.equals(r[0]))
+					{
+						continue;
+					}
+					Integer point = at.get((String) r[2]);
+					int upTo = point != null ? point : todo.size();
+					double gained = 0;
+					for (int i = 0; i < upTo; i++)
+					{
+						Double x = data.quests.get(todo.get(i).key).xpReward.get(s.skill);
+						if (x != null)
+						{
+							gained += x;
+							if ((int) r[1] == s.level && !s.helpedBy.contains(todo.get(i).name))
+							{
+								s.helpedBy.add(todo.get(i).name);
+							}
+						}
+					}
+					base = Math.max(base, xpForLevel((int) r[1]) - gained);
+				}
+				double have = startXp(acc, s.skill);
+				s.train = base <= have ? s.have : levelForXp(base - 0.5) + (xpForLevel(levelForXp(base - 0.5)) < base ? 1 : 0);
+				s.train = Math.max(s.train, 1);
+				if (s.train >= s.level)
+				{
+					s.train = s.level;
+					s.helpedBy.clear();
+				}
+			}
+		}
+
 		Route go(List<Req> requires, String goalQuest)
 		{
 			addReqs(requires, goal);
@@ -660,6 +761,7 @@ public class Planner
 			{
 				s.have = acc.level(s.skill);
 			}
+			questXp();
 			out.skills.addAll(skills.values());
 			out.skills.sort(Comparator.comparingInt(s -> SKILLS.indexOf(s.skill)));
 			if (qpNeed > 0)
