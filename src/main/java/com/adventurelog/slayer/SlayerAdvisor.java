@@ -972,6 +972,34 @@ public class SlayerAdvisor
 			ad.budgetSpent += s.budgetPrice;
 			ad.slots.add(s);
 		}
+		// a two-handed weapon leaves no room for a shield, in whichever set it is in
+		Slot w = ad.slots.stream().filter(x -> "weapon".equals(x.slot)).findFirst().orElse(null);
+		Slot sh = ad.slots.stream().filter(x -> "shield".equals(x.slot)).findFirst().orElse(null);
+		if (w != null && sh != null)
+		{
+			if (twoHanded(w.bis))
+			{
+				sh.bis = null;
+				sh.bisNeeds = new ArrayList<>();
+			}
+			if (twoHanded(w.yours))
+			{
+				sh.yours = null;
+				sh.yoursOffList = false;
+			}
+			if (twoHanded(w.budget))
+			{
+				ad.budgetSpent -= sh.budgetPrice;
+				sh.budget = null;
+				sh.budgetPrice = 0;
+			}
+		}
+	}
+
+	private boolean twoHanded(String item)
+	{
+		GameData.Bonuses g = item == null ? null : data.gear.get(item);
+		return g != null && "2h".equals(g.slot);
 	}
 
 	/**
@@ -1181,7 +1209,9 @@ public class SlayerAdvisor
 			}
 			if ("weapon".equals(s.slot) || "2h".equals(g.slot))
 			{
-				b.speed = g.speed;
+				// an extending chain mace's Smash style hits every 3 ticks, whatever its listed speed
+				// (the Wiki's Module:CombatStyles); its 5-tick Thrust styles are for hitting several targets
+				b.speed = "Extending Chain Mace".equalsIgnoreCase(g.type) ? 3 : g.speed;
 			}
 		}
 		if ("Ranged".equals(fam))

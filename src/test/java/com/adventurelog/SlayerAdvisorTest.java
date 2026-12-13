@@ -10,6 +10,7 @@ import java.util.function.ToLongFunction;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -346,5 +347,33 @@ public class SlayerAdvisorTest
 		rows.stream().filter(r -> data.weights.get("Duradel").get(r.task).unlock != null
 			&& !a.slayerUnlocks.stream().anyMatch(u -> u.equalsIgnoreCase(data.weights.get("Duradel").get(r.task).unlock)))
 			.forEach(r -> assertFalse(r.task, r.assignable));
+	}
+
+	@Test
+	public void twoHandedBestHasNoShieldAndChainMaceSmashes()
+	{
+		GameData.SlayerTask t = advisor.asTask(data.bosses.get("Mad Angel"));
+		Account a = new Account();
+		for (String sk : new String[]{"Attack", "Strength", "Defence", "Hitpoints", "Ranged", "Magic", "Prayer"})
+		{
+			a.levels.put(sk, 99);
+		}
+		a.levels.put("Slayer", 99);
+		a.bankSeen = true;
+		for (String it : new String[]{"Granite hammer", "Avernic defender", "Serpentine helm", "Oathplate chest", "Oathplate legs",
+			"Fire cape", "Amulet of rancour", "Ferocious gloves", "Climbing boots", "Berserker ring (i)"})
+		{
+			a.owned.put(it, 1);
+		}
+		SlayerAdvisor.Advice ad = advisor.advise(t, a, "Melee", 10_000_000L, price);
+		SlayerAdvisor.Slot w = ad.slots.stream().filter(x -> "weapon".equals(x.slot)).findFirst().get();
+		SlayerAdvisor.Slot sh = ad.slots.stream().filter(x -> "shield".equals(x.slot)).findFirst().get();
+		assertEquals("Obligator", w.bis);
+		assertNull("no shield beside a two-handed weapon", sh.bis);
+		assertEquals("Avernic defender", sh.yours);
+		SlayerAdvisor.Build yours = ad.builds.get(0), best = ad.builds.get(2);
+		assertEquals(3, best.speed);
+		System.out.println("MADANGEL yours " + yours.dps.dps + " best " + best.dps.dps);
+		assertTrue(best.dps.dps > yours.dps.dps);
 	}
 }

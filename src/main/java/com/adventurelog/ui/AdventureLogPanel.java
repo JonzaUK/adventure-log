@@ -837,7 +837,7 @@ public class AdventureLogPanel extends PluginPanel
 				{
 					h.append("Budget: ").append(esc(s.budget)).append(" <span class=dim>").append(gp(s.budgetPrice)).append("</span><br>");
 				}
-				if (!s.bis.equals(s.yours) && !s.bis.equals(s.budget))
+				if (s.bis != null && !s.bis.equals(s.yours) && !s.bis.equals(s.budget))
 				{
 					h.append("Best: ").append(esc(s.bis));
 					if (!s.bisNeeds.isEmpty())
