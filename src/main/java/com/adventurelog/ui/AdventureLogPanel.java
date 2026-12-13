@@ -276,6 +276,8 @@ public class AdventureLogPanel extends PluginPanel
 			}
 		});
 		data.bosses.keySet().forEach(b -> allGoals.add(new Goal("boss", b, b + " (boss)")));
+		Planner.CAPES.forEach((k, n) -> allGoals.add(new Goal("cape", k, n)));
+		planner.caTiers().forEach(t -> allGoals.add(new Goal("ca", t, "Combat Achievements: " + t)));
 		data.items.forEach((k, it) -> {
 			if (!it.materialOnly && !it.recipes.isEmpty() || !it.drops.isEmpty() && !it.materialOnly)
 			{
@@ -367,12 +369,57 @@ public class AdventureLogPanel extends PluginPanel
 			r = planner.planGoal(g.kind, g.key, account, price);
 			boolean in = actions.myGoals().stream().anyMatch(m -> m[0].equals(g.kind) && m[1].equals(g.key));
 			h.append("<h2>").append(esc(r.goal)).append("</h2>");
-			h.append("<p><a href='goal:").append(g.kind).append('|').append(g.key).append("'>")
-				.append(in ? "In my goals &#10003; (remove)" : "+ Add to my goals").append("</a></p>");
+			if (!"ca".equals(g.kind))
+			{
+				h.append("<p><a href='goal:").append(g.kind).append('|').append(g.key).append("'>")
+					.append(in ? "In my goals &#10003; (remove)" : "+ Add to my goals").append("</a></p>");
+			}
 		}
 		if (account.unclaimed.contains(g.key))
 		{
 			h.append("<p class=gold>Every task is done: claim the reward from the diary's NPC.</p>");
+		}
+		if (r.ca != null)
+		{
+			Route.CaPlan p = r.ca;
+			h.append("<p><b>").append(p.have).append(" / ").append(p.need).append("</b> points");
+			if (p.left == 0)
+			{
+				h.append("</p><p class=ok>You have the points. Claim the reward from Ghommal in the Warriors' Guild.</p>");
+			}
+			else
+			{
+				h.append(", <b>").append(p.left).append("</b> to go.</p>");
+				if (account.caPoints == null)
+				{
+					h.append("<p class=dim>Progress is read from the game once you log in.</p>");
+				}
+				h.append("<h3>Tasks to do (").append(p.picks.size()).append(")</h3><p class=dim>Monsters you can fight now first, then easier tiers.</p>");
+				String monster = null;
+				for (Route.CaPick k : p.picks)
+				{
+					if (!k.monster.equals(monster))
+					{
+						monster = k.monster;
+						h.append("<p><b class=gold>").append(esc("None".equals(k.monster) ? "Any monster" : k.monster)).append("</b>");
+						if (k.access != null)
+						{
+							h.append(k.ready ? " <span class=ok>ready</span>" : " <span class=bad>locked: " + esc(k.access) + "</span>");
+						}
+						h.append("</p>");
+					}
+					h.append("<p>&bull; ").append(esc(k.name)).append(" <span class=dim>(").append(k.tier).append(", ").append(esc(k.type)).append(")</span><br>")
+						.append("<span class=dim>").append(esc(k.task)).append("</span></p>");
+				}
+			}
+			route.setText(page(h.toString()));
+			route.setCaretPosition(0);
+			return;
+		}
+		if (r.cape != null)
+		{
+			h.append("<p><b>").append(r.capeDone).append(" / ").append(r.capeTotal).append("</b> ")
+				.append(r.cape.startsWith("Quest") ? "quests" : "diaries").append(" done.</p>");
 		}
 		List<Route.QuestStep> todo = r.todo();
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);

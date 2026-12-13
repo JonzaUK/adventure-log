@@ -27,6 +27,9 @@ public class Account
 	public final Map<String, Integer> owned = new HashMap<>();
 	public boolean bankSeen;
 	/** Rigour and Augury unlocked (from the client's varbits). */
+	/** Combat Achievement task ids done, and points (null when not known, e.g. outside the game). */
+	public final Set<Integer> caDone = new HashSet<>();
+	public Integer caPoints;
 	public boolean rigour;
 	public boolean augury;
 	/** DPS counts the best offensive prayer you have, and a combat potion (settings). */

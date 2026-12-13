@@ -159,6 +159,23 @@ public class ShowcaseTest
 			WindowPreviewTest.click(v[0], "Closest");
 		});
 		WindowPreviewTest.save(v[0], new File(dir, "10-closest-goals.png"));
+		// a mid-game account's Combat Achievements: every Easy task and the Medium kill-count ones
+		for (GameData.CaTask c : data.caTasks)
+		{
+			if ("Easy".equals(c.tier) || "Medium".equals(c.tier) && "Kill Count".equals(c.type))
+			{
+				a.caDone.add(c.id);
+			}
+		}
+		a.caPoints = null;
+		SwingUtilities.invokeAndWait(() -> {
+			v[0].update(a, "Abyssal demons", "Catacombs of Kourend");
+			WindowPreviewTest.click(v[0], "All");
+			v[0].selectGoal("Combat Achievements: Hard");
+		});
+		WindowPreviewTest.save(v[0], new File(dir, "11-combat-achievements.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Quest point cape"));
+		WindowPreviewTest.save(v[0], new File(dir, "12-quest-cape.png"));
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "All"));
 
 		// the sidebar

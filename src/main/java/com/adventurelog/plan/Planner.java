@@ -567,6 +567,17 @@ public class Planner
 			}
 			j.steps.add(s);
 		}
+		if (route.cape != null)
+		{
+			for (int i = j.steps.size() - 1; i >= 0; i--)
+			{
+				if (j.steps.get(i).quest != null)
+				{
+					j.steps.get(i).completes = route.cape;
+					break;
+				}
+			}
+		}
 		for (String sk : SKILLS)
 		{
 			int sum = 0;
@@ -1010,7 +1021,177 @@ public class Planner
 	/** A goal by kind (quest, diary, miniquest, boss, item) and key, as the goal lists hold them. */
 	public Route planGoal(String kind, String key, Account a, ToLongFunction<String> price)
 	{
-		return "boss".equals(kind) ? planBoss(key, a, price) : "item".equals(kind) ? planItem(key, a, price) : planQuest(key, a, price);
+		switch (kind)
+		{
+			case "boss":
+				return planBoss(key, a, price);
+			case "item":
+				return planItem(key, a, price);
+			case "cape":
+				return planCape(key, a, price);
+			case "ca":
+				return planCa(key, a, price);
+			default:
+				return planQuest(key, a, price);
+		}
+	}
+
+	/** The big goals: key -> name. */
+	public static final Map<String, String> CAPES = new LinkedHashMap<>();
+	static
+	{
+		CAPES.put("QUEST_CAPE", "Quest point cape");
+		CAPES.put("DIARY_CAPE", "Achievement diary cape");
+	}
+
+	/** What a cape needs: every quest (quest cape) or every diary (diary cape). */
+	public List<String> capeParts(String key)
+	{
+		String kind = "DIARY_CAPE".equals(key) ? "diary" : "quest";
+		List<String> out = new ArrayList<>();
+		for (Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+		{
+			if (kind.equals(e.getValue().kind) && !e.getValue().hidden)
+			{
+				out.add(e.getKey());
+			}
+		}
+		return out;
+	}
+
+	/** A cape planned as one route: every quest (or diary) still to do, in order. */
+	public Route planCape(String key, Account a, ToLongFunction<String> price)
+	{
+		String name = CAPES.getOrDefault(key, key);
+		List<String> parts = capeParts(key);
+		Set<String> done = impliedDone(a);
+		List<String[]> goals = new ArrayList<>();
+		for (String p : parts)
+		{
+			if (!done.contains(p))
+			{
+				goals.add(new String[]{"quest", p});
+			}
+		}
+		Route r = new Run(name, a, price).goAll(goals);
+		r.goals.clear();
+		r.goals.add(name);
+		r.goalQuests.clear();
+		r.cape = name;
+		r.capeTotal = parts.size();
+		r.capeDone = parts.size() - goals.size();
+		return r;
+	}
+
+	/** Combat Achievement tiers, lowest first. */
+	public List<String> caTiers()
+	{
+		return new ArrayList<>(data.caTiers.keySet());
+	}
+
+	/**
+	 * A Combat Achievements tier: the points still needed, and unfinished tasks to get them. Tasks at
+	 * monsters you can fight now come first, then lower tiers (easier) and kill-count tasks; within that,
+	 * tasks at the same monster go together, so one trip covers several.
+	 */
+	public Route planCa(String tier, Account a, ToLongFunction<String> price)
+	{
+		Route r = new Route();
+		r.goal = "Combat Achievements: " + tier;
+		r.goals.add(r.goal);
+		Route.CaPlan p = new Route.CaPlan();
+		r.ca = p;
+		p.tier = tier;
+		GameData.CaTier t = data.caTiers.get(tier);
+		p.need = t == null ? 0 : t.required;
+		int have = 0;
+		for (GameData.CaTask c : data.caTasks)
+		{
+			if (a.caDone.contains(c.id))
+			{
+				have += caPoints(c.tier);
+			}
+		}
+		p.have = a.caPoints != null ? a.caPoints : have;
+		p.left = Math.max(0, p.need - p.have);
+		if (p.left == 0)
+		{
+			return r;
+		}
+		List<String> tiers = caTiers();
+		int top = tiers.indexOf(tier);
+		Map<String, Route.CaPick> byMonster = new HashMap<>();
+		List<Route.CaPick> all = new ArrayList<>();
+		Map<String, Distance> access = new HashMap<>();
+		for (GameData.CaTask c : data.caTasks)
+		{
+			if (a.caDone.contains(c.id) || tiers.indexOf(c.tier) > top)
+			{
+				continue;
+			}
+			Route.CaPick k = new Route.CaPick();
+			k.name = c.name;
+			k.tier = c.tier;
+			k.points = caPoints(c.tier);
+			k.monster = c.monster;
+			k.type = c.type;
+			k.task = c.task;
+			String boss = caBoss(c.monster);
+			if (boss != null)
+			{
+				Distance d = access.computeIfAbsent(boss, b -> distance("boss", b, b, a, price, false));
+				k.ready = d == null || d.ready;
+				k.access = d == null ? "ready now" : d.text();
+			}
+			all.add(k);
+		}
+		// how easy each monster is: ready first, then by its lowest-tier task
+		Map<String, Integer> monsterRank = new HashMap<>();
+		for (Route.CaPick k : all)
+		{
+			int rank = (k.ready || k.access == null ? 0 : 100) + tiers.indexOf(k.tier) * 10;
+			monsterRank.merge(k.monster, rank, Math::min);
+		}
+		all.sort(Comparator.<Route.CaPick>comparingInt(k -> (k.ready || k.access == null ? 0 : 1))
+			.thenComparingInt(k -> tiers.indexOf(k.tier))
+			.thenComparingInt(k -> monsterRank.get(k.monster))
+			.thenComparing(k -> k.monster)
+			.thenComparingInt(k -> "Kill Count".equals(k.type) ? 0 : 1));
+		for (Route.CaPick k : all)
+		{
+			if (p.picked >= p.left + 20)
+			{
+				break;
+			}
+			p.picks.add(k);
+			p.picked += k.points;
+		}
+		return r;
+	}
+
+	private int caPoints(String tier)
+	{
+		GameData.CaTier t = data.caTiers.get(tier);
+		return t == null ? 0 : t.points;
+	}
+
+	/** The boss a Combat Achievements monster maps to in the boss data, or null when there's none. */
+	String caBoss(String monster)
+	{
+		if (monster == null || "None".equals(monster))
+		{
+			return null;
+		}
+		if (data.bosses.containsKey(monster))
+		{
+			return monster;
+		}
+		int colon = monster.indexOf(':');
+		if (colon > 0 && data.bosses.containsKey(monster.substring(0, colon)))
+		{
+			return monster.substring(0, colon);
+		}
+		return null;
 	}
 
 	/** The route's full step-by-step plan, with quests for quest points and quests whose XP saves training. */
@@ -1110,6 +1291,11 @@ public class Planner
 
 	private Distance distance(String kind, String key, String name, Account a, ToLongFunction<String> price, boolean forList)
 	{
+		if ("ca".equals(kind))
+		{
+			// points, not a route: never "ready", never in the closest list
+			return null;
+		}
 		if ("quest".equals(kind) || "diary".equals(kind))
 		{
 			if (impliedDone(a).contains(key))
@@ -1634,6 +1820,18 @@ public class Planner
 				{
 					addReqs(itemReqs(g[1]), g[1]);
 					out.goals.add(g[1]);
+				}
+				else if ("cape".equals(g[0]))
+				{
+					Set<String> doneNow = impliedDone(acc);
+					for (String p : capeParts(g[1]))
+					{
+						if (!doneNow.contains(p))
+						{
+							addQuest(p, false);
+						}
+					}
+					out.goals.add(CAPES.getOrDefault(g[1], g[1]));
 				}
 				else if (data.quests.containsKey(g[1]))
 				{

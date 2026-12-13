@@ -7,6 +7,7 @@ python3 tools/gen_quests.py "$@"      # Quest Helper source -> data/quests.json
 python3 tools/gen_bosses.py           # Wiki Boss + Raids pages -> data/bosses.json
 python3 tools/crosscheck.py --apply   # Wiki quest requirements -> data/crosscheck.md (+ Wiki-only prerequisites)
 python3 tools/gen_quest_rewards.py    # Wiki quest rewards -> XP each quest gives, in data/quests.json
+python3 tools/gen_ca.py              # Wiki Combat Achievements -> data/combat_achievements.json
 python3 tools/gen_items.py            # Wiki recipes + drops -> data/items.json, Wiki prices -> data/prices.json
 python3 tools/gen_slayer.py           # Wiki Slayer task pages + monster/gear buckets -> data/slayer.json
 python3 tools/gen_gear.py             # Wiki bonuses of recommended gear + elemental spells -> data/gear.json

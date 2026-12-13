@@ -263,6 +263,8 @@ public class AdventureLogView extends JPanel
 			}
 		});
 		data.bosses.keySet().forEach(b -> allGoals.add(new Goal("boss", b, b)));
+		Planner.CAPES.forEach((k, n) -> allGoals.add(new Goal("cape", k, n)));
+		planner.caTiers().forEach(t -> allGoals.add(new Goal("ca", t, "Combat Achievements: " + t)));
 		data.items.forEach((k, it) -> {
 			if (!it.materialOnly && (!it.recipes.isEmpty() || !it.drops.isEmpty()))
 			{
@@ -333,7 +335,7 @@ public class AdventureLogView extends JPanel
 				{
 					boolean ok = !account.levels.isEmpty() && ready(g);
 					l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font>"
-						+ (account.levels.isEmpty() ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
+						+ (account.levels.isEmpty() || "ca".equals(g.kind) || "cape".equals(g.kind) ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
 				}
 				l.setFont(Ui.body());
 				l.setIcon("item".equals(g.kind) ? itemIcon(g.key, goals::repaint) : null);
@@ -354,10 +356,10 @@ public class AdventureLogView extends JPanel
 		JPanel top = new JPanel(new BorderLayout(0, 6));
 		top.setOpaque(false);
 		top.add(search, BorderLayout.NORTH);
-		JPanel cats = new JPanel(new GridLayout(1, 0, 2, 0));
+		JPanel cats = new JPanel(new GridLayout(2, 0, 2, 2));
 		cats.setOpaque(false);
 		ButtonGroup cg = new ButtonGroup();
-		String[][] kinds = {{"all", "All"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}};
+		String[][] kinds = {{"all", "All"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}, {"big", "Capes/CAs"}};
 		for (String[] k : kinds)
 		{
 			JToggleButton b = Osrs.toggle(k[1], null, k[0].equals(category));
@@ -382,8 +384,7 @@ public class AdventureLogView extends JPanel
 			actions.myGoals().forEach(m -> pairs.add(new String[]{m[0], m[1]}));
 			return planner.planGoals(pairs, account, price);
 		}
-		return "boss".equals(g.kind) ? planner.planBoss(g.key, account, price)
-			: "item".equals(g.kind) ? planner.planItem(g.key, account, price) : planner.planQuest(g.key, account, price);
+		return planner.planGoal(g.kind, g.key, account, price);
 	}
 
 	private static boolean met(Route r)
@@ -395,7 +396,7 @@ public class AdventureLogView extends JPanel
 
 	private boolean ready(Goal g)
 	{
-		if ("multi".equals(g.kind))
+		if ("multi".equals(g.kind) || "cape".equals(g.kind) || "ca".equals(g.kind))
 		{
 			return false;
 		}
@@ -453,7 +454,7 @@ public class AdventureLogView extends JPanel
 			{
 				break;
 			}
-			if (("all".equals(category) || category.equals(g.kind)) && (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q)))
+			if (("all".equals(category) || category.equals(g.kind) || "big".equals(category) && ("cape".equals(g.kind) || "ca".equals(g.kind))) && (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q)))
 			{
 				goalModel.addElement(g);
 			}
@@ -515,7 +516,10 @@ public class AdventureLogView extends JPanel
 				actions.setMyGoals(list);
 				goalsChanged();
 			});
-			head.add(add);
+			if (!"ca".equals(g.kind))
+			{
+				head.add(add);
+			}
 			routeBody.add(head);
 		}
 		if (account.unclaimed.contains(g.key))
@@ -527,6 +531,12 @@ public class AdventureLogView extends JPanel
 			routeBody.add(Ui.gap(6));
 		}
 
+		if (r.ca != null)
+		{
+			caView(r.ca);
+			refresh(routeBody);
+			return;
+		}
 		List<Route.QuestStep> todo = r.todo();
 		boolean met = met(r);
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
@@ -885,11 +895,15 @@ public class AdventureLogView extends JPanel
 		int total = r.quests.size() + r.skills.size() + r.steps.size();
 		int got = r.quests.size() - todo.size() + (int) (r.skills.size() - levelsLeft)
 			+ (int) r.steps.stream().filter(st -> account.owns(st.item)).count();
-		int pct = total == 0 ? 100 : Math.round(got * 100f / total);
+		int pct = r.cape != null ? Math.round(r.capeDone * 100f / Math.max(1, r.capeTotal)) : total == 0 ? 100 : Math.round(got * 100f / total);
 		JPanel out = Ui.column();
 		JPanel tiles = new JPanel(new GridLayout(1, 0, 8, 0));
 		tiles.setOpaque(false);
 		tiles.setAlignmentX(Component.LEFT_ALIGNMENT);
+		if (r.cape != null)
+		{
+			tiles.add(stat(r.capeDone + " / " + r.capeTotal, r.cape.startsWith("Quest") ? "quests done" : "diaries done"));
+		}
 		tiles.add(stat(String.valueOf(jy.quests()), jy.quests() == 1 ? "quest to do" : "quests to do"));
 		tiles.add(stat(String.valueOf(byHand), byHand == 1 ? "level to train by hand" : "levels to train by hand"));
 		if (!r.kills.isEmpty())
@@ -899,6 +913,14 @@ public class AdventureLogView extends JPanel
 		tiles.add(stat(pct + "%", "of the way there"));
 		out.add(tiles);
 		out.add(Ui.gap(6));
+		out.add(progressBar(pct, pct + (r.cape != null ? "% of the " + (r.cape.startsWith("Quest") ? "quests" : "diaries") + " for the cape are done"
+			: "% of the quests, levels and items on this route are done")));
+		out.add(Ui.gap(8));
+		return out;
+	}
+
+	private static JPanel progressBar(int pct, String tip)
+	{
 		JPanel bar = new JPanel()
 		{
 			@Override
@@ -920,10 +942,66 @@ public class AdventureLogView extends JPanel
 		bar.setPreferredSize(new Dimension(10, 10));
 		bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 10));
 		bar.setAlignmentX(Component.LEFT_ALIGNMENT);
-		bar.setToolTipText(pct + "% of the quests, levels and items on this route are done");
-		out.add(bar);
-		out.add(Ui.gap(8));
-		return out;
+		bar.setToolTipText(tip);
+		return bar;
+	}
+
+	/** A Combat Achievements tier: points so far, and the tasks to do next, grouped by monster. */
+	private void caView(Route.CaPlan p)
+	{
+		JPanel tiles = new JPanel(new GridLayout(1, 0, 8, 0));
+		tiles.setOpaque(false);
+		tiles.setAlignmentX(Component.LEFT_ALIGNMENT);
+		tiles.add(stat(p.have + " / " + p.need, "points"));
+		tiles.add(stat(String.valueOf(p.left), "points to go"));
+		long ready = p.picks.stream().filter(k -> k.ready || k.access == null).count();
+		tiles.add(stat(String.valueOf(ready), "suggested tasks you can try now"));
+		routeBody.add(tiles);
+		routeBody.add(Ui.gap(6));
+		int pct = p.need == 0 ? 100 : Math.min(100, Math.round(p.have * 100f / p.need));
+		routeBody.add(progressBar(pct, p.have + " of the " + p.need + " points for " + p.tier));
+		routeBody.add(Ui.gap(8));
+		if (p.left == 0)
+		{
+			JPanel done = Ui.card(Ui.OK);
+			done.add(Ui.label("You have the points for " + p.tier + ". Claim the reward from Ghommal in the Warriors' Guild.", Ui.heading(), Ui.OK));
+			routeBody.add(done);
+			return;
+		}
+		if (account.caPoints == null)
+		{
+			routeBody.add(Ui.text("Your Combat Achievement progress is read from the game once you log in; until then every task counts as not done.",
+				Ui.small(), Ui.DIM));
+			routeBody.add(Ui.gap(4));
+		}
+		routeBody.add(Ui.section("Tasks to do (" + p.picks.size() + ", " + p.picked + " points)"));
+		routeBody.add(Ui.text("Tasks at monsters you can fight now come first, then easier tiers; tasks at the same monster are together, so one trip "
+			+ "can cover several. How to do each task is on the Wiki.", Ui.small(), Ui.DIM));
+		String monster = null;
+		JPanel card = null;
+		for (Route.CaPick k : p.picks)
+		{
+			if (!k.monster.equals(monster))
+			{
+				monster = k.monster;
+				card = Ui.card(k.ready || k.access == null ? Ui.EDGE : Ui.BAD);
+				JPanel h = Ui.row(8);
+				h.add(Ui.label("None".equals(k.monster) ? "Any monster" : k.monster, Ui.heading(), Ui.GOLD));
+				if (k.access != null)
+				{
+					h.add(Ui.label(k.ready ? "ready now" : "locked: " + k.access, Ui.small(), k.ready ? Ui.OK : Ui.BAD));
+				}
+				card.add(h);
+				routeBody.add(Ui.gap(4));
+				routeBody.add(card);
+			}
+			JPanel line = Ui.row(6);
+			line.add(Ui.label(k.tier + " · " + k.points + " pt", Ui.small(), Ui.DIM));
+			line.add(Ui.link(k.name, Ui.wiki(k.name), Ui.body()));
+			line.add(Ui.label(k.type, Ui.small(), Ui.DIM));
+			card.add(line);
+			card.add(Ui.text(k.task, Ui.small(), Ui.TEXT));
+		}
 	}
 
 	private JPanel stat(String big, String what)

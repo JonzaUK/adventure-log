@@ -18,6 +18,26 @@ public class GameData
 	/** Quests that must be done to wear an item, from the quests' rewards and the items' Wiki pages. */
 	public Map<String, List<String>> wearQuests = Collections.emptyMap();
 
+	/** Combat Achievement tiers (points each task is worth, points to reach it), lowest first. */
+	public Map<String, CaTier> caTiers = Collections.emptyMap();
+	public List<CaTask> caTasks = Collections.emptyList();
+
+	public static class CaTier
+	{
+		public int points;
+		public int required;
+	}
+
+	public static class CaTask
+	{
+		public int id;
+		public String name;
+		public String tier;
+		public String monster;
+		public String type;
+		public String task;
+	}
+
 	/** Elemental combat spells of the standard spellbook, lowest level first. */
 	public List<Spell> spells = Collections.emptyList();
 

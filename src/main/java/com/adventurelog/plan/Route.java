@@ -19,6 +19,38 @@ public class Route
 	/** Quests on the route whose rewards let you choose the skill (lamps etc.): "Quest: reward". Not counted. */
 	public final List<String> xpChoices = new ArrayList<>();
 	public Journey journey;
+	/** For a cape goal: its name, and how many of its quests or diaries are done out of how many. */
+	public String cape;
+	public int capeDone;
+	public int capeTotal;
+	/** For a Combat Achievements tier goal. */
+	public CaPlan ca;
+
+	public static class CaPlan
+	{
+		public String tier;
+		public int have;
+		public int need;
+		/** Points still to earn (0 when the tier is reached). */
+		public int left;
+		/** Unfinished tasks to do, best first, enough to reach the tier (and a few spare). */
+		public final List<CaPick> picks = new ArrayList<>();
+		/** Points the picks add up to. */
+		public int picked;
+	}
+
+	public static class CaPick
+	{
+		public String name;
+		public String tier;
+		public int points;
+		public String monster;
+		public String type;
+		public String task;
+		/** "ready now", or what's left on the monster's route ("2 quests · 5 levels"), or null when unknown. */
+		public String access;
+		public boolean ready;
+	}
 	/** The goals this route is for (one, or several planned together). */
 	public final List<String> goals = new ArrayList<>();
 	/** Goals that are quests: key -> name. */

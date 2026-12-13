@@ -420,4 +420,42 @@ public class PlannerTest
 		normal.steps.stream().filter(s -> "buy".equals(s.how)).forEach(s -> assertTrue(s.item, iron.steps.stream()
 			.anyMatch(x -> x.item.equals(s.item) && ("gather".equals(x.how) || "make".equals(x.how) || "drop".equals(x.how)))));
 	}
+
+	@Test
+	public void capesAndCombatAchievements()
+	{
+		Account a = fresh(true);
+		long t0 = System.nanoTime();
+		Route qc = planner.planCape("QUEST_CAPE", a, price);
+		qc.journey = planner.journey(qc, a, price);
+		long ms = (System.nanoTime() - t0) / 1_000_000;
+		System.out.println("Quest cape: " + qc.quests.size() + " quests, " + qc.journey.steps.size() + " steps, " + ms + " ms, stuck " + qc.journey.stuck);
+		assertEquals(0, qc.capeDone);
+		assertTrue(qc.capeTotal > 150);
+		assertTrue(qc.journey.stuck.isEmpty());
+		// every quest on the cape is a step, and the last quest finishes the cape
+		assertEquals(qc.capeTotal, qc.journey.steps.stream().filter(st -> "quest".equals(st.kind) && data.quests.get(st.quest.key).kind.equals("quest")).count());
+		Route.Step last = null;
+		for (Route.Step st : qc.journey.steps)
+		{
+			if (st.quest != null)
+			{
+				last = st;
+			}
+		}
+		assertEquals("Quest point cape", last.completes);
+
+		Route dc = planner.planCape("DIARY_CAPE", a, price);
+		assertEquals(48, dc.capeTotal);
+
+		Route ca = planner.planCa("Elite", a, price);
+		assertEquals(1100, ca.ca.need);
+		assertEquals(1100, ca.ca.left);
+		assertTrue(ca.ca.picked >= 1100);
+		// a fresh account can't fight Vorkath yet, so the first picks are ones it can do
+		assertTrue(ca.ca.picks.get(0).ready || ca.ca.picks.get(0).access == null);
+		System.out.println("CA Elite: " + ca.ca.picks.size() + " tasks, first " + ca.ca.picks.get(0).name + " (" + ca.ca.picks.get(0).monster + ")");
+		a.caPoints = 1200;
+		assertEquals(0, planner.planCa("Elite", a, price).ca.left);
+	}
 }

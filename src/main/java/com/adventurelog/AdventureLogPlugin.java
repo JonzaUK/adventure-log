@@ -675,10 +675,20 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	}
 
 	/** Everything a route depends on, to tell whether a fresh read changed anything. */
+	private static final int[] CA_VARPS = {
+		VarPlayerID.CA_TASK_COMPLETED_0, VarPlayerID.CA_TASK_COMPLETED_1, VarPlayerID.CA_TASK_COMPLETED_2,
+		VarPlayerID.CA_TASK_COMPLETED_3, VarPlayerID.CA_TASK_COMPLETED_4, VarPlayerID.CA_TASK_COMPLETED_5,
+		VarPlayerID.CA_TASK_COMPLETED_6, VarPlayerID.CA_TASK_COMPLETED_7, VarPlayerID.CA_TASK_COMPLETED_8,
+		VarPlayerID.CA_TASK_COMPLETED_9, VarPlayerID.CA_TASK_COMPLETED_10, VarPlayerID.CA_TASK_COMPLETED_11,
+		VarPlayerID.CA_TASK_COMPLETED_12, VarPlayerID.CA_TASK_COMPLETED_13, VarPlayerID.CA_TASK_COMPLETED_14,
+		VarPlayerID.CA_TASK_COMPLETED_15, VarPlayerID.CA_TASK_COMPLETED_16, VarPlayerID.CA_TASK_COMPLETED_17,
+		VarPlayerID.CA_TASK_COMPLETED_18, VarPlayerID.CA_TASK_COMPLETED_19, VarPlayerID.CA_TASK_COMPLETED_20,
+	};
+
 	private static String snapshot(Account a, String task, String area)
 	{
 		return new java.util.TreeMap<>(a.levels) + "|" + new java.util.TreeSet<>(a.done) + "|" + new java.util.TreeSet<>(a.started) + "|" + new java.util.TreeSet<>(a.unclaimed)
-			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.rigour + a.augury + a.dpsPrayers + a.dpsPotions + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
+			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.rigour + a.augury + a.dpsPrayers + a.dpsPotions + "|" + a.caPoints + "|" + a.caDone.size() + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
 			+ "|" + task + "|" + area;
 	}
 
@@ -803,6 +813,19 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		a.kudos = client.getVarbitValue(VarbitID.VM_KUDOS);
 		a.rigour = client.getVarbitValue(VarbitID.PRAYER_RIGOUR_UNLOCKED) > 0;
 		a.augury = client.getVarbitValue(VarbitID.PRAYER_AUGURY_UNLOCKED) > 0;
+		// Combat Achievements: one bit per task id, 32 to a variable
+		for (int v = 0; v < CA_VARPS.length; v++)
+		{
+			int bits = client.getVarpValue(CA_VARPS[v]);
+			for (int b = 0; b < 32; b++)
+			{
+				if ((bits & (1 << b)) != 0)
+				{
+					a.caDone.add(v * 32 + b);
+				}
+			}
+		}
+		a.caPoints = client.getVarbitValue(VarbitID.CA_POINTS);
 		a.dpsPrayers = config.dpsPrayers();
 		a.dpsPotions = config.dpsPotions();
 		a.ironman = client.getVarbitValue(VarbitID.IRONMAN) > 0;
