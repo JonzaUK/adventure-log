@@ -138,6 +138,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	private int ticksSinceQuests;
 	private String task;
 	private String taskArea;
+	private String lastSnapshot = "";
 
 	@Provides
 	AdventureLogConfig provideConfig(ConfigManager configManager)
@@ -174,6 +175,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		containers.clear();
 		account = new Account();
 		task = null;
+		lastSnapshot = "";
 		panel = null;
 		JFrame w = window;
 		window = null;
@@ -338,10 +340,11 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			questsDirty = true;
 		}
+		boolean force = false;
 		if (!wearReqsRead)
 		{
 			readWearRequirements();
-			dirty = true;
+			dirty = force = true;
 		}
 		if (!dirty && !questsDirty)
 		{
@@ -355,6 +358,13 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		taskArea = area;
 		dirty = questsDirty = false;
 		account = a;
+		// the regular quest check finds nothing new most of the time: only redraw when something changed
+		String snap = snapshot(a, current, area);
+		if (!force && snap.equals(lastSnapshot))
+		{
+			return;
+		}
+		lastSnapshot = snap;
 		AdventureLogPanel p = panel;
 		if (p != null)
 		{
@@ -367,6 +377,14 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 				}
 			});
 		}
+	}
+
+	/** Everything a route depends on, to tell whether a fresh read changed anything. */
+	private static String snapshot(Account a, String task, String area)
+	{
+		return new java.util.TreeMap<>(a.levels) + "|" + new java.util.TreeSet<>(a.done) + "|" + new java.util.TreeSet<>(a.started)
+			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
+			+ "|" + task + "|" + area;
 	}
 
 	private Map<String, Integer> names(ItemContainer c)
