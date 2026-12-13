@@ -130,6 +130,17 @@ public interface AdventureLogConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "notifyGoalReady",
+		name = "Notify when a goal is ready",
+		description = "A notification when one of your goals (My goals, or the goal you picked last) becomes something you can do now.",
+		position = 11
+	)
+	default Notification notifyGoalReady()
+	{
+		return Notification.ON;
+	}
+
+	@ConfigItem(
 		keyName = "dpsPrayers",
 		name = "DPS: use prayers",
 		description = "Count the best offensive prayer you have (by level, King's Ransom for Piety, and Rigour or Augury once unlocked).",

@@ -631,7 +631,17 @@ public class AdventureLogView extends JPanel
 
 		if (!jy.steps.isEmpty())
 		{
-			routeBody.add(Ui.section("Step by step (" + jy.steps.size() + ")"));
+			JPanel stepHead = Ui.row(10);
+			stepHead.add(Ui.section("Step by step (" + jy.steps.size() + ")"));
+			Osrs.StoneButton copy = Osrs.button("Copy steps");
+			copy.setFont(Ui.small());
+			copy.setToolTipText("Copy the steps as text, to paste into a chat");
+			copy.addActionListener(e -> {
+				java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(jy.toText(r.goal)), null);
+				copy.setText("Copied ✓");
+			});
+			stepHead.add(copy);
+			routeBody.add(stepHead);
 			routeBody.add(Ui.text("Quests first, as soon as you can do them, so their XP comes before any training. "
 				+ "Train only where a step says so, and only to the level that step needs.", Ui.small(), Ui.DIM));
 			List<String> doneOnRoute = new ArrayList<>();

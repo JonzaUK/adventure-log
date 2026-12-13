@@ -60,6 +60,8 @@ public class AdventureLogPanel extends PluginPanel
 	private final List<Goal> allGoals = new ArrayList<>();
 
 	private Account account = new Account();
+	/** The shown route's steps as text, for the copy link. */
+	private String copyText = "";
 	private String currentTask;
 	private String taskArea;
 	private String shownKey = "";
@@ -72,6 +74,11 @@ public class AdventureLogPanel extends PluginPanel
 		super(false);
 		this.actions = actions;
 		route.addHyperlinkListener(e -> {
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && "copy:".equals(e.getDescription()))
+			{
+				java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(copyText), null);
+				return;
+			}
 			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("pick:"))
 			{
 				String[] f = e.getDescription().substring(5).split("\\|", 2);
@@ -409,7 +416,8 @@ public class AdventureLogPanel extends PluginPanel
 		}
 		if (!jy.steps.isEmpty())
 		{
-			h.append("<h3>Step by step (").append(jy.steps.size()).append(")</h3><ol>");
+			copyText = jy.toText(r.goal);
+			h.append("<h3>Step by step (").append(jy.steps.size()).append(") <a href='copy:'>copy</a></h3><ol>");
 			for (Route.Step st : jy.steps)
 			{
 				h.append("<li>").append(stepHtml(st)).append("</li>");

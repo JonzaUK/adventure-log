@@ -403,6 +403,8 @@ public class PlannerTest
 		Route vork = planner.planBoss("Vorkath", a, price);
 		Route.Step k = planner.journey(vork, a, price).steps.stream().filter(s -> "kill".equals(s.kind)).findFirst().get();
 		assertEquals("Kill Vorkath", k.text());
+		String text = planner.journey(planner.planQuest("DRAGON_SLAYER_I", fresh(true), price), fresh(true), price).toText("Dragon Slayer I");
+		assertTrue(text, text.startsWith("Route to Dragon Slayer I") && text.contains("\n1. ") && text.contains("\n9. Dragon Slayer I"));
 	}
 
 	/** An ironman's route never buys from the Grand Exchange: materials are made, dropped or gathered. */

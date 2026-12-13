@@ -1098,6 +1098,18 @@ public class Planner
 	/** The distance to one goal, or null when it's already done (the quest finished, the item owned). */
 	public Distance distance(String kind, String key, String name, Account a, ToLongFunction<String> price)
 	{
+		return distance(kind, key, name, a, price, true);
+	}
+
+	/** Can the goal be done right now (not done yet, and nothing left in the way but the goal itself)? */
+	public boolean readyNow(String kind, String key, Account a, ToLongFunction<String> price)
+	{
+		Distance d = distance(kind, key, key, a, price, false);
+		return d != null && d.ready;
+	}
+
+	private Distance distance(String kind, String key, String name, Account a, ToLongFunction<String> price, boolean forList)
+	{
 		if ("quest".equals(kind) || "diary".equals(kind))
 		{
 			if (impliedDone(a).contains(key))
@@ -1110,7 +1122,7 @@ public class Planner
 			return null;
 		}
 		Route r = planGoal(kind, key, a, price);
-		if ("boss".equals(kind) && r.quests.isEmpty() && r.skills.isEmpty() && r.others.isEmpty() && r.qp == null && r.combat == null)
+		if (forList && "boss".equals(kind) && r.quests.isEmpty() && r.skills.isEmpty() && r.others.isEmpty() && r.qp == null && r.combat == null)
 		{
 			// a boss with no requirements says nothing about how close you are: it's down to your gear and levels
 			return null;
@@ -1131,7 +1143,7 @@ public class Planner
 		boolean onlyItself = d.quests == 0 || d.quests == 1 && todo.get(0).key.equals(key);
 		d.ready = onlyItself && d.levels == 0 && d.other == 0;
 		// an item or boss you can already get says nothing about what to work towards
-		if (d.ready && ("item".equals(kind) || "boss".equals(kind)))
+		if (forList && d.ready && ("item".equals(kind) || "boss".equals(kind)))
 		{
 			return null;
 		}

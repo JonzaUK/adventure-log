@@ -447,6 +447,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		}
 		Route.Journey j = planner.journey(r, a, this::price);
 		nextState = new NextStepOverlay.State(r, j, a);
+		checkReadyGoals(a, notify);
 		Route.Step was = before != null && before.route.goal.equals(r.goal) ? before.journey.first() : null;
 		if (notify && was != null && stepDone(was, a))
 		{
@@ -454,6 +455,43 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			notifier.notify(config.notifyNextStep(), "Adventure Log: " + was.text() + " done. "
 				+ (now == null ? "You meet every requirement for " + r.goal + "." : "Next: " + now.text() + "."));
 		}
+	}
+
+	/** Goals that were ready last time; null until the first check after logging in, which only sets it. */
+	private java.util.Set<String> readyGoals;
+
+	/** Tell the player when one of their goals turns from not ready into something they can do now. */
+	private void checkReadyGoals(Account a, boolean notify)
+	{
+		List<String[]> watch = new java.util.ArrayList<>(myGoals());
+		String[] p = pinned;
+		if (p != null && !"multi".equals(p[0]))
+		{
+			GameData.Quest q = data.quests.get(p[1]);
+			watch.add(new String[]{p[0], p[1], q != null ? q.name : p[1]});
+		}
+		java.util.Set<String> now = new java.util.HashSet<>();
+		for (String[] g : watch)
+		{
+			try
+			{
+				if (planner.readyNow(g[0], g[1], a, this::price))
+				{
+					now.add(g[0] + "\t" + g[1]);
+					if (notify && readyGoals != null && !readyGoals.contains(g[0] + "\t" + g[1]))
+					{
+						String name = g.length > 2 ? g[2] : g[1];
+						notifier.notify(config.notifyGoalReady(), "Adventure Log: you can now " + ("quest".equals(g[0]) || "diary".equals(g[0])
+							? "do " : "boss".equals(g[0]) ? "fight " : "get ") + name + ".");
+					}
+				}
+			}
+			catch (RuntimeException e)
+			{
+				// a goal the data can't plan is skipped
+			}
+		}
+		readyGoals = now;
 	}
 
 	private static boolean stepDone(Route.Step s, Account a)
@@ -526,6 +564,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		else if (e.getGameState() == GameState.LOGIN_SCREEN)
 		{
 			containers.clear();
+			readyGoals = null;
 			task = null;
 			nextState = null; // a different account may log in next
 		}

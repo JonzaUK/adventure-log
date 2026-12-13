@@ -48,6 +48,27 @@ public class Route
 		{
 			return steps.isEmpty() ? null : steps.get(0);
 		}
+
+		/** The plan as plain text, one numbered step a line, for pasting into a chat. */
+		public String toText(String goal)
+		{
+			StringBuilder b = new StringBuilder("Route to ").append(goal).append(" (Adventure Log)\n");
+			int i = 1;
+			for (Step s : steps)
+			{
+				b.append(i++).append(". ").append(s.text());
+				if (s.quest != null && !s.levels.isEmpty())
+				{
+					b.append(" (takes you to ").append(s.levelText()).append(')');
+				}
+				if ("qp".equals(s.reason))
+				{
+					b.append(" (+").append(s.qpGain).append(" QP)");
+				}
+				b.append('\n');
+			}
+			return b.toString();
+		}
 	}
 
 	public static class Step
