@@ -64,38 +64,55 @@ NOT_GIVEN = re.compile(r"experience|Nightmare Zone|\bwield|\bwear\b|\bequip|abil
 BUY = re.compile(r"\b(?:buy|purchase|chest|shop)", re.I)
 
 
+# for items that aren't worn the line must be about the item itself ("*The [[Ectophial]], which ..."),
+# and lamps, money and quest paperwork aren't goals
+SUBJECT = re.compile(r"^\*+\s*(?:(?:a|an|the|your own|your)\s+)?\[\[([^\]|#]+)", re.I)
+CONDITIONAL = re.compile(r"if (?:not|you did not|kept|the player d)|only if|chance|containing", re.I)
+NOT_A_GOAL = re.compile(r"lamp|tome of|\bnotes?\b|coins|certificate|note ?book|parchment|\bkey\b|bones|schematic|signet|talisman|meat|potion|kitten|cat$"
+                        r"|history|present|seed pack|scroll box|torch", re.I)
+
+
 def reward_links(text):
-    """[(item page, line)] for links on reward lines that give an item or let you buy it."""
+    """[(item page, line, the line's own subject)] for links on reward lines."""
     m = re.search(r"\|\s*rewards\s*=(.*?)(?:\n\|\s*\w+\s*=|\n\}\})", text, re.S)
     if not m:
         return []
     out = []
     for line in m.group(1).split("Unlocks:")[0].split("\n"):
-        if NOT_GIVEN.search(line):
-            continue
+        sm = SUBJECT.match(line.strip())
+        subject = sm.group(1).strip() if sm else None
+        subject = subject[0].upper() + subject[1:] if subject else None
         for l in LINK.findall(line):
             l = l.strip()
-            out.append((l[0].upper() + l[1:], line))
+            out.append((l[0].upper() + l[1:], line, subject))
     return out
 
 
 def reward_items(found):
-    """Keep the linked pages that are wearable items you can't simply buy on the Grand Exchange."""
-    names = sorted({n for links in found.values() for n, _ in links})
-    wearable = set()
+    """Untradeable items a quest gives or lets you buy: wearable ones from any line that gives them,
+    others only when the line is about the item itself."""
+    names = sorted({n for links in found.values() for n, _, _ in links})
+    wearable, items = set(), set()
     for i in range(0, len(names), 40):
         cond = ",".join("{'page_name','%s'}" % n.replace("'", "\\'") for n in names[i:i + 40])
         for r in wiki.bucket(f"bucket('infobox_bonuses').select('page_name').where(bucket.Or({cond})).limit(500).run()"):
             wearable.add(r["page_name"])
+        for r in wiki.bucket(f"bucket('infobox_item').select('page_name').where(bucket.Or({cond})).limit(500).run()"):
+            items.add(r["page_name"])
     tradeable = {m["name"].lower() for m in wiki.prices("mapping")}
     out = {}
     for key, links in found.items():
-        items = []
-        for n, line in links:
-            if n in wearable and n.lower() not in tradeable and n not in [x["name"] for x in items]:
-                items.append({"name": n, "how": "buy" if BUY.search(line) else "reward", "text": plain(line)})
-        if items:
-            out[key] = items
+        picked = []
+        for n, line, subject in links:
+            if n.lower() in tradeable or n in [x["name"] for x in picked]:
+                continue
+            worn_ok = n in wearable and not NOT_GIVEN.search(line)
+            other_ok = (n in items and n not in wearable and subject == n and not CONDITIONAL.search(line)
+                        and not NOT_A_GOAL.search(n))
+            if worn_ok or other_ok:
+                picked.append({"name": n, "how": "buy" if BUY.search(line) else "reward", "text": plain(line)})
+        if picked:
+            out[key] = picked
     return out
 
 

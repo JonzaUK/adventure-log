@@ -360,6 +360,9 @@ public class PlannerTest
 		Route ava = planner.planItem("Ava's accumulator", a, price);
 		assertTrue(ava.todo().stream().anyMatch(q -> q.key.equals("ANIMAL_MAGNETISM")));
 		assertEquals("reward", ava.steps.get(0).how);
+		// rewards you don't wear count too
+		Route ecto = planner.planItem("Ectophial", a, price);
+		assertTrue(ecto.todo().stream().anyMatch(q -> q.key.equals("GHOSTS_AHOY")));
 	}
 
 	/** Closest goals: done ones left out, ready ones first, all goals planned in reasonable time. */

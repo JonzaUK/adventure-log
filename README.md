@@ -194,7 +194,7 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 7. ~~Quest requirements for gear; DPS calculator opens on the monster~~.
 8. ~~Opt-in gear hand-off to the DPS calculator~~ (needs a live test).
 9. ~~Several goals planned together~~.
-10. ~~Quest reward items as goals~~ (e.g. Barrows gloves → Recipe for Disaster).
+10. ~~Quest reward items as goals~~ (e.g. Barrows gloves → Recipe for Disaster, Ectophial → Ghosts Ahoy).
 11. ~~Our own DPS engine~~ (prayers, potions, styles, common set and weapon effects).
 12. ~~Gear upgrades~~ (per slot, by DPS on the task, split by your budget).
 13. ~~Closest goals~~ (the "Closest" filter in the window; the sidebar lists them when no goal is picked).

@@ -769,7 +769,14 @@
     "Crafting": 7000.0,
     "Smithing": 7000.0,
     "Agility": 7000.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Book o' Piracy",
+     "how": "reward",
+     "text": "The Book o' Piracy"
+    }
+   ]
   },
   "CLOCK_TOWER": {
    "name": "Clock Tower",
@@ -904,7 +911,14 @@
    "xpReward": {
     "Sailing": 10000.0,
     "Fishing": 3000.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Shell collection",
+     "how": "reward",
+     "text": "The shell collection, that can be unpacked into a set of seven shells that can play notes which are audible for other players, allowing you to play music in-game."
+    }
+   ]
   },
   "CREATURE_OF_FENKENSTRAIN": {
    "name": "Creature of Fenkenstrain",
@@ -1461,6 +1475,11 @@
      "name": "Mythical cape",
      "how": "buy",
      "text": "Access to the shop to buy the mythical cape"
+    },
+    {
+     "name": "Locator orb",
+     "how": "reward",
+     "text": "Locator orb}}"
     }
    ]
   },
@@ -1768,7 +1787,14 @@
     "Woodcutting": 2500.0,
     "Runecraft": 6000.0,
     "Construction": 250.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Crystal saw seed",
+     "how": "reward",
+     "text": "A crystal saw seed — Either take it to Ilfeen in Tirannwn or use it on the singing bowl by Brimstail to get an enchanted crystal saw. It allows items (that require a saw) to be made three levels above your Construction. It has a limited number of charges (28), but the recharge is free - use the bowl again."
+    }
+   ]
   },
   "THE_PATH_OF_GLOUPHRIE": {
    "name": "The Path of Glouphrie",
@@ -2232,7 +2258,14 @@
    ],
    "xpReward": {
     "Prayer": 2400.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Ectophial",
+     "how": "reward",
+     "text": "The Ectophial, which allows direct teleport to the Ectofuntus, is refilled from the Ectofuntus.}}"
+    }
+   ]
   },
   "THE_GIANT_DWARF": {
    "name": "The Giant Dwarf",
@@ -2395,6 +2428,11 @@
      "name": "Barrelchest anchor",
      "how": "reward",
      "text": "Barrelchest anchor (To repair your barrelchest anchor, return to Mos Le'Harmless and make sure you have a book o' Piracy in your inventory; then, go to the docks south of the bank and talk to \"Smith.\" He can fix your anchor for 230,000 coins.)"
+    },
+    {
+     "name": "Prayer book",
+     "how": "reward",
+     "text": "Prayer book"
     }
    ]
   },
@@ -3377,6 +3415,13 @@
      "minLevel": 1,
      "text": "2x 50,000 experience rewards from Duke in your choice of Magic, Ranged, Attack, Defence, Strength, or Hitpoints. Found on the hill east of main gate of Ape Atoll. (Walk up west hill, and climb the ladder to reach the east hill). You cannot be trained if you have not yet been trained by Daero after completing Monkey Madness I. This effectively prevents certain account builds from receiving the training. Players must also accept both Duke's and Daero's training in order to make use of the Heavy Ballista."
     }
+   ],
+   "rewardItems": [
+    {
+     "name": "Royal seed pod",
+     "how": "reward",
+     "text": "A Royal seed pod, which provides unlimited teleports to the Grand Tree (up to level 30 Wilderness)."
+    }
    ]
   },
   "MONKS_FRIEND": {
@@ -3480,7 +3525,14 @@
    ],
    "xpReward": {
     "Agility": 60000.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Crystal trinket",
+     "how": "reward",
+     "text": "A crystal trinket, which allows you to enter the Temple of Light again after the quest"
+    }
+   ]
   },
   "MURDER_MYSTERY": {
    "name": "Murder Mystery",
@@ -3673,7 +3725,14 @@
    "requires": [],
    "xpReward": {
     "Mining": 2425.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Ardougne teleport scroll",
+     "how": "reward",
+     "text": "Ardougne teleport scroll, which can be read to unlock the Ardougne Teleport spell}}"
+    }
+   ]
   },
   "PRIEST_IN_PERIL": {
    "name": "Priest in Peril",
@@ -4419,7 +4478,14 @@
     "Fishing": 7000.0,
     "Prayer": 7000.0,
     "Farming": 7000.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Holy wrench",
+     "how": "reward",
+     "text": "The Holy wrench (while in your inventory, this grants more prayer points when drinking a prayer potion)"
+    }
+   ]
   },
   "SCORPION_CATCHER": {
    "name": "Scorpion Catcher",
@@ -4743,7 +4809,14 @@
     "Magic": 15000.0,
     "Prayer": 10000.0,
     "Fishing": 50000.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Bone seeds",
+     "how": "reward",
+     "text": "Bone seeds (requires an airtight pot)"
+    }
+   ]
   },
   "TAI_BWO_WANNAI_TRIO": {
    "name": "Tai Bwo Wannai Trio",
@@ -6416,6 +6489,11 @@
    },
    "rewardItems": [
     {
+     "name": "Costume needle",
+     "how": "reward",
+     "text": "A costume needle from the costumer"
+    },
+    {
      "name": "Butler's tray",
      "how": "reward",
      "text": "The butler's tray and an assortment of masks from the Head Butler"
@@ -6706,7 +6784,14 @@
    "requires": [],
    "xpReward": {
     "Sailing": 400.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Spyglass",
+     "how": "reward",
+     "text": "A spyglass"
+    }
+   ]
   },
   "PRYING_TIMES": {
    "name": "Prying Times",
@@ -6780,7 +6865,19 @@
    "xpReward": {
     "Sailing": 1400.0,
     "Fishing": 1000.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Current duck",
+     "how": "reward",
+     "text": "The current duck"
+    },
+    {
+     "name": "Mayor of Catherby",
+     "how": "reward",
+     "text": "The mayor of Catherby"
+    }
+   ]
   },
   "TROUBLED_TORTUGANS": {
    "name": "Troubled Tortugans",
@@ -7101,7 +7198,14 @@
    "requires": [],
    "xpReward": {
     "Construction": 944.0
-   }
+   },
+   "rewardItems": [
+    {
+     "name": "Marlo's crate",
+     "how": "reward",
+     "text": "Marlo's crate, which contains 25 planks, 50 mithril nails, 5 steel bars, 10 oak planks, 8 bolts of cloth, 5 house teleports, and 1 Falador teleport, a total value of {{NoCoins|++++++|c}}."
+    }
+   ]
   },
   "RAG_AND_BONE_MAN_III": {
    "name": "Rag and Bone Man III",
