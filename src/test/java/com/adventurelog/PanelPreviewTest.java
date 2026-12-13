@@ -12,7 +12,6 @@ import java.io.File;
 import javax.imageio.ImageIO;
 import javax.swing.JComboBox;
 import javax.swing.JList;
-import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import org.junit.Test;
@@ -80,11 +79,12 @@ public class PanelPreviewTest
 			list.setSelectedIndex(0);
 		});
 		save(panel[0], new File(dir, "goals.png"));
-		SwingUtilities.invokeAndWait(() -> find(panel[0], JTabbedPane.class).setSelectedIndex(1));
+		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(panel[0], "Slayer"));
 		save(panel[0], new File(dir, "slayer.png"));
 		SwingUtilities.invokeAndWait(() -> {
 			// the Slayer tab's whole page, not just what fits in the sidebar
-			javax.swing.JEditorPane page = find(find(panel[0], JTabbedPane.class).getComponentAt(1), javax.swing.JEditorPane.class);
+			javax.swing.JEditorPane page = (javax.swing.JEditorPane) WindowPreviewTest.all(panel[0]).stream()
+				.filter(c -> c instanceof javax.swing.JEditorPane).skip(1).findFirst().orElseThrow(IllegalStateException::new);
 			page.setSize(220, 10);
 			page.setSize(220, page.getPreferredSize().height);
 			BufferedImage img = new BufferedImage(page.getWidth(), page.getHeight(), BufferedImage.TYPE_INT_RGB);

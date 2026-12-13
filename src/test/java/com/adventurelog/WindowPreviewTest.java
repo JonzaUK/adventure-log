@@ -277,7 +277,7 @@ public class WindowPreviewTest
 		});
 	}
 
-	private static List<Component> all(Component c)
+	static List<Component> all(Component c)
 	{
 		List<Component> out = new java.util.ArrayList<>();
 		out.add(c);
