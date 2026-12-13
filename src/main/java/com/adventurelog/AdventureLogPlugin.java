@@ -74,6 +74,14 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 {
 	private static final String BANK_KEY = "ownedItems";
 	private static final int QUEST_REFRESH_TICKS = 50;
+	/** How often live prices are read again (about every 5 minutes). */
+	private static final int PRICE_REFRESH_TICKS = 500;
+	/**
+	 * Live Grand Exchange prices by item name. RuneLite's ItemManager may only be asked on the client
+	 * thread, but the planner runs on the Swing thread, so the prices are read here every few minutes.
+	 */
+	private final Map<String, Long> livePrices = new java.util.concurrent.ConcurrentHashMap<>();
+	private int ticksSincePrices = PRICE_REFRESH_TICKS;
 	/**
 	 * Item params holding wear requirements, in pairs (skill, level): the game's statreq1..7 params
 	 * (names from the cache's own param symbols). The skill is a game stat id, the order of {@link Skill}.
@@ -634,7 +642,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		}
 	}
 
-	/** Live Grand Exchange price, or -1 for an item that cannot be traded. */
+	/** Grand Exchange price (live when read, else the generator's snapshot), or -1 for an item that cannot be traded. Any thread. */
 	private long price(String name)
 	{
 		GameData.Price p = data.prices.get(name);
@@ -642,8 +650,21 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			return -1;
 		}
-		long live = itemManager.getItemPrice(p.id);
-		return live > 0 ? live : p.price;
+		Long live = livePrices.get(name);
+		return live != null ? live : p.price;
+	}
+
+	/** Read every live price the planner may ask for. Client thread only. */
+	private void refreshPrices()
+	{
+		for (Map.Entry<String, GameData.Price> e : data.prices.entrySet())
+		{
+			long v = itemManager.getItemPrice(e.getValue().id);
+			if (v > 0)
+			{
+				livePrices.put(e.getKey(), v);
+			}
+		}
 	}
 
 	@Subscribe
@@ -736,6 +757,11 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	@Subscribe
 	public void onGameTick(GameTick t)
 	{
+		if (++ticksSincePrices >= PRICE_REFRESH_TICKS)
+		{
+			ticksSincePrices = 0;
+			refreshPrices();
+		}
 		if (++ticksSinceQuests >= QUEST_REFRESH_TICKS)
 		{
 			questsDirty = true;
