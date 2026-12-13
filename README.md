@@ -132,11 +132,15 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   page ("requires completion of the [[Hard Western Provinces Diary]] to wield"). 39 items so far. For an untradeable item you don't
   own, its route (boss drop, recipe) adds the quests that lead to it. Items you already own are only
   checked for levels.
-- **DPS**: each set gets a rough damage-per-second against the task's monster, using the standard
-  accuracy and max-hit formulas the Wiki documents, your levels, no potions or prayers, the best
-  melee attack type, and the strongest standard spell you can cast for Magic. The Slayer helmet /
-  black mask and salve amulet are counted; other set effects and special weapons (powered staves,
-  demonbane, dragonbane) are not, so the panel also links to the Wiki DPS calculator, opened on the
+- **DPS**: the plugin's own engine (`dps/DpsEngine.java`), written from the formulas on the Wiki's
+  combat pages (not the Wiki calculator's GPL code). It counts your levels, a combat potion and the
+  best offensive prayer you have (Piety needs King's Ransom; Rigour and Augury once unlocked; both can
+  be turned off in the settings), the better of the attack styles, and the strongest standard spell
+  you can cast. Effects counted: Slayer helmet / black mask, salve amulets, void, dragon hunter lance
+  and crossbow, arclight, keris, obsidian, inquisitor's, crystal armour, the twisted bow, powered
+  staves (tridents, sanguinesti, Tumeken's shadow) and elemental weaknesses. Special attacks and bolt
+  effects aren't. Each set shows DPS, max hit, accuracy and a rough time per kill. The Wiki
+  calculator stays as an optional link, opened on the
   task's monster. With the setting **Send gear to DPS calculator** turned on (off by default, with a
   warning), an "Open these sets in the DPS calculator" link sends the three sets, your combat levels
   and the monster to the calculator's server (tools.runescape.wiki), which makes a share link that
@@ -184,9 +188,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 8. ~~Opt-in gear hand-off to the DPS calculator~~ (needs a live test).
 9. ~~Several goals planned together~~.
 10. ~~Quest reward items as goals~~ (e.g. Barrows gloves → Recipe for Disaster).
-11. Next, in order: our own DPS engine (prayers, potions, set and weapon effects); gear upgrades;
+11. ~~Our own DPS engine~~ (prayers, potions, styles, common set and weapon effects).
+12. Next, in order: gear upgrades;
    "closest goals"; bosses and items as steps; ironman routes; Plugin Hub check.
-12. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+13. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

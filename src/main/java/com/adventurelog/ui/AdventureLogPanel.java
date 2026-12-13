@@ -636,8 +636,10 @@ public class AdventureLogPanel extends PluginPanel
 					.append("</td></tr>");
 			}
 			ad.builds.stream().filter(b -> b.dps != null).findFirst().ifPresent(b -> h.append("<tr><td colspan=4 class=dim>").append(esc(b.dps.how)).append("</td></tr>"));
-			h.append("</table><p class=dim>Rough DPS on task with your levels, no potions or prayers. Counts the Slayer helmet and salve amulet,"
-				+ " not other set effects or special weapons. Gear you lack the levels or quests for is left out of Yours and Budget.");
+			h.append("</table><p class=dim>DPS on task with your levels");
+			ad.builds.stream().filter(b -> b.dps != null && !b.dps.effects.isEmpty()).findFirst()
+				.ifPresent(b -> h.append(", with ").append(esc(String.join(", ", b.dps.effects))));
+			h.append(". Special attacks and bolt effects aren't counted. Gear you lack the levels or quests for is left out of Yours and Budget.");
 			ad.builds.stream().filter(b -> b.known < b.items).findFirst()
 				.ifPresent(b -> h.append(" Some items have no bonuses table and count as zero."));
 			h.append("</p>");

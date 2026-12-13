@@ -128,4 +128,26 @@ public interface AdventureLogConfig extends Config
 	{
 		return false;
 	}
+
+	@ConfigItem(
+		keyName = "dpsPrayers",
+		name = "DPS: use prayers",
+		description = "Count the best offensive prayer you have (by level, King's Ransom for Piety, and Rigour or Augury once unlocked).",
+		position = 9
+	)
+	default boolean dpsPrayers()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "dpsPotions",
+		name = "DPS: use potions",
+		description = "Count a super combat, ranging or magic potion's boost.",
+		position = 10
+	)
+	default boolean dpsPotions()
+	{
+		return true;
+	}
 }

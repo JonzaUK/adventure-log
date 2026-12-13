@@ -144,6 +144,8 @@ public class SlayerAdvisorTest
 		Account a = new Account();
 		a.levels.put("Attack", 99);
 		a.levels.put("Strength", 99);
+		a.dpsPrayers = false;
+		a.dpsPotions = false;
 		SlayerAdvisor.Build b = new SlayerAdvisor.Build();
 		b.attack = 82;
 		b.attackType = "Slash";

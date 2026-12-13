@@ -1081,6 +1081,10 @@ public class AdventureLogView extends JPanel
 			if (b.dps != null)
 			{
 				c.add(Ui.label(String.format(Locale.ENGLISH, "max hit %d · %d%% accuracy", b.dps.maxHit, Math.round(b.dps.accuracy * 100)), Ui.small(), Ui.DIM));
+				if (b.dps.ttk > 0)
+				{
+					c.add(Ui.label(String.format(Locale.ENGLISH, "about %.0fs a kill", b.dps.ttk), Ui.small(), Ui.DIM));
+				}
 			}
 			String str = "Magic".equals(b.attackType) ? String.format(Locale.ENGLISH, "+%.0f%% magic damage", b.magicDamage) : "+" + b.strength + " strength";
 			c.add(Ui.label("+" + b.attack + " " + (b.attackType == null ? "" : b.attackType.toLowerCase(Locale.ROOT)) + " · " + str, Ui.small(), Ui.DIM));
@@ -1098,8 +1102,9 @@ public class AdventureLogView extends JPanel
 		}
 		out.add(cmp);
 		ad.builds.stream().filter(b -> b.dps != null).findFirst()
-			.ifPresent(b -> out.add(Ui.label("Rough DPS on task: " + b.dps.how + ", your levels, no potions or prayers. Counts the Slayer helmet"
-				+ " and salve amulet, not other effects.", Ui.small(), Ui.DIM)));
+			.ifPresent(b -> out.add(Ui.label("<html>DPS on task: " + b.dps.how + ", your levels" + (b.dps.effects.isEmpty() ? "" : ", with "
+				+ String.join(", ", b.dps.effects)) + ". Special attacks and bolt effects aren't counted. Prayers and potions can be turned off"
+				+ " in the settings.</html>", Ui.small(), Ui.DIM)));
 
 		JPanel links = Ui.row(12);
 		String calcUrl = "https://tools.runescape.wiki/osrs-dps/" + (ad.monster != null && ad.monster.npcId != null ? "?monster=" + ad.monster.npcId : "");

@@ -599,7 +599,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	private static String snapshot(Account a, String task, String area)
 	{
 		return new java.util.TreeMap<>(a.levels) + "|" + new java.util.TreeSet<>(a.done) + "|" + new java.util.TreeSet<>(a.started) + "|" + new java.util.TreeSet<>(a.unclaimed)
-			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
+			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.rigour + a.augury + a.dpsPrayers + a.dpsPotions + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
 			+ "|" + task + "|" + area;
 	}
 
@@ -722,6 +722,10 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		}
 		a.qp = client.getVarpValue(VarPlayerID.QP);
 		a.kudos = client.getVarbitValue(VarbitID.VM_KUDOS);
+		a.rigour = client.getVarbitValue(VarbitID.PRAYER_RIGOUR_UNLOCKED) > 0;
+		a.augury = client.getVarbitValue(VarbitID.PRAYER_AUGURY_UNLOCKED) > 0;
+		a.dpsPrayers = config.dpsPrayers();
+		a.dpsPotions = config.dpsPotions();
 		a.ironman = client.getVarbitValue(VarbitID.IRONMAN) > 0;
 		for (Map<String, Integer> c : containers.values())
 		{

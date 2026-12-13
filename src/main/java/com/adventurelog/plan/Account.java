@@ -26,6 +26,12 @@ public class Account
 	/** Item name -> quantity across bank, equipment and inventory. Empty until the bank has been opened. */
 	public final Map<String, Integer> owned = new HashMap<>();
 	public boolean bankSeen;
+	/** Rigour and Augury unlocked (from the client's varbits). */
+	public boolean rigour;
+	public boolean augury;
+	/** DPS counts the best offensive prayer you have, and a combat potion (settings). */
+	public boolean dpsPrayers = true;
+	public boolean dpsPotions = true;
 
 	public int level(String skill)
 	{
