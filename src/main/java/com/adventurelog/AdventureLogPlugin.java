@@ -235,7 +235,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			.build();
 		clientToolbar.addNavigation(navButton);
 		panel.onGoal = this::pin;
-		String p = configManager.getConfiguration(AdventureLogConfig.GROUP, "pinnedGoal");
+		String p = goalSetting("pinnedGoal");
 		pinned = p != null && p.contains("\t") ? p.split("\t", 2) : null;
 		overlay = new NextStepOverlay(() -> nextState, config::showNextStep, this::liveXp);
 		overlayManager.add(overlay);
@@ -243,6 +243,25 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			loadSavedItems();
 			dirty = questsDirty = true;
+		}
+	}
+
+	/** Goals are kept per account (RuneScape profile) when logged in, else in the plugin's own settings. */
+	private String goalSetting(String key)
+	{
+		String v = configManager.getRSProfileKey() != null ? configManager.getRSProfileConfiguration(AdventureLogConfig.GROUP, key) : null;
+		return v != null ? v : configManager.getConfiguration(AdventureLogConfig.GROUP, key);
+	}
+
+	private void setGoalSetting(String key, String value)
+	{
+		if (configManager.getRSProfileKey() != null)
+		{
+			configManager.setRSProfileConfiguration(AdventureLogConfig.GROUP, key, value);
+		}
+		else
+		{
+			configManager.setConfiguration(AdventureLogConfig.GROUP, key, value);
 		}
 	}
 
@@ -327,13 +346,13 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			view = new AdventureLogView(data, planner, advisor, config, this::price, this);
 			view.update(account, task, taskArea);
-			String last = configManager.getConfiguration(AdventureLogConfig.GROUP, "lastGoal");
+			String last = goalSetting("lastGoal");
 			if (last != null)
 			{
 				view.selectGoal(last);
 			}
 			view.onGoal = g -> {
-				configManager.setConfiguration(AdventureLogConfig.GROUP, "lastGoal", g[2]);
+				setGoalSetting("lastGoal", g[2]);
 				pin(g);
 			};
 			window = AdventureLogView.frame(view, icon());
@@ -346,7 +365,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	@Override
 	public List<String[]> myGoals()
 	{
-		String v = configManager.getConfiguration(AdventureLogConfig.GROUP, "myGoals");
+		String v = goalSetting("myGoals");
 		List<String[]> out = new java.util.ArrayList<>();
 		if (v != null)
 		{
@@ -367,7 +386,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	{
 		StringBuilder b = new StringBuilder();
 		goals.forEach(g -> b.append(b.length() > 0 ? "\n" : "").append(g[0]).append('\t').append(g[1]).append('\t').append(g[2]));
-		configManager.setConfiguration(AdventureLogConfig.GROUP, "myGoals", b.toString());
+		setGoalSetting("myGoals", b.toString());
 		// keep the other view's list in step, and the on-screen box if it follows the list
 		SwingUtilities.invokeLater(() -> {
 			if (panel != null)
@@ -393,7 +412,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			return;
 		}
 		pinned = new String[]{g[0], g[1]};
-		configManager.setConfiguration(AdventureLogConfig.GROUP, "pinnedGoal", g[0] + "\t" + g[1]);
+		setGoalSetting("pinnedGoal", g[0] + "\t" + g[1]);
 		planNextStep(account, false);
 	}
 
@@ -489,6 +508,19 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		if (e.getGameState() == GameState.LOGGED_IN)
 		{
 			loadSavedItems();
+			// this account's own goals
+			String p = goalSetting("pinnedGoal");
+			pinned = p != null && p.contains("\t") ? p.split("\t", 2) : pinned;
+			SwingUtilities.invokeLater(() -> {
+				if (panel != null)
+				{
+					panel.goalsChanged();
+				}
+				if (view != null)
+				{
+					view.goalsChanged();
+				}
+			});
 			dirty = questsDirty = true;
 		}
 		else if (e.getGameState() == GameState.LOGIN_SCREEN)

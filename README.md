@@ -201,7 +201,7 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 14. ~~Bosses and items as steps~~ (after the quests and training they need; the on-screen box shows them too).
 15. ~~Ironman routes~~ (nothing from the Grand Exchange: materials are made, dropped or gathered; gear
    upgrades only from drops, recipes and quests).
-16. Next: Plugin Hub check, and testing in the game.
+16. ~~Plugin Hub check~~ (see `docs/plugin-hub.md`); goals saved per account. Next: testing in the game, then submitting.
 17. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
