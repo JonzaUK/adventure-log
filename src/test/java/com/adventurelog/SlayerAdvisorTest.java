@@ -260,4 +260,28 @@ public class SlayerAdvisorTest
 			assertTrue(u.item, u.owned || u.price < 0 && (u.source != null || u.fromQuest != null));
 		}
 	}
+
+	@Test
+	public void bossesHaveGearAndDps()
+	{
+		GameData.SlayerTask v = advisor.asTask(data.bosses.get("Vorkath"));
+		assertTrue(!v.monsters.isEmpty() && !v.styles.isEmpty());
+		assertTrue(v.page.endsWith("/Strategies"));
+		Account a = new Account();
+		for (String s : new String[]{"Attack", "Strength", "Defence", "Hitpoints", "Ranged", "Magic", "Prayer"})
+		{
+			a.levels.put(s, 90);
+		}
+		a.owned.put("Slayer helmet (i)", 1);
+		a.bankSeen = true;
+		SlayerAdvisor.Advice ad = advisor.advise(v, a, null, 10_000_000L, price);
+		assertTrue(ad.builds.stream().anyMatch(b -> b.dps != null && b.dps.dps > 0));
+		// off task: the Slayer helmet's bonus is never counted
+		ad.builds.stream().filter(b -> b.dps != null).forEach(b -> assertTrue(b.dps.effects.stream().noneMatch(e -> e.contains("Slayer helmet"))));
+		// strategy kept on a parent page
+		assertEquals("Barrows/Strategies", advisor.asTask(data.bosses.get("Dharok the Wretched")).page);
+		// most bosses can be advised on
+		long withGear = data.bosses.values().stream().filter(b -> !b.monsters.isEmpty() && !b.styles.isEmpty()).count();
+		assertTrue(withGear + " bosses with gear", withGear >= 60);
+	}
 }

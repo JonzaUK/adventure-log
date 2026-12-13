@@ -10,6 +10,7 @@ python3 tools/gen_quest_rewards.py    # Wiki quest rewards -> XP each quest give
 python3 tools/gen_ca.py              # Wiki Combat Achievements -> data/combat_achievements.json
 python3 tools/gen_items.py            # Wiki recipes + drops -> data/items.json, Wiki prices -> data/prices.json
 python3 tools/gen_slayer.py           # Wiki Slayer task pages + monster/gear buckets -> data/slayer.json
+python3 tools/gen_boss_combat.py     # Wiki monster stats + strategy gear for each boss, in data/bosses.json
 python3 tools/gen_gear.py             # Wiki bonuses of recommended gear + elemental spells -> data/gear.json
 python3 tools/gen_access.py           # Shortest Path routes -> what each Slayer location needs, in data/slayer.json
 node tools/dump_routes.js             # web planner's routes, for the plugin's parity test

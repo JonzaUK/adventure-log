@@ -80,6 +80,10 @@ public class AdventureLogView extends JPanel
 	private final DefaultListModel<String> taskModel = new DefaultListModel<>();
 	private final JList<String> tasks = new JList<>(taskModel);
 	private final JPanel slayerBody = Ui.column();
+	private final DefaultListModel<String> bossModel = new DefaultListModel<>();
+	private final JList<String> bossList = new JList<>(bossModel);
+	private final JPanel bossBody = Ui.column();
+	private String bossStyle;
 	private final Osrs.Tabs tabs = new Osrs.Tabs();
 	private final Map<String, ImageIcon> iconCache = new HashMap<>();
 	/** Whether each goal is already within reach, worked out once per account update. */
@@ -122,6 +126,7 @@ public class AdventureLogView extends JPanel
 
 		tabs.addTab("Route planner", icon(actions.itemImage("Quest point cape", tabs::repaint)), split(goalSide(), routeBody));
 		tabs.addTab("Slayer", icon(actions.skillIcon("Slayer")), split(taskSide(), slayerBody));
+		tabs.addTab("Bosses", icon(actions.itemImage("Vorkath's head", tabs::repaint)), split(bossSide(), bossBody));
 		add(tabs, BorderLayout.CENTER);
 		showRoute();
 		showSlayer();
@@ -462,6 +467,13 @@ public class AdventureLogView extends JPanel
 	}
 
 	/** Pick a goal from outside (e.g. the sidebar). */
+	/** Open the Bosses tab on this boss. */
+	public void selectBoss(String name)
+	{
+		tabs.select(2);
+		bossList.setSelectedValue(name, true);
+	}
+
 	public void selectGoal(String name)
 	{
 		search.setText(name);
@@ -1072,20 +1084,71 @@ public class AdventureLogView extends JPanel
 		return v == null || AUTO.equals(v) ? currentTask : v;
 	}
 
+	private JPanel bossSide()
+	{
+		new TreeMap<>(data.bosses).forEach((k, b) -> {
+			if (!b.monsters.isEmpty())
+			{
+				bossModel.addElement(k);
+			}
+		});
+		bossList.setCellRenderer(new DefaultListCellRenderer()
+		{
+			@Override
+			public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean sel, boolean focus)
+			{
+				JLabel l = (JLabel) super.getListCellRendererComponent(list, value, index, sel, focus);
+				l.setFont(Ui.body());
+				l.setBorder(BorderFactory.createEmptyBorder(3, 6, 3, 6));
+				l.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
+				l.setForeground(sel ? Ui.GOLD : Ui.TEXT);
+				return l;
+			}
+		});
+		bossList.addListSelectionListener(e -> {
+			if (!e.getValueIsAdjusting())
+			{
+				bossStyle = null;
+				showBoss();
+			}
+		});
+		return sideList(null, bossList);
+	}
+
 	private void showSlayer()
 	{
-		slayerBody.removeAll();
 		String name = selectedTask();
 		GameData.SlayerTask t = advisor.find(name);
 		if (t == null)
 		{
+			slayerBody.removeAll();
 			slayerBody.add(Ui.label(name == null ? "No Slayer task right now. Pick any task on the left to look it up."
 				: name + " isn't in the bundled task data.", Ui.body(), Ui.DIM));
 			refresh(slayerBody);
 			return;
 		}
-		SlayerAdvisor.Advice ad = advisor.advise(t, account, style, config.gearBudget() * 1000L, price);
-		boolean current = name.equals(currentTask) && AUTO.equals(tasks.getSelectedValue());
+		showCombat(slayerBody, t, false, name.equals(currentTask) && AUTO.equals(tasks.getSelectedValue()));
+	}
+
+	private void showBoss()
+	{
+		String name = bossList.getSelectedValue();
+		GameData.Boss b = name == null ? null : data.bosses.get(name);
+		if (b == null)
+		{
+			bossBody.removeAll();
+			bossBody.add(Ui.label("Pick a boss on the left to see your gear for it, its DPS and kill time, and your best upgrades.", Ui.body(), Ui.DIM));
+			refresh(bossBody);
+			return;
+		}
+		showCombat(bossBody, advisor.asTask(b), true, false);
+	}
+
+	/** A Slayer task or a boss: the monster, your gear sets and their DPS, upgrades, and (for tasks) where to find them. */
+	private void showCombat(JPanel slayerBody, GameData.SlayerTask t, boolean boss, boolean current)
+	{
+		slayerBody.removeAll();
+		SlayerAdvisor.Advice ad = advisor.advise(t, account, boss ? bossStyle : style, config.gearBudget() * 1000L, price);
 
 		JPanel head = Ui.row(10);
 		head.add(Ui.label(t.name, Ui.title(), Ui.GOLD));
@@ -1093,13 +1156,20 @@ public class AdventureLogView extends JPanel
 		{
 			head.add(Ui.chip(taskArea != null ? "Your task · " + taskArea : "Your current task", Ui.OK, Ui.CARD_HI));
 		}
-		head.add(Ui.link("Task page", Ui.wiki(t.page), Ui.small()));
+		head.add(Ui.link(boss ? "Strategies" : "Task page", Ui.wiki(t.page), Ui.small()));
+		if (boss)
+		{
+			Osrs.StoneButton plan = Osrs.button("Plan the route to it");
+			plan.setFont(Ui.small());
+			plan.addActionListener(e -> selectGoal(t.name));
+			head.add(plan);
+		}
 		slayerBody.add(head);
 
 		if (!ad.requirements.stream().allMatch(l -> l.met))
 		{
 			JPanel req = Ui.row(6);
-			req.add(Ui.label("To be assigned it:", Ui.small(), Ui.DIM));
+			req.add(Ui.label(boss ? "To fight it:" : "To be assigned it:", Ui.small(), Ui.DIM));
 			ad.requirements.forEach(l -> req.add(Ui.chip(l.text, l.met ? Ui.OK : Ui.BAD, Ui.CARD)));
 			slayerBody.add(req);
 		}
@@ -1144,12 +1214,17 @@ public class AdventureLogView extends JPanel
 
 		if (ad.gear != null)
 		{
-			slayerBody.add(gearSection(t, ad));
+			slayerBody.add(gearSection(t, ad, boss));
 		}
 		else
 		{
 			slayerBody.add(Ui.section("Gear"));
-			slayerBody.add(Ui.label("The Wiki has no recommended gear table for this task.", Ui.body(), Ui.DIM));
+			slayerBody.add(Ui.label("The Wiki has no recommended gear table for this " + (boss ? "boss." : "task."), Ui.body(), Ui.DIM));
+		}
+		if (boss)
+		{
+			refresh(slayerBody);
+			return;
 		}
 
 		slayerBody.add(Ui.section("Where to find them"));
@@ -1168,8 +1243,9 @@ public class AdventureLogView extends JPanel
 		refresh(slayerBody);
 	}
 
-	private JPanel gearSection(GameData.SlayerTask t, SlayerAdvisor.Advice ad)
+	private JPanel gearSection(GameData.SlayerTask t, SlayerAdvisor.Advice ad, boolean boss)
 	{
+		Runnable again = boss ? this::showBoss : this::showSlayer;
 		JPanel out = Ui.column();
 		out.add(Ui.section("Gear"));
 		JPanel controls = Ui.row(6);
@@ -1179,8 +1255,15 @@ public class AdventureLogView extends JPanel
 		{
 			JToggleButton b = Osrs.toggle(sg.style, icon(actions.skillIcon(styleSkill(sg.style))), sg.style.equals(ad.gear.style));
 			b.addActionListener(e -> {
-				style = sg.style;
-				showSlayer();
+				if (boss)
+				{
+					bossStyle = sg.style;
+				}
+				else
+				{
+					style = sg.style;
+				}
+				again.run();
 			});
 			styleGroup.add(b);
 			styleRow.add(b);
@@ -1194,7 +1277,7 @@ public class AdventureLogView extends JPanel
 			JToggleButton b = Osrs.toggle(names[i], null, tier == i);
 			b.addActionListener(e -> {
 				tier = ti;
-				showSlayer();
+				again.run();
 			});
 			group.add(b);
 			controls.add(b);
@@ -1241,20 +1324,20 @@ public class AdventureLogView extends JPanel
 			final int ti = i;
 			Ui.onClick(c, () -> {
 				tier = ti;
-				showSlayer();
+				again.run();
 			});
 			cmp.add(c);
 		}
 		out.add(cmp);
 		ad.builds.stream().filter(b -> b.dps != null).findFirst()
-			.ifPresent(b -> out.add(Ui.label("<html>DPS on task: " + b.dps.how + ", your levels" + (b.dps.effects.isEmpty() ? "" : ", with "
+			.ifPresent(b -> out.add(Ui.label("<html>" + (boss ? "DPS (off task)" : "DPS on task") + ": " + b.dps.how + ", your levels" + (b.dps.effects.isEmpty() ? "" : ", with "
 				+ String.join(", ", b.dps.effects)) + ". Special attacks and bolt effects aren't counted. Prayers and potions can be turned off"
 				+ " in the settings.</html>", Ui.small(), Ui.DIM)));
 
 		if (!ad.upgrades.isEmpty())
 		{
 			out.add(Ui.gap(6));
-			out.add(Ui.section("Upgrades for this task"));
+			out.add(Ui.section(boss ? "Upgrades for this boss" : "Upgrades for this task"));
 			out.add(Ui.label("One item swapped into your set, best for each slot, by the DPS it adds here.", Ui.small(), Ui.DIM));
 			long budget = config.gearBudget() * 1000L;
 			List<SlayerAdvisor.Upgrade> cheap = new ArrayList<>();
@@ -1549,14 +1632,16 @@ public class AdventureLogView extends JPanel
 			tasks.repaint();
 		}
 		showSlayer();
+		showBoss();
 	}
 
-	/** Show a tab (0 route planner, 1 Slayer), redrawn with the latest account. */
+	/** Show a tab (0 route planner, 1 Slayer, 2 Bosses), redrawn with the latest account. */
 	public void showTab(int tab)
 	{
 		tabs.select(tab);
 		showRoute();
 		showSlayer();
+		showBoss();
 	}
 
 	/** Put this view in its own window. */

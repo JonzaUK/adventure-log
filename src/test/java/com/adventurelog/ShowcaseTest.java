@@ -176,6 +176,8 @@ public class ShowcaseTest
 		WindowPreviewTest.save(v[0], new File(dir, "11-combat-achievements.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Quest point cape"));
 		WindowPreviewTest.save(v[0], new File(dir, "12-quest-cape.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectBoss("Vorkath"));
+		WindowPreviewTest.save(v[0], new File(dir, "13-boss-tab.png"));
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "All"));
 
 		// the sidebar

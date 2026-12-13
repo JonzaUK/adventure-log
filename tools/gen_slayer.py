@@ -120,12 +120,12 @@ def recommended(page):
         styles.append({"style": j.get("style") or "Other", "slots": {s: slots[s] for s in SLOTS if s in slots}})
     return styles
 
-def monsters(task):
+def monsters(task, field="slayer_category"):
     rows = wiki.bucket(f"bucket('infobox_monster').select('page_name','name','combat_level','hitpoints','attribute','attack_style','max_hit',"
                        f"'stab_defence_bonus','slash_defence_bonus','crush_defence_bonus','magic_defence_bonus','range_defence_bonus',"
                        f"'light_range_defence_bonus','standard_range_defence_bonus','heavy_range_defence_bonus','defence_level','magic_level',"
                        f"'elemental_weakness','elemental_weakness_percent','cannon_immune','thrall_immune','poison_resistance','venom_resistance',"
-                       f"'slayer_level','size','is_aggressive','default_version','version_anchor','id').where('slayer_category','{q(task)}').limit(200).run()")
+                       f"'slayer_level','size','is_aggressive','default_version','version_anchor','id').where('{field}','{q(task)}').limit(200).run()")
     out, seen = [], set()
     for r in rows:
         key = (r.get("page_name"), r.get("combat_level"), r.get("hitpoints"))

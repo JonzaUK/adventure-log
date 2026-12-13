@@ -34,6 +34,24 @@ public class SlayerAdvisor
 		this.planner = planner;
 	}
 
+	/** A boss, in the shape the advice works on: its stats, the gear its strategy page recommends, its requirements. */
+	public GameData.SlayerTask asTask(GameData.Boss b)
+	{
+		GameData.SlayerTask t = new GameData.SlayerTask();
+		t.name = b.name;
+		t.page = b.strategyPage != null ? b.strategyPage : (b.wiki != null ? b.wiki.replace('_', ' ') : b.name) + "/Strategies";
+		t.requires = b.requires;
+		t.styles = b.styles;
+		List<GameData.Monster> ms = new ArrayList<>();
+		for (GameData.Monster m : b.monsters)
+		{
+			m.offTask = true;
+			ms.add(m);
+		}
+		t.monsters = ms;
+		return t;
+	}
+
 	public GameData.SlayerTask find(String name)
 	{
 		if (name == null)

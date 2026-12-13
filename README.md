@@ -205,9 +205,11 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 17. ~~Copy steps as text~~; ~~a notification when a goal on your list becomes ready~~.
 18. ~~Bigger goals~~: the quest point cape and achievement diary cape as one route each, and Combat
    Achievement tiers (points from the game, and the tasks to do next, monsters you can fight first).
-19. Next: a Boss tab (gear, DPS, kill time and upgrades for any boss); Slayer block and skip advice;
+19. ~~Boss tab~~ in the window: the boss's stats, gear sets with DPS and kill time (off task), and
+   upgrades, from each boss's Wiki strategy page (tools/gen_boss_combat.py).
+20. Next: Slayer block and skip advice;
    what each diary task still needs; rough training time estimates.
-20. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+21. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

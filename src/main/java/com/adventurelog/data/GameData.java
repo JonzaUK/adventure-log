@@ -137,6 +137,11 @@ public class GameData
 		public String wiki;
 		public List<Req> requires = Collections.emptyList();
 		public List<String> drops = Collections.emptyList();
+		/** The boss's own stats (one per form), and the gear its Wiki strategy page recommends. */
+		public List<Monster> monsters = Collections.emptyList();
+		public List<GearStyle> styles = Collections.emptyList();
+		/** Where the strategy is, when it's not "Boss/Strategies" (e.g. Barrows/Strategies). */
+		public String strategyPage;
 	}
 
 	public static class Item
@@ -173,6 +178,8 @@ public class GameData
 
 	public static class Monster
 	{
+		/** Not from the data: set for a boss fought off task, so the Slayer helmet doesn't count. */
+		public transient boolean offTask;
 		public String name;
 		public String page;
 		public String version;

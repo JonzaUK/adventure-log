@@ -81,8 +81,9 @@ def wear_quests(qs, qidx, extra_names):
 def main():
     slayer = json.load(open(os.path.join(ROOT, "data", "slayer.json")))
     names = set()
-    for t in slayer["tasks"].values():
-        for st in t["styles"]:
+    bosses = json.load(open(os.path.join(ROOT, "data", "bosses.json")))["bosses"]
+    for t in list(slayer["tasks"].values()) + list(bosses.values()):
+        for st in t.get("styles", []):
             for picks in st["slots"].values():
                 for p in picks:
                     for n in [p["item"]] + p.get("or", []):

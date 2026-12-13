@@ -26,6 +26,7 @@ public final class Dps
 	public static Result of(String family, List<String> items, GameData.Monster m, Account a, SlayerAdvisor.Build b, GameData.Spell spell)
 	{
 		DpsEngine.Setup s = new DpsEngine.Setup();
+		s.onTask = !m.offTask;
 		s.family = family;
 		s.attackType = b.attackType != null ? b.attackType.toLowerCase(java.util.Locale.ROOT) : "slash";
 		s.items.addAll(items);
