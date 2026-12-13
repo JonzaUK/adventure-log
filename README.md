@@ -183,7 +183,8 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 7. ~~Quest requirements for gear; DPS calculator opens on the monster~~.
 8. ~~Opt-in gear hand-off to the DPS calculator~~ (needs a live test).
 9. ~~Several goals planned together~~.
-10. Next, in order: our own DPS engine (prayers, potions, set and weapon effects); gear upgrades;
+10. Next, in order: quest reward items as goals (e.g. Barrows gloves → Recipe for Disaster);
+   our own DPS engine (prayers, potions, set and weapon effects); gear upgrades;
    "closest goals"; bosses and items as steps; ironman routes; Plugin Hub check.
 11. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
