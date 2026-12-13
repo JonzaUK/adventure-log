@@ -640,6 +640,17 @@ public class AdventureLogPanel extends PluginPanel
 			ad.builds.stream().filter(b -> b.dps != null && !b.dps.effects.isEmpty()).findFirst()
 				.ifPresent(b -> h.append(", with ").append(esc(String.join(", ", b.dps.effects))));
 			h.append(". Special attacks and bolt effects aren't counted. Gear you lack the levels or quests for is left out of Yours and Budget.");
+			if (!ad.upgrades.isEmpty())
+			{
+				h.append("</p><h3>Upgrades for this task</h3><table>");
+				long budget = config.gearBudget() * 1000L;
+				ad.upgrades.stream().sorted(java.util.Comparator.comparing((SlayerAdvisor.Upgrade u) -> !(u.owned || u.price < 0 || u.price <= budget)))
+					.limit(6).forEach(u -> h.append("<tr><td>").append(esc(u.item)).append("<br><span class=dim>").append(esc(u.slot))
+					.append(u.owned ? ", you own it" : u.price >= 0 ? ", ~" + gp(u.price) : ", from " + esc(u.fromQuest)).append("</span>")
+					.append(u.needs.isEmpty() ? "" : "<br><span class=bad>needs " + esc(String.join(", ", u.needs)) + "</span>")
+					.append(String.format(Locale.ENGLISH, "</td><td class=ok>+%.2f</td></tr>", u.gain)));
+				h.append("</table><p class=dim>");
+			}
 			ad.builds.stream().filter(b -> b.known < b.items).findFirst()
 				.ifPresent(b -> h.append(" Some items have no bonuses table and count as zero."));
 			h.append("</p>");

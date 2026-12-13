@@ -211,4 +211,31 @@ public class SlayerAdvisorTest
 		assertTrue(best.getAsJsonObject("equipment").size() > 5);
 		assertTrue(best.getAsJsonObject("buffs").get("onSlayerTask").getAsBoolean());
 	}
+
+	/** Upgrades are single swaps into your own set that raise DPS, one per slot, best first. */
+	@Test
+	public void upgradesRaiseDps()
+	{
+		GameData.SlayerTask t = advisor.find("Abyssal demons");
+		GameData.GearStyle melee = t.styles.stream().filter(s -> s.style.startsWith("Melee")).findFirst().orElse(t.styles.get(0));
+		Account a = new Account();
+		for (String s : new String[]{"Attack", "Strength", "Defence", "Hitpoints", "Prayer"})
+		{
+			a.levels.put(s, 80);
+		}
+		a.owned.put("Abyssal whip", 1);
+		a.owned.put("Rune platebody", 1);
+		a.bankSeen = true;
+		SlayerAdvisor.Advice ad = advisor.advise(t, a, melee.style, 0, price);
+		assertTrue(!ad.upgrades.isEmpty());
+		java.util.Set<String> slots = new java.util.HashSet<>();
+		double last = Double.MAX_VALUE;
+		for (SlayerAdvisor.Upgrade u : ad.upgrades)
+		{
+			assertTrue(u.gain > 0);
+			assertTrue("sorted", u.gain <= last + 1e-9);
+			last = u.gain;
+			assertTrue("one wearable pick per slot", !u.needs.isEmpty() || slots.add(u.slot));
+		}
+	}
 }

@@ -109,6 +109,24 @@ public class SlayerAdvisor
 		public Dps.Result dps;
 	}
 
+	/** One item swapped into your own set, and what it does to your DPS on the task. */
+	public static class Upgrade
+	{
+		public String item;
+		public String slot;
+		/** What it replaces in your set (null for an empty slot). */
+		public String replaces;
+		/** Grand Exchange price, or -1 when it can't be bought there. */
+		public long price;
+		public boolean owned;
+		/** Quest that gives it, for untradeable items you don't own. */
+		public String fromQuest;
+		public double dps;
+		public double gain;
+		/** Levels and quests still needed to wear it; empty when you can wear it now. */
+		public List<String> needs = new ArrayList<>();
+	}
+
 	public static class Advice
 	{
 		public List<Build> builds = new ArrayList<>();
@@ -127,6 +145,8 @@ public class SlayerAdvisor
 		public long budgetSpent;
 		/** Nothing within the budget beats your own gear, so the budget set is yours. */
 		public boolean budgetNoBetter;
+		/** One item swapped into your set, best first, one per slot: what raises your DPS on this task. */
+		public List<Upgrade> upgrades = new ArrayList<>();
 	}
 
 	public Advice advise(GameData.SlayerTask task, Account a, String style, long budget, ToLongFunction<String> price)
@@ -219,6 +239,10 @@ public class SlayerAdvisor
 				Build again = build("Budget", fam, ad.slots, 1);
 				again.dps = yours.dps;
 				ad.builds.set(1, again);
+			}
+			if (yours.dps != null)
+			{
+				ad.upgrades = upgrades(ad, a, fam, spell, yours.dps.dps, price);
 			}
 		}
 		return ad;
@@ -516,6 +540,107 @@ public class SlayerAdvisor
 			ad.budgetSpent += s.budgetPrice;
 			ad.slots.add(s);
 		}
+	}
+
+	/**
+	 * Every item in the gear data tried in its slot in place of yours (a two-handed weapon also
+	 * empties the shield slot), keeping the one that adds the most DPS for each slot. Items you
+	 * can't get (untradeable, not owned, from no quest) are left out.
+	 */
+	private List<Upgrade> upgrades(Advice ad, Account a, String fam, GameData.Spell spell, double base, ToLongFunction<String> price)
+	{
+		Set<String> done = planner.impliedDone(a);
+		Map<String, Upgrade> best = new java.util.LinkedHashMap<>();
+		double myScoreFloor = 0;
+		for (Map.Entry<String, GameData.Bonuses> e : data.gear.entrySet())
+		{
+			String n = e.getKey();
+			GameData.Bonuses g = e.getValue();
+			if (g.slot == null || score(n, fam) <= myScoreFloor && !"weapon".equals(g.slot) && !"2h".equals(g.slot))
+			{
+				continue;
+			}
+			String slot = "2h".equals(g.slot) ? "weapon" : g.slot;
+			long p = price.applyAsLong(n);
+			boolean owned = a.owns(n);
+			String quest = null;
+			String questKey = null;
+			if (!owned && p < 0)
+			{
+				List<String> qs = planner.rewardQuests(n);
+				if (qs.isEmpty())
+				{
+					continue;
+				}
+				questKey = qs.stream().filter(done::contains).findFirst().orElse(qs.get(0));
+				quest = data.quests.get(questKey).name;
+			}
+			List<Slot> trial = new ArrayList<>();
+			String replaced = null;
+			boolean found = false;
+			for (Slot sl : ad.slots)
+			{
+				Slot c = new Slot();
+				c.slot = sl.slot;
+				c.yours = sl.yours;
+				if (sl.slot.equals(slot))
+				{
+					replaced = sl.yours;
+					c.yours = n;
+					found = true;
+				}
+				else if ("2h".equals(g.slot) && "shield".equals(sl.slot))
+				{
+					c.yours = null;
+				}
+				trial.add(c);
+			}
+			if (!found)
+			{
+				Slot c = new Slot();
+				c.slot = slot;
+				c.yours = n;
+				trial.add(c);
+			}
+			if (n.equals(replaced))
+			{
+				continue;
+			}
+			Build b = build("trial", fam, trial, 0);
+			List<String> items = new ArrayList<>();
+			trial.forEach(t -> items.add(t.yours));
+			Dps.Result r = Dps.of(fam, items, ad.monster, a, b, spell);
+			if (r == null || r.dps <= base + 0.005)
+			{
+				continue;
+			}
+			Upgrade u = new Upgrade();
+			u.item = n;
+			u.slot = slot;
+			u.replaces = replaced;
+			u.price = p;
+			u.owned = owned;
+			u.fromQuest = quest;
+			u.dps = r.dps;
+			u.gain = r.dps - base;
+			u.needs = wearNeeds(n, a, owned ? data.quests.keySet() : done);
+			if (questKey != null && !done.contains(questKey) && !u.needs.contains(questName(questKey)))
+			{
+				u.needs.add(0, questName(questKey));
+			}
+			// per slot keep the best you can wear now, and separately the best overall if that one is locked
+			String key = slot + (u.needs.isEmpty() ? "" : "|locked");
+			Upgrade prev = best.get(key);
+			if (prev == null || u.gain > prev.gain)
+			{
+				best.put(key, u);
+			}
+		}
+		List<Upgrade> out = new ArrayList<>(best.values());
+		// a locked upgrade is only worth showing when it beats what you can wear now in that slot
+		out.removeIf(u -> !u.needs.isEmpty() && best.containsKey(u.slot) && best.get(u.slot).gain >= u.gain);
+		out.sort((x, y) -> Double.compare(y.gain, x.gain));
+		return out;
 	}
 
 	private Build build(String name, String fam, List<Slot> slots, int tier)

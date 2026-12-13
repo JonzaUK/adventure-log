@@ -132,6 +132,9 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   page ("requires completion of the [[Hard Western Provinces Diary]] to wield"). 39 items so far. For an untradeable item you don't
   own, its route (boss drop, recipe) adds the quests that lead to it. Items you already own are only
   checked for levels.
+- **Upgrades**: every item in the gear data is tried in its slot in place of yours, and the one that
+  adds the most DPS on the task is listed for each slot, with its price (or the quest that gives it)
+  and anything you still need to wear it. Upgrades within your gear budget come first.
 - **DPS**: the plugin's own engine (`dps/DpsEngine.java`), written from the formulas on the Wiki's
   combat pages (not the Wiki calculator's GPL code). It counts your levels, a combat potion and the
   best offensive prayer you have (Piety needs King's Ransom; Rigour and Augury once unlocked; both can
@@ -189,9 +192,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 9. ~~Several goals planned together~~.
 10. ~~Quest reward items as goals~~ (e.g. Barrows gloves → Recipe for Disaster).
 11. ~~Our own DPS engine~~ (prayers, potions, styles, common set and weapon effects).
-12. Next, in order: gear upgrades;
+12. ~~Gear upgrades~~ (per slot, by DPS on the task, split by your budget).
+13. Next, in order:
    "closest goals"; bosses and items as steps; ironman routes; Plugin Hub check.
-13. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+14. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

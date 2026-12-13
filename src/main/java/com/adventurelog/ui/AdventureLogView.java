@@ -1106,6 +1106,53 @@ public class AdventureLogView extends JPanel
 				+ String.join(", ", b.dps.effects)) + ". Special attacks and bolt effects aren't counted. Prayers and potions can be turned off"
 				+ " in the settings.</html>", Ui.small(), Ui.DIM)));
 
+		if (!ad.upgrades.isEmpty())
+		{
+			out.add(Ui.gap(6));
+			out.add(Ui.section("Upgrades for this task"));
+			out.add(Ui.label("One item swapped into your set, best for each slot, by the DPS it adds here.", Ui.small(), Ui.DIM));
+			long budget = config.gearBudget() * 1000L;
+			List<SlayerAdvisor.Upgrade> cheap = new ArrayList<>();
+			List<SlayerAdvisor.Upgrade> big = new ArrayList<>();
+			ad.upgrades.forEach(u -> (u.owned || u.price < 0 || u.price <= budget ? cheap : big).add(u));
+			List<Object> rows = new ArrayList<>();
+			rows.add("Within your " + Ui.gp(budget) + " budget, or yours already");
+			if (cheap.isEmpty())
+			{
+				rows.add("Nothing in your budget adds DPS here.");
+			}
+			rows.addAll(cheap.subList(0, Math.min(5, cheap.size())));
+			if (!big.isEmpty())
+			{
+				rows.add("Bigger upgrades");
+				rows.addAll(big.subList(0, Math.min(4, big.size())));
+			}
+			for (Object o : rows)
+			{
+				if (o instanceof String)
+				{
+					out.add(Ui.label((String) o, Ui.body(), ((String) o).startsWith("Nothing") ? Ui.DIM : Ui.GOLD));
+					continue;
+				}
+				SlayerAdvisor.Upgrade u = (SlayerAdvisor.Upgrade) o;
+				JPanel row = Ui.card(u.needs.isEmpty() ? Ui.EDGE : Ui.BAD);
+				JPanel line = Ui.row(8);
+				line.add(itemLabel(u.item));
+				line.add(Ui.label(u.item, Ui.body(), Ui.TEXT));
+				line.add(Ui.chip(String.format(Locale.ENGLISH, "+%.2f DPS (+%.0f%%)", u.gain, 100 * u.gain / Math.max(0.01, u.dps - u.gain)), Ui.OK, Ui.CARD_HI));
+				line.add(Ui.chip(u.owned ? "you own it" : u.price >= 0 ? "~" + Ui.gp(u.price) : "from " + u.fromQuest,
+					u.owned ? Ui.OK : Ui.PARCHMENT, Ui.CARD_HI));
+				line.add(Ui.label(u.slot + (u.replaces != null ? ", replaces " + u.replaces : ""), Ui.small(), Ui.DIM));
+				row.add(line);
+				if (!u.needs.isEmpty())
+				{
+					row.add(Ui.label("Needs " + String.join(", ", u.needs), Ui.small(), Ui.BAD));
+				}
+				out.add(row);
+				out.add(Ui.gap(3));
+			}
+		}
+
 		JPanel links = Ui.row(12);
 		String calcUrl = "https://tools.runescape.wiki/osrs-dps/" + (ad.monster != null && ad.monster.npcId != null ? "?monster=" + ad.monster.npcId : "");
 		links.add(Ui.link("Wiki DPS calculator", calcUrl, Ui.body()));

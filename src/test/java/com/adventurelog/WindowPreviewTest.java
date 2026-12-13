@@ -229,10 +229,25 @@ public class WindowPreviewTest
 	/** The route page at its full height, to see everything on it. */
 	static void saveTall(AdventureLogView v, File f) throws Exception
 	{
+		saveTall(v, f, null);
+	}
+
+	/** The scrolling page holding a label with this text (null: the first page). */
+	static void saveTall(AdventureLogView v, File f, String holding) throws Exception
+	{
 		SwingUtilities.invokeAndWait(() -> {
 			javax.swing.JScrollPane sp = null;
 			for (Component c : all(v))
 			{
+				if (holding != null)
+				{
+					if (c instanceof javax.swing.JScrollPane && sp == null && all(((javax.swing.JScrollPane) c).getViewport().getView()).stream()
+						.anyMatch(x -> x instanceof javax.swing.JLabel && holding.equals(((javax.swing.JLabel) x).getText())))
+					{
+						sp = (javax.swing.JScrollPane) c;
+					}
+					continue;
+				}
 				if (c instanceof javax.swing.JScrollPane && c.isShowing() || c instanceof javax.swing.JScrollPane && ((javax.swing.JScrollPane) c).getViewport().getView() instanceof javax.swing.JPanel
 					&& ((javax.swing.JScrollPane) c).getViewport().getView().getClass().getSimpleName().equals("TrackWidth") && sp == null)
 				{

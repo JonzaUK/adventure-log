@@ -137,6 +137,10 @@ public class ShowcaseTest
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Melee"));
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Yours"));
 		WindowPreviewTest.save(v[0], new File(dir, "3-slayer-your-gear.png"));
+		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"), "Upgrades for this task");
+		BufferedImage slay = ImageIO.read(new File(dir, "tall.png"));
+		ImageIO.write(slay, "png", new File(dir, "9-gear-upgrades-full.png"));
+		new File(dir, "tall.png").delete();
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Best"));
 		WindowPreviewTest.save(v[0], new File(dir, "4-slayer-best-in-slot.png"));
 		SwingUtilities.invokeAndWait(() -> {
