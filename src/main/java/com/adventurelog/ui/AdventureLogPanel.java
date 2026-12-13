@@ -72,6 +72,18 @@ public class AdventureLogPanel extends PluginPanel
 		super(false);
 		this.actions = actions;
 		route.addHyperlinkListener(e -> {
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("pick:"))
+			{
+				String[] f = e.getDescription().substring(5).split("\\|", 2);
+				allGoals.stream().filter(x -> x.kind.equals(f[0]) && x.key.equals(f[1])).findFirst().ifPresent(x -> {
+					search.setText(x.label);
+					if (!goalModel.isEmpty())
+					{
+						goals.setSelectedIndex(0);
+					}
+				});
+				return;
+			}
 			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("goal:"))
 			{
 				Goal g = goals.getSelectedValue();
@@ -303,12 +315,32 @@ public class AdventureLogPanel extends PluginPanel
 		}
 	}
 
+	/** The goals closest to done for this account, as links that pick them. */
+	private String closestHtml()
+	{
+		if (account.levels.isEmpty())
+		{
+			return "";
+		}
+		List<String[]> list = new ArrayList<>();
+		allGoals.forEach(g -> list.add(new String[]{g.kind, g.key, g.label}));
+		List<Planner.Distance> near = planner.closest(list, account, price, 8);
+		if (near.isEmpty())
+		{
+			return "";
+		}
+		StringBuilder h = new StringBuilder("<h3>Closest goals</h3><ul>");
+		near.forEach(d -> h.append("<li><a href='pick:").append(d.kind).append('|').append(esc(d.key)).append("'>").append(esc(d.name)).append("</a> <span class=")
+			.append(d.ready ? "ok" : "gold").append('>').append(esc(d.text())).append("</span></li>"));
+		return h.append("</ul>").toString();
+	}
+
 	private void showRoute()
 	{
 		Goal g = goals.getSelectedValue();
 		if (g == null)
 		{
-			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + accountNote()));
+			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + closestHtml() + accountNote()));
 			return;
 		}
 		Route r;

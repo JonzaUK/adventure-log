@@ -52,6 +52,10 @@ The **Adventure Log** button in the sidebar opens two tabs:
   finish a quest or change a setting.
 - **Achievement diaries** count as done once every task is done (RuneLite's diary-complete varbits),
   even before the reward is claimed; the planner then reminds you to claim it.
+- **Closest goals**: the window's "Closest" filter lists the goals nearest to done for your account:
+  quests and diaries you can do now first, then the rest by quests left and levels to train. Done
+  goals, and items or bosses you can already get, are left out. The sidebar shows the top few when no
+  goal is picked.
 - **My goals**: add any number of goals ("+ Add to my goals") and pick "★ My goals" to plan them as one
   route. Quests and levels they share are done once, in one order, and each goal's last step is marked
   "goal done". The on-screen box follows the combined route when it's the goal you picked last.
@@ -193,9 +197,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 10. ~~Quest reward items as goals~~ (e.g. Barrows gloves → Recipe for Disaster).
 11. ~~Our own DPS engine~~ (prayers, potions, styles, common set and weapon effects).
 12. ~~Gear upgrades~~ (per slot, by DPS on the task, split by your budget).
-13. Next, in order:
+13. ~~Closest goals~~ (the "Closest" filter in the window; the sidebar lists them when no goal is picked).
+14. Next, in order:
    "closest goals"; bosses and items as steps; ironman routes; Plugin Hub check.
-14. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+15. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

@@ -361,4 +361,24 @@ public class PlannerTest
 		assertTrue(ava.todo().stream().anyMatch(q -> q.key.equals("ANIMAL_MAGNETISM")));
 		assertEquals("reward", ava.steps.get(0).how);
 	}
+
+	/** Closest goals: done ones left out, ready ones first, all goals planned in reasonable time. */
+	@Test
+	public void closestGoals()
+	{
+		Account a = fresh(true);
+		a.done.add("COOKS_ASSISTANT");
+		java.util.List<String[]> goals = new java.util.ArrayList<>();
+		data.quests.forEach((k, q) -> goals.add(new String[]{"diary".equals(q.kind) ? "diary" : "quest", k, q.name}));
+		data.bosses.keySet().forEach(b -> goals.add(new String[]{"boss", b, b}));
+		long t0 = System.currentTimeMillis();
+		java.util.List<Planner.Distance> all = planner.closest(goals, a, price, 10000);
+		long ms = System.currentTimeMillis() - t0;
+		System.out.println("closest: " + goals.size() + " goals in " + ms + " ms; first: " + all.subList(0, 5).stream().map(d -> d.name + " (" + d.text() + ")").collect(java.util.stream.Collectors.toList()));
+		assertTrue(all.stream().noneMatch(d -> d.key.equals("COOKS_ASSISTANT")));
+		assertTrue(all.get(0).ready);
+		assertTrue(all.stream().anyMatch(d -> d.key.equals("SHEEP_SHEARER") && d.ready));
+		Planner.Distance ds2 = all.stream().filter(d -> d.key.equals("DRAGON_SLAYER_II")).findFirst().get();
+		assertTrue(ds2.quests > 20 && !ds2.ready);
+	}
 }

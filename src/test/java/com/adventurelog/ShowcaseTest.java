@@ -154,6 +154,12 @@ public class ShowcaseTest
 		ImageIO.write(tall.getSubimage(0, 0, tall.getWidth(), Math.min(tall.getHeight(), 1500)), "png", new File(dir, "8-my-goals.png"));
 		new File(dir, "tall.png").delete();
 		SwingUtilities.invokeAndWait(() -> actions.setMyGoals(new java.util.ArrayList<>()));
+		SwingUtilities.invokeAndWait(() -> {
+			v[0].selectGoal("");
+			WindowPreviewTest.click(v[0], "Closest");
+		});
+		WindowPreviewTest.save(v[0], new File(dir, "10-closest-goals.png"));
+		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "All"));
 
 		// the sidebar
 		AdventureLogPanel[] p = new AdventureLogPanel[1];

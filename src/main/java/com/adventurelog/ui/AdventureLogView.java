@@ -84,6 +84,9 @@ public class AdventureLogView extends JPanel
 	private final Map<String, ImageIcon> iconCache = new HashMap<>();
 	/** Whether each goal is already within reach, worked out once per account update. */
 	private final Map<Goal, Boolean> readyCache = new HashMap<>();
+	/** Closest goals for the current account, worked out when the Closest filter is first shown. */
+	private Map<Goal, Planner.Distance> closest;
+	private List<Goal> closestOrder;
 	private String category = "all";
 	/** Told which goal is picked, so the plugin can remember it. */
 	/** Called with {kind, key, name} when a goal is picked. */
@@ -320,9 +323,18 @@ public class AdventureLogView extends JPanel
 					l.setForeground(Ui.GOLD);
 					return l;
 				}
-				boolean ok = !account.levels.isEmpty() && ready(g);
-				l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font>"
-					+ (account.levels.isEmpty() ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
+				Planner.Distance dist = "closest".equals(category) && closest != null ? closest.get(g) : null;
+				if (dist != null)
+				{
+					l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font> <font color='" + (dist.ready ? "#6FCF6F" : "#FFB83F")
+						+ "'>· " + Ui.esc(dist.text()) + "</font></html>");
+				}
+				else
+				{
+					boolean ok = !account.levels.isEmpty() && ready(g);
+					l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font>"
+						+ (account.levels.isEmpty() ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
+				}
 				l.setFont(Ui.body());
 				l.setIcon("item".equals(g.kind) ? itemIcon(g.key, goals::repaint) : null);
 				l.setIconTextGap(6);
@@ -345,7 +357,7 @@ public class AdventureLogView extends JPanel
 		JPanel cats = new JPanel(new GridLayout(1, 0, 2, 0));
 		cats.setOpaque(false);
 		ButtonGroup cg = new ButtonGroup();
-		String[][] kinds = {{"all", "All"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}};
+		String[][] kinds = {{"all", "All"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}};
 		for (String[] k : kinds)
 		{
 			JToggleButton b = Osrs.toggle(k[1], null, k[0].equals(category));
@@ -407,6 +419,33 @@ public class AdventureLogView extends JPanel
 		if (!mine.isEmpty() && "all".equals(category) && (q.isEmpty() || Planner.MY_GOALS.toLowerCase(Locale.ROOT).contains(q)))
 		{
 			goalModel.addElement(new Goal("multi", "", Planner.MY_GOALS));
+		}
+		if ("closest".equals(category))
+		{
+			if (closest == null)
+			{
+				List<String[]> list = new ArrayList<>();
+				allGoals.forEach(g -> list.add(new String[]{g.kind, g.key, g.name}));
+				closest = new HashMap<>();
+				closestOrder = new ArrayList<>();
+				for (Planner.Distance d : planner.closest(list, account, price, 100))
+				{
+					Goal g = allGoals.stream().filter(x -> x.kind.equals(d.kind) && x.key.equals(d.key)).findFirst().orElse(null);
+					if (g != null)
+					{
+						closest.put(g, d);
+						closestOrder.add(g);
+					}
+				}
+			}
+			for (Goal g : closestOrder)
+			{
+				if (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q))
+				{
+					goalModel.addElement(g);
+				}
+			}
+			return;
 		}
 		for (Goal g : allGoals)
 		{
@@ -1378,6 +1417,7 @@ public class AdventureLogView extends JPanel
 	{
 		account = a;
 		readyCache.clear();
+		closest = null;
 		boolean taskChanged = task != null ? !task.equals(currentTask) : currentTask != null;
 		currentTask = task;
 		taskArea = area;
@@ -1390,7 +1430,14 @@ public class AdventureLogView extends JPanel
 			return;
 		}
 		goals.repaint();
-		showRoute();
+		if ("closest".equals(category))
+		{
+			goalsChanged(); // the order changes with the account
+		}
+		else
+		{
+			showRoute();
+		}
 		if (taskChanged || AUTO.equals(tasks.getSelectedValue()))
 		{
 			tasks.repaint();

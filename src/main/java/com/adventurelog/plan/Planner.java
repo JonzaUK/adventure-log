@@ -1020,6 +1020,114 @@ public class Planner
 
 	public static final String MY_GOALS = "My goals";
 
+	/** How far a goal is: what's left on its route. */
+	public static class Distance
+	{
+		public String kind;
+		public String key;
+		public String name;
+		public int quests;
+		/** Levels to train by hand, after quest XP on the route. */
+		public int levels;
+		/** Other unmet requirements (quest points, combat level, unlocks), counted once each. */
+		public int other;
+		public boolean ready;
+
+		/** For sorting: a quest counts as two levels of training, anything else as five. */
+		public int score()
+		{
+			return quests * 2 + levels + other * 5;
+		}
+
+		public String text()
+		{
+			if (ready)
+			{
+				return "ready now";
+			}
+			List<String> parts = new ArrayList<>();
+			if (quests > 0)
+			{
+				parts.add(quests + " quest" + (quests == 1 ? "" : "s"));
+			}
+			if (levels > 0)
+			{
+				parts.add(levels + " level" + (levels == 1 ? "" : "s"));
+			}
+			if (other > 0)
+			{
+				parts.add(other + " other");
+			}
+			return String.join(" · ", parts);
+		}
+	}
+
+	/** The distance to one goal, or null when it's already done (the quest finished, the item owned). */
+	public Distance distance(String kind, String key, String name, Account a, ToLongFunction<String> price)
+	{
+		if ("quest".equals(kind) || "diary".equals(kind))
+		{
+			if (impliedDone(a).contains(key))
+			{
+				return null;
+			}
+		}
+		else if ("item".equals(kind) && a.owns(key))
+		{
+			return null;
+		}
+		Route r = planGoal(kind, key, a, price);
+		if ("boss".equals(kind) && r.quests.isEmpty() && r.skills.isEmpty() && r.others.isEmpty() && r.qp == null && r.combat == null)
+		{
+			// a boss with no requirements says nothing about how close you are: it's down to your gear and levels
+			return null;
+		}
+		Distance d = new Distance();
+		d.kind = kind;
+		d.key = key;
+		d.name = name;
+		List<Route.QuestStep> todo = r.todo();
+		d.quests = todo.size();
+		for (Route.SkillNeed n : r.skills)
+		{
+			d.levels += Math.max(0, Math.max(1, n.train) - n.have);
+		}
+		d.other = (r.qp != null && !r.qp.met() ? 1 : 0) + (r.combat != null && !r.combat.met() ? 1 : 0)
+			+ (int) r.others.stream().filter(o -> !o.met && o.blocking).count();
+		// a quest goal you can start now has only itself left to do
+		boolean onlyItself = d.quests == 0 || d.quests == 1 && todo.get(0).key.equals(key);
+		d.ready = onlyItself && d.levels == 0 && d.other == 0;
+		// an item or boss you can already get says nothing about what to work towards
+		if (d.ready && ("item".equals(kind) || "boss".equals(kind)))
+		{
+			return null;
+		}
+		return d;
+	}
+
+	/** Goals ({kind, key, name}) sorted closest first; done ones are left out. */
+	public List<Distance> closest(List<String[]> goals, Account a, ToLongFunction<String> price, int limit)
+	{
+		List<Distance> out = new ArrayList<>();
+		for (String[] g : goals)
+		{
+			try
+			{
+				Distance d = distance(g[0], g[1], g[2], a, price);
+				if (d != null)
+				{
+					out.add(d);
+				}
+			}
+			catch (RuntimeException e)
+			{
+				// a goal the data can't plan is simply not listed
+			}
+		}
+		out.sort(Comparator.comparing((Distance d) -> !d.ready).thenComparingInt(Distance::score).thenComparing(d -> d.name));
+		return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
+	}
+
 	/** An item, and what it takes to wear it, so a bought item is not shown as ready when you cannot use it. */
 	private List<Req> itemReqs(String name)
 	{
