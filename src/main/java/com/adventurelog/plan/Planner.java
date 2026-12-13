@@ -460,13 +460,7 @@ public class Planner
 				}
 				if (cb != null && sim.combat() < cb)
 				{
-					Route.Step s = new Route.Step();
-					s.kind = "combat";
-					s.need = cb;
-					s.have = sim.combat();
-					s.forWhat = q.name;
-					sim.combatFloor = cb;
-					j.steps.add(s);
+					j.steps.add(combatStep(sim, cb, q.name, top));
 				}
 			}
 			Route.Step s = new Route.Step();
@@ -483,21 +477,24 @@ public class Planner
 				sim.done.add(pick);
 				s.qpGain = gq.qpReward;
 				sim.qp += gq.qpReward;
+				Map<String, Integer> before = new HashMap<>();
+				SKILLS.forEach(sk -> before.put(sk, sim.level(sk)));
 				for (Map.Entry<String, Double> x : gq.xpReward.entrySet())
 				{
-					Double cur = sim.xp.get(x.getKey());
-					if (cur == null)
+					if (sim.xp.containsKey(x.getKey()))
 					{
-						continue;
+						sim.xp.merge(x.getKey(), x.getValue(), Double::sum);
+						s.xp.put(x.getKey(), x.getValue());
 					}
-					int before = levelForXp(cur);
-					sim.xp.put(x.getKey(), cur + x.getValue());
-					int after = levelForXp(cur + x.getValue());
-					s.xp.put(x.getKey(), x.getValue());
-					if (after > before)
+				}
+				spendLamps(gq, a, sim, top, s);
+				for (String sk : SKILLS)
+				{
+					int after = sim.level(sk);
+					if (after > before.get(sk))
 					{
-						s.levels.put(x.getKey(), new int[]{before, after});
-						j.fromQuests.merge(x.getKey(), after - before, Integer::sum);
+						s.levels.put(sk, new int[]{before.get(sk), after});
+						j.fromQuests.merge(sk, after - before.get(sk), Integer::sum);
 					}
 				}
 			}
@@ -527,19 +524,14 @@ public class Planner
 		}
 		if (route.combat != null && sim.combat() < route.combat.need)
 		{
-			Route.Step s = new Route.Step();
-			s.kind = "combat";
-			s.need = route.combat.need;
-			s.have = sim.combat();
-			s.forWhat = route.combat.why;
-			j.steps.add(s);
+			j.steps.add(combatStep(sim, route.combat.need, route.combat.why, top));
 		}
 		for (String sk : SKILLS)
 		{
 			int sum = 0;
 			for (Route.Step s : j.steps)
 			{
-				if (("train".equals(s.kind) || "final".equals(s.kind)) && s.levels.containsKey(sk))
+				if (s.quest == null && s.levels.containsKey(sk))
 				{
 					sum += s.levels.get(sk)[1] - s.levels.get(sk)[0];
 				}
@@ -550,6 +542,157 @@ public class Planner
 			}
 		}
 		return j;
+	}
+
+	private static final List<List<String>> COMBAT_STYLES = Arrays.asList(
+		Arrays.asList("Attack", "Strength", "Defence", "Prayer"),
+		Arrays.asList("Ranged", "Defence", "Prayer"),
+		Arrays.asList("Magic", "Defence", "Prayer"));
+
+	/** Combat level before rounding down, so a single level's worth of progress shows. */
+	private static double combatExact(Map<String, Double> xp)
+	{
+		return combatExact(xp, -1);
+	}
+
+	/** With style 0, 1 or 2 only that style's term counts (melee, ranged, magic); -1 takes the highest, as the game does. */
+	private static double combatExact(Map<String, Double> xp, int style)
+	{
+		java.util.function.ToIntFunction<String> l = s -> levelForXp(xp.get(s));
+		double base = 0.25 * (l.applyAsInt("Defence") + l.applyAsInt("Hitpoints") + Math.floor(l.applyAsInt("Prayer") / 2.0));
+		double melee = 0.325 * (l.applyAsInt("Attack") + l.applyAsInt("Strength"));
+		double range = 0.325 * Math.floor(1.5 * l.applyAsInt("Ranged"));
+		double mage = 0.325 * Math.floor(1.5 * l.applyAsInt("Magic"));
+		return base + (style == 0 ? melee : style == 1 ? range : style == 2 ? mage : Math.max(melee, Math.max(range, mage)));
+	}
+
+	/**
+	 * Which combat skills to train to reach a combat level, for the least XP: tried for melee, ranged and
+	 * magic, one level at a time where it raises combat the most per XP. Levels the goal needs later anyway
+	 * cost next to nothing, and training a combat skill also gives Hitpoints a third as much XP.
+	 */
+	private Route.Step combatStep(Sim sim, int need, String forWhat, Map<String, Integer> top)
+	{
+		Map<String, Double> best = null;
+		double bestCost = 0;
+		for (int si = 0; si < COMBAT_STYLES.size(); si++)
+		{
+			List<String> style = COMBAT_STYLES.get(si);
+			Map<String, Double> xp = new HashMap<>(sim.xp);
+			double cost = 0;
+			for (int guard = 0; guard < 400 && (int) Math.floor(combatExact(xp)) < need; guard++)
+			{
+				String pick = null;
+				double pickRatio = 0;
+				double pickCost = 0;
+				Map<String, Double> pickXp = null;
+				for (String sk : style)
+				{
+					int lvl = levelForXp(xp.get(sk));
+					if (lvl >= 99)
+					{
+						continue;
+					}
+					double add = xpForLevel(lvl + 1) - xp.get(sk);
+					Map<String, Double> after = new HashMap<>(xp);
+					after.put(sk, xp.get(sk) + add);
+					if (!"Prayer".equals(sk))
+					{
+						after.merge("Hitpoints", add / 3, Double::sum);
+					}
+					double gain = combatExact(after, si) - combatExact(xp, si);
+					double c = lvl + 1 <= top.getOrDefault(sk, 0) ? add * 0.05 : add;
+					double ratio = gain / Math.max(c, 1);
+					if (gain > 0 && (pick == null || ratio > pickRatio))
+					{
+						pick = sk;
+						pickRatio = ratio;
+						pickCost = c;
+						pickXp = after;
+					}
+				}
+				if (pick == null)
+				{
+					break;
+				}
+				xp = pickXp;
+				cost += pickCost;
+			}
+			if ((int) Math.floor(combatExact(xp)) >= need && (best == null || cost < bestCost))
+			{
+				best = xp;
+				bestCost = cost;
+			}
+		}
+		Route.Step t = new Route.Step();
+		t.kind = "combat";
+		t.need = need;
+		t.have = sim.combat();
+		t.forWhat = forWhat;
+		if (best == null)
+		{
+			sim.combatFloor = need;
+			return t;
+		}
+		for (String sk : SKILLS)
+		{
+			int from = sim.level(sk);
+			int to = levelForXp(best.get(sk));
+			if (to > from)
+			{
+				t.levels.put(sk, new int[]{from, to});
+			}
+		}
+		sim.xp.putAll(best);
+		return t;
+	}
+
+	/**
+	 * Spend a quest's lamps: in the account's chosen skill when the lamp allows it, otherwise (or on "auto")
+	 * in the allowed skill with the most XP still to go before the goal's requirement. A lamp no skill on
+	 * the route needs is kept for later. Nothing is spent when the setting is "none".
+	 */
+	private void spendLamps(GameData.Quest gq, Account a, Sim sim, Map<String, Integer> top, Route.Step s)
+	{
+		if ("none".equals(a.lamps))
+		{
+			return;
+		}
+		for (GameData.Lamp lp : gq.lamps)
+		{
+			for (int n = 0; n < lp.count; n++)
+			{
+				String pick = null;
+				if (!"auto".equals(a.lamps) && lp.allows(a.lamps) && sim.level(a.lamps) >= lp.minLevel)
+				{
+					pick = a.lamps;
+				}
+				else
+				{
+					double most = 0;
+					for (String sk : SKILLS)
+					{
+						if (!lp.allows(sk) || sim.level(sk) < lp.minLevel || !top.containsKey(sk))
+						{
+							continue;
+						}
+						double left = xpForLevel(top.get(sk)) - sim.xp.get(sk);
+						if (left > most)
+						{
+							most = left;
+							pick = sk;
+						}
+					}
+				}
+				if (pick == null)
+				{
+					s.lampsKept++;
+					continue;
+				}
+				sim.xp.merge(pick, lp.xp, Double::sum);
+				s.lamps.merge(pick, lp.xp, Double::sum);
+			}
+		}
 	}
 
 	private Route.Step train(Map<String, Integer> gaps, Sim sim, String forWhat, Set<String> boost)
@@ -1188,6 +1331,10 @@ public class Planner
 				for (String c : gq.xpChoices)
 				{
 					out.xpChoices.add(q.name + ": " + c);
+				}
+				if ("none".equals(acc.lamps))
+				{
+					gq.lamps.forEach(lp -> out.xpChoices.add(q.name + ": " + lp.text));
 				}
 			}
 			for (Route.SkillNeed s : skills.values())

@@ -49,8 +49,22 @@
      "amount": 12
     }
    ],
-   "xpChoices": [
-    "2 antique lamps giving 1,000 XP each in any combat skill, including Prayer"
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 1000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic",
+      "Prayer"
+     ],
+     "minLevel": 1,
+     "text": "2 antique lamps giving 1,000 XP each in any combat skill, including Prayer"
+    }
    ]
   },
   "COOKS_ASSISTANT": {
@@ -88,8 +102,22 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/demonslayer/DemonSlayer.java",
    "qpReward": 3,
    "requires": [],
-   "xpChoices": [
-    "2 antique lamps giving 1,000 XP each in any combat skill, including Prayer (obtained from speaking to Aris after the quest)"
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 1000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic",
+      "Prayer"
+     ],
+     "minLevel": 1,
+     "text": "2 antique lamps giving 1,000 XP each in any combat skill, including Prayer (obtained from speaking to Aris after the quest)"
+    }
    ]
   },
   "DORICS_QUEST": {
@@ -133,8 +161,16 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/ernestthechicken/ErnestTheChicken.java",
    "qpReward": 4,
    "requires": [],
-   "xpChoices": [
-    "An antique lamp giving 500 XP in a skill of the player's choice"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 1,
+     "text": "An antique lamp giving 500 XP in a skill of the player's choice"
+    }
    ]
   },
   "GOBLIN_DIPLOMACY": {
@@ -172,8 +208,22 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/theidesofmilk/TheIdesOfMilk.java",
    "qpReward": 1,
    "requires": [],
-   "xpChoices": [
-    "A magic lamp providing 1,000 experience in any combat skill, including Prayer."
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 1000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic",
+      "Prayer"
+     ],
+     "minLevel": 1,
+     "text": "A magic lamp providing 1,000 experience in any combat skill, including Prayer."
+    }
    ]
   },
   "THE_KNIGHTS_SWORD": {
@@ -258,8 +308,16 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/romeoandjuliet/RomeoAndJuliet.java",
    "qpReward": 5,
    "requires": [],
-   "xpChoices": [
-    "An antique lamp giving 500 XP in a skill of the player's choice."
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 1,
+     "text": "An antique lamp giving 500 XP in a skill of the player's choice."
+    }
    ]
   },
   "RUNE_MYSTERIES": {
@@ -349,8 +407,16 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/xmarksthespot/XMarksTheSpot.java",
    "qpReward": 1,
    "requires": [],
-   "xpChoices": [
-    "Antique lamp providing 300 experience in a skill of the player's choosing (can be reclaimed if lost or destroyed)"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 300,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 1,
+     "text": "Antique lamp providing 300 experience in a skill of the player's choosing (can be reclaimed if lost or destroyed)"
+    }
    ]
   },
   "MUDFOOTS_BIG_ADVENTURE": {
@@ -362,8 +428,22 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/mudfootsbigadventure/MudfootsBigAdventure.java",
    "qpReward": 1,
    "requires": [],
-   "xpChoices": [
-    "Four antique lamps granting 500 experience each in any combat skill, including Prayer"
+   "lamps": [
+    {
+     "count": 4,
+     "xp": 500,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic",
+      "Prayer"
+     ],
+     "minLevel": 1,
+     "text": "Four antique lamps granting 500 experience each in any combat skill, including Prayer"
+    }
    ]
   },
   "ANIMAL_MAGNETISM": {
@@ -704,8 +784,21 @@
    "xpReward": {
     "Thieving": 7000.0
    },
-   "xpChoices": [
-    "Bankable Combat lamp granting 2 x 7,000 experience in Attack, Strength, Defence, Hitpoints, Ranged, or Magic"
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 7000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Ranged",
+      "Magic",
+      "Hitpoints"
+     ],
+     "minLevel": 1,
+     "text": "Bankable Combat lamp granting 2 x 7,000 experience in Attack, Strength, Defence, Hitpoints, Ranged, or Magic"
+    }
    ]
   },
   "CRAB_QUEST": {
@@ -828,8 +921,16 @@
     "Thieving": 6000.0,
     "Construction": 2000.0
    },
-   "xpChoices": [
-    "Tome of experience, granting 2,000 experience to any three skills of the player's choosing (level 30 or over). Can be the same skill."
+   "lamps": [
+    {
+     "count": 3,
+     "xp": 2000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 30,
+     "text": "Tome of experience, granting 2,000 experience to any three skills of the player's choosing (level 30 or over). Can be the same skill."
+    }
    ]
   },
   "DEATH_PLATEAU": {
@@ -1047,8 +1148,22 @@
      "blocking": false
     }
    ],
-   "xpChoices": [
-    "Three ancient lamps, each offering 100,000 experience in Attack, Strength, Defence, Hitpoints, Ranged, Magic, or Prayer at level 60 or above."
+   "lamps": [
+    {
+     "count": 3,
+     "xp": 100000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Ranged",
+      "Prayer",
+      "Magic",
+      "Hitpoints"
+     ],
+     "minLevel": 60,
+     "text": "Three ancient lamps, each offering 100,000 experience in Attack, Strength, Defence, Hitpoints, Ranged, Magic, or Prayer at level 60 or above."
+    }
    ]
   },
   "DEVIOUS_MINDS": {
@@ -1231,8 +1346,21 @@
     "Agility": 50000.0,
     "Thieving": 50000.0
    },
-   "xpChoices": [
-    "4x 25,000 experience in Magic, Ranged, Strength, Attack, Defence, or Hitpoints by speaking to Ellen"
+   "lamps": [
+    {
+     "count": 4,
+     "xp": 25000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Ranged",
+      "Magic",
+      "Hitpoints"
+     ],
+     "minLevel": 1,
+     "text": "4x 25,000 experience in Magic, Ranged, Strength, Attack, Defence, or Hitpoints by speaking to Ellen"
+    }
    ]
   },
   "DREAM_MENTOR": {
@@ -1261,8 +1389,20 @@
     "Hitpoints": 15000.0,
     "Magic": 10000.0
    },
-   "xpChoices": [
-    "A dreamy lamp, which awards 15,000 experience in a combat skill of a player's choosing, apart from Attack and Prayer."
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 15000,
+     "skills": [
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic"
+     ],
+     "minLevel": 1,
+     "text": "A dreamy lamp, which awards 15,000 experience in a combat skill of a player's choosing, apart from Attack and Prayer."
+    }
    ]
   },
   "DRUIDIC_RITUAL": {
@@ -1620,8 +1760,16 @@
     "Herblore": 3500.0,
     "Thieving": 2500.0
    },
-   "xpChoices": [
-    "An antique lamp granting 2,500 experience in any skill over level 30"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 2500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 30,
+     "text": "An antique lamp granting 2,500 experience in any skill over level 30"
+    }
    ]
   },
   "FAMILY_CREST": {
@@ -2085,8 +2233,16 @@
     "Crafting": 3000.0,
     "Construction": 2000.0
    },
-   "xpChoices": [
-    "Blessed lamp (5,000 Overall experience in a chosen skill above level 30 and can be placed in your bank)"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 5000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 30,
+     "text": "Blessed lamp (5,000 Overall experience in a chosen skill above level 30 and can be placed in your bank)"
+    }
    ]
   },
   "GRIM_TALES": {
@@ -2468,8 +2624,16 @@
     "Defence": 33000.0,
     "Magic": 5000.0
    },
-   "xpChoices": [
-    "An antique lamp granting 5,000 experience to any skill level 50 or above"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 5000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 50,
+     "text": "An antique lamp granting 5,000 experience to any skill level 50 or above"
+    }
    ]
   },
   "LAND_OF_THE_GOBLINS": {
@@ -2615,8 +2779,27 @@
      "boostable": true
     }
    ],
-   "xpChoices": [
-    "30,000 experience each in four skills of your choice (limited to Attack, Defence, Strength, Hitpoints, Prayer, Magic, Woodcutting, Crafting, Smithing, Herblore, Agility, Thieving. It is possible to choose the same skill all four times)"
+   "lamps": [
+    {
+     "count": 4,
+     "xp": 30000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Prayer",
+      "Magic",
+      "Hitpoints",
+      "Agility",
+      "Herblore",
+      "Thieving",
+      "Crafting",
+      "Smithing",
+      "Woodcutting"
+     ],
+     "minLevel": 1,
+     "text": "30,000 experience each in four skills of your choice (limited to Attack, Defence, Strength, Hitpoints, Prayer, Magic, Woodcutting, Crafting, Smithing, Herblore, Agility, Thieving. It is possible to choose the same skill all four times)"
+    }
    ]
   },
   "LOST_CITY": {
@@ -2836,8 +3019,16 @@
     "Crafting": 1000.0,
     "Prayer": 1000.0
    },
-   "xpChoices": [
-    "Ability to claim 5 Kudos and an Antique lamp rewarding 1,000 XP in any skill of at least level 20 from Historian Minas after completion of the quest"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 1000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 20,
+     "text": "Ability to claim 5 Kudos and an Antique lamp rewarding 1,000 XP in any skill of at least level 20 from Historian Minas after completion of the quest"
+    }
    ]
   },
   "MERLINS_CRYSTAL": {
@@ -2852,8 +3043,16 @@
    "xpReward": {
     "Firemaking": 1000.0
    },
-   "xpChoices": [
-    "Ability to claim 5 Kudos and an Antique lamp rewarding 1,000 XP in any skill of at least level 20 from Historian Minas after completion of the quest"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 1000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 20,
+     "text": "Ability to claim 5 Kudos and an Antique lamp rewarding 1,000 XP in any skill of at least level 20 from Historian Minas after completion of the quest"
+    }
    ]
   },
   "MONKEY_MADNESS_I": {
@@ -2948,8 +3147,21 @@
     "Thieving": 50000.0,
     "Hunter": 50000.0
    },
-   "xpChoices": [
-    "2x 50,000 experience rewards from Duke in your choice of Magic, Ranged, Attack, Defence, Strength, or Hitpoints. Found on the hill east of main gate of Ape Atoll. (Walk up west hill, and climb the ladder to reach the east hill). You cannot be trained if you have not yet been trained by Daero after completing Monkey Madness I. This effectively prevents certain account builds from receiving the training. Players must also accept both Duke's and Daero's training in order to make use of the Heavy Ballista."
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 50000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Ranged",
+      "Magic",
+      "Hitpoints"
+     ],
+     "minLevel": 1,
+     "text": "2x 50,000 experience rewards from Duke in your choice of Magic, Ranged, Attack, Defence, Strength, or Hitpoints. Found on the hill east of main gate of Ape Atoll. (Walk up west hill, and climb the ladder to reach the east hill). You cannot be trained if you have not yet been trained by Daero after completing Monkey Madness I. This effectively prevents certain account builds from receiving the training. Players must also accept both Duke's and Daero's training in order to make use of the Heavy Ballista."
+    }
    ]
   },
   "MONKS_FRIEND": {
@@ -3209,8 +3421,16 @@
      "boostable": true
     }
    ],
-   "xpChoices": [
-    "Two experience lamps giving 10,000 experience to any skill of your choice. Skill must be at least level 30"
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 10000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 30,
+     "text": "Two experience lamps giving 10,000 experience to any skill of your choice. Skill must be at least level 30"
+    }
    ]
   },
   "PLAGUE_CITY": {
@@ -3751,8 +3971,16 @@
      "from": "wiki"
     }
    ],
-   "xpChoices": [
-    "An experience lamp, which grants 20,000 experience to any skill above 50 (can be banked for later use)"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 20000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 50,
+     "text": "An experience lamp, which grants 20,000 experience to any skill above 50 (can be banked for later use)"
+    }
    ]
   },
   "RECRUITMENT_DRIVE": {
@@ -4313,8 +4541,16 @@
      "quest": "ICTHLARINS_LITTLE_HELPER"
     }
    ],
-   "xpChoices": [
-    "Two antique lamps worth 2,500 experience each in skills of your choice over 30"
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 2500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 30,
+     "text": "Two antique lamps worth 2,500 experience each in skills of your choice over 30"
+    }
    ]
   },
   "TALE_OF_THE_RIGHTEOUS": {
@@ -4388,8 +4624,16 @@
      "level": 38
     }
    ],
-   "xpChoices": [
-    "Tome of experience, granting 2,500 experience to any three skills of the player's choosing (level 35 or over). Can be the same skill."
+   "lamps": [
+    {
+     "count": 3,
+     "xp": 2500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 35,
+     "text": "Tome of experience, granting 2,500 experience to any three skills of the player's choosing (level 35 or over). Can be the same skill."
+    }
    ]
   },
   "TEARS_OF_GUTHIX": {
@@ -4550,8 +4794,19 @@
      "boostable": true
     }
    ],
-   "xpChoices": [
-    "4,650 Experience in your choice of two skills (you may pick same skill twice): Agility, Fletching, Smithing, or Thieving."
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 4650,
+     "skills": [
+      "Agility",
+      "Thieving",
+      "Fletching",
+      "Smithing"
+     ],
+     "minLevel": 1,
+     "text": "4,650 Experience in your choice of two skills (you may pick same skill twice): Agility, Fletching, Smithing, or Thieving."
+    }
    ]
   },
   "TOWER_OF_LIFE": {
@@ -4695,8 +4950,16 @@
      "quest": "X_MARKS_THE_SPOT"
     }
    ],
-   "xpChoices": [
-    "Two antique lamps which provide 500 experience each in a skill of the player's choosing"
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 1,
+     "text": "Two antique lamps which provide 500 experience each in a skill of the player's choosing"
+    }
    ]
   },
   "WANTED": {
@@ -5105,8 +5368,16 @@
      "level": 49
     }
    ],
-   "xpChoices": [
-    "A tome of experience, granting 15,000 experience to any skill (level 60 or higher). This reward can be utilised six times and may be used for the same skill."
+   "lamps": [
+    {
+     "count": 6,
+     "xp": 15000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 60,
+     "text": "A tome of experience, granting 15,000 experience to any skill (level 60 or higher). This reward can be utilised six times and may be used for the same skill."
+    }
    ]
   },
   "GETTING_AHEAD": {
@@ -5221,8 +5492,16 @@
      "blocking": false
     }
    ],
-   "xpChoices": [
-    "Two antique lamps giving 10,000 experience to any skill level 40 or above."
+   "lamps": [
+    {
+     "count": 2,
+     "xp": 10000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 40,
+     "text": "Two antique lamps giving 10,000 experience to any skill level 40 or above."
+    }
    ]
   },
   "A_NIGHT_AT_THE_THEATRE": {
@@ -5239,8 +5518,21 @@
      "quest": "A_TASTE_OF_HOPE"
     }
    ],
-   "xpChoices": [
-    "Four antique lamps, each offering 20,000 experience in Attack, Strength, Defence, Ranged, Magic, or Hitpoints at level 50 or above."
+   "lamps": [
+    {
+     "count": 4,
+     "xp": 20000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Ranged",
+      "Magic",
+      "Hitpoints"
+     ],
+     "minLevel": 50,
+     "text": "Four antique lamps, each offering 20,000 experience in Attack, Strength, Defence, Ranged, Magic, or Hitpoints at level 50 or above."
+    }
    ]
   },
   "A_RUFF_SITUATION": {
@@ -5442,8 +5734,16 @@
     "Smithing": 15000.0,
     "Hunter": 15000.0
    },
-   "xpChoices": [
-    "Ability to claim 5 Kudos and an Antique lamp rewarding 5,000 XP in any skill of at least level 30 from Historian Minas after completion of the quest"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 5000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 30,
+     "text": "Ability to claim 5 Kudos and an Antique lamp rewarding 5,000 XP in any skill of at least level 30 from Historian Minas after completion of the quest"
+    }
    ]
   },
   "AT_FIRST_LIGHT": {
@@ -5897,8 +6197,22 @@
     "Runecraft": 25000.0,
     "Fletching": 25000.0
    },
-   "xpChoices": [
-    "A lamp granting 55,000 experience to any combat skill of at least level 40, including Prayer"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 55000,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic",
+      "Prayer"
+     ],
+     "minLevel": 40,
+     "text": "A lamp granting 55,000 experience to any combat skill of at least level 40, including Prayer"
+    }
    ]
   },
   "THE_BIRDS_AND_THE_WASPS": {
@@ -6238,8 +6552,16 @@
      "boostable": false
     }
    ],
-   "xpChoices": [
-    "A tome of experience, granting 30,000 experience to any skill over level 70. This reward can be utilised six times and may be used for the same skill."
+   "lamps": [
+    {
+     "count": 6,
+     "xp": 30000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 70,
+     "text": "A tome of experience, granting 30,000 experience to any skill over level 70. This reward can be utilised six times and may be used for the same skill."
+    }
    ]
   },
   "FALLEN_FROM_GRACE": {
@@ -6348,8 +6670,22 @@
     "Cooking": 2000.0,
     "Herblore": 2000.0
    },
-   "xpChoices": [
-    "An antique lamp granting 2,500 experience in any combat skill, including Prayer."
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 2500,
+     "skills": [
+      "Attack",
+      "Strength",
+      "Defence",
+      "Hitpoints",
+      "Ranged",
+      "Magic",
+      "Prayer"
+     ],
+     "minLevel": 1,
+     "text": "An antique lamp granting 2,500 experience in any combat skill, including Prayer."
+    }
    ]
   },
   "DADDYS_HOME": {
@@ -10367,9 +10703,25 @@
    ],
    "requires": [],
    "qpReward": 1,
-   "xpChoices": [
-    "Ability to claim 5 Kudos and an Antique lamp rewarding 1,000 XP in any skill of at least level 20 from Historian Minas after completion of the quest (members only)",
-    "An antique lamp, giving 500 XP in a skill of the player's choice"
+   "lamps": [
+    {
+     "count": 1,
+     "xp": 1000,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 20,
+     "text": "Ability to claim 5 Kudos and an Antique lamp rewarding 1,000 XP in any skill of at least level 20 from Historian Minas after completion of the quest (members only)"
+    },
+    {
+     "count": 1,
+     "xp": 500,
+     "skills": [
+      "any"
+     ],
+     "minLevel": 1,
+     "text": "An antique lamp, giving 500 XP in a skill of the player's choice"
+    }
    ]
   }
  },

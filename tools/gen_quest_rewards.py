@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Add each quest's experience rewards to data/quests.json, from its {{Quest rewards}} box on the OSRS Wiki.
 
-Only fixed rewards count: "{{SCP|Strength|18,650}} [[Strength]] experience". Rewards where you choose the
-skill (Monkey Madness I, Legends' Quest), lamps and books are recorded as text in "xpChoices", since the
-planner can't know where they'll go. XP given partway through a quest isn't in the rewards box.
+Fixed rewards ("{{SCP|Strength|18,650}} [[Strength]] experience") go in "xpReward". Lamps, tomes and
+rewards where you pick the skill go in "lamps" as {count, xp, skills, minLevel, text}, for the planner to
+spend where they save the most training (or not at all, per the plugin's setting). Rewards that are not
+one simple choice (Monkey Madness I's packages, lamps split over named skills) stay as text in "xpChoices". XP given partway through a quest isn't in the rewards box.
 Run after gen_quests.py.
 """
 import json, os, re, sys
@@ -56,6 +57,67 @@ def rewards(text):
     return xp, choices
 
 
+COMBAT = ["Attack", "Strength", "Defence", "Hitpoints", "Ranged", "Magic"]
+COUNT = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+NUM = r"(\d+|a|an|one|two|three|four|five|six)"
+
+
+def lamp(text):
+    """A lamp or choice reward as {count, xp, skills, minLevel}, or None when it isn't one simple choice.
+
+    "2 antique lamps giving 1,000 XP each in any combat skill, including Prayer" -> 2 x 1,000 in the six
+    combat skills and Prayer. Rewards that split XP over named skills, offer one package or another
+    (Monkey Madness I), or come from something other than a lamp or book (Enlightened Journey's routes),
+    stay as text."""
+    t = re.sub(r"\([^()]*\)", "", text)
+    if re.search(r"\bOR\b|total of|routes?\b|flown", t):
+        return None
+    amounts = re.findall(r"(\d{1,3}(?:,\d{3})+|\d+)\s*(?:overall\s+)?(?:xp|experience)\b", t, re.I)
+    if not amounts:  # the whole reward in brackets: "Blessed lamp (5,000 Overall experience in a chosen skill ...)"
+        t = text
+        amounts = re.findall(r"(\d{1,3}(?:,\d{3})+|\d+)\s*(?:overall\s+)?(?:xp|experience)\b", t, re.I)
+    if len(set(amounts)) != 1:
+        return None
+    xp = int(amounts[0].replace(",", ""))
+    if xp < 100:
+        return None
+    count = 1
+    for pat in (NUM + r"\s*x\s", NUM + r"x\s", NUM + r"\s+(?:antique |magic |ancient |experience |bankable |blessed )*(?:lamps|tomes|books)",
+                r"each in " + NUM + r" skills", r"to any " + NUM + r" skills", r"choice of " + NUM + r" skills",
+                r"utilised " + NUM + r" times", r"(?i)(two|three|four) (?:antique |magic |ancient )*lamps"):
+        m = re.search(pat, t, re.I)
+        if m:
+            w = m.group(1).lower()
+            count = int(w) if w.isdigit() else COUNT[w]
+            break
+    lower = t.lower()
+    named = [s for s in SKILLS if re.search(r"\b" + s + r"\b", t)]
+    limited = re.search(r"limited to ([^)]*)", text)
+    if limited:  # "(limited to Attack, Defence, ... Thieving)"
+        named = [s for s in SKILLS if re.search(r"\b" + s + r"\b", limited.group(1))]
+    if "combat skill" in lower:
+        skills = list(COMBAT) + (["Prayer"] if "including prayer" in lower else [])
+        m = re.search(r"apart from ([A-Za-z ,]+?)(?:\.|$)", t)
+        if m:
+            skills = [s for s in skills if s not in m.group(1)] + []
+            skills = [s for s in skills + ["Prayer"] if s not in m.group(1)]
+            skills = list(dict.fromkeys(skills))
+    elif len(named) >= 2:
+        skills = sorted(named, key=list(SKILLS_ORDER).index)
+    elif re.search(r"any skill|skills? of (?:the player's|your) choice|skills? of the player's choosing|choosing|chosen skill|any three skills|any skill", lower):
+        skills = ["any"]
+    else:
+        return None
+    m = re.search(r"(?:level|over|above)\s+(\d+)|(\d+)\s+or (?:above|over|higher)", text)
+    min_level = int(m.group(1) or m.group(2)) if m else 1
+    return {"count": count, "xp": xp, "skills": skills, "minLevel": min_level}
+
+
+SKILLS_ORDER = ["Attack", "Strength", "Defence", "Ranged", "Prayer", "Magic", "Runecraft", "Construction", "Hitpoints", "Agility",
+                "Herblore", "Thieving", "Crafting", "Fletching", "Slayer", "Hunter", "Mining", "Smithing", "Fishing", "Cooking",
+                "Firemaking", "Woodcutting", "Farming", "Sailing"]
+
+
 def titles(qs):
     """Wiki page title for each quest; subquests (Recipe for Disaster) have their own sub-pages."""
     inv = {}
@@ -98,15 +160,26 @@ def main():
             q = qs[key]
             q.pop("xpReward", None)
             q.pop("xpChoices", None)
+            q.pop("lamps", None)
             if xp:
                 q["xpReward"] = xp
                 found += 1
-            if choices:
-                q["xpChoices"] = choices
+            lamps = []
+            for c in choices:
+                lp = lamp(c)
+                if lp:
+                    lp["text"] = c
+                    lamps.append(lp)
+            rest = [c for c in choices if not lamp(c)]
+            if lamps:
+                q["lamps"] = lamps
+            if rest:
+                q["xpChoices"] = rest
     data["source"]["xpRewards"] = {"name": "Old School RuneScape Wiki: each quest's rewards", "licence": "CC BY-NC-SA 3.0"}
     json.dump(data, open(path, "w"), indent=1, ensure_ascii=False)
     print(f"added XP rewards to data/quests.json: {found} quests with fixed XP, "
-          f"{sum(1 for q in qs.values() if q.get('xpChoices'))} with a choice of skill or a lamp")
+          f"{sum(1 for q in qs.values() if q.get('lamps'))} with lamps or choice rewards the planner can spend, "
+          f"{sum(1 for q in qs.values() if q.get('xpChoices'))} with rewards left as text")
 
 
 if __name__ == "__main__":

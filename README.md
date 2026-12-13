@@ -38,9 +38,16 @@ The **Adventure Log** button in the sidebar opens two tabs:
   - quests off the route whose XP rewards save training ("saves training"), dropped again if they would
     need training beyond what the goal needs anyway.
   The "Levels to reach" tiles split each level into what you train yourself and what quests give. XP
-  comes from each quest's fixed rewards on the Wiki and your exact XP from the client; lamps and rewards
-  where you pick the skill (Legends' Quest, Monkey Madness I) are listed but not counted. The list is
-  worked out again whenever you level up or finish a quest.
+  comes from each quest's fixed rewards on the Wiki and your exact XP from the client. Lamps, tomes and
+  rewards where you pick the skill (Legends' Quest, Dragon Slayer II's, the museum lamps) are spent as
+  the "Lamp XP" setting says: where they save the most training (the allowed skill with the most XP
+  still to go), in a skill you choose, or not at all; a lamp with a level floor no skill has reached yet
+  is kept for later. A combat level requirement becomes a training step naming the skills: melee,
+  ranged or magic, whichever needs the least XP, counting levels the goal needs anyway as nearly free
+  and the Hitpoints XP that combat training gives. The list is worked out again whenever you level up,
+  finish a quest or change a setting.
+- **Achievement diaries** count as done once every task is done (RuneLite's diary-complete varbits),
+  even before the reward is claimed; the planner then reminds you to claim it.
 - **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
   be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
   The task's locations are marked on the world map (green: you can get there, red: locked, grey:

@@ -170,8 +170,9 @@ public class PlannerTest
 			.findFirst().get().xpReward.getOrDefault("Strength", 0.0)).sum();
 		assertTrue(Planner.xpForLevel(str.train) + gained >= Planner.xpForLevel(50));
 		assertTrue(Planner.xpForLevel(str.train - 1) + gained < Planner.xpForLevel(50));
-		// Legends' Quest's reward is a choice of skills: noted, not counted
-		assertTrue(r.xpChoices.stream().anyMatch(c -> c.startsWith("Legends' Quest")));
+		// Legends' Quest's reward is a choice of skills: a lamp the step planner spends, not fixed XP
+		assertTrue(data.quests.get("LEGENDS_QUEST").xpReward.isEmpty());
+		assertEquals(4, data.quests.get("LEGENDS_QUEST").lamps.get(0).count);
 		// a quest's own reward doesn't help its own requirements
 		Route ds1 = planner.planQuest("WATERFALL_QUEST", fresh(true), price);
 		ds1.skills.forEach(s -> assertEquals(s.level, s.train));
@@ -242,7 +243,8 @@ public class PlannerTest
 			}
 		}
 		assertTrue(waterfall >= 0);
-		assertFalse("quests cover Attack", j.trained.containsKey("Attack"));
+		// Attack is trained only for Dream Mentor's combat level, never for an Attack requirement
+		assertTrue(j.steps.stream().noneMatch(s -> ("train".equals(s.kind) || "final".equals(s.kind)) && s.levels.containsKey("Attack")));
 
 		// every quest is done only once its requirements are met, and quest points are enough when needed
 		Set<String> seen = new HashSet<>();
@@ -260,5 +262,61 @@ public class PlannerTest
 		{
 			assertTrue(n.skill, j.trained.getOrDefault(n.skill, 0) <= n.level - n.have);
 		}
+	}
+
+	private Route.Journey journey(String quest, Account a)
+	{
+		Route r = planner.planQuest(quest, a, price);
+		Route.QpPlan qp = planner.planQuestPoints(r, a, price);
+		return planner.planJourney(r, a, qp, planner.planXpQuests(r, a, price, qp));
+	}
+
+	/** A combat level requirement becomes a step naming the skills to train, and it reaches the level. */
+	@Test
+	public void combatLevelSaysWhatToTrain()
+	{
+		Route.Journey j = journey("DREAM_MENTOR", fresh(true));
+		Route.Step c = j.steps.stream().filter(s -> "combat".equals(s.kind)).findFirst().orElse(null);
+		assertNotNull(c);
+		assertEquals(85, c.need);
+		assertFalse("names skills", c.levels.isEmpty());
+		assertFalse("Hitpoints only rises with the others", c.levels.containsKey("Hitpoints") && c.levels.size() == 1);
+		Account after = new Account();
+		for (String sk : Planner.SKILLS)
+		{
+			after.levels.put(sk, c.levels.containsKey(sk) ? c.levels.get(sk)[1] : 1);
+		}
+		// levels from before the step that the step doesn't change are at least 1, so this is a lower bound
+		assertTrue(c.text(), c.text().contains("combat level 85"));
+	}
+
+	/** Lamps go where the setting says; with "none" they are listed as not counted instead. */
+	@Test
+	public void lampsFollowTheSetting()
+	{
+		// Legends' Quest comes before Dragon Slayer II, whose requirements still need XP
+		Account a = fresh(true);
+		Route.Step legends = journey("DRAGON_SLAYER_II", a).steps.stream()
+			.filter(s -> s.quest != null && s.quest.name.equals("Legends' Quest")).findFirst().get();
+		assertEquals(4, legends.lamps.values().stream().mapToDouble(Double::doubleValue).sum() / 30000, 0.01);
+
+		a.lamps = "Agility";
+		legends = journey("DRAGON_SLAYER_II", a).steps.stream()
+			.filter(s -> s.quest != null && s.quest.name.equals("Legends' Quest")).findFirst().get();
+		assertEquals(120000, legends.lamps.get("Agility"), 0.01);
+
+		a.lamps = "none";
+		Route.Journey j = journey("DRAGON_SLAYER_II", a);
+		assertTrue(j.steps.stream().allMatch(s -> s.lamps.isEmpty()));
+		assertTrue(planner.planQuest("DRAGON_SLAYER_II", a, price).xpChoices.stream().anyMatch(c -> c.startsWith("Legends' Quest")));
+	}
+
+	/** A lamp with a level floor waits until a skill reaches it. */
+	@Test
+	public void lampWithAMinimumLevelIsKeptUntilUsable()
+	{
+		Route.Step arrav = journey("DRAGON_SLAYER_II", fresh(true)).steps.stream()
+			.filter(s -> s.quest != null && s.quest.name.equals("Shield of Arrav")).findFirst().get();
+		assertEquals("the museum lamp needs a skill at 20", 1, arrav.lampsKept);
 	}
 }

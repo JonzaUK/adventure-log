@@ -56,6 +56,7 @@ import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.PluginMessage;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.game.ItemManager;
@@ -85,6 +86,65 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	 * (names from the cache's own param symbols). The skill is a game stat id, the order of {@link Skill}.
 	 */
 	private static final int[][] STAT_REQ_PARAMS = {{434, 436}, {435, 437}, {191, 613}, {579, 614}, {610, 615}, {611, 616}, {612, 617}};
+
+	/**
+	 * Varbits set when every task of a diary is done (RuneLite's names), keyed like quests.json. The data's
+	 * own doneVar (from Quest Helper) is set only once the reward is claimed, so a diary counts as done when
+	 * either is set, and as "reward not claimed" when only this one is.
+	 */
+	private static final Map<String, Integer> DIARY_COMPLETE = new HashMap<>();
+
+	static
+	{
+		DIARY_COMPLETE.put("ARDOUGNE_EASY", VarbitID.ARDOUGNE_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("ARDOUGNE_MEDIUM", VarbitID.ARDOUGNE_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("ARDOUGNE_HARD", VarbitID.ARDOUGNE_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("ARDOUGNE_ELITE", VarbitID.ARDOUGNE_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("DESERT_EASY", VarbitID.DESERT_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("DESERT_MEDIUM", VarbitID.DESERT_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("DESERT_HARD", VarbitID.DESERT_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("DESERT_ELITE", VarbitID.DESERT_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("FALADOR_EASY", VarbitID.FALADOR_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("FALADOR_MEDIUM", VarbitID.FALADOR_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("FALADOR_HARD", VarbitID.FALADOR_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("FALADOR_ELITE", VarbitID.FALADOR_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("FREMENNIK_EASY", VarbitID.FREMENNIK_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("FREMENNIK_MEDIUM", VarbitID.FREMENNIK_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("FREMENNIK_HARD", VarbitID.FREMENNIK_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("FREMENNIK_ELITE", VarbitID.FREMENNIK_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("KANDARIN_EASY", VarbitID.KANDARIN_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("KANDARIN_MEDIUM", VarbitID.KANDARIN_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("KANDARIN_HARD", VarbitID.KANDARIN_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("KANDARIN_ELITE", VarbitID.KANDARIN_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("KOUREND_EASY", VarbitID.KOUREND_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("KOUREND_MEDIUM", VarbitID.KOUREND_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("KOUREND_HARD", VarbitID.KOUREND_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("KOUREND_ELITE", VarbitID.KOUREND_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("LUMBRIDGE_EASY", VarbitID.LUMBRIDGE_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("LUMBRIDGE_MEDIUM", VarbitID.LUMBRIDGE_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("LUMBRIDGE_HARD", VarbitID.LUMBRIDGE_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("LUMBRIDGE_ELITE", VarbitID.LUMBRIDGE_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("MORYTANIA_EASY", VarbitID.MORYTANIA_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("MORYTANIA_MEDIUM", VarbitID.MORYTANIA_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("MORYTANIA_HARD", VarbitID.MORYTANIA_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("MORYTANIA_ELITE", VarbitID.MORYTANIA_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("VARROCK_EASY", VarbitID.VARROCK_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("VARROCK_MEDIUM", VarbitID.VARROCK_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("VARROCK_HARD", VarbitID.VARROCK_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("VARROCK_ELITE", VarbitID.VARROCK_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("WESTERN_EASY", VarbitID.WESTERN_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("WESTERN_MEDIUM", VarbitID.WESTERN_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("WESTERN_HARD", VarbitID.WESTERN_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("WESTERN_ELITE", VarbitID.WESTERN_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("WILDERNESS_EASY", VarbitID.WILDERNESS_DIARY_EASY_COMPLETE);
+		DIARY_COMPLETE.put("WILDERNESS_MEDIUM", VarbitID.WILDERNESS_DIARY_MEDIUM_COMPLETE);
+		DIARY_COMPLETE.put("WILDERNESS_HARD", VarbitID.WILDERNESS_DIARY_HARD_COMPLETE);
+		DIARY_COMPLETE.put("WILDERNESS_ELITE", VarbitID.WILDERNESS_DIARY_ELITE_COMPLETE);
+		DIARY_COMPLETE.put("KARAMJA_EASY", VarbitID.ATJUN_EASY_DONE);
+		DIARY_COMPLETE.put("KARAMJA_MEDIUM", VarbitID.ATJUN_MED_DONE);
+		DIARY_COMPLETE.put("KARAMJA_HARD", VarbitID.ATJUN_HARD_DONE);
+		DIARY_COMPLETE.put("KARAMJA_ELITE", VarbitID.KARAMJA_DIARY_ELITE_COMPLETE);
+	}
 
 	@Inject
 	private Client client;
@@ -286,6 +346,15 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	}
 
 	@Subscribe
+	public void onConfigChanged(ConfigChanged e)
+	{
+		if (AdventureLogConfig.GROUP.equals(e.getGroup()))
+		{
+			dirty = true; // lamp and gear settings change the plans
+		}
+	}
+
+	@Subscribe
 	public void onStatChanged(StatChanged e)
 	{
 		// fires on every XP drop: only a new level changes a route
@@ -382,8 +451,8 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	/** Everything a route depends on, to tell whether a fresh read changed anything. */
 	private static String snapshot(Account a, String task, String area)
 	{
-		return new java.util.TreeMap<>(a.levels) + "|" + new java.util.TreeSet<>(a.done) + "|" + new java.util.TreeSet<>(a.started)
-			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
+		return new java.util.TreeMap<>(a.levels) + "|" + new java.util.TreeSet<>(a.done) + "|" + new java.util.TreeSet<>(a.started) + "|" + new java.util.TreeSet<>(a.unclaimed)
+			+ "|" + a.qp + "|" + a.kudos + "|" + a.ironman + "|" + a.members + "|" + a.lamps + "|" + a.bankSeen + "|" + new java.util.TreeMap<>(a.owned)
 			+ "|" + task + "|" + area;
 	}
 
@@ -435,6 +504,8 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		Account a = new Account();
 		// a free-to-play account can't log into a members world, and has no membership days left
 		a.members = client.getWorldType().contains(WorldType.MEMBERS) || client.getVarpValue(VarPlayerID.ACCOUNT_CREDIT) > 0;
+		a.lamps = config.lampUse() == AdventureLogConfig.LampUse.NONE ? "none"
+			: config.lampUse() == AdventureLogConfig.LampUse.SKILL ? config.lampSkill().getName() : "auto";
 		for (Skill s : Skill.values())
 		{
 			if ("Overall".equals(s.getName()))
@@ -479,9 +550,15 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 					continue;
 				}
 				int now = "varp".equals(v.kind) ? client.getVarpValue(v.id) : client.getVarbitValue(v.id);
-				if (now >= v.value)
+				Integer complete = DIARY_COMPLETE.get(e.getKey());
+				boolean tasksDone = complete != null && client.getVarbitValue(complete) >= 1;
+				if (now >= v.value || tasksDone)
 				{
 					a.done.add(e.getKey());
+					if (now < v.value)
+					{
+						a.unclaimed.add(e.getKey());
+					}
 				}
 				else if (now > 0 && !"diary".equals(e.getValue().kind))
 				{
@@ -494,6 +571,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			a.done.addAll(account.done);
 			a.started.addAll(account.started);
+			a.unclaimed.addAll(account.unclaimed);
 		}
 		a.qp = client.getVarpValue(VarPlayerID.QP);
 		a.kudos = client.getVarbitValue(VarbitID.VM_KUDOS);

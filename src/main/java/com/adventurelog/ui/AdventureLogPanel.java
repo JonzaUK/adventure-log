@@ -259,6 +259,10 @@ public class AdventureLogPanel extends PluginPanel
 			: "boss".equals(g.kind) ? planner.planBoss(g.key, account, price) : planner.planItem(g.key, account, price);
 		StringBuilder h = new StringBuilder();
 		h.append("<h2>").append(esc(r.goal)).append("</h2>");
+		if (account.unclaimed.contains(g.key))
+		{
+			h.append("<p class=gold>Every task is done: claim the reward from the diary's NPC.</p>");
+		}
 		List<Route.QuestStep> todo = r.todo();
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
 		Route.XpPlan xpPlan = planner.planXpQuests(r, account, price, qpPlan);
@@ -355,7 +359,10 @@ public class AdventureLogPanel extends PluginPanel
 			String why = "qp".equals(st.reason) ? " <span class=dim>(+" + st.qpGain + " QP)</span>"
 				: "xp".equals(st.reason) ? " <span class=dim>(saves training)</span>" : "";
 			return ("start".equals(st.kind) ? "Start " : "") + "<a href='" + wiki(st.quest.name) + "'>" + esc(st.quest.name) + "</a>" + why
-				+ (st.levels.isEmpty() ? "" : " <span class=ok>" + esc(st.levelText()) + "</span>");
+				+ (st.levels.isEmpty() ? "" : " <span class=ok>" + esc(st.levelText()) + "</span>")
+				+ st.lamps.entrySet().stream().map(e -> " <span class=gold>lamp: " + Math.round(e.getValue()) + " " + e.getKey() + "</span>")
+				.collect(java.util.stream.Collectors.joining())
+				+ (st.lampsKept > 0 ? " <span class=dim>(keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + ")</span>" : "");
 		}
 		return "<b class=gold>" + esc(st.text()) + "</b>" + (st.boostable ? " <span class=dim>(a boost is fine)</span>" : "");
 	}

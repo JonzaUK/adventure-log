@@ -71,11 +71,28 @@ public class GameData
 		public int qpReward;
 		/** Fixed experience the quest gives on completion, by skill. */
 		public Map<String, Double> xpReward = Collections.emptyMap();
-		/** Rewards where you choose the skill (lamps, Legends' Quest), as the Wiki words them. */
+		/** Rewards the planner can't spend (Monkey Madness I's packages and the like), as the Wiki words them. */
 		public List<String> xpChoices = Collections.emptyList();
+		/** Lamps, tomes and rewards where you pick the skill. */
+		public List<Lamp> lamps = Collections.emptyList();
 		public boolean hidden;
 		public List<String> variants;
 		public List<Req> requires = Collections.emptyList();
+	}
+
+	/** count x xp, each in one of skills ("any" for any skill) at minLevel or above. */
+	public static class Lamp
+	{
+		public int count;
+		public double xp;
+		public List<String> skills = Collections.emptyList();
+		public int minLevel;
+		public String text;
+
+		public boolean allows(String skill)
+		{
+			return skills.contains("any") || skills.contains(skill);
+		}
 	}
 
 	public static class DoneVar

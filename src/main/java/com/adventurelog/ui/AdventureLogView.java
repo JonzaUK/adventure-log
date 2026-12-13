@@ -419,6 +419,14 @@ public class AdventureLogView extends JPanel
 		head.add(Ui.label(r.goal, Ui.title(), Ui.GOLD));
 		head.add(Ui.link("Wiki", Ui.wiki(r.goal), Ui.small()));
 		routeBody.add(head);
+		if (account.unclaimed.contains(g.key))
+		{
+			JPanel claim = Ui.card(Ui.GOLD);
+			claim.add(Ui.text("You've done every task in this diary. Claim the reward from the diary's NPC to get its "
+				+ "benefits (the reward item and perks).", Ui.body(), Ui.GOLD));
+			routeBody.add(claim);
+			routeBody.add(Ui.gap(6));
+		}
 
 		List<Route.QuestStep> todo = r.todo();
 		boolean met = met(r);
@@ -528,7 +536,8 @@ public class AdventureLogView extends JPanel
 			routeBody.add(Ui.text("Quests first, as soon as you can do them, so their XP comes before any training. "
 				+ "Train only where a step says so, and only to the level that step needs.", Ui.small(), Ui.DIM));
 			List<String> doneOnRoute = new ArrayList<>();
-			r.quests.stream().filter(q -> q.done).forEach(q -> doneOnRoute.add(q.name));
+			r.quests.stream().filter(q -> q.done)
+				.forEach(q -> doneOnRoute.add(q.name + (account.unclaimed.contains(q.key) ? " (reward not claimed)" : "")));
 			if (!doneOnRoute.isEmpty())
 			{
 				routeBody.add(Ui.text("✓ Already done: " + String.join(", ", doneOnRoute), Ui.small(), Ui.OK));
@@ -641,9 +650,19 @@ public class AdventureLogView extends JPanel
 				}
 				line.add(l);
 			});
+			st.lamps.forEach((sk, x) -> {
+				JLabel l = Ui.chip("lamp: +" + NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(x)) + " " + sk, Ui.GOLD, Ui.CARD_HI);
+				l.setToolTipText("<html>A lamp or reward where you pick the skill. The plan puts it into " + Ui.esc(sk)
+					+ ";<br>change where lamps go in the plugin's settings.</html>");
+				line.add(l);
+			});
+			if (st.lampsKept > 0)
+			{
+				line.add(Ui.chip("keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + " for later", Ui.DIM, Ui.CARD_HI));
+			}
 			return line;
 		}
-		if ("combat".equals(st.kind))
+		if ("combat".equals(st.kind) && st.levels.isEmpty())
 		{
 			line.add(Ui.label("Raise your combat level " + st.have + " → " + st.need, f, Ui.GOLD));
 		}
@@ -660,7 +679,8 @@ public class AdventureLogView extends JPanel
 				line.add(l);
 			});
 		}
-		line.add(Ui.label("for " + st.forWhat + (st.boostable ? " (a boost is fine)" : ""), Ui.small(), Ui.DIM));
+		line.add(Ui.label(("combat".equals(st.kind) ? "for combat level " + st.have + " → " + st.need + ", " : "") + "for " + st.forWhat
+			+ (st.boostable ? " (a boost is fine)" : ""), Ui.small(), Ui.DIM));
 		return line;
 	}
 

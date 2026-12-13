@@ -4,6 +4,7 @@ import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.Units;
+import net.runelite.api.Skill;
 
 @ConfigGroup(AdventureLogConfig.GROUP)
 public interface AdventureLogConfig extends Config
@@ -42,6 +43,50 @@ public interface AdventureLogConfig extends Config
 	default boolean showOnWorldMap()
 	{
 		return true;
+	}
+
+	enum LampUse
+	{
+		AUTO("Where it saves the most training"),
+		SKILL("The skill below"),
+		NONE("Don't count it");
+
+		private final String label;
+
+		LampUse(String label)
+		{
+			this.label = label;
+		}
+
+		@Override
+		public String toString()
+		{
+			return label;
+		}
+	}
+
+	@ConfigItem(
+		keyName = "lampUse",
+		name = "Lamp XP",
+		description = "Where the route planner puts XP from lamps, tomes and rewards where you pick the skill"
+			+ " (Legends' Quest, Dragon Slayer II, ...). If a lamp can't go into the skill below, it goes where it saves"
+			+ " the most training.",
+		position = 5
+	)
+	default LampUse lampUse()
+	{
+		return LampUse.AUTO;
+	}
+
+	@ConfigItem(
+		keyName = "lampSkill",
+		name = "Lamp skill",
+		description = "The skill for lamp XP when \"Lamp XP\" is set to the skill below.",
+		position = 6
+	)
+	default Skill lampSkill()
+	{
+		return Skill.AGILITY;
 	}
 
 	@ConfigItem(

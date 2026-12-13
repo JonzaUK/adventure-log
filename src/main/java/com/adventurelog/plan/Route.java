@@ -57,6 +57,10 @@ public class Route
 		public final java.util.Map<String, int[]> levels = new java.util.LinkedHashMap<>();
 		/** A quest's fixed XP reward. */
 		public final java.util.Map<String, Double> xp = new java.util.LinkedHashMap<>();
+		/** Lamp and choice XP the plan spends, by skill. */
+		public final java.util.Map<String, Double> lamps = new java.util.LinkedHashMap<>();
+		/** Lamps no skill on the route needs: keep them for later. */
+		public int lampsKept;
 		public int qpGain;
 		/** Quest points you have after this step. */
 		public int qpAfter;
@@ -85,7 +89,8 @@ public class Route
 				case "start":
 					return "Start " + quest.name;
 				case "combat":
-					return "Raise your combat level from " + have + " to " + need + " for " + forWhat;
+					return levels.isEmpty() ? "Raise your combat level from " + have + " to " + need + " for " + forWhat
+						: "Train " + levelText() + " for combat level " + need + " (" + forWhat + ")";
 				default:
 					return "Train " + levelText() + " for " + forWhat;
 			}
