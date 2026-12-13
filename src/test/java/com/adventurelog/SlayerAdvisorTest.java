@@ -361,7 +361,7 @@ public class SlayerAdvisorTest
 		a.levels.put("Slayer", 99);
 		a.bankSeen = true;
 		for (String it : new String[]{"Granite hammer", "Avernic defender", "Serpentine helm", "Oathplate chest", "Oathplate legs",
-			"Fire cape", "Amulet of rancour", "Ferocious gloves", "Climbing boots", "Berserker ring (i)"})
+			"Fire cape", "Amulet of rancour", "Ferocious gloves", "Climbing boots", "Echo boots", "Berserker ring (i)"})
 		{
 			a.owned.put(it, 1);
 		}
@@ -371,9 +371,26 @@ public class SlayerAdvisorTest
 		assertEquals("Obligator", w.bis);
 		assertNull("no shield beside a two-handed weapon", sh.bis);
 		assertEquals("Avernic defender", sh.yours);
+		// owned gear that beats the Wiki's listed pick is used, even when the list doesn't name it
+		assertEquals("Echo boots", ad.slots.stream().filter(x -> "feet".equals(x.slot)).findFirst().get().yours);
 		SlayerAdvisor.Build yours = ad.builds.get(0), best = ad.builds.get(2);
 		assertEquals(3, best.speed);
 		System.out.println("MADANGEL yours " + yours.dps.dps + " best " + best.dps.dps);
 		assertTrue(best.dps.dps > yours.dps.dps);
+	}
+
+	@Test
+	public void taskIsPlannedForItsOwnMonster()
+	{
+		// the Wiki lists Kolodion first among the monsters that count for black demons
+		assertEquals("Black demon", advisor.mainMonster(data.tasks.get("Black demons")).name);
+		for (GameData.SlayerTask t : data.tasks.values())
+		{
+			GameData.Monster m = advisor.mainMonster(t);
+			if (m != null && t.monsters.stream().anyMatch(x -> x.name != null && t.name.toLowerCase(java.util.Locale.ROOT).startsWith(x.name.toLowerCase(java.util.Locale.ROOT))))
+			{
+				assertTrue(t.name + " -> " + m.name, t.name.toLowerCase(java.util.Locale.ROOT).startsWith(m.name.toLowerCase(java.util.Locale.ROOT)));
+			}
+		}
 	}
 }

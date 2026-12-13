@@ -7,14 +7,17 @@ import com.adventurelog.plan.Planner;
 import com.adventurelog.plan.Route;
 import com.adventurelog.slayer.SlayerAdvisor;
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.ToLongFunction;
 import javax.swing.BorderFactory;
@@ -22,6 +25,7 @@ import javax.swing.DefaultListModel;
 import javax.swing.JEditorPane;
 import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
@@ -50,7 +54,11 @@ public class AdventureLogPanel extends PluginPanel
 	private final JTextField search = new JTextField();
 	private final DefaultListModel<Goal> goalModel = new DefaultListModel<>();
 	private final JList<Goal> goals = new JList<>(goalModel);
-	private final JEditorPane route = html();
+	private final JEditorPane planPane = html();
+	private final JEditorPane minePane = html();
+	/** The page being drawn: the Goals tab's, or My goals' while that tab draws. */
+	private JEditorPane route = planPane;
+	private final Osrs.Tabs tabs = new Osrs.Tabs();
 	private final JTextField taskSearch = new JTextField();
 	private final DefaultListModel<String> taskModel = new DefaultListModel<>();
 	private final JList<String> taskList = new JList<>(taskModel);
@@ -58,6 +66,13 @@ public class AdventureLogPanel extends PluginPanel
 	/** The gear style picked on the Slayer tab, or null for the suggested one. */
 	private String style;
 	private final JEditorPane slayer = html();
+	/** The Slayer tab below the equipment block: notes and upgrades. */
+	private final JEditorPane slayerBottom = html();
+	/** The gear set laid out like the Worn Equipment tab, with Yours / Budget / Best and each set's DPS. */
+	private final JPanel gearBox = new JPanel();
+	private JScrollPane slayerScroll;
+	private int gearTier;
+	private final Map<String, javax.swing.ImageIcon> iconCache = new HashMap<>();
 	private final List<Goal> allGoals = new ArrayList<>();
 
 	private Account account = new Account();
@@ -73,47 +88,20 @@ public class AdventureLogPanel extends PluginPanel
 	{
 		super(false);
 		this.actions = actions;
-		route.addHyperlinkListener(e -> {
-			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && "copy:".equals(e.getDescription()))
-			{
-				java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(copyText), null);
-				return;
-			}
-			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("pick:"))
-			{
-				String[] f = e.getDescription().substring(5).split("\\|", 2);
-				allGoals.stream().filter(x -> x.kind.equals(f[0]) && x.key.equals(f[1])).findFirst().ifPresent(x -> {
-					search.setText(x.label);
-					if (!goalModel.isEmpty())
-					{
-						goals.setSelectedIndex(0);
-					}
-				});
-				return;
-			}
-			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("goal:"))
-			{
-				Goal g = goals.getSelectedValue();
-				String[] f = e.getDescription().substring(5).split("\\|", 2);
-				List<String[]> list = new ArrayList<>(actions.myGoals());
-				if (list.stream().anyMatch(m -> m[0].equals(f[0]) && m[1].equals(f[1])))
+		for (JEditorPane rp : new JEditorPane[]{planPane, minePane})
+		{
+			rp.addHyperlinkListener(this::routeLink);
+		}
+		for (JEditorPane pane : new JEditorPane[]{slayer, slayerBottom})
+		{
+			pane.addHyperlinkListener(e -> {
+				if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("path:"))
 				{
-					list.removeIf(m -> m[0].equals(f[0]) && m[1].equals(f[1]));
+					String[] p = e.getDescription().substring(5).split(",");
+					actions.pathTo(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
 				}
-				else if (g != null)
-				{
-					list.add(new String[]{g.kind, g.key, g.label.replaceAll(" \\((quest|diary|boss|item|miniquest)\\)$", "")});
-				}
-				actions.setMyGoals(list);
-			}
-		});
-		slayer.addHyperlinkListener(e -> {
-			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("path:"))
-			{
-				String[] p = e.getDescription().substring(5).split(",");
-				actions.pathTo(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
-			}
-		});
+			});
+		}
 		this.data = data;
 		this.planner = planner;
 		this.advisor = advisor;
@@ -140,7 +128,7 @@ public class AdventureLogPanel extends PluginPanel
 		top.add(search, BorderLayout.NORTH);
 		top.add(goalScroll, BorderLayout.CENTER);
 		goalTab.add(top, BorderLayout.NORTH);
-		goalTab.add(Osrs.scroll(new JScrollPane(route)), BorderLayout.CENTER);
+		goalTab.add(Osrs.scroll(new JScrollPane(planPane)), BorderLayout.CENTER);
 
 		JPanel slayerTab = new JPanel(new BorderLayout(0, 6));
 		slayerTab.setOpaque(false);
@@ -161,11 +149,42 @@ public class AdventureLogPanel extends PluginPanel
 		picks.add(taskScroll, BorderLayout.CENTER);
 		picks.add(styleRow, BorderLayout.SOUTH);
 		slayerTab.add(picks, BorderLayout.NORTH);
-		slayerTab.add(Osrs.scroll(new JScrollPane(slayer)), BorderLayout.CENTER);
+		JPanel slayerBody = new TrackWidth();
+		slayerBody.setLayout(new javax.swing.BoxLayout(slayerBody, javax.swing.BoxLayout.Y_AXIS));
+		slayerBody.setBackground(Ui.BG);
+		gearBox.setLayout(new javax.swing.BoxLayout(gearBox, javax.swing.BoxLayout.Y_AXIS));
+		gearBox.setOpaque(false);
+		gearBox.setBorder(BorderFactory.createEmptyBorder(0, 4, 4, 4));
+		for (javax.swing.JComponent c : new javax.swing.JComponent[]{slayer, gearBox, slayerBottom})
+		{
+			c.setAlignmentX(Component.LEFT_ALIGNMENT);
+			slayerBody.add(c);
+		}
+		slayerScroll = Osrs.scroll(new JScrollPane(slayerBody));
+		slayerScroll.getVerticalScrollBar().setUnitIncrement(16);
+		slayerTab.add(slayerScroll, BorderLayout.CENTER);
 
-		Osrs.Tabs tabs = new Osrs.Tabs();
 		tabs.addTab("Goals", null, goalTab);
+		JPanel mineTab = new JPanel(new BorderLayout());
+		mineTab.setOpaque(false);
+		mineTab.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
+		mineTab.add(Osrs.scroll(new JScrollPane(minePane)), BorderLayout.CENTER);
+		tabs.addTab("My goals", null, mineTab);
 		tabs.addTab("Slayer", null, slayerTab);
+		tabs.compact();
+		// the on-screen box follows the route you're looking at
+		tabs.onChange = i -> {
+			if (i == 1)
+			{
+				showMine();
+				onGoal.accept(new String[]{"multi", "", Planner.MY_GOALS});
+			}
+			else if (i == 0 && goals.getSelectedValue() != null)
+			{
+				Goal g = goals.getSelectedValue();
+				onGoal.accept(new String[]{g.kind, g.key, g.label});
+			}
+		};
 		add(tabs, BorderLayout.CENTER);
 
 		Osrs.StoneButton pop = Osrs.button("Open in window");
@@ -244,6 +263,7 @@ public class AdventureLogPanel extends PluginPanel
 		}
 		taskList.repaint();
 		showRoute();
+		showMine();
 		if (AUTO.equals(taskList.getSelectedValue()))
 		{
 			fillStyles();
@@ -263,11 +283,13 @@ public class AdventureLogPanel extends PluginPanel
 				if (goalModel.get(i).kind.equals(sel.kind) && goalModel.get(i).key.equals(sel.key))
 				{
 					goals.setSelectedIndex(i);
+					showMine();
 					return;
 				}
 			}
 		}
 		showRoute();
+		showMine();
 	}
 
 	/** Called with {kind, key, label} when a goal is picked. */
@@ -335,15 +357,48 @@ public class AdventureLogPanel extends PluginPanel
 		allGoals.sort((a, b) -> a.label.compareToIgnoreCase(b.label));
 	}
 
+	/** Links on the route pages: copy the steps, open a goal, add or remove a goal. */
+	private void routeLink(HyperlinkEvent e)
+	{
+		if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && "copy:".equals(e.getDescription()))
+		{
+			java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(copyText), null);
+			return;
+		}
+		if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("pick:"))
+		{
+			String[] f = e.getDescription().substring(5).split("\\|", 2);
+			allGoals.stream().filter(x -> x.kind.equals(f[0]) && x.key.equals(f[1])).findFirst().ifPresent(x -> {
+				tabs.select(0);
+				search.setText(x.label);
+				if (!goalModel.isEmpty())
+				{
+					goals.setSelectedIndex(0);
+				}
+			});
+			return;
+		}
+		if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("goal:"))
+		{
+			Goal g = goals.getSelectedValue();
+			String[] f = e.getDescription().substring(5).split("\\|", 2);
+			List<String[]> list = new ArrayList<>(actions.myGoals());
+			if (list.stream().anyMatch(m -> m[0].equals(f[0]) && m[1].equals(f[1])))
+			{
+				list.removeIf(m -> m[0].equals(f[0]) && m[1].equals(f[1]));
+			}
+			else if (g != null)
+			{
+				list.add(new String[]{g.kind, g.key, g.label.replaceAll(" \\((quest|diary|boss|item|miniquest)\\)$", "")});
+			}
+			actions.setMyGoals(list);
+		}
+	}
+
 	private void filter()
 	{
 		String q = search.getText().trim().toLowerCase(Locale.ROOT);
 		goalModel.clear();
-		int mine = actions.myGoals().size();
-		if (mine > 0 && (q.isEmpty() || Planner.MY_GOALS.toLowerCase(Locale.ROOT).contains(q)))
-		{
-			goalModel.addElement(new Goal("multi", "", "★ " + Planner.MY_GOALS + " (" + mine + ")"));
-		}
 		String typed = Planner.parseSkillGoal(q);
 		if (typed != null)
 		{
@@ -411,7 +466,26 @@ public class AdventureLogPanel extends PluginPanel
 
 	private void showRoute()
 	{
-		Goal g = goals.getSelectedValue();
+		route = planPane;
+		showRoute(goals.getSelectedValue());
+	}
+
+	/** The My goals tab: every goal on the list planned as one route. */
+	private void showMine()
+	{
+		route = minePane;
+		try
+		{
+			showRoute(new Goal("multi", "", Planner.MY_GOALS));
+		}
+		finally
+		{
+			route = planPane;
+		}
+	}
+
+	private void showRoute(Goal g)
+	{
 		if (g == null)
 		{
 			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + suggestedHtml() + closestHtml() + accountNote()));
@@ -419,14 +493,20 @@ public class AdventureLogPanel extends PluginPanel
 		}
 		Route r;
 		StringBuilder h = new StringBuilder();
+		if ("multi".equals(g.kind) && actions.myGoals().isEmpty())
+		{
+			route.setText(page("<h2>" + esc(Planner.MY_GOALS) + "</h2><p>" + esc("Your goal list is empty. On the Goals tab, open any goal and click \"+ Add to my goals\". Goals on the list are planned as one route, with shared quests and levels counted once.") + "</p>"));
+			route.setCaretPosition(0);
+			return;
+		}
 		if ("multi".equals(g.kind))
 		{
 			List<String[]> pairs = new ArrayList<>();
 			actions.myGoals().forEach(m -> pairs.add(new String[]{m[0], m[1]}));
 			r = planner.planGoals(pairs, account, price);
-			h.append("<h2>").append(esc(Planner.MY_GOALS)).append("</h2><p class=dim>Planned together:");
-			actions.myGoals().forEach(m -> h.append("<br>&bull; ").append(esc(m[2])).append(" <a href='goal:").append(m[0]).append('|').append(m[1])
-				.append("'>remove</a>"));
+			h.append("<h2>").append(esc(Planner.MY_GOALS)).append("</h2><p class=dim>Planned as one route: quests and levels they share count once.</p><p>");
+			actions.myGoals().forEach(m -> h.append("&bull; <a href='pick:").append(m[0]).append('|').append(m[1]).append("'>").append(esc(m[2]))
+				.append("</a> <a href='goal:").append(m[0]).append('|').append(m[1]).append("'><font color='#E07060'>remove</font></a><br>"));
 			h.append("</p>");
 		}
 		else
@@ -718,6 +798,7 @@ public class AdventureLogPanel extends PluginPanel
 		String name = selectedTask();
 		if (name == null)
 		{
+			hideGear();
 			slayer.setText(page("<p>No Slayer task right now. Get one from a Slayer master, or pick any task above to look it up.</p>"));
 			mapPlaces(null, new ArrayList<>());
 			return;
@@ -726,6 +807,7 @@ public class AdventureLogPanel extends PluginPanel
 		if (t == null)
 		{
 			GameData.Boss b = data.bosses.values().stream().filter(x -> x.name.equalsIgnoreCase(name)).findFirst().orElse(null);
+			hideGear();
 			slayer.setText(page("<h2>" + esc(name) + "</h2><p>" + (b != null ? "A boss task: pick it on the Goals tab for its requirements. "
 				: "This task is not in the bundled data yet. ") + "<a href='" + wiki(b != null ? b.name : name) + "'>Wiki page</a></p>"));
 			mapPlaces(null, new ArrayList<>());
@@ -843,46 +925,12 @@ public class AdventureLogPanel extends PluginPanel
 			h.append("</ul>");
 		}
 
+		int gearAt = -1;
 		if (ad.gear != null)
 		{
-			h.append("<h3>Gear: ").append(esc(ad.gear.style)).append("</h3>");
-			if (!account.bankSeen)
-			{
-				h.append("<p class=dim>Open your bank once so your own gear can be included.</p>");
-			}
-			for (SlayerAdvisor.Slot s : ad.slots)
-			{
-				h.append("<p class=slot><b>").append(s.slot.substring(0, 1).toUpperCase(Locale.ROOT)).append(s.slot.substring(1)).append("</b><br>");
-				h.append("Yours: ").append(s.yours != null ? "<span class=ok>" + esc(s.yours) + "</span>" : "<span class=dim>none listed</span>").append("<br>");
-				if (s.budget != null && !s.budget.equals(s.yours))
-				{
-					h.append("Budget: ").append(esc(s.budget)).append(" <span class=dim>").append(gp(s.budgetPrice)).append("</span><br>");
-				}
-				if (s.bis != null && !s.bis.equals(s.yours) && !s.bis.equals(s.budget))
-				{
-					h.append("Best: ").append(esc(s.bis));
-					if (!s.bisNeeds.isEmpty())
-					{
-						h.append(" <span class=bad>(needs ").append(esc(String.join(", ", s.bisNeeds))).append(")</span>");
-					}
-				}
-				h.append("</p>");
-			}
-			h.append("<h3>The sets compared</h3><table><tr><th></th><th>Attack</th><th>Str</th><th>DPS</th></tr>");
-			for (SlayerAdvisor.Build b : ad.builds)
-			{
-				if (b.items == 0)
-				{
-					continue;
-				}
-				String str = "Magic".equals(b.attackType) ? String.format(Locale.ENGLISH, "+%.0f%%", b.magicDamage) : "+" + b.strength;
-				h.append("<tr><td>").append(b.name).append("</td><td>+").append(b.attack).append(' ').append(b.attackType.toLowerCase(Locale.ROOT))
-					.append("</td><td>").append(str).append("</td><td>")
-					.append(b.dps != null ? String.format(Locale.ENGLISH, "<b>%.1f</b><br><span class=dim>max %d, %d%%</span>", b.dps.dps, b.dps.maxHit, Math.round(b.dps.accuracy * 100)) : "&ndash;")
-					.append("</td></tr>");
-			}
-			ad.builds.stream().filter(b -> b.dps != null).findFirst().ifPresent(b -> h.append("<tr><td colspan=4 class=dim>").append(esc(b.dps.how)).append("</td></tr>"));
-			h.append("</table><p class=dim>DPS on task with your levels");
+			gearAt = h.length();
+			showGear(ad);
+			h.append("<p class=dim>DPS on task with your levels");
 			ad.builds.stream().filter(b -> b.dps != null && !b.dps.effects.isEmpty()).findFirst()
 				.ifPresent(b -> h.append(", with ").append(esc(String.join(", ", b.dps.effects))));
 			h.append(". Special attacks and bolt effects aren't counted. Gear you lack the levels or quests for is left out of Yours and Budget.");
@@ -908,9 +956,160 @@ public class AdventureLogPanel extends PluginPanel
 			h.append("<p class=dim>The Wiki has no recommended gear table for this task.</p>");
 		}
 		h.append("<p><a href='").append(wiki(t.page)).append("'>Task page</a></p>");
-		slayer.setText(page(h.toString()));
+		if (gearAt < 0)
+		{
+			gearAt = h.length();
+			gearBox.setVisible(false);
+		}
+		slayer.setText(page(h.substring(0, gearAt)));
+		slayerBottom.setText(page(h.substring(gearAt)));
+		slayerBottom.setVisible(gearAt < h.length());
 		slayer.setCaretPosition(0);
+		slayerBottom.setCaretPosition(0);
+		slayerScroll.getVerticalScrollBar().setValue(0);
 		mapPlaces(t.name, ad.places);
+	}
+
+	private void hideGear()
+	{
+		gearBox.setVisible(false);
+		slayerBottom.setVisible(false);
+	}
+
+	/** The gear block: the style, Yours / Budget / Best, the equipment grid and the three sets' DPS. */
+	private void showGear(SlayerAdvisor.Advice ad)
+	{
+		gearBox.removeAll();
+		gearBox.setVisible(true);
+		JLabel head = Ui.label("Gear: " + ad.gear.style, Ui.heading(), Ui.GOLD);
+		head.setAlignmentX(Component.CENTER_ALIGNMENT);
+		gearBox.add(head);
+		gearBox.add(Ui.gap(4));
+		if (!account.bankSeen)
+		{
+			JLabel bank = Ui.label("<html><center>Open your bank once so your own gear is included.</center></html>", Ui.small(), Ui.DIM);
+			bank.setAlignmentX(Component.CENTER_ALIGNMENT);
+			gearBox.add(bank);
+			gearBox.add(Ui.gap(4));
+		}
+		JPanel tiers = new JPanel(new GridLayout(1, 3, 3, 0));
+		tiers.setOpaque(false);
+		javax.swing.ButtonGroup bg = new javax.swing.ButtonGroup();
+		for (int i = 0; i < 3; i++)
+		{
+			int ti = i;
+			javax.swing.JToggleButton b = Osrs.toggle(EquipmentGrid.TIERS[i], null, gearTier == i);
+			b.setFont(Ui.small());
+			b.addActionListener(e -> {
+				gearTier = ti;
+				showGear(ad);
+			});
+			bg.add(b);
+			tiers.add(b);
+		}
+		tiers.setMaximumSize(new Dimension(190, 24));
+		tiers.setAlignmentX(Component.CENTER_ALIGNMENT);
+		gearBox.add(tiers);
+		gearBox.add(Ui.gap(6));
+		JPanel grid = EquipmentGrid.grid(ad, gearTier, this::itemIcon, price, 38);
+		grid.setMaximumSize(grid.getPreferredSize());
+		grid.setAlignmentX(Component.CENTER_ALIGNMENT);
+		gearBox.add(grid);
+		JLabel hint = Ui.label("Hover a slot for the item, click for its Wiki page", Ui.small(), Ui.DIM);
+		hint.setAlignmentX(Component.CENTER_ALIGNMENT);
+		gearBox.add(Ui.gap(3));
+		gearBox.add(hint);
+		gearBox.add(Ui.gap(8));
+		// the three sets side by side; the shown one is outlined, and a click shows it
+		JPanel sets = new JPanel(new GridLayout(1, 3, 3, 0));
+		sets.setOpaque(false);
+		for (int i = 0; i < ad.builds.size() && i < 3; i++)
+		{
+			SlayerAdvisor.Build b = ad.builds.get(i);
+			int ti = i;
+			JPanel c = new JPanel();
+			c.setLayout(new javax.swing.BoxLayout(c, javax.swing.BoxLayout.Y_AXIS));
+			c.setBackground(Ui.CARD);
+			c.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(i == gearTier ? Ui.GOLD : Ui.EDGE),
+				BorderFactory.createEmptyBorder(3, 4, 3, 4)));
+			c.add(Ui.label(EquipmentGrid.TIERS[i], Ui.small(), i == gearTier ? Ui.GOLD : Ui.TEXT));
+			c.add(Ui.label(b.dps != null ? String.format(Locale.ENGLISH, "%.2f", b.dps.dps) : "–", Ui.heading(), Ui.TEXT));
+			c.add(Ui.label(b.dps != null ? "DPS · max " + b.dps.maxHit : "DPS", Ui.small(), Ui.DIM));
+			if (b.dps != null)
+			{
+				c.setToolTipText(String.format(Locale.ENGLISH, "<html><b>%s</b><br>%.2f DPS, max hit %d, %d%% accuracy<br>+%d %s, %s</html>",
+					EquipmentGrid.TIERS[i], b.dps.dps, b.dps.maxHit, Math.round(b.dps.accuracy * 100), b.attack, b.attackType.toLowerCase(Locale.ROOT),
+					"Magic".equals(b.attackType) ? String.format(Locale.ENGLISH, "+%.0f%% magic damage", b.magicDamage) : "+" + b.strength + " strength"));
+			}
+			Ui.onClick(c, () -> {
+				gearTier = ti;
+				showGear(ad);
+			});
+			sets.add(c);
+		}
+		sets.setMaximumSize(new Dimension(Integer.MAX_VALUE, sets.getPreferredSize().height));
+		sets.setAlignmentX(Component.CENTER_ALIGNMENT);
+		gearBox.add(sets);
+		if (gearTier == 1 && ad.budgetSpent > 0)
+		{
+			JLabel spent = Ui.label("Upgrades cost " + gp(ad.budgetSpent) + " of " + gp(config.gearBudget() * 1000L), Ui.small(), Ui.DIM);
+			spent.setAlignmentX(Component.CENTER_ALIGNMENT);
+			gearBox.add(Ui.gap(3));
+			gearBox.add(spent);
+		}
+		gearBox.revalidate();
+		gearBox.repaint();
+	}
+
+	private javax.swing.ImageIcon itemIcon(String item, Runnable repaint)
+	{
+		javax.swing.ImageIcon cached = iconCache.get(item);
+		if (cached != null)
+		{
+			return cached;
+		}
+		java.awt.image.BufferedImage img = actions.itemImage(item, repaint);
+		if (img == null)
+		{
+			return null;
+		}
+		javax.swing.ImageIcon icon = new javax.swing.ImageIcon(img);
+		iconCache.put(item, icon);
+		return icon;
+	}
+
+	/** A panel that fits the scroll pane's width, so the text wraps to the sidebar. */
+	private static final class TrackWidth extends JPanel implements javax.swing.Scrollable
+	{
+		@Override
+		public Dimension getPreferredScrollableViewportSize()
+		{
+			return getPreferredSize();
+		}
+
+		@Override
+		public int getScrollableUnitIncrement(java.awt.Rectangle r, int o, int d)
+		{
+			return 16;
+		}
+
+		@Override
+		public int getScrollableBlockIncrement(java.awt.Rectangle r, int o, int d)
+		{
+			return r.height;
+		}
+
+		@Override
+		public boolean getScrollableTracksViewportWidth()
+		{
+			return true;
+		}
+
+		@Override
+		public boolean getScrollableTracksViewportHeight()
+		{
+			return false;
+		}
 	}
 
 	private void mapPlaces(String task, List<SlayerAdvisor.Place> places)

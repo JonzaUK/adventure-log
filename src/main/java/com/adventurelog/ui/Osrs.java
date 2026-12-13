@@ -256,6 +256,12 @@ final class Osrs
 		{
 			return selected;
 		}
+
+		/** Narrower tabs, for the sidebar. */
+		void compact()
+		{
+			buttons.forEach(b -> b.setBorder(BorderFactory.createEmptyBorder(6, 7, 6, 7)));
+		}
 	}
 
 	/** Give a scroll pane the game's scrollbars. */

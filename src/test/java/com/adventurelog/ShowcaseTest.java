@@ -135,7 +135,7 @@ public class ShowcaseTest
 		BufferedImage tall = ImageIO.read(new File(dir, "tall.png"));
 		ImageIO.write(tall.getSubimage(0, 0, tall.getWidth(), Math.min(tall.getHeight(), 1500)), "png", new File(dir, "2-step-by-step.png"));
 		new File(dir, "tall.png").delete();
-		SwingUtilities.invokeAndWait(() -> v[0].showTab(1));
+		SwingUtilities.invokeAndWait(() -> v[0].showTab(AdventureLogView.TAB_SLAYER));
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Melee"));
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Yours"));
 		WindowPreviewTest.save(v[0], new File(dir, "3-slayer-your-gear.png"));
@@ -163,7 +163,8 @@ public class ShowcaseTest
 			v[0].goalsChanged();
 			v[0].selectGoal("My goals");
 		});
-		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"));
+		WindowPreviewTest.save(v[0], new File(dir, "8-my-goals-tab.png"));
+		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"), Planner.MY_GOALS);
 		tall = ImageIO.read(new File(dir, "tall.png"));
 		ImageIO.write(tall.getSubimage(0, 0, tall.getWidth(), Math.min(tall.getHeight(), 1500)), "png", new File(dir, "8-my-goals.png"));
 		new File(dir, "tall.png").delete();
@@ -273,6 +274,60 @@ public class ShowcaseTest
 			try
 			{
 				ImageIO.write(img, "png", new File(dir, "5-sidebar-slayer.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+		});
+		// the sidebar's My goals tab
+		SwingUtilities.invokeAndWait(() -> {
+			actions.setMyGoals(java.util.Arrays.asList(new String[]{"quest", "DRAGON_SLAYER_II", "Dragon Slayer II"},
+				new String[]{"item", "Ferocious gloves", "Ferocious gloves"}));
+			p[0].goalsChanged();
+			WindowPreviewTest.click(p[0], "My goals");
+			layout(p[0]);
+			BufferedImage img = new BufferedImage(242, 760, BufferedImage.TYPE_INT_RGB);
+			p[0].paint(img.getGraphics());
+			try
+			{
+				ImageIO.write(img, "png", new File(dir, "5-sidebar-my-goals.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+			actions.setMyGoals(new java.util.ArrayList<>());
+			p[0].goalsChanged();
+			WindowPreviewTest.click(p[0], "Slayer");
+			layout(p[0]);
+		});
+
+		// the sidebar's whole Slayer page, gear grid included
+		SwingUtilities.invokeAndWait(() -> {
+			javax.swing.JScrollPane sp = null;
+			for (java.awt.Component c : WindowPreviewTest.all(p[0]))
+			{
+				if (c instanceof javax.swing.JScrollPane && ((javax.swing.JScrollPane) c).getViewport().getView() != null
+					&& ((javax.swing.JScrollPane) c).getViewport().getView().getClass().getSimpleName().equals("TrackWidth"))
+				{
+					sp = (javax.swing.JScrollPane) c;
+				}
+			}
+			java.awt.Component page = sp.getViewport().getView();
+			int w = sp.getViewport().getWidth() > 0 ? sp.getViewport().getWidth() : 214;
+			for (int i = 0; i < 4; i++)
+			{
+				page.setSize(w, 10);
+				page.setSize(w, page.getPreferredSize().height);
+				page.doLayout();
+				layout(page);
+			}
+			BufferedImage img = new BufferedImage(w, page.getHeight(), BufferedImage.TYPE_INT_RGB);
+			page.paint(img.getGraphics());
+			try
+			{
+				ImageIO.write(img, "png", new File(dir, "5-sidebar-slayer-full.png"));
 			}
 			catch (Exception e)
 			{

@@ -59,13 +59,6 @@ public class AdventureLogView extends JPanel
 	private static final String AUTO = "Current task";
 	private static final String BLOCKS = "Block & skip advice";
 	private static final String POINTS = "Slayer points";
-	private static final String[][] GRID = {
-		{null, "head", null},
-		{"cape", "neck", "ammo"},
-		{"weapon", "body", "shield"},
-		{null, "legs", null},
-		{"hands", "feet", "ring"}};
-
 	private final GameData data;
 	private final Planner planner;
 	private final SlayerAdvisor advisor;
@@ -78,7 +71,12 @@ public class AdventureLogView extends JPanel
 	private final DefaultListModel<Goal> goalModel = new DefaultListModel<>();
 	private final JList<Goal> goals = new JList<>(goalModel);
 	private final List<Goal> allGoals = new ArrayList<>();
-	private final JPanel routeBody = Ui.column();
+	/** The Route planner's page; while the My goals tab draws, routeBody points at its page instead. */
+	private final JPanel planBody = Ui.column();
+	private final JPanel myBody = Ui.column();
+	private final JPanel myList = Ui.column();
+	private JPanel routeBody = planBody;
+	public static final int TAB_ROUTE = 0, TAB_MINE = 1, TAB_SLAYER = 2, TAB_BOSSES = 3;
 	private final DefaultListModel<String> taskModel = new DefaultListModel<>();
 	private final JList<String> tasks = new JList<>(taskModel);
 	private final JPanel slayerBody = Ui.column();
@@ -129,11 +127,24 @@ public class AdventureLogView extends JPanel
 		header.add(accountLine, BorderLayout.EAST);
 		add(header, BorderLayout.NORTH);
 
-		tabs.addTab("Route planner", icon(actions.itemImage("Quest point cape", tabs::repaint)), split(goalSide(), routeBody));
+		tabs.addTab("Route planner", icon(actions.itemImage("Quest point cape", tabs::repaint)), split(goalSide(), planBody));
+		tabs.addTab("My goals", icon(actions.itemImage("Achievement diary cape", tabs::repaint)), split(mySide(), myBody));
 		tabs.addTab("Slayer", icon(actions.skillIcon("Slayer")), split(taskSide(), slayerBody));
 		tabs.addTab("Bosses", icon(actions.itemImage("Vorkath's head", tabs::repaint)), split(bossSide(), bossBody));
 		add(tabs, BorderLayout.CENTER);
+		// the on-screen box follows the route you're looking at
+		tabs.onChange = i -> {
+			if (i == TAB_MINE)
+			{
+				showMyGoals();
+			}
+			else if (i == TAB_ROUTE)
+			{
+				showRoute();
+			}
+		};
 		showRoute();
+		showMyGoals();
 		showSlayer();
 	}
 
@@ -159,6 +170,68 @@ public class AdventureLogView extends JPanel
 		sp.add(left, BorderLayout.WEST);
 		sp.add(scroll, BorderLayout.CENTER);
 		return sp;
+	}
+
+	/** While a search refills a list, its selection changes aren't a pick. */
+	private boolean listFiltering;
+
+	/**
+	 * A search box over a list of names: typing narrows the list (the special entries at the top,
+	 * like "Current task", stay). The shown page doesn't change until a name is picked.
+	 */
+	private JTextField searchBox(JList<String> list, DefaultListModel<String> model, List<String> all, String tip)
+	{
+		JTextField f = new JTextField();
+		Osrs.field(f);
+		f.setToolTipText(tip);
+		f.getDocument().addDocumentListener(new DocumentListener()
+		{
+			private void run()
+			{
+				String q = f.getText().trim().toLowerCase(Locale.ROOT);
+				String sel = list.getSelectedValue();
+				listFiltering = true;
+				try
+				{
+					model.clear();
+					for (String v : all)
+					{
+						boolean special = AUTO.equals(v) || BLOCKS.equals(v) || POINTS.equals(v);
+						if (q.isEmpty() || !special && v.toLowerCase(Locale.ROOT).contains(q))
+						{
+							model.addElement(v);
+						}
+					}
+					if (sel != null && model.contains(sel))
+					{
+						list.setSelectedValue(sel, true);
+					}
+				}
+				finally
+				{
+					listFiltering = false;
+				}
+			}
+
+			@Override
+			public void insertUpdate(DocumentEvent e)
+			{
+				run();
+			}
+
+			@Override
+			public void removeUpdate(DocumentEvent e)
+			{
+				run();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e)
+			{
+				run();
+			}
+		});
+		return f;
 	}
 
 	private JPanel sideList(JComponent top, JList<?> list)
@@ -347,7 +420,7 @@ public class AdventureLogView extends JPanel
 				if ("multi".equals(g.kind))
 				{
 					int n = actions.myGoals().size();
-					l.setText("<html><b>★ " + Ui.esc(g.name) + "</b> <font color='#958B7A'>" + n + " goal" + (n == 1 ? "" : "s") + " planned together</font></html>");
+					l.setText("<html><b>★ " + Ui.esc(g.name) + "</b> <font color='#958B7A'>" + (n == 0 ? "empty: add goals to plan them together" : n + " goal" + (n == 1 ? "" : "s") + " planned together") + "</font></html>");
 					l.setFont(Ui.body());
 					l.setIcon(null);
 					l.setBorder(BorderFactory.createEmptyBorder(5, 4, 5, 4));
@@ -453,11 +526,6 @@ public class AdventureLogView extends JPanel
 	{
 		String q = search.getText().trim().toLowerCase(Locale.ROOT);
 		goalModel.clear();
-		List<String[]> mine = actions.myGoals();
-		if (!mine.isEmpty() && "all".equals(category) && (q.isEmpty() || Planner.MY_GOALS.toLowerCase(Locale.ROOT).contains(q)))
-		{
-			goalModel.addElement(new Goal("multi", "", Planner.MY_GOALS));
-		}
 		if ("all".equals(category) && (q.isEmpty() || PROGRESS_LOG.toLowerCase(Locale.ROOT).contains(q)))
 		{
 			goalModel.addElement(new Goal("log", "", PROGRESS_LOG));
@@ -558,21 +626,21 @@ public class AdventureLogView extends JPanel
 	/** Open the Slayer tab on what to spend Slayer points on. */
 	public void selectPoints()
 	{
-		tabs.select(1);
+		tabs.select(TAB_SLAYER);
 		tasks.setSelectedValue(POINTS, true);
 	}
 
 	/** Open the Slayer tab on its block and skip advice. */
 	public void selectBlocks()
 	{
-		tabs.select(1);
+		tabs.select(TAB_SLAYER);
 		tasks.setSelectedValue(BLOCKS, true);
 	}
 
 	/** Open the Bosses tab on this boss. */
 	public void selectBoss(String name)
 	{
-		tabs.select(2);
+		tabs.select(TAB_BOSSES);
 		bossList.setSelectedValue(name, true);
 	}
 
@@ -592,6 +660,11 @@ public class AdventureLogView extends JPanel
 
 	public void selectGoal(String name)
 	{
+		if (Planner.MY_GOALS.equals(name))
+		{
+			tabs.select(TAB_MINE);
+			return;
+		}
 		search.setText(name);
 		if (!goalModel.isEmpty())
 		{
@@ -602,8 +675,85 @@ public class AdventureLogView extends JPanel
 
 	private void showRoute()
 	{
+		routeBody = planBody;
+		showRoute(goals.getSelectedValue(), tabs.selected() == TAB_ROUTE);
+	}
+
+	/** The My goals tab: every goal on the list planned as one route. */
+	private void showMyGoals()
+	{
+		fillMyList();
+		routeBody = myBody;
+		try
+		{
+			showRoute(new Goal("multi", "", Planner.MY_GOALS), tabs.selected() == TAB_MINE);
+		}
+		finally
+		{
+			routeBody = planBody;
+		}
+	}
+
+	/** The My goals tab's left side: the goals on the list, each with a way to open or remove it. */
+	private JPanel mySide()
+	{
+		JPanel p = new JPanel(new BorderLayout(0, 6));
+		p.setBackground(Ui.CARD);
+		p.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		JPanel wrap = new JPanel(new BorderLayout());
+		wrap.setBackground(Ui.CARD);
+		wrap.add(myList, BorderLayout.NORTH);
+		JScrollPane sc = Osrs.scroll(new JScrollPane(wrap, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER));
+		sc.setBorder(null);
+		p.add(sc, BorderLayout.CENTER);
+		return p;
+	}
+
+	private void fillMyList()
+	{
+		myList.removeAll();
+		List<String[]> mine = actions.myGoals();
+		myList.add(Ui.label(mine.isEmpty() ? "No goals yet" : mine.size() + " goal" + (mine.size() == 1 ? "" : "s"), Ui.heading(), Ui.GOLD));
+		myList.add(Ui.gap(6));
+		for (String[] m : mine)
+		{
+			JPanel row = new JPanel(new BorderLayout(4, 0));
+			row.setBackground(Ui.CARD_HI);
+			row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.EDGE),
+				BorderFactory.createEmptyBorder(2, 4, 2, 4)));
+			row.setAlignmentX(LEFT_ALIGNMENT);
+			row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+			JLabel name = Ui.label(m[2], Ui.body(), Ui.TEXT);
+			if ("item".equals(m[0]))
+			{
+				name.setIcon(itemIcon(m[1], myList::repaint));
+			}
+			name.setToolTipText("Open " + m[2] + " on its own in the Route planner");
+			Ui.onClick(name, () -> selectGoal(m[2]));
+			row.add(name, BorderLayout.CENTER);
+			JLabel x = Ui.label("✕", Ui.body(), Ui.BAD);
+			x.setToolTipText("Take " + m[2] + " off your goals");
+			Ui.onClick(x, () -> {
+				List<String[]> list = new ArrayList<>(actions.myGoals());
+				list.removeIf(o -> o[0].equals(m[0]) && o[1].equals(m[1]));
+				actions.setMyGoals(list);
+				goalsChanged();
+			});
+			row.add(x, BorderLayout.EAST);
+			myList.add(row);
+			myList.add(Ui.gap(4));
+		}
+		myList.add(Ui.gap(6));
+		javax.swing.JTextArea help = Ui.text("Add goals from the Route planner with \"+ Add to my goals\". They're planned as one route: "
+			+ "quests and levels they share count once. Click a goal to open it on its own.", Ui.small(), Ui.DIM);
+		help.setBackground(Ui.CARD);
+		myList.add(help);
+		refresh(myList);
+	}
+
+	private void showRoute(Goal g, boolean follow)
+	{
 		routeBody.removeAll();
-		Goal g = goals.getSelectedValue();
 		if (g == null)
 		{
 			routeBody.add(Ui.label("Pick a goal on the left to see the route to it.", Ui.body(), Ui.DIM));
@@ -615,7 +765,18 @@ public class AdventureLogView extends JPanel
 			showLog();
 			return;
 		}
-		onGoal.accept(new String[]{g.kind, g.key, g.name});
+		if ("multi".equals(g.kind) && actions.myGoals().isEmpty())
+		{
+			routeBody.add(Ui.label(Planner.MY_GOALS, Ui.title(), Ui.GOLD));
+			routeBody.add(Ui.gap(6));
+			routeBody.add(Ui.text("Your goal list is empty. In the Route planner, open any goal and click \"+ Add to my goals\". Goals on the list are planned as one route, with shared quests and levels counted once.", Ui.body(), Ui.TEXT));
+			refresh(routeBody);
+			return;
+		}
+		if (follow)
+		{
+			onGoal.accept(new String[]{g.kind, g.key, g.name});
+		}
 		Route r = plan(g);
 
 		JPanel head = Ui.row(8);
@@ -627,7 +788,9 @@ public class AdventureLogView extends JPanel
 		if ("multi".equals(g.kind))
 		{
 			routeBody.add(head);
-			routeBody.add(myGoalsCard());
+			routeBody.add(Ui.text("Planned together: quests and levels they share count once, and each goal's last step is marked.",
+				Ui.small(), Ui.DIM));
+			routeBody.add(Ui.gap(6));
 		}
 		else
 		{
@@ -950,12 +1113,9 @@ public class AdventureLogView extends JPanel
 					return;
 				}
 			}
-			if ("multi".equals(sel.kind) && !goalModel.isEmpty())
-			{
-				goals.setSelectedIndex(0);
-			}
 		}
 		showRoute();
+		showMyGoals();
 	}
 
 	/** One step: a quest with the levels its XP gives, or what to train and what for. */
@@ -1397,6 +1557,7 @@ public class AdventureLogView extends JPanel
 		taskModel.addElement(BLOCKS);
 		taskModel.addElement(POINTS);
 		new TreeMap<>(data.tasks).keySet().forEach(taskModel::addElement);
+		List<String> allTasks = java.util.Collections.list(taskModel.elements());
 		tasks.setCellRenderer(new DefaultListCellRenderer()
 		{
 			@Override
@@ -1415,13 +1576,13 @@ public class AdventureLogView extends JPanel
 		});
 		tasks.setSelectedIndex(0);
 		tasks.addListSelectionListener(e -> {
-			if (!e.getValueIsAdjusting())
+			if (!e.getValueIsAdjusting() && !listFiltering)
 			{
 				style = null;
 				showSlayer();
 			}
 		});
-		return sideList(null, tasks);
+		return sideList(searchBox(tasks, taskModel, allTasks, "Search Slayer tasks"), tasks);
 	}
 
 	private String selectedTask()
@@ -1452,13 +1613,14 @@ public class AdventureLogView extends JPanel
 			}
 		});
 		bossList.addListSelectionListener(e -> {
-			if (!e.getValueIsAdjusting())
+			if (!e.getValueIsAdjusting() && !listFiltering)
 			{
 				bossStyle = null;
 				showBoss();
 			}
 		});
-		return sideList(null, bossList);
+		List<String> allBosses = java.util.Collections.list(bossModel.elements());
+		return sideList(searchBox(bossList, bossModel, allBosses, "Search bosses"), bossList);
 	}
 
 	private void showSlayer()
@@ -1980,88 +2142,10 @@ public class AdventureLogView extends JPanel
 
 	private JPanel equipmentGrid(SlayerAdvisor.Advice ad)
 	{
-		Map<String, SlayerAdvisor.Slot> bySlot = new HashMap<>();
-		ad.slots.forEach(s -> bySlot.put(s.slot, s));
-		JPanel grid = new JPanel(new GridBagLayout());
-		grid.setBackground(new Color(0x3E3529));
-		grid.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.EDGE, 2), BorderFactory.createEmptyBorder(8, 8, 8, 8)));
-		GridBagConstraints c = new GridBagConstraints();
-		c.insets = new Insets(3, 3, 3, 3);
-		for (int y = 0; y < GRID.length; y++)
-		{
-			for (int x = 0; x < 3; x++)
-			{
-				c.gridx = x;
-				c.gridy = y;
-				String slot = GRID[y][x];
-				if (slot == null)
-				{
-					JPanel blank = new JPanel();
-					blank.setOpaque(false);
-					blank.setPreferredSize(new Dimension(44, 44));
-					grid.add(blank, c);
-					continue;
-				}
-				grid.add(slotBox(slot, bySlot.get(slot)), c);
-			}
-		}
 		JPanel wrap = new JPanel(new BorderLayout());
 		wrap.setOpaque(false);
-		wrap.add(grid, BorderLayout.NORTH);
+		wrap.add(EquipmentGrid.grid(ad, tier, this::itemIcon, price, 44), BorderLayout.NORTH);
 		return wrap;
-	}
-
-	private JPanel slotBox(String slot, SlayerAdvisor.Slot s)
-	{
-		JPanel box = new JPanel(new BorderLayout());
-		box.setPreferredSize(new Dimension(44, 44));
-		box.setBackground(new Color(0x2A241C));
-		String item = s == null ? null : itemFor(s);
-		boolean locked = s != null && tier == 2 && !s.bisNeeds.isEmpty();
-		box.setBorder(BorderFactory.createLineBorder(locked ? Ui.BAD : item != null ? Ui.EDGE : new Color(0x342D24)));
-		JLabel l = itemLabel(item);
-		if (item == null)
-		{
-			l.setText(slot.substring(0, 1).toUpperCase(Locale.ROOT) + slot.substring(1, Math.min(4, slot.length())));
-			l.setFont(Ui.small());
-			l.setForeground(new Color(0x5E5444));
-		}
-		else if (l.getIcon() == null)
-		{
-			l.setText(item.substring(0, Math.min(5, item.length())));
-			l.setFont(Ui.small());
-			l.setForeground(Ui.TEXT);
-		}
-		box.add(l, BorderLayout.CENTER);
-		box.setToolTipText(tooltip(slot, s, item));
-		if (item != null)
-		{
-			Ui.onClick(box, () -> LinkBrowser.browse(Ui.wiki(item)));
-		}
-		return box;
-	}
-
-	private String tooltip(String slot, SlayerAdvisor.Slot s, String item)
-	{
-		if (s == null)
-		{
-			return slot + ": nothing recommended";
-		}
-		StringBuilder b = new StringBuilder("<html><b>").append(Ui.esc(item != null ? item : "Nothing")).append("</b> <i>").append(slot).append("</i>");
-		long p = item != null ? price.applyAsLong(item) : -1;
-		if (p > 0)
-		{
-			b.append("<br>").append(Ui.gp(p));
-		}
-		if (tier == 2 && !s.bisNeeds.isEmpty())
-		{
-			b.append("<br><font color='#E07060'>Needs ").append(Ui.esc(String.join(", ", s.bisNeeds))).append("</font>");
-		}
-		if (tier != 2 && s.bis != null && !s.bis.equals(item))
-		{
-			b.append("<br>Best in slot: ").append(Ui.esc(s.bis));
-		}
-		return b.append("</html>").toString();
 	}
 
 	private JPanel setList(SlayerAdvisor.Advice ad)

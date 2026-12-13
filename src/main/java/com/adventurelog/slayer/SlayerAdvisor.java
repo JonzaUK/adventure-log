@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -487,7 +488,7 @@ public class SlayerAdvisor
 		}
 		ad.places.sort(Comparator.comparingInt(p -> p.access.ordinal()));
 
-		ad.monster = task.monsters.stream().filter(m -> m.combat != null).findFirst().orElse(task.monsters.isEmpty() ? null : task.monsters.get(0));
+		ad.monster = mainMonster(task);
 		if (ad.monster != null)
 		{
 			ad.weakestStyle = weakestStyle(ad.monster);
@@ -872,6 +873,53 @@ public class SlayerAdvisor
 			: Math.max(b.stab, Math.max(b.slash, b.crush)) + b.str;
 	}
 
+	/**
+	 * The monster a task is planned for: the one named like the task ("Black demon" for Black demons),
+	 * not whichever the Wiki lists first. The Wiki's list also has every boss and quest monster that
+	 * counts for the task (Kolodion, Balfrug Kreeyath, Skotizo for black demons).
+	 */
+	public GameData.Monster mainMonster(GameData.SlayerTask task)
+	{
+		if (task.monsters.isEmpty())
+		{
+			return null;
+		}
+		String t = task.name.toLowerCase(Locale.ROOT);
+		List<String> names = new ArrayList<>();
+		names.add(t);
+		if (t.endsWith("ies"))
+		{
+			names.add(t.substring(0, t.length() - 3) + "y");
+		}
+		if (t.endsWith("es"))
+		{
+			names.add(t.substring(0, t.length() - 2));
+		}
+		if (t.endsWith("s"))
+		{
+			names.add(t.substring(0, t.length() - 1));
+		}
+		for (String n : names)
+		{
+			for (boolean stats : new boolean[]{true, false})
+			{
+				for (GameData.Monster m : task.monsters)
+				{
+					if (m.name != null && m.name.toLowerCase(Locale.ROOT).equals(n) && (!stats || m.combat != null))
+					{
+						return m;
+					}
+				}
+			}
+		}
+		// otherwise the monster most of the list is (several versions of one monster count once each)
+		Map<String, Integer> count = new HashMap<>();
+		task.monsters.forEach(m -> count.merge(String.valueOf(m.name), 1, Integer::sum));
+		return task.monsters.stream().filter(m -> m.combat != null)
+			.max(java.util.Comparator.comparingInt((GameData.Monster m) -> count.get(String.valueOf(m.name))))
+			.orElse(task.monsters.get(0));
+	}
+
 	/** The owned item for a slot with the most offence for a style, from the gear data's stats. */
 	private String bestOwned(String slot, String style, Account a)
 	{
@@ -938,11 +986,25 @@ public class SlayerAdvisor
 					}
 				}
 			}
-			if (s.yours == null)
+			// your best owned item for the slot by its stats, when it beats what you own from the Wiki's list
+			// (the list can't name every item: Echo boots over listed Climbing boots). Not for weapons,
+			// where speed and special effects matter more than the stat total.
+			String fam0 = family(ad.gear.style);
+			String owned = "weapon".equals(slotName) && s.yours != null ? null : bestOwned(slotName, fam0, a);
+			if (owned != null && (s.yours == null || score(owned, fam0) > score(s.yours, fam0)))
 			{
-				// nothing you own is on the Wiki's list for this slot: your best owned item for the style
-				s.yours = bestOwned(slotName, family(ad.gear.style), a);
-				s.yoursOffList = s.yours != null;
+				s.yours = owned;
+				s.yoursOffList = true;
+				ownedRank = picks.size();
+				for (int i = 0; i < picks.size(); i++)
+				{
+					if (names(picks.get(i)).contains(owned))
+					{
+						ownedRank = i;
+						s.yoursOffList = false;
+						break;
+					}
+				}
 			}
 			// Budget: the best-ranked option you own or can afford with what is left, slots taken
 			// weapon first. Untradeable items you do not own cannot be bought, and money is never spent
