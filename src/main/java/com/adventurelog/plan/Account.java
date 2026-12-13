@@ -38,6 +38,32 @@ public class Account
 	/** Plan boostable requirements with a boost you can buy instead of training the last few levels. */
 	public boolean boosts = true;
 
+	/** A copy to try things on (the planner's "what if you bought this"). */
+	public Account copy()
+	{
+		Account c = new Account();
+		c.levels.putAll(levels);
+		c.xp.putAll(xp);
+		c.done.addAll(done);
+		c.started.addAll(started);
+		c.unclaimed.addAll(unclaimed);
+		c.qp = qp;
+		c.kudos = kudos;
+		c.ironman = ironman;
+		c.members = members;
+		c.lamps = lamps;
+		c.owned.putAll(owned);
+		c.bankSeen = bankSeen;
+		c.caDone.addAll(caDone);
+		c.caPoints = caPoints;
+		c.rigour = rigour;
+		c.augury = augury;
+		c.dpsPrayers = dpsPrayers;
+		c.dpsPotions = dpsPotions;
+		c.boosts = boosts;
+		return c;
+	}
+
 	public int level(String skill)
 	{
 		Integer v = levels.get(skill);

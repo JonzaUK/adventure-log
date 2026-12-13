@@ -12,7 +12,7 @@ from gen_bosses import quest_index
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = {"stab_attack_bonus": "stab", "slash_attack_bonus": "slash", "crush_attack_bonus": "crush", "range_attack_bonus": "ranged",
           "magic_attack_bonus": "magic", "strength_bonus": "str", "ranged_strength_bonus": "rstr", "magic_damage_bonus": "mdmg",
-          "prayer_bonus": "prayer", "weapon_attack_speed": "speed"}
+          "prayer_bonus": "prayer", "weapon_attack_speed": "speed", "combat_style": "type"}
 
 def q(s): return s.replace("\\", "\\\\").replace("'", "\\'")
 

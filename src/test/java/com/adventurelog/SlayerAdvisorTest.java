@@ -223,6 +223,30 @@ public class SlayerAdvisorTest
 		}
 	}
 
+	/** A budget is spent one upgrade at a time, most DPS per coin first, and never goes over. */
+	@Test
+	public void budgetPlanStaysWithinBudget()
+	{
+		GameData.SlayerTask t = advisor.find("Abyssal demons");
+		Account a = ShowcaseTest.sample(data, new Planner(data));
+		long budget = 20_000_000L;
+		SlayerAdvisor.SpendPlan p = advisor.spend(t, a, budget, price);
+		p.picks.forEach(x -> System.out.println("spend: " + x.style + " " + x.upgrade.item + " " + x.upgrade.price + " " + Math.round(x.before * 100) / 100.0 + " -> " + Math.round(x.after * 100) / 100.0));
+		assertTrue(!p.picks.isEmpty());
+		assertTrue(p.spent <= budget);
+		long sum = 0;
+		java.util.Set<String> bought = new java.util.HashSet<>();
+		for (SlayerAdvisor.SpendPick x : p.picks)
+		{
+			assertTrue(x.after > x.before);
+			assertTrue("bought once", bought.add(x.upgrade.item));
+			sum += x.upgrade.price;
+		}
+		assertEquals(p.spent, sum);
+		a.ironman = true;
+		assertTrue(advisor.spend(t, a, budget, price).picks.isEmpty());
+	}
+
 	/** For an ironman nothing is bought: the budget set is their own, and upgrades come from drops, recipes or quests. */
 	@Test
 	public void ironmanGearIsSelfMade()

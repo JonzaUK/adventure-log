@@ -184,6 +184,22 @@ public class WindowPreviewTest
 		assertTrue(new File(dir, "window-slayer.png").length() > 0);
 	}
 
+	/** Whether a button or label with this text is showing. */
+	static boolean has(Component c, String text)
+	{
+		boolean[] f = {false};
+		try
+		{
+			SwingUtilities.invokeAndWait(() -> f[0] = all(c).stream().anyMatch(x -> x instanceof AbstractButton && text.equals(((AbstractButton) x).getText())
+				|| x instanceof javax.swing.JLabel && text.equals(((javax.swing.JLabel) x).getText())));
+		}
+		catch (Exception e)
+		{
+			throw new RuntimeException(e);
+		}
+		return f[0];
+	}
+
 	static void click(Component c, String text)
 	{
 		if (c instanceof AbstractButton && text.equals(((AbstractButton) c).getText()))

@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T15:21:42+00:00",
+"generated": "2026-12-13T18:23:39+00:00",
 "source": {
 "name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses",
 "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
@@ -11,6 +11,7 @@
 "slash": 82,
 "str": 82,
 "speed": 4,
+"type": "Whip",
 "id": 4151
 },
 "Adamant arrow": {
@@ -39,12 +40,14 @@
 "slot": "weapon",
 "ranged": 78,
 "speed": 6,
+"type": "Crossbow",
 "id": 9183
 },
 "Adamant dart": {
 "slot": "weapon",
 "rstr": 17,
 "speed": 3,
+"type": "Thrown",
 "id": 810
 },
 "Adamant defender": {
@@ -94,6 +97,7 @@
 "crush": -2,
 "str": 28,
 "speed": 4,
+"type": "Slash Sword",
 "id": 1331
 },
 "Ahrim's hood": {
@@ -112,6 +116,7 @@
 "str": 68,
 "mdmg": 5,
 "speed": 6,
+"type": "Staff",
 "id": 4710
 },
 "Air battlestaff": {
@@ -122,6 +127,7 @@
 "magic": 12,
 "str": 35,
 "speed": 5,
+"type": "Staff",
 "id": 1397
 },
 "Amulet of accuracy": {
@@ -200,6 +206,7 @@
 "slash": 90,
 "str": 86,
 "speed": 4,
+"type": "Whip",
 "id": 12006
 },
 "Abyssal bludgeon": {
@@ -207,6 +214,7 @@
 "crush": 102,
 "str": 85,
 "speed": 4,
+"type": "Bludgeon",
 "id": 13263
 },
 "Abyssal dagger": {
@@ -217,6 +225,7 @@
 "magic": 1,
 "str": 75,
 "speed": 4,
+"type": "Stab Sword",
 "id": 13265
 },
 "Amethyst broad bolts": {
@@ -244,18 +253,21 @@
 "slot": "weapon",
 "rstr": 28,
 "speed": 3,
+"type": "Thrown",
 "id": 25849
 },
 "Accursed sceptre": {
 "slot": "weapon",
 "magic": 22,
 "speed": 4,
+"type": "Powered Staff",
 "id": 27665
 },
 "Accursed sceptre (a)": {
 "slot": "weapon",
 "magic": 22,
 "speed": 5,
+"type": "Staff",
 "id": 27679
 },
 "Amulet of fire": {
@@ -287,6 +299,7 @@
 "str": 50,
 "prayer": -1,
 "speed": 4,
+"type": "Staff",
 "id": 4675
 },
 "Anti-dragon shield": {
@@ -313,6 +326,7 @@
 "str": 14,
 "prayer": 3,
 "speed": 5,
+"type": "Spiked",
 "id": 11061
 },
 "Archers ring (i)": {
@@ -418,6 +432,7 @@
 "slash": 38,
 "str": 8,
 "speed": 4,
+"type": "Slash Sword",
 "id": 19675
 },
 "Ancient d'hide boots": {
@@ -476,6 +491,7 @@
 "str": 132,
 "prayer": 8,
 "speed": 6,
+"type": "2h Sword",
 "id": 26233
 },
 "Ancient ceremonial mask": {
@@ -498,6 +514,7 @@
 "mdmg": 10,
 "prayer": -1,
 "speed": 4,
+"type": "Staff",
 "id": 27624
 },
 "Aranea boots": {
@@ -538,6 +555,7 @@
 "str": 64,
 "prayer": 1,
 "speed": 4,
+"type": "Slash Sword",
 "id": 30955
 },
 "Aquanite hopper": {
@@ -577,6 +595,7 @@
 "crush": -4,
 "str": 6,
 "speed": 4,
+"type": "Stab Sword",
 "id": 10129
 },
 "Barrelchest anchor": {
@@ -586,6 +605,7 @@
 "crush": 92,
 "str": 100,
 "speed": 6,
+"type": "Spiked",
 "id": 10888
 },
 "Barrows gloves": {
@@ -608,6 +628,7 @@
 "str": 132,
 "prayer": 8,
 "speed": 6,
+"type": "2h Sword",
 "id": 11804
 },
 "Armadyl crossbow": {
@@ -615,6 +636,7 @@
 "ranged": 100,
 "prayer": 1,
 "speed": 6,
+"type": "Crossbow",
 "id": 11785
 },
 "Bandos chestplate": {
@@ -756,6 +778,7 @@
 "str": 40,
 "prayer": 2,
 "speed": 4,
+"type": "Blunt",
 "id": 25641
 },
 "Atlatl dart": {
@@ -791,6 +814,7 @@
 "ranged": 34,
 "magic": 3,
 "speed": 3,
+"type": "Crossbow",
 "id": 34681
 },
 "Ascension bolts": {
@@ -884,6 +908,7 @@
 "ranged": 69,
 "str": 71,
 "speed": 5,
+"type": "Salamander",
 "id": 10148
 },
 "Black chinchompa": {
@@ -891,6 +916,7 @@
 "ranged": 80,
 "rstr": 30,
 "speed": 4,
+"type": "Chinchompas",
 "id": 11959
 },
 "Blessed spirit shield": {
@@ -913,6 +939,7 @@
 "slash": 100,
 "str": 93,
 "speed": 4,
+"type": "Slash Sword",
 "id": 23995
 },
 "Blisterwood flail": {
@@ -924,6 +951,7 @@
 "str": 46,
 "prayer": 5,
 "speed": 5,
+"type": "Staff",
 "id": 24699
 },
 "Bellator ring": {
@@ -945,6 +973,7 @@
 "crush": -3,
 "str": 102,
 "speed": 5,
+"type": "Stab Sword",
 "id": 31248
 },
 "Blue d'hide body": {
@@ -980,6 +1009,7 @@
 "magic": 1,
 "str": 4,
 "speed": 4,
+"type": "Stab Sword",
 "id": 8872
 },
 "Boots of lightness": {
@@ -1108,6 +1138,7 @@
 "ranged": 128,
 "rstr": 106,
 "speed": 5,
+"type": "Bow",
 "id": 25865
 },
 "Blood ancient sceptre": {
@@ -1120,6 +1151,7 @@
 "mdmg": 10,
 "prayer": -1,
 "speed": 4,
+"type": "Staff",
 "id": 28260
 },
 "Bone mace": {
@@ -1129,18 +1161,21 @@
 "crush": 60,
 "str": 55,
 "speed": 4,
+"type": "Spiked",
 "id": 28792
 },
 "Bone shortbow": {
 "slot": "2h",
 "ranged": 69,
 "speed": 4,
+"type": "Bow",
 "id": 28794
 },
 "Bone staff": {
 "slot": "weapon",
 "magic": 14,
 "speed": 4,
+"type": "Powered Staff",
 "id": 28796
 },
 "Blood Moon helm": {
@@ -1194,6 +1229,7 @@
 "str": 71,
 "mdmg": 5,
 "speed": 5,
+"type": "Bladed Staff",
 "id": 28988
 },
 "Blisterwood stake": {
@@ -1201,6 +1237,7 @@
 "ranged": 16,
 "rstr": 14,
 "speed": 3,
+"type": "Thrown",
 "id": 33716
 },
 "Cape of Legends": {
@@ -1239,6 +1276,7 @@
 "ranged": 100,
 "rstr": 78,
 "speed": 5,
+"type": "Bow",
 "id": 24123
 },
 "Crystal shield": {
@@ -1261,6 +1299,7 @@
 "magic": -4,
 "str": 118,
 "speed": 7,
+"type": "Polearm",
 "quests": [
 "WESTERN_HARD"
 ],
@@ -1270,6 +1309,7 @@
 "slot": "weapon",
 "ranged": 45,
 "speed": 4,
+"type": "Chinchompas",
 "id": 10033
 },
 "Broad arrows": {
@@ -1285,6 +1325,7 @@
 "Bruma torch": {
 "slot": "weapon",
 "speed": 4,
+"type": "Unarmed",
 "id": 20720
 },
 "Craw's bow": {
@@ -1292,6 +1333,7 @@
 "ranged": 75,
 "rstr": 60,
 "speed": 4,
+"type": "Bow",
 "id": 22550
 },
 "Dagon'hai robe bottom": {
@@ -1322,6 +1364,7 @@
 "crush": 32,
 "str": 42,
 "speed": 5,
+"type": "Pickaxe",
 "id": 23680
 },
 "Crystal harpoon": {
@@ -1330,6 +1373,7 @@
 "slash": 32,
 "str": 42,
 "speed": 5,
+"type": "Stab Sword",
 "id": 23762
 },
 "Crystal helm": {
@@ -1360,6 +1404,7 @@
 "magic": -4,
 "str": 100,
 "speed": 6,
+"type": "2h Sword",
 "id": 27021
 },
 "Burning claws": {
@@ -1368,6 +1413,7 @@
 "slash": 54,
 "str": 32,
 "speed": 4,
+"type": "Claw",
 "id": 29577
 },
 "Bruma torch (off-hand)": {
@@ -1387,6 +1433,7 @@
 "crush": 80,
 "str": 56,
 "speed": 4,
+"type": "Spiked",
 "id": 33631
 },
 "Dragon chainbody": {
@@ -1411,6 +1458,7 @@
 "crush": -2,
 "str": 13,
 "speed": 5,
+"type": "Slash Sword",
 "id": 6746
 },
 "Defence cape": {
@@ -1433,6 +1481,7 @@
 "slot": "weapon",
 "ranged": 42,
 "speed": 5,
+"type": "Crossbow",
 "quests": [
 "THE_LOST_TRIBE"
 ],
@@ -1446,6 +1495,7 @@
 "magic": -4,
 "str": 93,
 "speed": 7,
+"type": "2h Sword",
 "id": 7158
 },
 "Dragon arrow": {
@@ -1460,6 +1510,7 @@
 "crush": 65,
 "str": 85,
 "speed": 6,
+"type": "Axe",
 "id": 1377
 },
 "Dragon dagger": {
@@ -1470,6 +1521,7 @@
 "magic": 1,
 "str": 40,
 "speed": 4,
+"type": "Stab Sword",
 "quests": [
 "LOST_CITY"
 ],
@@ -1479,6 +1531,7 @@
 "slot": "weapon",
 "rstr": 35,
 "speed": 3,
+"type": "Thrown",
 "id": 11230
 },
 "Dragon halberd": {
@@ -1488,6 +1541,7 @@
 "magic": -4,
 "str": 89,
 "speed": 7,
+"type": "Polearm",
 "id": 3204
 },
 "Dragon axe": {
@@ -1497,12 +1551,14 @@
 "crush": 32,
 "str": 42,
 "speed": 5,
+"type": "Axe",
 "id": 6739
 },
 "Dark bow": {
 "slot": "2h",
 "ranged": 95,
 "speed": 9,
+"type": "Bow",
 "id": 12766
 },
 "Dharok's platelegs": {
@@ -1542,6 +1598,7 @@
 "magic": -4,
 "str": 105,
 "speed": 7,
+"type": "Axe",
 "id": 4718
 },
 "Dragon claws": {
@@ -1551,6 +1608,7 @@
 "crush": -4,
 "str": 56,
 "speed": 4,
+"type": "Claw",
 "id": 13652
 },
 "Dragon hasta": {
@@ -1560,6 +1618,7 @@
 "crush": 55,
 "str": 60,
 "speed": 4,
+"type": "Spear",
 "id": 22731
 },
 "Dragon harpoon": {
@@ -1568,12 +1627,14 @@
 "slash": 32,
 "str": 42,
 "speed": 5,
+"type": "Stab Sword",
 "id": 21028
 },
 "Dragon hunter crossbow": {
 "slot": "weapon",
 "ranged": 95,
 "speed": 6,
+"type": "Crossbow",
 "id": 21012
 },
 "Dinh's bulwark": {
@@ -1581,12 +1642,14 @@
 "crush": 124,
 "str": 38,
 "speed": 5,
+"type": "Bulwark",
 "id": 21015
 },
 "Dragon crossbow": {
 "slot": "weapon",
 "ranged": 94,
 "speed": 6,
+"type": "Crossbow",
 "id": 21902
 },
 "Diamond dragon bolts (e)": {
@@ -1599,6 +1662,7 @@
 "ranged": 28,
 "rstr": 30,
 "speed": 3,
+"type": "Thrown",
 "id": 22804
 },
 "Devout boots": {
@@ -1613,6 +1677,7 @@
 "crush": 65,
 "str": 70,
 "speed": 4,
+"type": "Spear",
 "id": 22978
 },
 "Decorative boots (gold)": {
@@ -1642,6 +1707,7 @@
 "magic": 16,
 "mdmg": 10,
 "speed": 4,
+"type": "Staff",
 "id": 30070
 },
 "Diamond ascension bolts (e)": {
@@ -1673,6 +1739,7 @@
 "crush": -2,
 "str": 66,
 "speed": 4,
+"type": "Slash Sword",
 "id": 4587
 },
 "Elemental shield": {
@@ -1693,6 +1760,7 @@
 "crush": 55,
 "str": 60,
 "speed": 4,
+"type": "Spear",
 "id": 1249
 },
 "Dragon mace": {
@@ -1703,6 +1771,7 @@
 "str": 55,
 "prayer": 5,
 "speed": 4,
+"type": "Spiked",
 "id": 1434
 },
 "Dwarven helmet": {
@@ -1724,6 +1793,7 @@
 "crush": 32,
 "str": 42,
 "speed": 5,
+"type": "Pickaxe",
 "id": 11920
 },
 "Dragon warhammer": {
@@ -1734,6 +1804,7 @@
 "magic": -4,
 "str": 85,
 "speed": 6,
+"type": "Blunt",
 "id": 13576
 },
 "Elder chaos top": {
@@ -1759,6 +1830,7 @@
 "crush": 135,
 "str": 147,
 "speed": 6,
+"type": "Blunt",
 "id": 21003
 },
 "Dragon shortsword": {
@@ -1768,6 +1840,7 @@
 "crush": -2,
 "str": 63,
 "speed": 4,
+"type": "Stab Sword",
 "id": 21009
 },
 "Dragon thrownaxe": {
@@ -1775,6 +1848,7 @@
 "ranged": 36,
 "rstr": 47,
 "speed": 5,
+"type": "Thrown",
 "id": 20849
 },
 "Efaritay's aid": {
@@ -1813,6 +1887,7 @@
 "magic": 16,
 "mdmg": 15,
 "speed": 5,
+"type": "Staff",
 "id": 24425
 },
 "Elidinis' ward": {
@@ -1845,6 +1920,7 @@
 "magic": -4,
 "str": 81,
 "speed": 4,
+"type": "Spiked",
 "id": 28997
 },
 "Eclipse Moon helm": {
@@ -1873,6 +1949,7 @@
 "ranged": 87,
 "str": 40,
 "speed": 4,
+"type": "Bow",
 "id": 29000
 },
 "Elite black platebody": {
@@ -1889,6 +1966,7 @@
 "str": 64,
 "prayer": 2,
 "speed": 4,
+"type": "Stab Sword",
 "id": 30957
 },
 "Elemental amulet": {
@@ -1965,6 +2043,7 @@
 "Goblin paint cannon": {
 "slot": "2h",
 "speed": 3,
+"type": "Unarmed",
 "id": 12727
 },
 "Elysian spirit shield": {
@@ -2027,6 +2106,7 @@
 "slash": 55,
 "str": 93,
 "speed": 4,
+"type": "Stab Sword",
 "id": 22324
 },
 "Ferocious gloves": {
@@ -2076,6 +2156,7 @@
 "slash": 70,
 "str": 13,
 "speed": 4,
+"type": "Slash Sword",
 "id": 29589
 },
 "Elite black platelegs": {
@@ -2092,6 +2173,7 @@
 "str": 64,
 "prayer": 2,
 "speed": 4,
+"type": "Blunt",
 "id": 29889
 },
 "Eye of Ayak": {
@@ -2099,6 +2181,7 @@
 "magic": 30,
 "prayer": 2,
 "speed": 3,
+"type": "Powered Staff",
 "id": 31113
 },
 "Gold helmet": {
@@ -2230,7 +2313,8 @@
 "slot": "2h",
 "crush": 81,
 "str": 79,
-"speed": 7
+"speed": 7,
+"type": "Blunt"
 },
 "Granite gloves": {
 "slot": "hands",
@@ -2249,6 +2333,7 @@
 "magic": -3,
 "str": 56,
 "speed": 4,
+"type": "Blunt",
 "id": 21742
 },
 "Guardian boots": {
@@ -2275,6 +2360,7 @@
 "Ham joint": {
 "slot": "weapon",
 "speed": 3,
+"type": "Blunt",
 "id": 23360
 },
 "Hallowfell": {
@@ -2284,6 +2370,7 @@
 "str": 110,
 "prayer": 4,
 "speed": 6,
+"type": "2h Sword",
 "id": 34027
 },
 "Hallowed flail": {
@@ -2294,6 +2381,7 @@
 "str": 46,
 "prayer": 6,
 "speed": 4,
+"type": "Flail",
 "id": 33718
 },
 "Graceful hood (Fremennik)": {
@@ -2341,6 +2429,7 @@
 "magic": 10,
 "str": 50,
 "speed": 5,
+"type": "Staff",
 "id": 1410
 },
 "Infinity gloves": {
@@ -2394,6 +2483,7 @@
 "magic": 10,
 "str": 50,
 "speed": 5,
+"type": "Staff",
 "id": 12658
 },
 "Infernal pickaxe": {
@@ -2403,6 +2493,7 @@
 "crush": 32,
 "str": 42,
 "speed": 5,
+"type": "Pickaxe",
 "id": 13243
 },
 "Infernal axe": {
@@ -2412,6 +2503,7 @@
 "crush": 32,
 "str": 42,
 "speed": 5,
+"type": "Axe",
 "id": 13241
 },
 "Heavy ballista": {
@@ -2419,6 +2511,7 @@
 "ranged": 125,
 "rstr": 15,
 "speed": 7,
+"type": "Crossbow",
 "id": 19481
 },
 "Holy blessing": {
@@ -2442,6 +2535,7 @@
 "slash": 32,
 "str": 42,
 "speed": 5,
+"type": "Stab Sword",
 "id": 21031
 },
 "Infernal cape": {
@@ -2478,11 +2572,13 @@
 "magic": 16,
 "mdmg": 15,
 "speed": 5,
+"type": "Staff",
 "id": 24423
 },
 "Imcando hammer": {
 "slot": "weapon",
 "speed": 6,
+"type": "Blunt",
 "quests": [
 "BELOW_ICE_MOUNTAIN"
 ],
@@ -2498,12 +2594,14 @@
 "mdmg": 10,
 "prayer": -1,
 "speed": 4,
+"type": "Staff",
 "id": 28262
 },
 "Hunters' sunlight crossbow": {
 "slot": "weapon",
 "ranged": 79,
 "speed": 4,
+"type": "Crossbow",
 "id": 28869
 },
 "Imcando hammer (off-hand)": {
@@ -2577,6 +2675,7 @@
 "slot": "2h",
 "ranged": 84,
 "speed": 4,
+"type": "Crossbow",
 "id": 4734
 },
 "Leather body": {
@@ -2604,12 +2703,14 @@
 "slot": "2h",
 "ranged": 69,
 "speed": 4,
+"type": "Bow",
 "id": 861
 },
 "Maple shortbow": {
 "slot": "2h",
 "ranged": 29,
 "speed": 4,
+"type": "Bow",
 "id": 853
 },
 "Leather cowl": {
@@ -2621,12 +2722,14 @@
 "slot": "2h",
 "ranged": 69,
 "speed": 6,
+"type": "Bow",
 "id": 859
 },
 "Magic comp bow": {
 "slot": "2h",
 "ranged": 71,
 "speed": 5,
+"type": "Bow",
 "id": 10284
 },
 "Leather gloves": {
@@ -2640,6 +2743,7 @@
 "crush": 36,
 "str": 50,
 "speed": 5,
+"type": "Spear",
 "id": 4158
 },
 "Leather chaps": {
@@ -2670,6 +2774,7 @@
 "slash": 62,
 "str": 50,
 "speed": 4,
+"type": "Stab Sword",
 "id": 11902
 },
 "Malediction ward": {
@@ -2686,6 +2791,7 @@
 "slot": "2h",
 "ranged": 75,
 "speed": 4,
+"type": "Bow",
 "id": 12788
 },
 "Leaf-bladed battleaxe": {
@@ -2695,6 +2801,7 @@
 "crush": 72,
 "str": 92,
 "speed": 5,
+"type": "Axe",
 "id": 20727
 },
 "Kodai wand": {
@@ -2702,6 +2809,7 @@
 "magic": 28,
 "mdmg": 15,
 "speed": 4,
+"type": "Staff",
 "id": 21006
 },
 "Justiciar faceguard": {
@@ -2733,6 +2841,7 @@
 "str": 96,
 "prayer": 2,
 "speed": 4,
+"type": "Spiked",
 "id": 24417
 },
 "Inquisitor's great helm": {
@@ -2775,6 +2884,7 @@
 "str": 45,
 "prayer": 3,
 "speed": 4,
+"type": "Partisan",
 "id": 25979
 },
 "Keris partisan of breaching": {
@@ -2786,6 +2896,7 @@
 "str": 45,
 "prayer": 3,
 "speed": 4,
+"type": "Partisan",
 "id": 25981
 },
 "Magus ring": {
@@ -2808,6 +2919,7 @@
 "str": 67,
 "prayer": 3,
 "speed": 4,
+"type": "Partisan",
 "id": 30891
 },
 "Mithril arrow": {
@@ -2860,12 +2972,14 @@
 "crush": -2,
 "str": 20,
 "speed": 4,
+"type": "Slash Sword",
 "id": 1329
 },
 "Mithril dart": {
 "slot": "weapon",
 "rstr": 9,
 "speed": 3,
+"type": "Thrown",
 "id": 809
 },
 "Monk's robe top": {
@@ -2890,6 +3004,7 @@
 "magic": 20,
 "mdmg": 10,
 "speed": 4,
+"type": "Staff",
 "id": 6914
 },
 "Mithril gloves": {
@@ -2914,6 +3029,7 @@
 "magic": 14,
 "str": 50,
 "speed": 5,
+"type": "Staff",
 "id": 1401
 },
 "Mystic robe bottom": {
@@ -2949,6 +3065,7 @@
 "magic": 14,
 "str": 50,
 "speed": 5,
+"type": "Staff",
 "id": 20739
 },
 "Masori body": {
@@ -3098,6 +3215,7 @@
 "slot": "2h",
 "ranged": 14,
 "speed": 4,
+"type": "Bow",
 "id": 843
 },
 "Mystic steam staff": {
@@ -3108,6 +3226,7 @@
 "magic": 14,
 "str": 50,
 "speed": 5,
+"type": "Staff",
 "id": 11789
 },
 "Odium ward": {
@@ -3135,6 +3254,7 @@
 "magic": 14,
 "str": 50,
 "speed": 5,
+"type": "Staff",
 "id": 12000
 },
 "Prospector boots": {
@@ -3203,6 +3323,7 @@
 "magic": 16,
 "mdmg": 15,
 "speed": 5,
+"type": "Staff",
 "id": 24422
 },
 "Osmumten's fang": {
@@ -3211,6 +3332,7 @@
 "slash": 75,
 "str": 103,
 "speed": 5,
+"type": "Stab Sword",
 "id": 26219
 },
 "Noxious halberd": {
@@ -3219,6 +3341,7 @@
 "slash": 132,
 "str": 142,
 "speed": 5,
+"type": "Polearm",
 "id": 29796
 },
 "Oathplate chest": {
@@ -3266,6 +3389,7 @@
 "str": 40,
 "prayer": 3,
 "speed": 5,
+"type": "Extending Chain Mace",
 "id": 34715
 },
 "Onyx ascension bolts (e)": {
@@ -3290,6 +3414,7 @@
 "ranged": 70,
 "rstr": 15,
 "speed": 4,
+"type": "Chinchompas",
 "id": 10034
 },
 "Regen bracelet": {
@@ -3346,6 +3471,7 @@
 "ranged": 47,
 "str": 49,
 "speed": 5,
+"type": "Salamander",
 "id": 10147
 },
 "Red spiky vambraces": {
@@ -3470,6 +3596,7 @@
 "str": 62,
 "mdmg": 10,
 "speed": 5,
+"type": "Staff",
 "id": 29594
 },
 "Rune arrow": {
@@ -3493,12 +3620,14 @@
 "slot": "weapon",
 "ranged": 90,
 "speed": 6,
+"type": "Crossbow",
 "id": 9185
 },
 "Rune dart": {
 "slot": "weapon",
 "rstr": 26,
 "speed": 3,
+"type": "Thrown",
 "id": 811
 },
 "Rune full helm": {
@@ -3518,6 +3647,7 @@
 "ranged": 25,
 "rstr": 24,
 "speed": 3,
+"type": "Thrown",
 "id": 868
 },
 "Rune pickaxe": {
@@ -3527,6 +3657,7 @@
 "crush": 24,
 "str": 29,
 "speed": 5,
+"type": "Pickaxe",
 "id": 1275
 },
 "Rune platebody": {
@@ -3554,6 +3685,7 @@
 "crush": -2,
 "str": 39,
 "speed": 4,
+"type": "Stab Sword",
 "id": 1289
 },
 "Ruby bolts (e)": {
@@ -3590,6 +3722,7 @@
 "crush": -2,
 "str": 44,
 "speed": 4,
+"type": "Slash Sword",
 "id": 1333
 },
 "Rune defender": {
@@ -3615,6 +3748,7 @@
 "ranged": 26,
 "rstr": 36,
 "speed": 5,
+"type": "Thrown",
 "id": 805
 },
 "Rune gloves": {
@@ -3638,6 +3772,7 @@
 "str": 132,
 "prayer": 8,
 "speed": 6,
+"type": "2h Sword",
 "id": 11806
 },
 "Saradomin coif": {
@@ -3668,6 +3803,7 @@
 "str": 82,
 "prayer": 2,
 "speed": 4,
+"type": "2h Sword",
 "id": 11838
 },
 "Salve amulet(ei)": {
@@ -3682,6 +3818,7 @@
 "str": 88,
 "prayer": 2,
 "speed": 4,
+"type": "2h Sword",
 "id": 12809
 },
 "Saradomin d'hide boots": {
@@ -3706,6 +3843,7 @@
 "ranged": -4,
 "magic": 25,
 "speed": 4,
+"type": "Powered Staff",
 "id": 22323
 },
 "Scythe of Vitur": {
@@ -3716,6 +3854,7 @@
 "magic": -6,
 "str": 75,
 "speed": 5,
+"type": "Scythe",
 "id": 22325
 },
 "Sarachnis cudgel": {
@@ -3724,6 +3863,7 @@
 "crush": 70,
 "str": 70,
 "speed": 4,
+"type": "Spiked",
 "id": 23528
 },
 "Scorching bow": {
@@ -3731,6 +3871,7 @@
 "ranged": 124,
 "rstr": 40,
 "speed": 5,
+"type": "Bow",
 "id": 29591
 },
 "Rosewood blowpipe": {
@@ -3738,6 +3879,7 @@
 "ranged": 22,
 "rstr": 6,
 "speed": 3,
+"type": "Thrown",
 "id": 31583
 },
 "Rondache": {
@@ -3745,12 +3887,14 @@
 "ranged": -8,
 "magic": -5,
 "str": 8,
+"type": "Unarmed",
 "id": 34719
 },
 "Seercull": {
 "slot": "2h",
 "ranged": 69,
 "speed": 5,
+"type": "Bow",
 "id": 6724
 },
 "Seers ring": {
@@ -3776,6 +3920,7 @@
 "magic": 12,
 "str": 35,
 "speed": 4,
+"type": "Staff",
 "id": 4170
 },
 "Snakeskin bandana": {
@@ -3808,6 +3953,7 @@
 "magic": 12,
 "str": 35,
 "speed": 5,
+"type": "Staff",
 "quests": [
 "SCORPION_CATCHER"
 ],
@@ -3865,6 +4011,7 @@
 "magic": 12,
 "str": 35,
 "speed": 4,
+"type": "Staff",
 "id": 21255
 },
 "Spiked manacles": {
@@ -3886,6 +4033,7 @@
 "crush": 66,
 "str": 125,
 "speed": 5,
+"type": "Axe",
 "id": 28338
 },
 "Soulflame horn": {
@@ -3895,6 +4043,7 @@
 "str": 23,
 "mdmg": 1,
 "speed": 5,
+"type": "Spiked",
 "id": 30759
 },
 "Seeking amethyst arrow": {
@@ -3950,6 +4099,7 @@
 "crush": -2,
 "str": 14,
 "speed": 4,
+"type": "Slash Sword",
 "id": 1325
 },
 "Splitbark boots": {
@@ -3970,6 +4120,7 @@
 "magic": 10,
 "str": 5,
 "speed": 5,
+"type": "Staff",
 "id": 1385
 },
 "Staff of air": {
@@ -3979,6 +4130,7 @@
 "magic": 10,
 "str": 3,
 "speed": 5,
+"type": "Staff",
 "id": 1381
 },
 "Toktz-ket-xil": {
@@ -4016,6 +4168,7 @@
 "magic": 12,
 "str": 35,
 "speed": 5,
+"type": "Staff",
 "id": 11787
 },
 "Staff of the Dead": {
@@ -4026,6 +4179,7 @@
 "str": 72,
 "mdmg": 15,
 "speed": 4,
+"type": "Bladed Staff",
 "id": 11791
 },
 "Tarromin tar": {
@@ -4052,12 +4206,14 @@
 "str": 72,
 "mdmg": 15,
 "speed": 4,
+"type": "Bladed Staff",
 "id": 22296
 },
 "Thammaron's sceptre": {
 "slot": "weapon",
 "magic": 15,
 "speed": 4,
+"type": "Powered Staff",
 "id": 22555
 },
 "Staff of Balance": {
@@ -4068,6 +4224,7 @@
 "str": 72,
 "mdmg": 15,
 "speed": 4,
+"type": "Bladed Staff",
 "id": 24144
 },
 "Spirit angler headband": {
@@ -4090,6 +4247,7 @@
 "slot": "weapon",
 "magic": 15,
 "speed": 5,
+"type": "Staff",
 "id": 27788
 },
 "Sunfire fanatic helm": {
@@ -4119,6 +4277,7 @@
 "slash": 72,
 "str": 64,
 "speed": 4,
+"type": "Slash Sword",
 "id": 29084
 },
 "Tecu salamander": {
@@ -4127,6 +4286,7 @@
 "ranged": 87,
 "str": 91,
 "speed": 5,
+"type": "Salamander",
 "id": 28834
 },
 "Steel ring": {
@@ -4146,6 +4306,7 @@
 "str": 70,
 "prayer": 7,
 "speed": 5,
+"type": "Spear",
 "quests": [
 "THE_BLOOD_MOON_RISES"
 ],
@@ -4158,6 +4319,7 @@
 "crush": -2,
 "str": 49,
 "speed": 4,
+"type": "Stab Sword",
 "id": 6523
 },
 "Toktz-xil-ek": {
@@ -4166,6 +4328,7 @@
 "slash": 48,
 "str": 39,
 "speed": 4,
+"type": "Slash Sword",
 "id": 6525
 },
 "Toktz-xil-ul": {
@@ -4173,6 +4336,7 @@
 "ranged": 69,
 "rstr": 49,
 "speed": 4,
+"type": "Thrown",
 "id": 6522
 },
 "Unholy book": {
@@ -4221,6 +4385,7 @@
 "magic": -4,
 "str": 72,
 "speed": 5,
+"type": "Blunt",
 "id": 4747
 },
 "Verac's brassard": {
@@ -4234,6 +4399,7 @@
 "slot": "weapon",
 "magic": 15,
 "speed": 4,
+"type": "Powered Staff",
 "id": 11907
 },
 "Tyrannical ring (i)": {
@@ -4251,6 +4417,7 @@
 "ranged": 30,
 "rstr": 20,
 "speed": 3,
+"type": "Thrown",
 "id": 12926
 },
 "Toxic Staff of the Dead": {
@@ -4261,12 +4428,14 @@
 "str": 72,
 "mdmg": 15,
 "speed": 4,
+"type": "Bladed Staff",
 "id": 12904
 },
 "Trident of the Swamp": {
 "slot": "weapon",
 "magic": 25,
 "speed": 4,
+"type": "Powered Staff",
 "id": 12899
 },
 "Varrock armour 1": {
@@ -4315,6 +4484,7 @@
 "ranged": 70,
 "rstr": 20,
 "speed": 6,
+"type": "Bow",
 "id": 20997
 },
 "Twisted buckler": {
@@ -4365,6 +4535,7 @@
 "magic": 35,
 "prayer": 1,
 "speed": 5,
+"type": "Powered Staff",
 "id": 27275
 },
 "Ursine chainmace": {
@@ -4375,6 +4546,7 @@
 "str": 74,
 "prayer": 2,
 "speed": 4,
+"type": "Spiked",
 "id": 27660
 },
 "Venator bow": {
@@ -4382,6 +4554,7 @@
 "ranged": 90,
 "rstr": 25,
 "speed": 5,
+"type": "Bow",
 "id": 27610
 },
 "Ultor ring": {
@@ -4401,6 +4574,7 @@
 "rstr": 55,
 "prayer": 2,
 "speed": 7,
+"type": "Thrown",
 "id": 28922
 },
 "Tome of Earth": {
@@ -4416,6 +4590,7 @@
 "magic": 12,
 "str": 22,
 "speed": 6,
+"type": "Staff",
 "id": 30634
 },
 "Tortugan shield": {
@@ -4430,6 +4605,7 @@
 "str": 72,
 "prayer": 6,
 "speed": 5,
+"type": "Spiked",
 "id": 4755
 },
 "Void knight robe": {
@@ -4444,6 +4620,7 @@
 "str": 38,
 "prayer": 6,
 "speed": 5,
+"type": "Staff",
 "id": 8841
 },
 "Void knight top": {
@@ -4465,12 +4642,14 @@
 "slot": "2h",
 "ranged": 20,
 "speed": 4,
+"type": "Bow",
 "id": 849
 },
 "Yew shortbow": {
 "slot": "2h",
 "ranged": 47,
 "speed": 4,
+"type": "Bow",
 "id": 857
 },
 "Wizard hat": {
@@ -4522,6 +4701,7 @@
 "str": 132,
 "prayer": 8,
 "speed": 6,
+"type": "2h Sword",
 "id": 11808
 },
 "Void melee helm": {
@@ -4589,6 +4769,7 @@
 "str": 66,
 "prayer": 2,
 "speed": 4,
+"type": "Spiked",
 "id": 22545
 },
 "Volatile Nightmare staff": {
@@ -4596,6 +4777,7 @@
 "magic": 16,
 "mdmg": 15,
 "speed": 5,
+"type": "Staff",
 "id": 24424
 },
 "Virtus mask": {
@@ -4630,6 +4812,7 @@
 "magic": 5,
 "str": 80,
 "speed": 4,
+"type": "Slash Sword",
 "id": 27690
 },
 "Webweaver bow": {
@@ -4637,12 +4820,14 @@
 "ranged": 85,
 "rstr": 65,
 "speed": 4,
+"type": "Bow",
 "id": 27655
 },
 "Warped sceptre": {
 "slot": "weapon",
 "magic": 12,
 "speed": 4,
+"type": "Powered Staff",
 "id": 28585
 },
 "Zamorak monk bottom": {
@@ -4665,6 +4850,7 @@
 "str": 75,
 "prayer": 2,
 "speed": 4,
+"type": "Spear",
 "id": 11824
 },
 "Zamorakian hasta": {
@@ -4675,6 +4861,7 @@
 "str": 75,
 "prayer": 2,
 "speed": 4,
+"type": "Spear",
 "id": 11889
 },
 "Dragon bolts": {
@@ -4716,6 +4903,7 @@
 "ranged": 110,
 "prayer": 1,
 "speed": 6,
+"type": "Crossbow",
 "id": 26374
 },
 "Zombie axe": {
@@ -4725,6 +4913,7 @@
 "crush": 90,
 "str": 107,
 "speed": 5,
+"type": "Axe",
 "id": 28810
 },
 "Zombie helmet": {
@@ -4741,6 +4930,7 @@
 "mdmg": 15,
 "prayer": 2,
 "speed": 3,
+"type": "Powered Book",
 "id": 34725
 }
 },

@@ -138,6 +138,18 @@ public class ShowcaseTest
 		BufferedImage slay = ImageIO.read(new File(dir, "tall.png"));
 		ImageIO.write(slay, "png", new File(dir, "9-gear-upgrades-full.png"));
 		new File(dir, "tall.png").delete();
+		// the budget plan: press the button and wait for it to finish
+		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Plan what to buy"));
+		for (int i = 0; i < 600 && WindowPreviewTest.has(v[0], "Working it out…"); i++)
+		{
+			Thread.sleep(100);
+		}
+		Thread.sleep(300);
+		SwingUtilities.invokeAndWait(() -> { });
+		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"), "Upgrades for this task");
+		BufferedImage spend = ImageIO.read(new File(dir, "tall.png"));
+		ImageIO.write(spend.getSubimage(0, Math.max(0, spend.getHeight() - 700), spend.getWidth(), Math.min(700, spend.getHeight())), "png", new File(dir, "17-budget-plan.png"));
+		new File(dir, "tall.png").delete();
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Best"));
 		WindowPreviewTest.save(v[0], new File(dir, "4-slayer-best-in-slot.png"));
 		SwingUtilities.invokeAndWait(() -> {

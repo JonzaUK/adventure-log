@@ -147,6 +147,8 @@ public class GameData
 		public double mdmg;
 		public int prayer;
 		public int speed;
+		/** A weapon's type on the Wiki: "Bow", "Crossbow", "Thrown", "Whip", ... */
+		public String type;
 	}
 
 	public static class Price

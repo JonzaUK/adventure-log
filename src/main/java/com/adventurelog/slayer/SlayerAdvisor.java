@@ -147,6 +147,26 @@ public class SlayerAdvisor
 		public List<String> needs = new ArrayList<>();
 	}
 
+	/** One purchase in a budget plan. */
+	public static class SpendPick
+	{
+		public String style;
+		public Upgrade upgrade;
+		/** DPS in that style before and after buying it. */
+		public double before;
+		public double after;
+		/** Money left after it. */
+		public long left;
+	}
+
+	/** How to spend a budget on this task: the upgrade with the most DPS per coin first, again and again. */
+	public static class SpendPlan
+	{
+		public long budget;
+		public long spent;
+		public List<SpendPick> picks = new ArrayList<>();
+	}
+
 	public static class Advice
 	{
 		public List<Build> builds = new ArrayList<>();
@@ -283,6 +303,12 @@ public class SlayerAdvisor
 
 	public Advice advise(GameData.SlayerTask task, Account a, String style, long budget, ToLongFunction<String> price)
 	{
+		return advise(task, a, style, budget, price, null);
+	}
+
+	/** As advise(), with some of your slots set to given items (a budget plan's purchases so far); null empties a slot. */
+	private Advice advise(GameData.SlayerTask task, Account a, String style, long budget, ToLongFunction<String> price, Map<String, String> force)
+	{
 		Advice ad = new Advice();
 		ad.task = task;
 		Set<String> done = planner.impliedDone(a);
@@ -334,6 +360,23 @@ public class SlayerAdvisor
 		if (ad.gear != null)
 		{
 			gear(ad, a, budget, price);
+			if (force != null)
+			{
+				force.forEach((slot, item) -> {
+					Slot sl = ad.slots.stream().filter(x -> x.slot.equals(slot)).findFirst().orElse(null);
+					if (sl == null && item != null)
+					{
+						sl = new Slot();
+						sl.slot = slot;
+						ad.slots.add(sl);
+					}
+					if (sl != null)
+					{
+						sl.yours = item;
+						sl.yoursOffList = item != null;
+					}
+				});
+			}
 			String fam = family(ad.gear.style);
 			GameData.Spell spell = null;
 			for (GameData.Spell sp : data.spells)
@@ -378,6 +421,98 @@ public class SlayerAdvisor
 			}
 		}
 		return ad;
+	}
+
+	/**
+	 * Spend a budget on a task: across every combat style it can be fought with, buy the upgrade that adds
+	 * the largest share of that style's DPS per coin, then look again with it owned, until nothing you can
+	 * wear now fits in what's left. Only Grand Exchange items: an ironman gets an empty plan.
+	 */
+	public SpendPlan spend(GameData.SlayerTask task, Account a, long budget, ToLongFunction<String> price)
+	{
+		SpendPlan plan = new SpendPlan();
+		plan.budget = budget;
+		if (a.ironman || budget <= 0)
+		{
+			return plan;
+		}
+		Account acc = a.copy();
+		List<String> styles = advise(task, acc, null, 0, price).styles;
+		Map<String, Advice> cache = new java.util.HashMap<>();
+		// what each style's set looks like after the purchases so far
+		Map<String, Map<String, String>> sets = new java.util.HashMap<>();
+		long left = budget;
+		for (int round = 0; round < 15; round++)
+		{
+			SpendPick best = null;
+			double bestScore = 0;
+			// gains are measured against your best style's DPS, so a style you hardly hit with doesn't look better than it is
+			double top = 0;
+			for (String style : styles)
+			{
+				Advice ad = cache.computeIfAbsent(style, s -> advise(task, acc, s, 0, price, sets.get(s)));
+				if (!ad.builds.isEmpty() && ad.builds.get(0).dps != null)
+				{
+					top = Math.max(top, ad.builds.get(0).dps.dps);
+				}
+			}
+			for (String style : styles)
+			{
+				Advice ad = cache.get(style);
+				if (ad.builds.isEmpty() || ad.builds.get(0).dps == null || ad.builds.get(0).dps.dps <= 0)
+				{
+					continue;
+				}
+				double base = ad.builds.get(0).dps.dps;
+				for (Upgrade u : ad.upgrades)
+				{
+					if (u.owned || u.price <= 0 || u.price > left || !u.needs.isEmpty())
+					{
+						continue;
+					}
+					double score = (u.gain / Math.max(top, base)) / Math.max(u.price, 1000);
+					if (best == null || score > bestScore)
+					{
+						best = new SpendPick();
+						best.style = style;
+						best.upgrade = u;
+						best.before = base;
+						best.after = u.dps;
+						bestScore = score;
+					}
+				}
+			}
+			if (best == null)
+			{
+				break;
+			}
+			left -= best.upgrade.price;
+			best.left = left;
+			plan.picks.add(best);
+			acc.owned.put(best.upgrade.item, 1);
+			acc.bankSeen = true;
+			Map<String, String> set = sets.computeIfAbsent(best.style, x -> new java.util.HashMap<>());
+			set.put(best.upgrade.slot, best.upgrade.item);
+			GameData.Bonuses bought = data.gear.get(best.upgrade.item);
+			if (bought != null && "2h".equals(bought.slot))
+			{
+				set.put("shield", null);
+			}
+			else if ("shield".equals(best.upgrade.slot))
+			{
+				// a shield needs a one-handed weapon: if the set's weapon is two-handed, the shield isn't worn
+				Advice cur = cache.get(best.style);
+				String w = cur.slots.stream().filter(x -> "weapon".equals(x.slot)).map(x -> x.yours).findFirst().orElse(null);
+				GameData.Bonuses wb = w == null ? null : data.gear.get(w);
+				if (wb != null && "2h".equals(wb.slot))
+				{
+					set.remove("shield");
+				}
+			}
+			cache.clear(); // what you own changed for every style
+		}
+		plan.spent = budget - left;
+		return plan;
 	}
 
 	private Place place(GameData.Location l, Account a, Set<String> done)
@@ -801,11 +936,48 @@ public class SlayerAdvisor
 		return out;
 	}
 
+	/** Whether the weapon fires this ammo: arrows from bows, bolts from crossbows, javelins from ballistas. */
+	boolean ammoFits(String weapon, String ammo)
+	{
+		GameData.Bonuses w = weapon == null ? null : data.gear.get(weapon);
+		if (w == null || w.type == null)
+		{
+			return true; // not known: count it
+		}
+		String t = w.type.toLowerCase(java.util.Locale.ROOT);
+		String a = ammo.toLowerCase(java.util.Locale.ROOT);
+		if (weapon.toLowerCase(java.util.Locale.ROOT).contains("ballista"))
+		{
+			return a.contains("javelin");
+		}
+		if (t.equals("bow"))
+		{
+			return a.contains("arrow");
+		}
+		if (t.equals("crossbow"))
+		{
+			return a.contains("bolt");
+		}
+		if (t.equals("thrown") || t.equals("chinchompas") || t.equals("salamander") || t.startsWith("powered"))
+		{
+			return false;
+		}
+		return true; // melee weapons: ammo bonuses don't matter
+	}
+
 	private Build build(String name, String fam, List<Slot> slots, int tier)
 	{
 		Build b = new Build();
 		b.name = name;
 		int stab = 0, slash = 0, crush = 0;
+		String weapon = null;
+		for (Slot s : slots)
+		{
+			if ("weapon".equals(s.slot))
+			{
+				weapon = tier == 0 ? s.yours : tier == 1 ? s.budget : s.bis;
+			}
+		}
 		for (Slot s : slots)
 		{
 			String item = tier == 0 ? s.yours : tier == 1 ? s.budget : s.bis;
@@ -820,6 +992,10 @@ public class SlayerAdvisor
 				continue;
 			}
 			b.known++;
+			if ("ammo".equals(g.slot) && !ammoFits(weapon, item))
+			{
+				continue; // a bow can't fire bolts, and a thrown weapon uses no ammo at all
+			}
 			stab += g.stab;
 			slash += g.slash;
 			crush += g.crush;

@@ -1564,7 +1564,84 @@ public class AdventureLogView extends JPanel
 			}
 		}
 
+		if (!account.ironman && !ad.styles.isEmpty())
+		{
+			long budget = config.gearBudget() * 1000L;
+			out.add(Ui.gap(6));
+			out.add(Ui.section("Spend your " + Ui.gp(budget) + " budget"));
+			JPanel holder = Ui.column();
+			Osrs.StoneButton go = Osrs.button("Plan what to buy");
+			go.setFont(Ui.small());
+			go.setToolTipText("Upgrades in the order that adds the most DPS per coin, across every style this monster can be fought with");
+			go.addActionListener(e -> {
+				go.setEnabled(false);
+				go.setText("Working it out…");
+				new javax.swing.SwingWorker<SlayerAdvisor.SpendPlan, Void>()
+				{
+					@Override
+					protected SlayerAdvisor.SpendPlan doInBackground()
+					{
+						return advisor.spend(t, account, budget, price);
+					}
+
+					@Override
+					protected void done()
+					{
+						try
+						{
+							holder.removeAll();
+							spendPlan(holder, get());
+						}
+						catch (Exception ex)
+						{
+							holder.add(Ui.label("Couldn't work out a plan.", Ui.small(), Ui.BAD));
+						}
+						holder.revalidate();
+						holder.repaint();
+					}
+				}.execute();
+			});
+			JPanel r = Ui.row(6);
+			r.add(go);
+			r.add(Ui.label("Change the budget in the plugin's settings.", Ui.small(), Ui.DIM));
+			holder.add(r);
+			out.add(holder);
+		}
+
 		return out;
+	}
+
+	/** A budget plan: what to buy, in order, with the DPS each adds and the money left. */
+	void spendPlan(JPanel holder, SlayerAdvisor.SpendPlan p)
+	{
+		if (p.picks.isEmpty())
+		{
+			holder.add(Ui.label("Nothing you can wear now adds DPS here within " + Ui.gp(p.budget) + ".", Ui.body(), Ui.DIM));
+			return;
+		}
+		holder.add(Ui.label("Buy in this order (" + Ui.gp(p.spent) + " of " + Ui.gp(p.budget) + "). Each one is measured with the ones before it.", Ui.small(), Ui.DIM));
+		int i = 1;
+		for (SlayerAdvisor.SpendPick x : p.picks)
+		{
+			JPanel row = Ui.card(Ui.EDGE);
+			JPanel line = Ui.row(8);
+			line.add(Ui.label(i++ + ".", Ui.body(), Ui.DIM));
+			line.add(itemLabel(x.upgrade.item));
+			line.add(Ui.label(x.upgrade.item, Ui.body(), Ui.TEXT));
+			line.add(Ui.chip("~" + Ui.gp(x.upgrade.price), Ui.PARCHMENT, Ui.CARD_HI));
+			JLabel st = Ui.chip(x.style, Ui.GOLD, Ui.CARD_HI);
+			BufferedImage ic = actions.skillIcon(styleSkill(x.style));
+			if (ic != null)
+			{
+				st.setIcon(new ImageIcon(ic.getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH)));
+			}
+			line.add(st);
+			line.add(Ui.chip(String.format(Locale.ENGLISH, "%.2f → %.2f DPS", x.before, x.after), Ui.OK, Ui.CARD_HI));
+			line.add(Ui.label(Ui.gp(x.left) + " left", Ui.small(), Ui.DIM));
+			row.add(line);
+			holder.add(row);
+			holder.add(Ui.gap(3));
+		}
 	}
 
 	/** The skill whose icon stands for a gear style, e.g. "Magic - Ice Barrage" → Magic. */
