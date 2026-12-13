@@ -587,4 +587,50 @@ public class PlannerTest
 		assertEquals(Integer.valueOf(40), com.adventurelog.plan.History.before(prog, "Dragon Slayer II", 7, t));
 		assertNull(com.adventurelog.plan.History.before(prog, "Fire cape", 7, t));
 	}
+
+	static List<String[]> goalList()
+	{
+		List<String[]> out = new java.util.ArrayList<>();
+		data.quests.forEach((k, q) -> {
+			if (!q.hidden)
+			{
+				out.add(new String[]{"diary".equals(q.kind) ? "diary" : "quest", k, q.name});
+			}
+		});
+		data.bosses.keySet().forEach(b -> out.add(new String[]{"boss", b, b}));
+		java.util.Set<String> items = new java.util.TreeSet<>();
+		data.items.forEach((k, it) -> {
+			if (!it.materialOnly && (!it.recipes.isEmpty() || !it.drops.isEmpty()))
+			{
+				items.add(k);
+			}
+		});
+		items.addAll(planner.rewardItemNames());
+		items.addAll(data.wearQuests.keySet());
+		items.addAll(data.shopRewards.keySet());
+		items.forEach(n -> out.add(new String[]{"item", n, n}));
+		return out;
+	}
+
+	@Test
+	public void suggestions()
+	{
+		List<String[]> goals = goalList();
+		long t0 = System.nanoTime();
+		Account fresh = new Account();
+		fresh.members = true;
+		List<Planner.Suggestion> s = planner.suggestions(goals, fresh, price, 15);
+		long t1 = System.nanoTime();
+		System.out.println("SUGGEST fresh in " + (t1 - t0) / 1_000_000 + " ms");
+		s.forEach(x -> System.out.println("SUGGEST  " + x.distance.name + " | " + x.distance.text() + " | " + x.why));
+		Account mid = ShowcaseTest.sample(data, planner);
+		t0 = System.nanoTime();
+		List<Planner.Suggestion> m = planner.suggestions(goals, mid, price, 15);
+		System.out.println("SUGGEST mid in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
+		m.forEach(x -> System.out.println("SUGGEST  " + x.distance.name + " | " + x.distance.text() + " | " + x.why));
+		assertFalse(s.isEmpty());
+		assertFalse(m.isEmpty());
+		// nothing done or owned is suggested
+		assertTrue(m.stream().noneMatch(x -> mid.done.contains(x.distance.key) || mid.owns(x.distance.key)));
+	}
 }

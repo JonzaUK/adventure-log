@@ -92,6 +92,9 @@ public class AdventureLogView extends JPanel
 	private final Map<Goal, Boolean> readyCache = new HashMap<>();
 	/** Closest goals for the current account, worked out when the Closest filter is first shown. */
 	private Map<Goal, Planner.Distance> closest;
+	/** The Suggested list, worked out when first shown and again when the account changes. */
+	private Map<Goal, Planner.Suggestion> suggested;
+	private List<Goal> suggestedOrder;
 	private List<Goal> closestOrder;
 	private String category = "all";
 	/** Told which goal is picked, so the plugin can remember it. */
@@ -352,8 +355,14 @@ public class AdventureLogView extends JPanel
 					l.setForeground(Ui.GOLD);
 					return l;
 				}
+				Planner.Suggestion sug = "suggested".equals(category) && suggested != null ? suggested.get(g) : null;
 				Planner.Distance dist = "closest".equals(category) && closest != null ? closest.get(g) : null;
-				if (dist != null)
+				if (sug != null)
+				{
+					l.setText("<html>" + Ui.esc(g.name) + " <font color='" + (sug.distance.ready ? "#6FCF6F" : "#FFB83F") + "'>· "
+						+ Ui.esc(sug.distance.text()) + "</font><br><font color='#958B7A'>" + Ui.esc(sug.why) + "</font></html>");
+				}
+				else if (dist != null)
 				{
 					l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font> <font color='" + (dist.ready ? "#6FCF6F" : "#FFB83F")
 						+ "'>· " + Ui.esc(dist.text()) + "</font></html>");
@@ -384,10 +393,10 @@ public class AdventureLogView extends JPanel
 		JPanel top = new JPanel(new BorderLayout(0, 6));
 		top.setOpaque(false);
 		top.add(search, BorderLayout.NORTH);
-		JPanel cats = new JPanel(new GridLayout(2, 0, 2, 2));
+		JPanel cats = new JPanel(new GridLayout(3, 0, 2, 2));
 		cats.setOpaque(false);
 		ButtonGroup cg = new ButtonGroup();
-		String[][] kinds = {{"all", "All"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}, {"skill", "Skills"}, {"big", "Capes/CAs"}};
+		String[][] kinds = {{"all", "All"}, {"suggested", "Suggested"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}, {"skill", "Skills"}, {"big", "Capes/CAs"}};
 		for (String[] k : kinds)
 		{
 			JToggleButton b = Osrs.toggle(k[1], null, k[0].equals(category));
@@ -459,6 +468,33 @@ public class AdventureLogView extends JPanel
 		{
 			goalModel.addElement(new Goal("skill", typed, Planner.skillGoalName(typed)));
 		}
+		if ("suggested".equals(category))
+		{
+			if (suggested == null)
+			{
+				List<String[]> list = new ArrayList<>();
+				allGoals.forEach(g -> list.add(new String[]{g.kind, g.key, g.name}));
+				suggested = new HashMap<>();
+				suggestedOrder = new ArrayList<>();
+				for (Planner.Suggestion sg : planner.suggestions(list, account, price, 40))
+				{
+					Goal g = allGoals.stream().filter(x -> x.kind.equals(sg.distance.kind) && x.key.equals(sg.distance.key)).findFirst().orElse(null);
+					if (g != null)
+					{
+						suggested.put(g, sg);
+						suggestedOrder.add(g);
+					}
+				}
+			}
+			for (Goal g : suggestedOrder)
+			{
+				if (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q))
+				{
+					goalModel.addElement(g);
+				}
+			}
+			return;
+		}
 		if ("closest".equals(category))
 		{
 			if (closest == null)
@@ -503,6 +539,21 @@ public class AdventureLogView extends JPanel
 		}
 	}
 
+	private static void selectToggle(java.awt.Container c, String label)
+	{
+		for (java.awt.Component k : c.getComponents())
+		{
+			if (k instanceof JToggleButton && label.equals(((JToggleButton) k).getText()))
+			{
+				((JToggleButton) k).setSelected(true);
+			}
+			else if (k instanceof java.awt.Container)
+			{
+				selectToggle((java.awt.Container) k, label);
+			}
+		}
+	}
+
 	/** Pick a goal from outside (e.g. the sidebar). */
 	/** Open the Slayer tab on what to spend Slayer points on. */
 	public void selectPoints()
@@ -523,6 +574,20 @@ public class AdventureLogView extends JPanel
 	{
 		tabs.select(2);
 		bossList.setSelectedValue(name, true);
+	}
+
+	/** Show one of the goal list's categories ("suggested", "closest", ...) with the search cleared, and open its first goal. */
+	public void selectCategory(String kind, String label)
+	{
+		tabs.select(0);
+		search.setText("");
+		category = kind;
+		selectToggle(this, label);
+		filter();
+		if (!goalModel.isEmpty())
+		{
+			goals.setSelectedIndex(0);
+		}
 	}
 
 	public void selectGoal(String name)
@@ -2080,6 +2145,7 @@ public class AdventureLogView extends JPanel
 		account = a;
 		readyCache.clear();
 		closest = null;
+		suggested = null;
 		boolean taskChanged = task != null ? !task.equals(currentTask) : currentTask != null;
 		currentTask = task;
 		taskArea = area;
@@ -2092,7 +2158,7 @@ public class AdventureLogView extends JPanel
 			return;
 		}
 		goals.repaint();
-		if ("closest".equals(category))
+		if ("closest".equals(category) || "suggested".equals(category))
 		{
 			goalsChanged(); // the order changes with the account
 		}

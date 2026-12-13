@@ -227,6 +227,9 @@ public class ShowcaseTest
 		});
 		PanelActions.HISTORY.clear();
 		PanelActions.PROGRESS.clear();
+		SwingUtilities.invokeAndWait(() -> v[0].selectCategory("suggested", "Suggested"));
+		WindowPreviewTest.save(v[0], new File(dir, "20-suggested.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectCategory("all", "All"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectBlocks());
 		WindowPreviewTest.save(v[0], new File(dir, "14-block-and-skip.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("80 Agility"));

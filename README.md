@@ -56,6 +56,13 @@ The **Adventure Log** button in the sidebar opens two tabs:
   quests and diaries you can do now first, then the rest by quests left and levels to train. Done
   goals, and items or bosses you can already get, are left out. The sidebar shows the top few when no
   goal is picked.
+- **Suggested**: with no goal in mind, the window's "Suggested" filter (and the sidebar, when no goal
+  is picked) lists what opens the most for your account: quests and diaries that many other quests,
+  diaries and bosses need, and gear that many Slayer tasks and bosses recommend, weighed against how
+  far away each is. Worked out from the data, not a hand-made list.
+- **Progress log**: the quests, diaries and levels you finish, by day, with this week's totals and how
+  each goal moved. Kept in your RuneLite settings for that account; progress made elsewhere shows up
+  the next time you log in with the plugin.
 - **My goals**: add any number of goals ("+ Add to my goals") and pick "★ My goals" to plan them as one
   route. Quests and levels they share are done once, in one order, and each goal's last step is marked
   "goal done". The on-screen box follows the combined route when it's the goal you picked last.
@@ -204,7 +211,11 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 20. ~~Slayer block and skip advice~~ per master, from the Wiki's task weights and your gear's DPS;
    ~~what each diary task still needs~~ (levels, quests, combat); ~~training time estimates~~ at Wise
    Old Man's efficient rates.
-21. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+21. ~~Boosts~~ for quest level requirements (cheap tradeable boosts from the Wiki); ~~skill level goals~~
+   ("70 agility"); ~~minigame reward gear as goals~~ (Graceful, Void, ...: tools/gen_shop_rewards.py);
+   ~~what to buy with a budget~~; ~~Slayer points~~ (tools/gen_slayer_rewards.py); ~~progress log~~;
+   ~~suggestions~~ (the "Suggested" filter: quests many goals need, gear many setups use).
+22. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

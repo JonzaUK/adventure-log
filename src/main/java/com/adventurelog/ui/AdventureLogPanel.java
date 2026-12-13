@@ -366,6 +366,29 @@ public class AdventureLogPanel extends PluginPanel
 		}
 	}
 
+	/** Goals that open the most for this account and are within reach, as links that pick them. */
+	private String suggestedHtml()
+	{
+		if (account.levels.isEmpty())
+		{
+			return "";
+		}
+		List<String[]> list = new ArrayList<>();
+		allGoals.forEach(g -> list.add(new String[]{g.kind, g.key, g.label}));
+		List<Planner.Suggestion> top = planner.suggestions(list, account, price, 6);
+		if (top.isEmpty())
+		{
+			return "";
+		}
+		StringBuilder h = new StringBuilder("<h3>Worth doing next</h3><ul>");
+		top.forEach(sg -> {
+			Planner.Distance d = sg.distance;
+			h.append("<li><a href='pick:").append(d.kind).append('|').append(esc(d.key)).append("'>").append(esc(d.name)).append("</a> <span class=")
+				.append(d.ready ? "ok" : "gold").append('>').append(esc(d.text())).append("</span><br><span class=dim>").append(esc(sg.why)).append("</span></li>");
+		});
+		return h.append("</ul>").toString();
+	}
+
 	/** The goals closest to done for this account, as links that pick them. */
 	private String closestHtml()
 	{
@@ -391,7 +414,7 @@ public class AdventureLogPanel extends PluginPanel
 		Goal g = goals.getSelectedValue();
 		if (g == null)
 		{
-			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + closestHtml() + accountNote()));
+			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + suggestedHtml() + closestHtml() + accountNote()));
 			return;
 		}
 		Route r;

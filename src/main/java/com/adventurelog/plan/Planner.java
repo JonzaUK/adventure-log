@@ -1688,6 +1688,140 @@ public class Planner
 		return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
 	}
 
+	/** A goal worth working towards: how close it is, and why it helps. */
+	public static class Suggestion
+	{
+		public Distance distance;
+		/** How many other goals need it (quests, diaries), or gear setups that recommend it (items). */
+		public int uses;
+		public String why;
+		public double score;
+	}
+
+	/** Quest or diary key -> how many other quests, diaries and bosses have it on their route. */
+	private Map<String, Integer> questUses;
+	/** Item -> how many Slayer tasks and bosses list it in the Wiki's recommended gear. */
+	private Map<String, Integer> itemUses;
+
+	/**
+	 * How often each quest is on another goal's route, planned from a fresh account so every
+	 * prerequisite counts. Worked out once; it depends only on the data.
+	 */
+	private synchronized Map<String, Integer> questUses(List<String[]> goals, ToLongFunction<String> price)
+	{
+		if (questUses == null)
+		{
+			Map<String, Integer> uses = new HashMap<>();
+			Account fresh = new Account();
+			fresh.members = true;
+			for (String[] g : goals)
+			{
+				// items are left out: hundreds of them share a few quests, which would drown the count
+				if (!"quest".equals(g[0]) && !"diary".equals(g[0]) && !"boss".equals(g[0]))
+				{
+					continue;
+				}
+				try
+				{
+					for (Route.QuestStep q : planGoal(g[0], g[1], fresh, price).quests)
+					{
+						if (!q.key.equals(g[1]))
+						{
+							uses.merge(q.key, 1, Integer::sum);
+						}
+					}
+				}
+				catch (RuntimeException e)
+				{
+					// a goal the data can't plan adds nothing
+				}
+			}
+			questUses = uses;
+		}
+		return questUses;
+	}
+
+	private synchronized Map<String, Integer> itemUses()
+	{
+		if (itemUses == null)
+		{
+			Map<String, Integer> uses = new HashMap<>();
+			List<List<GameData.GearStyle>> setups = new ArrayList<>();
+			data.tasks.values().forEach(t -> setups.add(t.styles));
+			data.bosses.values().forEach(b -> setups.add(b.styles));
+			for (List<GameData.GearStyle> styles : setups)
+			{
+				Set<String> seen = new HashSet<>();
+				for (GameData.GearStyle st : styles)
+				{
+					for (List<GameData.GearPick> picks : st.slots.values())
+					{
+						for (GameData.GearPick p : picks)
+						{
+							seen.add(p.item);
+							seen.addAll(p.or);
+						}
+					}
+				}
+				seen.forEach(i -> uses.merge(i, 1, Integer::sum));
+			}
+			itemUses = uses;
+		}
+		return itemUses;
+	}
+
+	/**
+	 * Goals that open up the most for this account and are within reach: quests and diaries that many
+	 * other goals need, and items many Slayer tasks and bosses recommend. Ranked by how much each
+	 * opens against how far away it is; done and owned ones are left out.
+	 */
+	public List<Suggestion> suggestions(List<String[]> goals, Account a, ToLongFunction<String> price, int limit)
+	{
+		Map<String, Integer> qu = questUses(goals, price);
+		Map<String, Integer> iu = itemUses();
+		List<Suggestion> out = new ArrayList<>();
+		for (String[] g : goals)
+		{
+			boolean quest = "quest".equals(g[0]) || "diary".equals(g[0]);
+			if (!quest && !"item".equals(g[0]))
+			{
+				continue;
+			}
+			int uses = quest ? qu.getOrDefault(g[1], 0) : iu.getOrDefault(g[1], 0);
+			if (uses < 3)
+			{
+				continue;
+			}
+			Distance d;
+			try
+			{
+				d = distance(g[0], g[1], g[2], a, price);
+			}
+			catch (RuntimeException e)
+			{
+				continue;
+			}
+			if (d == null)
+			{
+				continue;
+			}
+			// boss drops aren't "close" however few quests stand in the way: the distance doesn't count kills
+			if (!quest && !planGoal(g[0], g[1], a, price).kills.isEmpty())
+			{
+				continue;
+			}
+			Suggestion sg = new Suggestion();
+			sg.distance = d;
+			sg.uses = uses;
+			sg.why = quest ? "needed for " + uses + " quests, diaries, bosses" : "gear for " + uses + " Slayer tasks, bosses";
+			// a goal's worth grows slower than its count; distance counts in full
+			sg.score = Math.sqrt(uses) / (2.0 + d.score());
+			out.add(sg);
+		}
+		out.sort(Comparator.comparingDouble((Suggestion x) -> -x.score).thenComparing(x -> x.distance.name));
+		return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
+	}
+
 	/** An item, and what it takes to wear it, so a bought item is not shown as ready when you cannot use it. */
 	private List<Req> itemReqs(String name)
 	{
