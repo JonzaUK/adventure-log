@@ -198,9 +198,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 11. ~~Our own DPS engine~~ (prayers, potions, styles, common set and weapon effects).
 12. ~~Gear upgrades~~ (per slot, by DPS on the task, split by your budget).
 13. ~~Closest goals~~ (the "Closest" filter in the window; the sidebar lists them when no goal is picked).
-14. Next, in order:
+14. ~~Bosses and items as steps~~ (after the quests and training they need; the on-screen box shows them too).
+15. Next, in order:
    "closest goals"; bosses and items as steps; ironman routes; Plugin Hub check.
-15. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+16. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

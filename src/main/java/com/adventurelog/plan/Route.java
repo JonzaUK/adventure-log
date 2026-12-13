@@ -76,6 +76,10 @@ public class Route
 		public boolean boostable;
 		/** The goal this step finishes, if it's one of the goals. */
 		public String completes;
+		/** For kind "kill": the boss. */
+		public String boss;
+		/** For kind "item": how to get the item. */
+		public ItemStep item;
 
 		/** "Attack 1 → 30, Strength 1 → 30". */
 		public String levelText()
@@ -83,6 +87,26 @@ public class Route
 			StringBuilder b = new StringBuilder();
 			levels.forEach((k, v) -> b.append(b.length() > 0 ? ", " : "").append(k).append(' ').append(v[0]).append(" \u2192 ").append(v[1]));
 			return b.toString();
+		}
+
+		static String itemText(ItemStep it)
+		{
+			String n = (it.qty > 1 ? it.qty + " × " : "") + it.item;
+			switch (it.how == null ? "" : it.how)
+			{
+				case "buy":
+					return "Buy " + n;
+				case "make":
+					return "Make " + n;
+				case "drop":
+					return "Get " + n + " from " + it.from;
+				case "reward":
+					return "Get " + n + " (a reward from " + it.from + ")";
+				case "claim":
+					return "Claim " + n + " (after " + it.from + ")";
+				default:
+					return "Get " + n;
+			}
 		}
 
 		/** What the step says to do, in a line. */
@@ -94,6 +118,10 @@ public class Route
 					return quest.name;
 				case "start":
 					return "Start " + quest.name;
+				case "kill":
+					return "Kill " + boss + (forWhat != null && !forWhat.equals(boss) ? " for " + forWhat : "");
+				case "item":
+					return itemText(item);
 				case "combat":
 					return levels.isEmpty() ? "Raise your combat level from " + have + " to " + need + " for " + forWhat
 						: "Train " + levelText() + " for combat level " + need + " (" + forWhat + ")";

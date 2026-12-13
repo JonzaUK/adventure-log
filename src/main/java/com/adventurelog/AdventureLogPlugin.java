@@ -447,6 +447,14 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			return Planner.combatLevel(a) >= s.need;
 		}
+		if ("item".equals(s.kind))
+		{
+			return a.owns(s.item.item);
+		}
+		if ("kill".equals(s.kind))
+		{
+			return false; // kill counts aren't read; the step goes when its goal or item is reached
+		}
 		return s.levels.entrySet().stream().allMatch(e -> a.level(e.getKey()) >= e.getValue()[1]);
 	}
 

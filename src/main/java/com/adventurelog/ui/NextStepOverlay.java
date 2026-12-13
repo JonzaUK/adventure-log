@@ -98,6 +98,11 @@ public class NextStepOverlay extends OverlayPanel
 				p.getChildren().add(LineComponent.builder().left("Takes you to " + b).leftColor(GREEN).build());
 			}
 		}
+		else if ("kill".equals(st.kind) || "item".equals(st.kind))
+		{
+			p.getChildren().add(LineComponent.builder().left("kill".equals(st.kind) ? "Next kill" : "Next item").leftColor(DIM).build());
+			p.getChildren().add(LineComponent.builder().left(st.text()).leftColor(Color.WHITE).build());
+		}
 		else if (st.levels.isEmpty())
 		{
 			p.getChildren().add(LineComponent.builder().left("Raise combat level to " + st.need).leftColor(GOLD).build());

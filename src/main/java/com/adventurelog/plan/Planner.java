@@ -534,6 +534,39 @@ public class Planner
 		{
 			j.steps.add(combatStep(sim, route.combat.need, route.combat.why, top));
 		}
+		// then the bosses and items: kills that aren't just for a drop, then each item, materials first
+		for (String boss : route.kills)
+		{
+			if (route.steps.stream().anyMatch(i -> "drop".equals(i.how) && boss.equals(i.from)))
+			{
+				continue;
+			}
+			Route.Step k = new Route.Step();
+			k.kind = "kill";
+			k.boss = boss;
+			k.forWhat = route.goal;
+			if (boss.equals(route.goal) || route.goals.contains(boss))
+			{
+				k.completes = boss;
+			}
+			j.steps.add(k);
+		}
+		for (Route.ItemStep it : route.steps)
+		{
+			if (a.owns(it.item))
+			{
+				continue;
+			}
+			Route.Step s = new Route.Step();
+			s.kind = "item";
+			s.item = it;
+			s.forWhat = it.why;
+			if (it.item.equals(route.goal) || route.goals.contains(it.item))
+			{
+				s.completes = it.item;
+			}
+			j.steps.add(s);
+		}
 		for (String sk : SKILLS)
 		{
 			int sum = 0;

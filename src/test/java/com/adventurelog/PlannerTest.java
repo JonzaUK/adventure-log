@@ -381,4 +381,24 @@ public class PlannerTest
 		Planner.Distance ds2 = all.stream().filter(d -> d.key.equals("DRAGON_SLAYER_II")).findFirst().get();
 		assertTrue(ds2.quests > 20 && !ds2.ready);
 	}
+
+	/** Kills and items come into the step list after the quests and training they need. */
+	@Test
+	public void killsAndItemsAreSteps()
+	{
+		Account a = fresh(true);
+		Route r = planner.planItem("Ferocious gloves", a, price);
+		Route.Journey j = planner.journey(r, a, price);
+		java.util.List<String> kinds = new java.util.ArrayList<>();
+		j.steps.forEach(s -> kinds.add(s.kind));
+		int firstItem = kinds.indexOf("item");
+		assertTrue("has item steps: " + kinds, firstItem >= 0);
+		assertTrue("quests and training come first", kinds.subList(firstItem, kinds.size()).stream().allMatch(k -> k.equals("item") || k.equals("kill")));
+		Route.Step last = j.steps.get(j.steps.size() - 1);
+		assertEquals("Make Ferocious gloves", last.text());
+		assertTrue(j.steps.stream().anyMatch(s -> "item".equals(s.kind) && s.text().contains("from Alchemical Hydra")));
+		Route vork = planner.planBoss("Vorkath", a, price);
+		Route.Step k = planner.journey(vork, a, price).steps.stream().filter(s -> "kill".equals(s.kind)).findFirst().get();
+		assertEquals("Kill Vorkath", k.text());
+	}
 }

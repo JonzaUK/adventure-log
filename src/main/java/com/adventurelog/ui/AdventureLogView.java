@@ -664,17 +664,10 @@ public class AdventureLogView extends JPanel
 			routeBody.add(Ui.text("Can't be fitted in yet: " + String.join(", ", jy.stuck), Ui.body(), Ui.BAD));
 		}
 
-		if (!r.kills.isEmpty() && !"boss".equals(g.kind))
-		{
-			routeBody.add(Ui.section("Bosses to kill"));
-			JPanel row = Ui.row(6);
-			r.kills.forEach(k -> row.add(Ui.chip(k, Ui.TEXT, Ui.CARD)));
-			routeBody.add(row);
-		}
-
 		if (!r.steps.isEmpty())
 		{
-			routeBody.add(Ui.section("Items"));
+			// the steps above say how to get each; this is the shopping list, with what you have
+			routeBody.add(Ui.section("Items on the way"));
 			for (Route.ItemStep s : r.steps)
 			{
 				JPanel row = Ui.card(account.owns(s.item) ? Ui.OK : Ui.EDGE);
@@ -823,6 +816,31 @@ public class AdventureLogView extends JPanel
 			if (st.lampsKept > 0)
 			{
 				line.add(Ui.chip("keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + " for later", Ui.DIM, Ui.CARD_HI));
+			}
+			return line;
+		}
+		if ("kill".equals(st.kind) || "item".equals(st.kind))
+		{
+			if ("item".equals(st.kind))
+			{
+				line.add(itemLabel(st.item.item));
+			}
+			line.add(Ui.label(st.text(), f, Ui.PARCHMENT));
+			if ("item".equals(st.kind) && "buy".equals(st.item.how))
+			{
+				long p = price.applyAsLong(st.item.item);
+				if (p > 0)
+				{
+					line.add(Ui.chip("~" + Ui.gp(p * st.item.qty), Ui.PARCHMENT, Ui.CARD_HI));
+				}
+			}
+			if (st.completes != null && actions.myGoals().size() > 1)
+			{
+				line.add(Ui.chip("★ goal done", Ui.GOLD, Ui.CARD));
+			}
+			if (st.forWhat != null && st.item != null && !st.forWhat.equals(st.item.item) && !"kill".equals(st.kind))
+			{
+				line.add(Ui.label("for " + st.forWhat, Ui.small(), Ui.DIM));
 			}
 			return line;
 		}

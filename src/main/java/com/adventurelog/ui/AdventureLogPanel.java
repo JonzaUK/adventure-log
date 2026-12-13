@@ -420,15 +420,9 @@ public class AdventureLogPanel extends PluginPanel
 		{
 			h.append("<p class=bad>Can't fit in yet: ").append(esc(String.join(", ", jy.stuck))).append("</p>");
 		}
-		if (!r.kills.isEmpty() && !"boss".equals(g.kind))
-		{
-			h.append("<h3>Bosses</h3><ul>");
-			r.kills.forEach(k -> h.append("<li>").append(esc(k)).append("</li>"));
-			h.append("</ul>");
-		}
 		if (!r.steps.isEmpty())
 		{
-			h.append("<h3>Items</h3><ul>");
+			h.append("<h3>Items on the way</h3><ul>");
 			for (Route.ItemStep s : r.steps)
 			{
 				h.append("<li>").append(s.how.substring(0, 1).toUpperCase(Locale.ROOT)).append(s.how.substring(1)).append(' ')
@@ -469,6 +463,11 @@ public class AdventureLogPanel extends PluginPanel
 				+ st.lamps.entrySet().stream().map(e -> " <span class=gold>lamp: " + java.text.NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(e.getValue())) + " " + e.getKey() + "</span>")
 				.collect(java.util.stream.Collectors.joining())
 				+ (st.lampsKept > 0 ? " <span class=dim>(keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + ")</span>" : "");
+		}
+		if ("kill".equals(st.kind) || "item".equals(st.kind))
+		{
+			return esc(st.text()) + (st.item != null && st.forWhat != null && !st.forWhat.equals(st.item.item) ? " <span class=dim>for " + esc(st.forWhat) + "</span>" : "")
+				+ (st.completes != null && actions.myGoals().size() > 1 ? " <span class=gold>&#9733; goal</span>" : "");
 		}
 		return "<b class=gold>" + esc(st.text()) + "</b>" + (st.boostable ? " <span class=dim>(a boost is fine)</span>" : "");
 	}
