@@ -207,8 +207,9 @@ bought. "Next step" is the first quest on the route whose requirements are all m
    Achievement tiers (points from the game, and the tasks to do next, monsters you can fight first).
 19. ~~Boss tab~~ in the window: the boss's stats, gear sets with DPS and kill time (off task), and
    upgrades, from each boss's Wiki strategy page (tools/gen_boss_combat.py).
-20. Next: Slayer block and skip advice;
-   what each diary task still needs; rough training time estimates.
+20. ~~Slayer block and skip advice~~ per master, from the Wiki's task weights and your gear's DPS;
+   ~~what each diary task still needs~~ (levels, quests, combat); ~~training time estimates~~ at Wise
+   Old Man's efficient rates.
 21. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
@@ -216,6 +217,7 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 
 - Quest requirements: [Quest Helper](https://github.com/Zoinkwiz/quest-helper), BSD 2-Clause, Copyright (c) 2020, Zoinkwiz. Its licence text is reproduced in `NOTICE`.
 - Slayer location access: [Shortest Path](https://github.com/Skretzo/shortest-path) by Skretzo and contributors, BSD 2-Clause.
+- Training rates: [Wise Old Man](https://github.com/wise-old-man/wise-old-man) efficient hours played (EHP) rates, MIT, Copyright (c) 2020 Ruben Amendoeira. Its licence text is in `NOTICE`.
 - Plugin template: [RuneLite example-plugin](https://github.com/runelite/example-plugin).
 - Quest names and ids: [RuneLite](https://github.com/runelite/runelite), BSD 2-Clause.
 - Bosses, drops, recipes, Slayer tasks, monsters, locations, recommended gear, quest cross-check, prices: [Old School RuneScape Wiki](https://oldschool.runescape.wiki), CC BY-NC-SA 3.0. Generated data that comes from the Wiki carries that licence.

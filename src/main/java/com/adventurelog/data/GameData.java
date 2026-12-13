@@ -11,12 +11,40 @@ public class GameData
 	public Map<String, Boss> bosses = Collections.emptyMap();
 	public Map<String, Item> items = Collections.emptyMap();
 	public Map<String, SlayerTask> tasks = Collections.emptyMap();
+	/** Each Slayer master's task weights: master -> task -> weight (and the unlock it needs, if any). */
+	public Map<String, Map<String, TaskWeight>> weights = Collections.emptyMap();
+
+	public static class TaskWeight
+	{
+		public int weight;
+		/** The Slayer reward unlock the task needs ("Watch the birdie"), or null. */
+		public String unlock;
+	}
 	/** Tradeable items by name: the id (for live prices) and the generator's snapshot price. */
 	public Map<String, Price> prices = Collections.emptyMap();
 	/** Combat bonuses of recommended gear, by item name. */
 	public Map<String, Bonuses> gear = Collections.emptyMap();
 	/** Quests that must be done to wear an item, from the quests' rewards and the items' Wiki pages. */
 	public Map<String, List<String>> wearQuests = Collections.emptyMap();
+
+	/** Each achievement diary's tasks and what each needs (skills, quests, combat), by diary key. */
+	public Map<String, List<DiaryTask>> diaryTasks = Collections.emptyMap();
+
+	public static class DiaryTask
+	{
+		public String task;
+		public List<Req> requires = Collections.emptyList();
+	}
+
+	/** XP an hour by skill and XP bracket ("main" and "ironman"), from Wise Old Man's efficient rates. */
+	public Map<String, Map<String, List<Rate>>> trainingRates = Collections.emptyMap();
+
+	public static class Rate
+	{
+		public int startExp;
+		public int rate;
+		public String method;
+	}
 
 	/** Combat Achievement tiers (points each task is worth, points to reach it), lowest first. */
 	public Map<String, CaTier> caTiers = Collections.emptyMap();

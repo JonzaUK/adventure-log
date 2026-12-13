@@ -165,8 +165,9 @@ def main():
                 reqs.append({"type": "any", "of": [{"type": "quest", "quest": a} for a in alts], "text": plain(other)})
             elif alts and all(alts):
                 reqs += [{"type": "quest", "quest": a} for a in alts]
-            else:
+            elif plain(other).strip().strip(".").lower() not in ("none", "n/a", ""):
                 reqs.append({"type": "other", "text": plain(other)})
+        reqs = [r for r in reqs if not (r["type"] == "other" and plain(r["text"]).strip().strip(".").lower() in ("none", "n/a", ""))]
         for r in reqs:
             if r["type"] == "combat": r["soft"] = True
         masters = {}

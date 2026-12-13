@@ -1,0 +1,1420 @@
+{
+"generated": "2026-12-13T15:45:09Z",
+"source": {
+"name": "Wise Old Man efficient hours played (EHP) rates",
+"url": "https://github.com/wise-old-man/wise-old-man",
+"licence": "MIT, Copyright (c) 2020 Ruben Amendoeira"
+},
+"rates": {
+"main": {
+"Attack": [
+{
+"startExp": 0,
+"rate": 15000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 37224,
+"rate": 38000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 100000,
+"rate": 55000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 1000000,
+"rate": 65000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 1210421,
+"rate": 315000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 13034431,
+"rate": 505000,
+"method": "Bonus XP from Slayer"
+}
+],
+"Defence": [
+{
+"startExp": 0,
+"rate": 420000,
+"method": "Chinning in Kruk's Dungeon"
+}
+],
+"Strength": [
+{
+"startExp": 0,
+"rate": 15000,
+"method": "Quests"
+},
+{
+"startExp": 37224,
+"rate": 38000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 61512,
+"rate": 145000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 449428,
+"rate": 245000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 1986068,
+"rate": 300000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 6517253,
+"rate": 335000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 13034431,
+"rate": 415000,
+"method": "Bonus XP from Slayer"
+}
+],
+"Ranged": [
+{
+"startExp": 0,
+"rate": 250000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 6517253,
+"rate": 330000,
+"method": "Bonus XP from Slayer"
+},
+{
+"startExp": 13034431,
+"rate": 1190000,
+"method": "Chinning maniacal monkeys"
+}
+],
+"Prayer": [
+{
+"startExp": 0,
+"rate": 1670000,
+"method": "Dagannoth bones at the chaos altar"
+},
+{
+"startExp": 737627,
+"rate": 2000000,
+"method": "Superior dragon bones at the chaos altar"
+}
+],
+"Cooking": [
+{
+"startExp": 0,
+"rate": 172800,
+"method": "1t poison karambwan"
+},
+{
+"startExp": 13363,
+"rate": 519100,
+"method": "1t karambwan"
+},
+{
+"startExp": 37224,
+"rate": 591600,
+"method": "1t karambwan"
+},
+{
+"startExp": 101333,
+"rate": 663600,
+"method": "1t karambwan"
+},
+{
+"startExp": 273742,
+"rate": 735700,
+"method": "1t karambwan"
+},
+{
+"startExp": 737627,
+"rate": 808000,
+"method": "1t karambwan"
+},
+{
+"startExp": 1986068,
+"rate": 880400,
+"method": "1t karambwan"
+},
+{
+"startExp": 5346332,
+"rate": 948100,
+"method": "1t karambwan"
+},
+{
+"startExp": 13034431,
+"rate": 980000,
+"method": "1t karambwan"
+}
+],
+"Woodcutting": [
+{
+"startExp": 0,
+"rate": 29000,
+"method": "Quests and trees"
+},
+{
+"startExp": 2411,
+"rate": 56000,
+"method": "2t oaks (average rate)"
+},
+{
+"startExp": 22406,
+"rate": 93174,
+"method": "1.5t teaks"
+},
+{
+"startExp": 41171,
+"rate": 114728,
+"method": "1.5t teaks"
+},
+{
+"startExp": 111945,
+"rate": 127339,
+"method": "1.5t teaks"
+},
+{
+"startExp": 302288,
+"rate": 172507,
+"method": "1.5t teaks"
+},
+{
+"startExp": 814445,
+"rate": 194022,
+"method": "1.5t teaks"
+},
+{
+"startExp": 1986068,
+"rate": 207636,
+"method": "1.5t teaks"
+},
+{
+"startExp": 5346332,
+"rate": 221977,
+"method": "1.5t teaks"
+},
+{
+"startExp": 13034431,
+"rate": 235000,
+"method": "1.5t teaks"
+}
+],
+"Fishing": [
+{
+"startExp": 0,
+"rate": 29200,
+"method": "Quests"
+},
+{
+"startExp": 14612,
+"rate": 46592,
+"method": "3t fly fishing"
+},
+{
+"startExp": 75127,
+"rate": 84686,
+"method": "Drift net fishing (67.7k hunter & 58k fishing xp/h)"
+},
+{
+"startExp": 106046,
+"rate": 97867,
+"method": "Drift net fishing (84.7k hunter & 67k fishing xp/h)"
+},
+{
+"startExp": 229685,
+"rate": 112877,
+"method": "Drift net fishing (98.7k hunter & 74.9k fishing xp/h)"
+},
+{
+"startExp": 302288,
+"rate": 128082,
+"method": "Drift net fishing (112.8k hunter & 83.3k fishing xp/h)"
+},
+{
+"startExp": 593234,
+"rate": 139313,
+"method": "Drift net fishing (123k hunter & 90.5k fishing xp/h)"
+},
+{
+"startExp": 737627,
+"rate": 132800,
+"method": "Drift net fishing (123k hunter & 93.3k fishing xp/h) + 2t swordfish & tuna"
+}
+],
+"Firemaking": [
+{
+"startExp": 0,
+"rate": 73700,
+"method": "Colored logs"
+},
+{
+"startExp": 22406,
+"rate": 138900,
+"method": "Teak logs"
+},
+{
+"startExp": 45529,
+"rate": 184250,
+"method": "Arctic pine logs"
+},
+{
+"startExp": 61512,
+"rate": 198990,
+"method": "Maple logs"
+},
+{
+"startExp": 101333,
+"rate": 403745,
+"method": "Artefacts with firemaking (160.5k thieving & 135.9k firemaking xp/h)"
+},
+{
+"startExp": 273742,
+"rate": 551169,
+"method": "Artefacts with firemaking (191k thieving & 174.7k firemaking xp/h)"
+},
+{
+"startExp": 1210421,
+"rate": 775388,
+"method": "Artefacts with firemaking (220.6k thieving & 262.1k firemaking xp/h)"
+},
+{
+"startExp": 5346332,
+"rate": 872198,
+"method": "Artefacts with firemaking (242.2k thieving & 302k firemaking xp/h)"
+}
+],
+"Crafting": [
+{
+"startExp": 0,
+"rate": 37000,
+"method": "Leather items"
+},
+{
+"startExp": 4470,
+"rate": 139000,
+"method": "Sapphires"
+},
+{
+"startExp": 9730,
+"rate": 187650,
+"method": "Emeralds"
+},
+{
+"startExp": 20224,
+"rate": 236300,
+"method": "Rubies"
+},
+{
+"startExp": 50339,
+"rate": 298850,
+"method": "Diamonds"
+},
+{
+"startExp": 368599,
+"rate": 335230,
+"method": "Green d'hide bodies"
+},
+{
+"startExp": 814445,
+"rate": 378490,
+"method": "Blue d'hide bodies"
+},
+{
+"startExp": 1475581,
+"rate": 421740,
+"method": "Red d'hide bodies"
+},
+{
+"startExp": 2951373,
+"rate": 465000,
+"method": "Black d'hide bodies"
+}
+],
+"Smithing": [
+{
+"startExp": 0,
+"rate": 46500,
+"method": "Quests"
+},
+{
+"startExp": 37224,
+"rate": 475000,
+"method": "Dolo Blast Furnace gold"
+},
+{
+"startExp": 13034431,
+"rate": 505000,
+"method": "Dolo Blast Furnace gold"
+}
+],
+"Mining": [
+{
+"startExp": 0,
+"rate": 20000,
+"method": "Quests"
+},
+{
+"startExp": 35025,
+"rate": 50600,
+"method": "Motherlode Mine for the prospector kit and Shooting Stars for the celestial ring"
+},
+{
+"startExp": 393485,
+"rate": 106540,
+"method": "3t granite"
+},
+{
+"startExp": 1210421,
+"rate": 112166,
+"method": "3t granite"
+},
+{
+"startExp": 3258594,
+"rate": 116760,
+"method": "3t granite"
+},
+{
+"startExp": 8771558,
+"rate": 119438,
+"method": "3t granite"
+},
+{
+"startExp": 13034431,
+"rate": 126000,
+"method": "3t granite"
+}
+],
+"Herblore": [
+{
+"startExp": 0,
+"rate": 11100,
+"method": "Quests"
+},
+{
+"startExp": 8025,
+"rate": 218750,
+"method": "Serum 207's"
+},
+{
+"startExp": 123660,
+"rate": 293750,
+"method": "Super energies"
+},
+{
+"startExp": 166636,
+"rate": 312500,
+"method": "Super strengths"
+},
+{
+"startExp": 368599,
+"rate": 356250,
+"method": "Super restores"
+},
+{
+"startExp": 496254,
+"rate": 375000,
+"method": "Super defences"
+},
+{
+"startExp": 668051,
+"rate": 393750,
+"method": "Antifire potions"
+},
+{
+"startExp": 899257,
+"rate": 406250,
+"method": "Ranging potions"
+},
+{
+"startExp": 1336443,
+"rate": 431250,
+"method": "Magic potions"
+},
+{
+"startExp": 1475581,
+"rate": 535500,
+"method": "1t stamina potions"
+},
+{
+"startExp": 2951373,
+"rate": 577500,
+"method": "1t extended antifires"
+},
+{
+"startExp": 3972294,
+"rate": 630000,
+"method": "1t anti-venoms"
+},
+{
+"startExp": 11805606,
+"rate": 840000,
+"method": "1t extended super antifires"
+}
+],
+"Agility": [
+{
+"startExp": 0,
+"rate": 15100,
+"method": "Quests"
+},
+{
+"startExp": 75127,
+"rate": 35000,
+"method": "Wilderness Agility Course"
+},
+{
+"startExp": 123660,
+"rate": 45000,
+"method": "Hallowed Sepulchre"
+},
+{
+"startExp": 333804,
+"rate": 56300,
+"method": "Hallowed Sepulchre"
+},
+{
+"startExp": 899257,
+"rate": 68900,
+"method": "Hallowed Sepulchre"
+},
+{
+"startExp": 2421087,
+"rate": 79700,
+"method": "Hallowed Sepulchre"
+},
+{
+"startExp": 6517253,
+"rate": 102000,
+"method": "Hallowed Sepulchre with ancient & forgotten brews"
+}
+],
+"Thieving": [
+{
+"startExp": 0,
+"rate": 15000,
+"method": "Quests, fruit stalls"
+},
+{
+"startExp": 61512,
+"rate": 80000,
+"method": "Blackjacking"
+},
+{
+"startExp": 91721,
+"rate": 241906,
+"method": "Artefacts with firemaking (160.5k thieving & 135.9k firemaking xp/h)"
+},
+{
+"startExp": 295315,
+"rate": 279597,
+"method": "Artefacts with firemaking (191k thieving & 174.7k firemaking xp/h)"
+},
+{
+"startExp": 1319012,
+"rate": 333283,
+"method": "Artefacts with firemaking (220.6k thieving & 262.1k firemaking xp/h)"
+},
+{
+"startExp": 4799743,
+"rate": 370532,
+"method": "Artefacts with firemaking (242.2k thieving & 302k firemaking xp/h)"
+},
+{
+"startExp": 10966391,
+"rate": 363882,
+"method": "Artefacts with ancient brews (255.6k thieving & 250k herblore xp/h)"
+},
+{
+"startExp": 13034431,
+"rate": 370169,
+"method": "Artefacts with ancient brews after 200m firemaking (260k thieving & 250k herblore xp/h)"
+}
+],
+"Slayer": [
+{
+"startExp": 0,
+"rate": 5000,
+"method": "Efficient slayer"
+},
+{
+"startExp": 37224,
+"rate": 12000,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 101333,
+"rate": 40000,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 449428,
+"rate": 74250,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 1986068,
+"rate": 79000,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 3258594,
+"rate": 86500,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 5346332,
+"rate": 87000,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 7195629,
+"rate": 93000,
+"method": "Efficient Slayer"
+},
+{
+"startExp": 13034431,
+"rate": 105800,
+"method": "Efficient Slayer"
+}
+],
+"Farming": [
+{
+"startExp": 0,
+"rate": 16000,
+"method": "Quests"
+},
+{
+"startExp": 32500,
+"rate": 304000,
+"method": "Tree runs"
+},
+{
+"startExp": 61512,
+"rate": 506000,
+"method": "Tree runs"
+},
+{
+"startExp": 166636,
+"rate": 719000,
+"method": "Tree runs"
+},
+{
+"startExp": 273742,
+"rate": 1083000,
+"method": "Tree runs"
+},
+{
+"startExp": 605032,
+"rate": 1362000,
+"method": "Tree runs"
+},
+{
+"startExp": 1210421,
+"rate": 1896000,
+"method": "Tree runs"
+},
+{
+"startExp": 2192818,
+"rate": 2314000,
+"method": "Tree runs"
+},
+{
+"startExp": 3258594,
+"rate": 2475000,
+"method": "Tree runs"
+},
+{
+"startExp": 5346332,
+"rate": 2500000,
+"method": "Tree runs"
+}
+],
+"Runecraft": [
+{
+"startExp": 0,
+"rate": 13600,
+"method": "Quests"
+},
+{
+"startExp": 33210,
+"rate": 45000,
+"method": "GotR rewards"
+},
+{
+"startExp": 1210421,
+"rate": 75400,
+"method": "Solo mud runes"
+},
+{
+"startExp": 3258594,
+"rate": 106100,
+"method": "Solo mud runes"
+},
+{
+"startExp": 13034431,
+"rate": 162000,
+"method": "Duo lava runes"
+}
+],
+"Hunter": [
+{
+"startExp": 0,
+"rate": 30000,
+"method": "Varrock museum and birdhouses"
+},
+{
+"startExp": 2107,
+"rate": 83000,
+"method": "Oak birdhouses"
+},
+{
+"startExp": 7028,
+"rate": 110000,
+"method": "Willow birdhouses"
+},
+{
+"startExp": 20224,
+"rate": 138000,
+"method": "Teak birdhouses"
+},
+{
+"startExp": 55649,
+"rate": 215112,
+"method": "Drift net fishing (67.7k hunter & 58.0k fishing xp/h)"
+},
+{
+"startExp": 91721,
+"rate": 268770,
+"method": "Drift net fishing (84.7k hunter & 67.0k fishing xp/h)"
+},
+{
+"startExp": 24886,
+"rate": 293310,
+"method": "Drift net fishing (98.7k hunter & 74.9k fishing xp/h)"
+},
+{
+"startExp": 343551,
+"rate": 322424,
+"method": "Drift net fishing (112.8k hunter & 83.3k fishing xp/h)"
+},
+{
+"startExp": 737627,
+"rate": 350697,
+"method": "Drift net fishing (123.0k hunter & 90.5k fishing xp/h)"
+}
+],
+"Construction": [
+{
+"startExp": 0,
+"rate": 54700,
+"method": "Low-level furniture"
+},
+{
+"startExp": 18247,
+"rate": 450000,
+"method": "Oak larders"
+},
+{
+"startExp": 123660,
+"rate": 950000,
+"method": "Mahogany tables"
+},
+{
+"startExp": 1475581,
+"rate": 1070000,
+"method": "Mahogany benches"
+}
+],
+"Sailing": [
+{
+"startExp": 0,
+"rate": 10000,
+"method": "Port tasks, Charting & Quests"
+},
+{
+"startExp": 13363,
+"rate": 25000,
+"method": "Barracuda trials (The Tempor Tantrum)"
+},
+{
+"startExp": 101333,
+"rate": 35000,
+"method": "Large shipwrecks with boost"
+},
+{
+"startExp": 166636,
+"rate": 85000,
+"method": "Barracuda Trials (The Jubbly Jive)"
+},
+{
+"startExp": 899257,
+"rate": 205000,
+"method": "Barracuda Trials (The Gwenith Glide) - Camphor hull"
+},
+{
+"startExp": 5346332,
+"rate": 240000,
+"method": "Barracuda Trials (The Gwenith Glide) - Rosewood hull"
+}
+]
+},
+"ironman": {
+"Attack": [
+{
+"startExp": 0,
+"rate": 186400,
+"method": "Chally 2 alt tzhaar (rate based on strength and defence such that chally on shared is 1:1)"
+}
+],
+"Defence": [
+{
+"startExp": 0,
+"rate": 768000,
+"method": "Defensive chinning (378k rate)"
+}
+],
+"Strength": [
+{
+"startExp": 0,
+"rate": 300000,
+"method": "Chally 2 alt tzhaar"
+}
+],
+"Ranged": [
+{
+"startExp": 0,
+"rate": 17000,
+"method": "Quests + void"
+},
+{
+"startExp": 203254,
+"rate": 565900,
+"method": "Red chins (448k rate)"
+},
+{
+"startExp": 449428,
+"rate": 842800,
+"method": "Black chins (641k rate)"
+},
+{
+"startExp": 737627,
+"rate": 1123600,
+"method": "Black chins (755k rate)"
+},
+{
+"startExp": 1986068,
+"rate": 1310100,
+"method": "Black chins (866k rate)"
+},
+{
+"startExp": 5346332,
+"rate": 1489400,
+"method": "Black chins (937k rate)"
+},
+{
+"startExp": 13034431,
+"rate": 1560900,
+"method": "Black chins (1008k rate)"
+}
+],
+"Prayer": [
+{
+"startExp": 0,
+"rate": 175900,
+"method": "Wildy green dragons (340/hr, melees scaled to 600k true rate)"
+}
+],
+"Cooking": [
+{
+"startExp": 0,
+"rate": 74300,
+"method": "2t cook fish from wt"
+},
+{
+"startExp": 13363,
+"rate": 232200,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 37224,
+"rate": 264800,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 101333,
+"rate": 297400,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 273742,
+"rate": 330000,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 737627,
+"rate": 362600,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 1986068,
+"rate": 395200,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 5346332,
+"rate": 425600,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+},
+{
+"startExp": 13034431,
+"rate": 440000,
+"method": "Multi Client Shop hop 1t karambwans with alt"
+}
+],
+"Woodcutting": [
+{
+"startExp": 0,
+"rate": 7000,
+"method": "Trees"
+},
+{
+"startExp": 2411,
+"rate": 25000,
+"method": "Oak trees"
+},
+{
+"startExp": 22406,
+"rate": 45000,
+"method": "Teak trees"
+},
+{
+"startExp": 75416,
+"rate": 0,
+"method": "0 time from wt"
+},
+{
+"startExp": 368599,
+"rate": 158600,
+"method": "1.5t teaks"
+},
+{
+"startExp": 737627,
+"rate": 169900,
+"method": "1.5t teaks"
+},
+{
+"startExp": 1986068,
+"rate": 182200,
+"method": "1.5t teaks"
+},
+{
+"startExp": 5346332,
+"rate": 194000,
+"method": "1.5t teaks"
+},
+{
+"startExp": 13034431,
+"rate": 202400,
+"method": "1.5t redwoods with crystal axe, banking ~80% of logs for artefacts (187.6k wc, 33.7k fm rate)"
+}
+],
+"Fletching": [
+{
+"startExp": 0,
+"rate": 1524300,
+"method": "Broads at sepulchre, hourlies, mahog homes and zmi"
+}
+],
+"Fishing": [
+{
+"startExp": 0,
+"rate": 15000,
+"method": "Quests + Fly fishing"
+},
+{
+"startExp": 22406,
+"rate": 32000,
+"method": "Tempoross for barrel"
+},
+{
+"startExp": 302288,
+"rate": 67200,
+"method": "Aerial for angler"
+},
+{
+"startExp": 737627,
+"rate": 115500,
+"method": "Decant Barblore (93.0k rate)"
+},
+{
+"startExp": 2951373,
+"rate": 126400,
+"method": "Decant Barblore (98.6k rate)"
+},
+{
+"startExp": 5902831,
+"rate": 133800,
+"method": "Decant Barblore (102.2k rate)"
+},
+{
+"startExp": 10692629,
+"rate": 138300,
+"method": "Decant Barblore (104.3k rate)"
+},
+{
+"startExp": 13034431,
+"rate": 141800,
+"method": "Decant Barblore (107.0k rate)"
+}
+],
+"Firemaking": [
+{
+"startExp": 0,
+"rate": 45000,
+"method": "Reg, oak, teak logs"
+},
+{
+"startExp": 101333,
+"rate": 233900,
+"method": "World hop wt (223.1k rate)"
+},
+{
+"startExp": 273742,
+"rate": 274800,
+"method": "World hop wt (273.9k rate)"
+},
+{
+"startExp": 737627,
+"rate": 317100,
+"method": "World hop wt (316.0k rate)"
+},
+{
+"startExp": 1986068,
+"rate": 359300,
+"method": "World hop wt (358.0k rate)"
+},
+{
+"startExp": 5346332,
+"rate": 398800,
+"method": "World hop wt (397.4k rate)"
+},
+{
+"startExp": 13034431,
+"rate": 462400,
+"method": "World hop wt (420.0k rate)"
+}
+],
+"Crafting": [
+{
+"startExp": 0,
+"rate": 50000,
+"method": "Quests + celastrus bark & daily bstaves for early gp (~1.5k staves) + no-superglassmake glassblow"
+},
+{
+"startExp": 333804,
+"rate": 347700,
+"method": "Superglassmake, gems from mining cut 0 time with gem bag, misc jewellry, bh xp, diamond amulet (u)"
+},
+{
+"startExp": 3539592,
+"rate": 260100,
+"method": "Lantern lens at zmi"
+},
+{
+"startExp": 3972294,
+"rate": 331100,
+"method": "Light orb at zmi"
+},
+{
+"startExp": 13034431,
+"rate": 207200,
+"method": "Light orb at zmi"
+}
+],
+"Smithing": [
+{
+"startExp": 0,
+"rate": 72800,
+"method": "Quests, wt ore + gold"
+},
+{
+"startExp": 273742,
+"rate": 350000,
+"method": "2 client gold"
+},
+{
+"startExp": 13034431,
+"rate": 375000,
+"method": "2 client gold"
+}
+],
+"Mining": [
+{
+"startExp": 0,
+"rate": 25000,
+"method": "Quests + 1.5t stars for celestial ring + 3t sandstone (drop all)"
+},
+{
+"startExp": 27473,
+"rate": 70600,
+"method": "3s1g (Keep 1kg)"
+},
+{
+"startExp": 150872,
+"rate": 72600,
+"method": "3s1g (Drop 1kg)"
+},
+{
+"startExp": 273742,
+"rate": 17000,
+"method": "1.5t Daeyalt for 99 rc (505k essence)"
+},
+{
+"startExp": 1283073,
+"rate": 99600,
+"method": "3t gem rocks"
+},
+{
+"startExp": 3258594,
+"rate": 45200,
+"method": "MLM for outfit, gem bag, coal bag"
+},
+{
+"startExp": 4385776,
+"rate": 108700,
+"method": "3t gem rocks"
+},
+{
+"startExp": 11441686,
+"rate": 90200,
+"method": "Sandstone for 99 crafting"
+},
+{
+"startExp": 13034431,
+"rate": 125000,
+"method": "3t granite"
+}
+],
+"Herblore": [
+{
+"startExp": 0,
+"rate": 70000,
+"method": "Contracts, spirit seeds, kingdom, herbtodt etc"
+},
+{
+"startExp": 13034431,
+"rate": 76000,
+"method": "Contracts, spirit seeds, kingdom, herbtodt etc"
+}
+],
+"Agility": [
+{
+"startExp": 0,
+"rate": 10000,
+"method": "Quests"
+},
+{
+"startExp": 61512,
+"rate": 45000,
+"method": "BXP from fishing"
+},
+{
+"startExp": 123660,
+"rate": 45000,
+"method": "BXP from fishing"
+},
+{
+"startExp": 333804,
+"rate": 56300,
+"method": "BXP from fishing"
+},
+{
+"startExp": 899257,
+"rate": 66700,
+"method": "BXP from fishing"
+},
+{
+"startExp": 1152279,
+"rate": 69700,
+"method": "Sepulchre with looting + multiskill, thieving ehp, nail/plank time for bridges (64.0k real time rate)"
+},
+{
+"startExp": 2421087,
+"rate": 76600,
+"method": "Sepulchre with looting + multiskill, thieving ehp, nail/plank time for bridges (72.6k real time rate)"
+},
+{
+"startExp": 6517253,
+"rate": 93300,
+"method": "Sepulchre with looting + multiskill, thieving ehp, nail/plank time for bridges (89.0k real time rate)"
+},
+{
+"startExp": 13034431,
+"rate": 97600,
+"method": "Sepulchre with looting + multiskill, thieving ehp, nail/plank time for bridges (94.0k real time rate)"
+}
+],
+"Thieving": [
+{
+"startExp": 0,
+"rate": 26000,
+"method": "Quests + fruit stall"
+},
+{
+"startExp": 61512,
+"rate": 80000,
+"method": "Blackjacking"
+},
+{
+"startExp": 91721,
+"rate": 193200,
+"method": "Artefact + glassblow (152k, 71k rate)"
+},
+{
+"startExp": 247886,
+"rate": 219700,
+"method": "Artefact + glassblow (172k, 71k rate)"
+},
+{
+"startExp": 668051,
+"rate": 246200,
+"method": "Artefact + glassblow (193k, 71k rate)"
+},
+{
+"startExp": 1798808,
+"rate": 272700,
+"method": "Artefact + glassblow (214k, 71k rate)"
+},
+{
+"startExp": 4842295,
+"rate": 299200,
+"method": "Artefact + glassblow (235k, 71k rate)"
+},
+{
+"startExp": 13034431,
+"rate": 381200,
+"method": "Artefact + glassblow (245k, 71k rate) & banked redwood logs (250k, 305k rate)"
+}
+],
+"Slayer": [
+{
+"startExp": 0,
+"rate": 5156,
+"method": "Efficient Slayer + torso, defender, fire cape & turael boosting for early point unlocks"
+},
+{
+"startExp": 101333,
+"rate": 16000,
+"method": "Efficient Slayer (19.9k rate) + quest & misc time"
+},
+{
+"startExp": 273742,
+"rate": 21000,
+"method": "Efficient Slayer (27.4k rate) + quest & misc time"
+},
+{
+"startExp": 449428,
+"rate": 23500,
+"method": "Efficient Slayer (31.5k rate) + quest & misc time"
+},
+{
+"startExp": 1210421,
+"rate": 24200,
+"method": "Efficient Slayer (32.4k rate) + quest & misc time"
+},
+{
+"startExp": 1986068,
+"rate": 27000,
+"method": "Efficient Slayer (32.3k rate) + quest & misc time"
+},
+{
+"startExp": 3258594,
+"rate": 33800,
+"method": "Efficient Slayer (42.2k rate) + quest & misc time"
+},
+{
+"startExp": 7195629,
+"rate": 34500,
+"method": "Efficient Slayer (50.7k rate) + quest & misc time"
+},
+{
+"startExp": 13034431,
+"rate": 81500,
+"method": "Efficient slayer + pvm for upgrades, including stored ehp, konar every 50, 0 cox, 850 zulrah, 50 muspah (58.4k rate)"
+}
+],
+"Farming": [
+{
+"startExp": 0,
+"rate": 500000,
+"method": "Low level trees + giant seaweed"
+},
+{
+"startExp": 150872,
+"rate": 66000,
+"method": "Tithe for seed box + autoweed"
+},
+{
+"startExp": 407015,
+"rate": 2000000,
+"method": "Tree runs"
+},
+{
+"startExp": 13034431,
+"rate": 3445600,
+"method": "Highest xp trees, farming from herblore, contracts etc, 4 years of hardwoods, volcanic ash, hespori"
+}
+],
+"Runecraft": [
+{
+"startExp": 0,
+"rate": 16000,
+"method": "Quests + Arceuus Favour"
+},
+{
+"startExp": 33648,
+"rate": 84600,
+"method": "1.5t Daeyalt Lavas"
+},
+{
+"startExp": 101333,
+"rate": 99600,
+"method": "1.5t Daeyalt Lavas"
+},
+{
+"startExp": 1210421,
+"rate": 70000,
+"method": "GOTR for outfit"
+},
+{
+"startExp": 3258594,
+"rate": 115000,
+"method": "1.5t Daeyalt ZMI"
+},
+{
+"startExp": 5346332,
+"rate": 119100,
+"method": "1.5t Daeyalt ZMI"
+},
+{
+"startExp": 13034431,
+"rate": 80100,
+"method": "1.5t Daeyalt ZMI (123k rate)"
+}
+],
+"Hunter": [
+{
+"startExp": 0,
+"rate": 136800,
+"method": "Low tier bh + History quiz"
+},
+{
+"startExp": 91721,
+"rate": 192000,
+"method": "Mahogany bh"
+},
+{
+"startExp": 668051,
+"rate": 84400,
+"method": "Aerial for angler"
+},
+{
+"startExp": 1210421,
+"rate": 192000,
+"method": "Mahogany+ bh"
+},
+{
+"startExp": 1986068,
+"rate": 156900,
+"method": "Red chins for ranged"
+},
+{
+"startExp": 2421087,
+"rate": 207900,
+"method": "Black chins"
+},
+{
+"startExp": 5346332,
+"rate": 241000,
+"method": "Black chins"
+},
+{
+"startExp": 13034431,
+"rate": 255000,
+"method": "Average of black chins (260k rate), rumours (240k rate) and birdhouses"
+}
+],
+"Construction": [
+{
+"startExp": 0,
+"rate": 20000,
+"method": "Planks"
+},
+{
+"startExp": 18247,
+"rate": 75000,
+"method": "Oak larders"
+},
+{
+"startExp": 37224,
+"rate": 0,
+"method": "Bonus xp from wt"
+},
+{
+"startExp": 101333,
+"rate": 240000,
+"method": "Myth cape racks + kingdom mahog homes & some benches/tables"
+},
+{
+"startExp": 13034431,
+"rate": 279100,
+"method": "1.5t teak myth capes (421k rate) + kingdom mahogany homes (285k rate), con from sep, & misc time"
+}
+],
+"Sailing": [
+{
+"startExp": 0,
+"rate": 10000,
+"method": "Port tasks & Quests"
+},
+{
+"startExp": 13363,
+"rate": 25000,
+"method": "Barracuda trials (The Tempor Tantrum)"
+},
+{
+"startExp": 101333,
+"rate": 35000,
+"method": "Large shipwrecks with boost"
+},
+{
+"startExp": 166636,
+"rate": 85000,
+"method": "Barracuda Trials (The Jubbly Jive)"
+},
+{
+"startExp": 899257,
+"rate": 205000,
+"method": "Barracuda Trials (The Gwenith Glide) - Camphor hull"
+},
+{
+"startExp": 5346332,
+"rate": 240000,
+"method": "Barracuda Trials (The Gwenith Glide) - Rosewood hull"
+}
+]
+}
+}
+}

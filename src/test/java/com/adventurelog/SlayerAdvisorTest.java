@@ -5,6 +5,7 @@ import com.adventurelog.plan.Account;
 import com.adventurelog.plan.Planner;
 import com.adventurelog.slayer.Dps;
 import com.adventurelog.slayer.SlayerAdvisor;
+import java.util.List;
 import java.util.function.ToLongFunction;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -283,5 +284,25 @@ public class SlayerAdvisorTest
 		// most bosses can be advised on
 		long withGear = data.bosses.values().stream().filter(b -> !b.monsters.isEmpty() && !b.styles.isEmpty()).count();
 		assertTrue(withGear + " bosses with gear", withGear >= 60);
+	}
+
+	@Test
+	public void blockAndSkipAdvice()
+	{
+		Account a = ShowcaseTest.sample(data, new Planner(data));
+		long t0 = System.nanoTime();
+		List<SlayerAdvisor.BlockRow> rows = advisor.blockAdvice("Duradel", a, price, 6);
+		System.out.println("Duradel advice in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
+		rows.stream().limit(14).forEach(r -> System.out.println("  " + r.verdict + " " + r.task + " w" + r.weight + " "
+			+ Math.round(r.chance * 1000) / 10.0 + "% " + (r.xpHour == null ? "?" : Math.round(r.xpHour)) + " xp/h " + (r.why == null ? "" : r.why)));
+		long rated = rows.stream().filter(r -> r.assignable && r.xpHour != null).count();
+		assertEquals(Math.min(6, rated), rows.stream().filter(r -> "block".equals(r.verdict)).count());
+		assertTrue("some tasks get a speed", rated > 0);
+		// blocked tasks are slower (for how often they come up) than any task kept
+		double worstKept = rows.stream().filter(r -> r.verdict == null && r.assignable && r.xpHour != null).mapToDouble(r -> r.xpHour / r.chance).min().orElse(Double.MAX_VALUE);
+		rows.stream().filter(r -> "block".equals(r.verdict)).forEach(r -> assertTrue(r.task, r.xpHour / r.chance <= worstKept));
+		assertEquals(1.0, rows.stream().mapToDouble(r -> r.chance).sum(), 1e-9);
+		// a task that needs an unlock is never "given", so never blocked
+		rows.stream().filter(r -> data.weights.get("Duradel").get(r.task).unlock != null).forEach(r -> assertFalse(r.assignable));
 	}
 }

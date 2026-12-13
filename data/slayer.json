@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T02:12:12Z",
+"generated": "2026-12-13T15:59:51Z",
 "source": {
 "name": "Old School RuneScape Wiki: Slayer task pages, Buckets infobox_monster and recommended_equipment",
 "url": "https://oldschool.runescape.wiki/w/Slayer_task",
@@ -1893,10 +1893,6 @@
 "page": "Slayer task/Ankou",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 40,
 "soft": true
@@ -2629,10 +2625,6 @@
 },
 {
 "type": "other",
-"text": "None"
-},
-{
-"type": "other",
 "text": "73 Sailing"
 }
 ],
@@ -3079,10 +3071,6 @@
 "level": 92
 },
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
 }
@@ -3319,7 +3307,7 @@
 "attributes": [],
 "attackStyle": [
 "Crush",
-"'\"`UNIQ--ref-000000F1-QINU`\"' Magic",
+"'\"`UNIQ--ref-0000006E-QINU`\"' Magic",
 "Ranged"
 ],
 "maxHit": [
@@ -4015,10 +4003,6 @@
 }
 ],
 "text": "60 Agility or 60 Strength"
-},
-{
-"type": "other",
-"text": "None"
 },
 {
 "type": "quest",
@@ -5551,10 +5535,6 @@
 "name": "Bandits",
 "page": "Slayer task/Bandits",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 40,
@@ -7445,10 +7425,6 @@
 "name": "Bats",
 "page": "Slayer task/Bats",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "other",
 "text": "5"
@@ -9670,10 +9646,6 @@
 "page": "Slayer task/Bears",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 13,
 "soft": true
@@ -11241,16 +11213,7 @@
 "Birds": {
 "name": "Birds",
 "page": "Slayer task/Birds",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Turael": {
 "amount": "15-30",
@@ -15889,10 +15852,6 @@
 "page": "Slayer task/Black demons",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 80,
 "soft": true
@@ -17533,10 +17492,6 @@
 "name": "Black dragons",
 "page": "Slayer task/Black dragons",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 80,
@@ -20226,10 +20181,6 @@
 "page": "Slayer task/Blue dragons",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 65,
 "soft": true
@@ -22376,16 +22327,7 @@
 "Cows": {
 "name": "Cows",
 "page": "Slayer task/Cows",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Turael": {
 "amount": "15-30",
@@ -26911,10 +26853,6 @@
 "level": 5
 },
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
 }
@@ -27737,10 +27675,6 @@
 "type": "skill",
 "skill": "Slayer",
 "level": 54
-},
-{
-"type": "other",
-"text": "None"
 },
 {
 "type": "quest",
@@ -28676,10 +28610,6 @@
 "name": "Dagannoth",
 "page": "Slayer task/Dagannoth",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 75,
@@ -31073,10 +31003,6 @@
 "name": "Dogs",
 "page": "Slayer task/Dogs",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 15,
@@ -33874,10 +33800,6 @@
 "page": "Slayer task/Dwarves",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 6,
 "soft": true
@@ -35342,10 +35264,6 @@
 "page": "Slayer task/Elves",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 70,
 "soft": true
@@ -36138,10 +36056,6 @@
 "name": "Fire giants",
 "page": "Slayer task/Fire giants",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 65,
@@ -39210,10 +39124,6 @@
 "page": "Slayer task/Ghosts",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 13,
 "soft": true
@@ -41249,10 +41159,6 @@
 "page": "Slayer task/Ghouls",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 25,
 "soft": true
@@ -41493,16 +41399,7 @@
 "Goblins": {
 "name": "Goblins",
 "page": "Slayer task/Goblins",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Turael": {
 "amount": "15-30",
@@ -44466,10 +44363,6 @@
 "page": "Slayer task/Greater demons",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 70,
 "soft": true
@@ -46225,10 +46118,6 @@
 "name": "Green dragons",
 "page": "Slayer task/Green dragons",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 52,
@@ -48053,10 +47942,6 @@
 "page": "Slayer task/Hellhounds",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 65,
 "soft": true
@@ -49534,10 +49419,6 @@
 "page": "Slayer task/Hill giants",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 25,
 "soft": true
@@ -50731,10 +50612,6 @@
 "requires": [
 {
 "type": "other",
-"text": "None"
-},
-{
-"type": "other",
 "text": "20"
 }
 ],
@@ -51691,10 +51568,6 @@
 "type": "skill",
 "skill": "Slayer",
 "level": 95
-},
-{
-"type": "other",
-"text": "None"
 }
 ],
 "masters": {
@@ -52428,10 +52301,6 @@
 "page": "Slayer task/Ice giants",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 50,
 "soft": true
@@ -52911,10 +52780,6 @@
 "name": "Icefiends",
 "page": "Slayer task/Icefiends",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 20,
@@ -54755,10 +54620,6 @@
 "name": "Kalphites",
 "page": "Slayer task/Kalphites",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 15,
@@ -56661,10 +56522,6 @@
 "page": "Slayer task/Lesser demon",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 60,
 "soft": true
@@ -56692,14 +56549,6 @@
 "name": "Lizardmen",
 "page": "Slayer task/Lizardmen",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "other",
 "text": "\"Reptile got ripped\" unlocked"
@@ -58343,10 +58192,6 @@
 "type": "skill",
 "skill": "Slayer",
 "level": 22
-},
-{
-"type": "other",
-"text": "None"
 }
 ],
 "masters": {
@@ -59099,10 +58944,6 @@
 "name": "Metal dragons",
 "page": "Slayer task/Metal dragons",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "other",
 "text": "85"
@@ -61160,16 +61001,7 @@
 "Monkeys": {
 "name": "Monkeys",
 "page": "Slayer task/Monkeys",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Turael": {
 "amount": "15-30",
@@ -64910,16 +64742,7 @@
 "Moss giants": {
 "name": "Moss giants",
 "page": "Slayer task/Moss giants",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Vannaka": {
 "amount": "40-90",
@@ -66860,10 +66683,6 @@
 "page": "Slayer task/Ogres",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 40,
 "soft": true
@@ -68420,10 +68239,6 @@
 "type": "skill",
 "skill": "Thieving",
 "level": 39
-},
-{
-"type": "other",
-"text": "None"
 }
 ],
 "masters": {
@@ -69173,16 +68988,7 @@
 "Rats": {
 "name": "Rats",
 "page": "Slayer task/Rats",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Turael": {
 "amount": "15-30",
@@ -75782,14 +75588,6 @@
 "page": "Slayer task/Red dragons",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-},
-{
 "type": "quest",
 "quest": "DRAGON_SLAYER_I"
 }
@@ -76267,10 +76065,6 @@
 "name": "Scabarites",
 "page": "Slayer task/Scabarites",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 85,
@@ -77090,10 +76884,6 @@
 "name": "Scorpions",
 "page": "Slayer task/Scorpions",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 7,
@@ -79536,10 +79326,6 @@
 "page": "Slayer task/Shades",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 30,
 "soft": true
@@ -80472,10 +80258,6 @@
 "name": "Skeletons",
 "page": "Slayer task/Skeletons",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 15,
@@ -87082,16 +86864,7 @@
 "Spiders": {
 "name": "Spiders",
 "page": "Slayer task/Spiders",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Turael": {
 "amount": "15-30",
@@ -88112,7 +87885,7 @@
 "attributes": [],
 "attackStyle": [
 "Crush",
-"'\"`UNIQ--ref-000000F1-QINU`\"' Magic",
+"'\"`UNIQ--ref-0000006E-QINU`\"' Magic",
 "Ranged"
 ],
 "maxHit": [
@@ -95185,10 +94958,6 @@
 "page": "Slayer task/Suqah",
 "requires": [
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "combat",
 "level": 85,
 "soft": true
@@ -95570,10 +95339,6 @@
 "name": "Trolls",
 "page": "Slayer task/Trolls",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 60,
@@ -99841,16 +99606,7 @@
 "TzHaar": {
 "name": "TzHaar",
 "page": "Slayer task/TzHaar",
-"requires": [
-{
-"type": "other",
-"text": "None"
-},
-{
-"type": "other",
-"text": "None"
-}
-],
+"requires": [],
 "masters": {
 "Chaeldar": {
 "amount": "90-150",
@@ -100924,7 +100680,7 @@
 "Typeless Ranged"
 ],
 "maxHit": [
-"148&thinsp;'\"`UNIQ--ref-00000046-QINU`\"'"
+"148&thinsp;'\"`UNIQ--ref-0000008F-QINU`\"'"
 ],
 "weakness": "Water",
 "weaknessPct": 40,
@@ -101474,10 +101230,6 @@
 "name": "Vampyres",
 "page": "Slayer task/Vampyres",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 35,
@@ -105408,10 +105160,6 @@
 "level": 56
 },
 {
-"type": "other",
-"text": "None"
-},
-{
 "type": "quest",
 "quest": "THE_PATH_OF_GLOUPHRIE"
 }
@@ -105630,10 +105378,6 @@
 "name": "Waterfiends",
 "page": "Slayer task/Waterfiends",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 75,
@@ -106332,10 +106076,6 @@
 "name": "Wolves",
 "page": "Slayer task/Wolves",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 20,
@@ -108407,10 +108147,6 @@
 "type": "skill",
 "skill": "Slayer",
 "level": 62
-},
-{
-"type": "other",
-"text": "None"
 }
 ],
 "masters": {
@@ -109523,10 +109259,6 @@
 "name": "Zombies",
 "page": "Slayer task/Zombies",
 "requires": [
-{
-"type": "other",
-"text": "None"
-},
 {
 "type": "combat",
 "level": 10,
@@ -116309,8 +116041,1091 @@
 "Wolves: no recommended equipment",
 "Zygomites: no monsters with this slayer category",
 "Zygomites: no locations table",
-"Zygomites: no recommended equipment"
+"Zygomites: no recommended equipment",
+"weights: Turael: task Cave bug not in slayer.json",
+"weights: Spria: task Cave bug not in slayer.json",
+"weights: Spria: task Sourhog not in slayer.json",
+"weights: Mazchna: task Catablepon not in slayer.json",
+"weights: Mazchna: task Cave bug not in slayer.json",
+"weights: Mazchna: task Cockatrice not in slayer.json",
+"weights: Mazchna: task Flesh Crawler not in slayer.json",
+"weights: Mazchna: task Ice warrior not in slayer.json",
+"weights: Mazchna: task Killerwatt not in slayer.json",
+"weights: Mazchna: task Mogre not in slayer.json",
+"weights: Mazchna: task Rockslug not in slayer.json",
+"weights: Vannaka: task Cockatrice not in slayer.json",
+"weights: Vannaka: task Fever spider not in slayer.json",
+"weights: Vannaka: task Harpie Bug Swarm not in slayer.json",
+"weights: Vannaka: task Ice warrior not in slayer.json",
+"weights: Vannaka: task Jungle horror not in slayer.json",
+"weights: Vannaka: task Mogre not in slayer.json",
+"weights: Vannaka: task Otherworldly being not in slayer.json",
+"weights: Vannaka: task Shadow warrior not in slayer.json",
+"weights: Vannaka: task Terror dog not in slayer.json",
+"weights: Vannaka: task Werewolves not in slayer.json",
+"weights: Chaeldar: task Fever spider not in slayer.json",
+"weights: Chaeldar: task Jungle horror not in slayer.json",
+"weights: Chaeldar: task Mutated zygomite not in slayer.json",
+"weights: Chaeldar: task Shadow warrior not in slayer.json",
+"weights: Chaeldar: task Skeletal Wyvern not in slayer.json",
+"weights: Konar: task Bosses not in slayer.json",
+"weights: Konar: task Mutated Zygomite not in slayer.json",
+"weights: Konar: task Skeletal Wyvern not in slayer.json",
+"weights: Nieve: task Boss not in slayer.json",
+"weights: Nieve: task Frost dragon not in slayer.json",
+"weights: Nieve: task Mutated Zygomite not in slayer.json",
+"weights: Nieve: task Skeletal Wyvern not in slayer.json",
+"weights: Duradel: task Boss not in slayer.json",
+"weights: Duradel: task Frost dragon not in slayer.json",
+"weights: Duradel: task Skeletal Wyvern not in slayer.json",
+"weights: Krystilia: task Black Knight not in slayer.json",
+"weights: Krystilia: task Chaos druid not in slayer.json",
+"weights: Krystilia: task Dark warrior not in slayer.json",
+"weights: Krystilia: task Ent not in slayer.json",
+"weights: Krystilia: task Ice warrior not in slayer.json",
+"weights: Krystilia: task Lava dragon not in slayer.json",
+"weights: Krystilia: task Magic axe not in slayer.json",
+"weights: Krystilia: task Mammoth not in slayer.json",
+"weights: Krystilia: task Revenants not in slayer.json",
+"weights: Krystilia: task Rogue not in slayer.json",
+"weights: Krystilia: task Wilderness boss not in slayer.json"
 ],
+"weights": {
+"Turael": {
+"Banshees": {
+"weight": 8
+},
+"Bats": {
+"weight": 7
+},
+"Bears": {
+"weight": 7
+},
+"Birds": {
+"weight": 6
+},
+"Cave bug": {
+"weight": 8
+},
+"Cave crawlers": {
+"weight": 8
+},
+"Cave slimes": {
+"weight": 8
+},
+"Cows": {
+"weight": 8
+},
+"Crawling Hands": {
+"weight": 8
+},
+"Dogs": {
+"weight": 7
+},
+"Dwarves": {
+"weight": 7
+},
+"Ghosts": {
+"weight": 7
+},
+"Goblins": {
+"weight": 7
+},
+"Icefiends": {
+"weight": 8
+},
+"Kalphites": {
+"weight": 6
+},
+"Lizards": {
+"weight": 8
+},
+"Minotaurs": {
+"weight": 7
+},
+"Monkeys": {
+"weight": 6
+},
+"Rats": {
+"weight": 7
+},
+"Scorpions": {
+"weight": 7
+},
+"Skeletons": {
+"weight": 7
+},
+"Spiders": {
+"weight": 6
+},
+"Wolves": {
+"weight": 7
+},
+"Zombies": {
+"weight": 7
+}
+},
+"Spria": {
+"Banshees": {
+"weight": 8
+},
+"Bats": {
+"weight": 7
+},
+"Bears": {
+"weight": 7
+},
+"Birds": {
+"weight": 6
+},
+"Cave bug": {
+"weight": 8
+},
+"Cave crawlers": {
+"weight": 8
+},
+"Cave slimes": {
+"weight": 8
+},
+"Cows": {
+"weight": 8
+},
+"Crawling Hands": {
+"weight": 8
+},
+"Dogs": {
+"weight": 7
+},
+"Dwarves": {
+"weight": 7
+},
+"Ghosts": {
+"weight": 7
+},
+"Goblins": {
+"weight": 7
+},
+"Icefiends": {
+"weight": 8
+},
+"Kalphites": {
+"weight": 6
+},
+"Lizards": {
+"weight": 8
+},
+"Minotaurs": {
+"weight": 7
+},
+"Monkeys": {
+"weight": 6
+},
+"Rats": {
+"weight": 7
+},
+"Scorpions": {
+"weight": 7
+},
+"Skeletons": {
+"weight": 7
+},
+"Sourhog": {
+"weight": 6
+},
+"Spiders": {
+"weight": 6
+},
+"Wolves": {
+"weight": 7
+},
+"Zombies": {
+"weight": 7
+}
+},
+"Mazchna": {
+"Banshees": {
+"weight": 8
+},
+"Bats": {
+"weight": 7
+},
+"Bears": {
+"weight": 6
+},
+"Catablepon": {
+"weight": 8
+},
+"Cave bug": {
+"weight": 8
+},
+"Cave crawlers": {
+"weight": 8
+},
+"Cave slimes": {
+"weight": 8
+},
+"Cockatrice": {
+"weight": 8
+},
+"Crabs": {
+"weight": 8
+},
+"Crawling Hands": {
+"weight": 8
+},
+"Dogs": {
+"weight": 7
+},
+"Flesh Crawler": {
+"weight": 7
+},
+"Ghosts": {
+"weight": 7
+},
+"Ghouls": {
+"weight": 7
+},
+"Hill giants": {
+"weight": 7
+},
+"Hobgoblins": {
+"weight": 7
+},
+"Ice warrior": {
+"weight": 7
+},
+"Kalphites": {
+"weight": 6
+},
+"Killerwatt": {
+"weight": 6
+},
+"Lizards": {
+"weight": 8
+},
+"Mogre": {
+"weight": 8
+},
+"Pyrefiends": {
+"weight": 8
+},
+"Rockslug": {
+"weight": 8
+},
+"Scorpions": {
+"weight": 7
+},
+"Shades": {
+"weight": 8
+},
+"Skeletons": {
+"weight": 7
+},
+"Vampyres": {
+"weight": 6
+},
+"Wall beast": {
+"weight": 7
+},
+"Wolves": {
+"weight": 7
+},
+"Zombies": {
+"weight": 7
+}
+},
+"Vannaka": {
+"Aberrant spectres": {
+"weight": 8
+},
+"Abyssal demons": {
+"weight": 5
+},
+"Ankou": {
+"weight": 8
+},
+"Basilisks": {
+"weight": 8
+},
+"Bloodveld": {
+"weight": 8
+},
+"Blue dragons": {
+"weight": 7
+},
+"Brine rats": {
+"weight": 7
+},
+"Cockatrice": {
+"weight": 8
+},
+"Crabs": {
+"weight": 8
+},
+"Crocodiles": {
+"weight": 6
+},
+"Dagannoth": {
+"weight": 7
+},
+"Dust devils": {
+"weight": 8
+},
+"Elves": {
+"weight": 7
+},
+"Fever spider": {
+"weight": 7
+},
+"Fire giants": {
+"weight": 7
+},
+"Gargoyles": {
+"weight": 5
+},
+"Ghouls": {
+"weight": 7
+},
+"Gryphons": {
+"weight": 10
+},
+"Harpie Bug Swarm": {
+"weight": 8
+},
+"Hellhounds": {
+"weight": 7
+},
+"Hill giants": {
+"weight": 7
+},
+"Hobgoblins": {
+"weight": 7
+},
+"Ice giants": {
+"weight": 7
+},
+"Ice warrior": {
+"weight": 7
+},
+"Infernal Mages": {
+"weight": 8
+},
+"Jellies": {
+"weight": 8
+},
+"Jungle horror": {
+"weight": 8
+},
+"Kalphites": {
+"weight": 7
+},
+"Kurask": {
+"weight": 7
+},
+"Lesser demon": {
+"weight": 7
+},
+"Mogre": {
+"weight": 7
+},
+"Molanisks": {
+"weight": 7
+},
+"Moss giants": {
+"weight": 7
+},
+"Nechryael": {
+"weight": 5
+},
+"Ogres": {
+"weight": 7
+},
+"Otherworldly being": {
+"weight": 8
+},
+"Pyrefiends": {
+"weight": 8
+},
+"Sea snakes": {
+"weight": 6
+},
+"Shades": {
+"weight": 8
+},
+"Shadow warrior": {
+"weight": 8
+},
+"Spiritual creatures": {
+"weight": 8
+},
+"Terror dog": {
+"weight": 6
+},
+"Trolls": {
+"weight": 7
+},
+"Turoth": {
+"weight": 8
+},
+"Vampyres": {
+"weight": 7
+},
+"Werewolves": {
+"weight": 7
+}
+},
+"Chaeldar": {
+"Aberrant spectres": {
+"weight": 8
+},
+"Abyssal demons": {
+"weight": 12
+},
+"Aviansie": {
+"weight": 9,
+"unlock": "Watch the birdie"
+},
+"Basilisks": {
+"weight": 7
+},
+"Black demons": {
+"weight": 10
+},
+"Bloodveld": {
+"weight": 8
+},
+"Blue dragons": {
+"weight": 8
+},
+"Brine rats": {
+"weight": 7
+},
+"Cave horrors": {
+"weight": 10
+},
+"Cave krakens": {
+"weight": 12
+},
+"Crabs": {
+"weight": 8
+},
+"Custodian stalker": {
+"weight": 11
+},
+"Dagannoth": {
+"weight": 11
+},
+"Dust devils": {
+"weight": 9
+},
+"Elves": {
+"weight": 8
+},
+"Fever spider": {
+"weight": 7
+},
+"Fire giants": {
+"weight": 12
+},
+"Fossil Island wyverns": {
+"weight": 7
+},
+"Gargoyles": {
+"weight": 11
+},
+"Greater demons": {
+"weight": 9
+},
+"Gryphons": {
+"weight": 10
+},
+"Hellhounds": {
+"weight": 9
+},
+"Jellies": {
+"weight": 10
+},
+"Jungle horror": {
+"weight": 10
+},
+"Kalphites": {
+"weight": 11
+},
+"Kurask": {
+"weight": 12
+},
+"Lesser demon": {
+"weight": 9
+},
+"Lesser Nagua": {
+"weight": 4
+},
+"Lizardmen": {
+"weight": 8,
+"unlock": "Reptile got ripped"
+},
+"Mutated zygomite": {
+"weight": 7
+},
+"Nechryael": {
+"weight": 12
+},
+"Shadow warrior": {
+"weight": 8
+},
+"Skeletal Wyvern": {
+"weight": 7
+},
+"Spiritual creatures": {
+"weight": 12
+},
+"Trolls": {
+"weight": 11
+},
+"Turoth": {
+"weight": 10
+},
+"TzHaar": {
+"weight": 8,
+"unlock": "Hot stuff"
+},
+"Vampyres": {
+"weight": 6,
+"unlock": "Actual Vampyre Slayer"
+},
+"Warped creatures": {
+"weight": 6,
+"unlock": "Warped Reality"
+},
+"Wyrms": {
+"weight": 6
+}
+},
+"Konar": {
+"Aberrant spectres": {
+"weight": 6
+},
+"Abyssal demons": {
+"weight": 9
+},
+"Ankou": {
+"weight": 5
+},
+"Aviansie": {
+"weight": 6,
+"unlock": "Watch the birdie"
+},
+"Basilisks": {
+"weight": 5,
+"unlock": "Basilocked"
+},
+"Black demons": {
+"weight": 9
+},
+"Black dragons": {
+"weight": 6
+},
+"Bloodveld": {
+"weight": 9
+},
+"Blue dragons": {
+"weight": 4
+},
+"Bosses": {
+"weight": 8
+},
+"Brine rats": {
+"weight": 2
+},
+"Cave krakens": {
+"weight": 9
+},
+"Dagannoth": {
+"weight": 8
+},
+"Dark beast": {
+"weight": 5
+},
+"Drakes": {
+"weight": 10
+},
+"Dust devils": {
+"weight": 6
+},
+"Fire giants": {
+"weight": 9
+},
+"Fossil Island wyverns": {
+"weight": 5
+},
+"Gargoyles": {
+"weight": 6
+},
+"Greater demons": {
+"weight": 7
+},
+"Hellhounds": {
+"weight": 8
+},
+"Hydras": {
+"weight": 10
+},
+"Jellies": {
+"weight": 6
+},
+"Kalphites": {
+"weight": 9
+},
+"Kurask": {
+"weight": 3
+},
+"Lesser Nagua": {
+"weight": 2
+},
+"Lizardmen": {
+"weight": 8,
+"unlock": "Reptile got ripped"
+},
+"Metal dragons": {
+"weight": 15
+},
+"Mutated Zygomite": {
+"weight": 2
+},
+"Nechryael": {
+"weight": 7
+},
+"Red dragons": {
+"weight": 5,
+"unlock": "Seeing red"
+},
+"Skeletal Wyvern": {
+"weight": 5
+},
+"Smoke devils": {
+"weight": 7
+},
+"Trolls": {
+"weight": 6
+},
+"Turoth": {
+"weight": 3
+},
+"Vampyres": {
+"weight": 4,
+"unlock": "Actual Vampyre Slayer"
+},
+"Warped creatures": {
+"weight": 4,
+"unlock": "Warped Reality"
+},
+"Waterfiends": {
+"weight": 2
+},
+"Wyrms": {
+"weight": 10
+}
+},
+"Nieve": {
+"Aberrant spectres": {
+"weight": 6
+},
+"Abyssal demons": {
+"weight": 9
+},
+"Ankou": {
+"weight": 5
+},
+"Aquanites": {
+"weight": 5,
+"unlock": "Lured In"
+},
+"Araxytes": {
+"weight": 8
+},
+"Aviansie": {
+"weight": 6
+},
+"Basilisks": {
+"weight": 6,
+"unlock": "Basilocked"
+},
+"Black demons": {
+"weight": 9
+},
+"Black dragons": {
+"weight": 6
+},
+"Bloodveld": {
+"weight": 9
+},
+"Blue dragons": {
+"weight": 4
+},
+"Boss": {
+"weight": 8
+},
+"Brine rats": {
+"weight": 3
+},
+"Cave horrors": {
+"weight": 5
+},
+"Cave krakens": {
+"weight": 6
+},
+"Custodian stalker": {
+"weight": 8
+},
+"Dagannoth": {
+"weight": 8
+},
+"Dark beast": {
+"weight": 5
+},
+"Drakes": {
+"weight": 7
+},
+"Dust devils": {
+"weight": 6
+},
+"Elves": {
+"weight": 4
+},
+"Fire giants": {
+"weight": 9
+},
+"Fossil Island wyverns": {
+"weight": 5
+},
+"Frost dragon": {
+"weight": 5
+},
+"Gargoyles": {
+"weight": 6
+},
+"Greater demons": {
+"weight": 7
+},
+"Gryphons": {
+"weight": 7,
+"unlock": "Wings Spread"
+},
+"Hellhounds": {
+"weight": 8
+},
+"Kalphites": {
+"weight": 9
+},
+"Kurask": {
+"weight": 3
+},
+"Lizardmen": {
+"weight": 8
+},
+"Metal dragons": {
+"weight": 12
+},
+"Mutated Zygomite": {
+"weight": 2
+},
+"Nechryael": {
+"weight": 7
+},
+"Red dragons": {
+"weight": 5
+},
+"Scabarites": {
+"weight": 4
+},
+"Skeletal Wyvern": {
+"weight": 5
+},
+"Smoke devils": {
+"weight": 7
+},
+"Spiritual creatures": {
+"weight": 6
+},
+"Suqah": {
+"weight": 8
+},
+"Trolls": {
+"weight": 6
+},
+"Turoth": {
+"weight": 3
+},
+"TzHaar": {
+"weight": 10
+},
+"Vampyres": {
+"weight": 6,
+"unlock": "Actual Vampyre Slayer"
+},
+"Warped creatures": {
+"weight": 6,
+"unlock": "Warped Reality"
+},
+"Wyrms": {
+"weight": 7
+}
+},
+"Duradel": {
+"Aberrant spectres": {
+"weight": 7
+},
+"Abyssal demons": {
+"weight": 12
+},
+"Ankou": {
+"weight": 5
+},
+"Aquanites": {
+"weight": 5,
+"unlock": "Lured In"
+},
+"Araxytes": {
+"weight": 10
+},
+"Aviansie": {
+"weight": 8,
+"unlock": "Watch the birdie"
+},
+"Basilisks": {
+"weight": 7,
+"unlock": "Basilocked"
+},
+"Black demons": {
+"weight": 8
+},
+"Black dragons": {
+"weight": 9
+},
+"Bloodveld": {
+"weight": 8
+},
+"Blue dragons": {
+"weight": 4
+},
+"Boss": {
+"weight": 12,
+"unlock": "Like a boss"
+},
+"Cave horrors": {
+"weight": 4
+},
+"Cave krakens": {
+"weight": 9
+},
+"Dagannoth": {
+"weight": 9
+},
+"Dark beast": {
+"weight": 11
+},
+"Drakes": {
+"weight": 8
+},
+"Dust devils": {
+"weight": 5
+},
+"Elves": {
+"weight": 4
+},
+"Fire giants": {
+"weight": 7
+},
+"Fossil Island wyverns": {
+"weight": 7
+},
+"Frost dragon": {
+"weight": 5
+},
+"Gargoyles": {
+"weight": 8
+},
+"Greater demons": {
+"weight": 9
+},
+"Gryphons": {
+"weight": 7,
+"unlock": "Wings Spread"
+},
+"Hellhounds": {
+"weight": 10
+},
+"Kalphites": {
+"weight": 9
+},
+"Kurask": {
+"weight": 4
+},
+"Lizardmen": {
+"weight": 10,
+"unlock": "Reptile got ripped"
+},
+"Metal dragons": {
+"weight": 14
+},
+"Zygomites": {
+"weight": 2
+},
+"Nechryael": {
+"weight": 9
+},
+"Red dragons": {
+"weight": 8,
+"unlock": "Seeing red"
+},
+"Skeletal Wyvern": {
+"weight": 7
+},
+"Smoke devils": {
+"weight": 9
+},
+"Spiritual creatures": {
+"weight": 7
+},
+"Suqah": {
+"weight": 8
+},
+"Trolls": {
+"weight": 6
+},
+"TzHaar": {
+"weight": 10,
+"unlock": "Hot stuff"
+},
+"Vampyres": {
+"weight": 8,
+"unlock": "Actual Vampyre Slayer"
+},
+"Warped creatures": {
+"weight": 8,
+"unlock": "Warped Reality"
+},
+"Waterfiends": {
+"weight": 2
+},
+"Wyrms": {
+"weight": 8
+}
+},
+"Krystilia": {
+"Abyssal demons": {
+"weight": 5
+},
+"Ankou": {
+"weight": 6
+},
+"Aviansie": {
+"weight": 7
+},
+"Bandits": {
+"weight": 4
+},
+"Bears": {
+"weight": 6
+},
+"Black demons": {
+"weight": 7
+},
+"Black dragons": {
+"weight": 4
+},
+"Black Knight": {
+"weight": 3
+},
+"Bloodveld": {
+"weight": 4
+},
+"Chaos druid": {
+"weight": 5
+},
+"Dark warrior": {
+"weight": 4
+},
+"Dust devils": {
+"weight": 5
+},
+"Earth warriors": {
+"weight": 6
+},
+"Ent": {
+"weight": 5
+},
+"Fire giants": {
+"weight": 7
+},
+"Greater demons": {
+"weight": 8
+},
+"Green dragons": {
+"weight": 4
+},
+"Hellhounds": {
+"weight": 7
+},
+"Hill giants": {
+"weight": 3
+},
+"Ice giants": {
+"weight": 6
+},
+"Ice warrior": {
+"weight": 7
+},
+"Jellies": {
+"weight": 5
+},
+"Lava dragon": {
+"weight": 3
+},
+"Lesser demon": {
+"weight": 6
+},
+"Magic axe": {
+"weight": 7
+},
+"Mammoth": {
+"weight": 6
+},
+"Moss giants": {
+"weight": 4
+},
+"Nechryael": {
+"weight": 5
+},
+"Pirate": {
+"weight": 3
+},
+"Revenants": {
+"weight": 5
+},
+"Rogue": {
+"weight": 5
+},
+"Scorpions": {
+"weight": 6
+},
+"Skeletons": {
+"weight": 5
+},
+"Spiders": {
+"weight": 6
+},
+"Spiritual creatures": {
+"weight": 6
+},
+"Zombies": {
+"weight": 3
+},
+"Wilderness boss": {
+"weight": 8
+}
+}
+},
 "access": {
 "source": "Shortest Path RuneLite plugin (BSD 2-Clause)",
 "url": "https://github.com/Skretzo/shortest-path",

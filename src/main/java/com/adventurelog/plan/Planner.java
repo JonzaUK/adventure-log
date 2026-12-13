@@ -593,6 +593,7 @@ public class Planner
 				j.trained.put(sk, sum);
 			}
 		}
+		estimateHours(j, a);
 		return j;
 	}
 
@@ -925,6 +926,88 @@ public class Planner
 	}
 
 	/** Experience at the start of a level (the game's table). */
+	/**
+	 * Hours to train a skill from one XP to another at Wise Old Man's efficient rates (the fastest known methods),
+	 * or null when there's no rate for it (e.g. skills that efficient players get as a by-product).
+	 */
+	public Double trainingHours(String skill, double fromXp, double toXp, boolean ironman)
+	{
+		Map<String, List<GameData.Rate>> rates = data.trainingRates.get(ironman ? "ironman" : "main");
+		List<GameData.Rate> rs = rates == null ? null : rates.get(skill);
+		if (rs == null || rs.isEmpty())
+		{
+			return null;
+		}
+		double hours = 0;
+		for (int i = 0; i < rs.size(); i++)
+		{
+			double lo = Math.max(fromXp, rs.get(i).startExp);
+			double hi = Math.min(toXp, i + 1 < rs.size() ? rs.get(i + 1).startExp : Double.MAX_VALUE);
+			if (hi > lo)
+			{
+				if (rs.get(i).rate <= 0)
+				{
+					return null;
+				}
+				hours += (hi - lo) / rs.get(i).rate;
+			}
+		}
+		return hours;
+	}
+
+	/** The method behind a skill's rate at a given XP ("Hallowed Sepulchre"), or null. */
+	public String trainingMethod(String skill, double xp, boolean ironman)
+	{
+		Map<String, List<GameData.Rate>> rates = data.trainingRates.get(ironman ? "ironman" : "main");
+		List<GameData.Rate> rs = rates == null ? null : rates.get(skill);
+		String m = null;
+		if (rs != null)
+		{
+			for (GameData.Rate r : rs)
+			{
+				if (r.startExp <= xp)
+				{
+					m = r.method;
+				}
+			}
+		}
+		return m;
+	}
+
+	private void estimateHours(Route.Journey j, Account a)
+	{
+		for (Route.Step s : j.steps)
+		{
+			if (s.quest != null || s.boss != null || s.item != null || s.levels.isEmpty())
+			{
+				continue;
+			}
+			double h = 0;
+			boolean all = true;
+			for (Map.Entry<String, int[]> e : s.levels.entrySet())
+			{
+				if ("Hitpoints".equals(e.getKey()))
+				{
+					continue; // comes with combat training
+				}
+				int from = e.getValue()[0];
+				double fromXp = a.xp.containsKey(e.getKey()) && a.level(e.getKey()) == from ? a.xp.get(e.getKey()) : xpForLevel(from);
+				Double x = trainingHours(e.getKey(), fromXp, xpForLevel(e.getValue()[1]), a.ironman);
+				if (x == null)
+				{
+					all = false;
+					j.noRate.add(e.getKey());
+				}
+				else
+				{
+					h += x;
+				}
+			}
+			s.hours = all ? h : null;
+			j.trainHours += h;
+		}
+	}
+
 	public static int xpForLevel(int level)
 	{
 		return XP_TABLE[Math.max(1, Math.min(99, level))];
@@ -1081,6 +1164,34 @@ public class Planner
 		r.capeTotal = parts.size();
 		r.capeDone = parts.size() - goals.size();
 		return r;
+	}
+
+	/** One diary task and what you're still missing for it (empty when you could do it now). */
+	public static class DiaryTaskState
+	{
+		public String task;
+		public final List<String> missing = new ArrayList<>();
+	}
+
+	/** Every task of a diary, with what your account still lacks for each. */
+	public List<DiaryTaskState> diaryTasks(String key, Account a)
+	{
+		List<DiaryTaskState> out = new ArrayList<>();
+		Set<String> done = impliedDone(a);
+		for (GameData.DiaryTask t : data.diaryTasks.getOrDefault(key, Collections.emptyList()))
+		{
+			DiaryTaskState s = new DiaryTaskState();
+			s.task = t.task;
+			for (Req r : t.requires)
+			{
+				if (!has(r, a, done))
+				{
+					s.missing.add(describe(r));
+				}
+			}
+			out.add(s);
+		}
+		return out;
 	}
 
 	/** Combat Achievement tiers, lowest first. */

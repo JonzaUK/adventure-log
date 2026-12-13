@@ -57,6 +57,7 @@ import net.runelite.client.util.LinkBrowser;
 public class AdventureLogView extends JPanel
 {
 	private static final String AUTO = "Current task";
+	private static final String BLOCKS = "Block & skip advice";
 	private static final String[][] GRID = {
 		{null, "head", null},
 		{"cape", "neck", "ammo"},
@@ -467,6 +468,13 @@ public class AdventureLogView extends JPanel
 	}
 
 	/** Pick a goal from outside (e.g. the sidebar). */
+	/** Open the Slayer tab on its block and skip advice. */
+	public void selectBlocks()
+	{
+		tabs.select(1);
+		tasks.setSelectedValue(BLOCKS, true);
+	}
+
 	/** Open the Bosses tab on this boss. */
 	public void selectBoss(String name)
 	{
@@ -596,6 +604,10 @@ public class AdventureLogView extends JPanel
 			next.add(Ui.label("Nothing on this route can be started yet; see what's missing below.", Ui.heading(), Ui.PARCHMENT));
 		}
 		routeBody.add(next);
+		if ("diary".equals(g.kind) && !planner.impliedDone(account).contains(g.key))
+		{
+			diaryTasks(g.key);
+		}
 
 		List<Route.SkillNeed> skills = new ArrayList<>();
 		r.skills.forEach(s -> {
@@ -895,6 +907,20 @@ public class AdventureLogView extends JPanel
 		}
 		line.add(Ui.label(("combat".equals(st.kind) ? "for combat level " + st.have + " → " + st.need + ", " : "") + "for " + st.forWhat
 			+ (st.boostable ? " (a boost is fine)" : ""), Ui.small(), Ui.DIM));
+		if (st.hours != null && st.hours > 0)
+		{
+			JLabel h = Ui.label("about " + Ui.hours(st.hours), Ui.small(), Ui.PARCHMENT);
+			StringBuilder tip = new StringBuilder("<html>At efficient rates (Wise Old Man EHP), the fastest known methods:");
+			st.levels.forEach((sk, v) -> {
+				String m = planner.trainingMethod(sk, Planner.xpForLevel(v[0]), account.ironman);
+				if (m != null)
+				{
+					tip.append("<br>").append(Ui.esc(sk)).append(": ").append(Ui.esc(m));
+				}
+			});
+			h.setToolTipText(tip.append("<br>Most players train slower than this.</html>").toString());
+			line.add(h);
+		}
 		return line;
 	}
 
@@ -918,6 +944,13 @@ public class AdventureLogView extends JPanel
 		}
 		tiles.add(stat(String.valueOf(jy.quests()), jy.quests() == 1 ? "quest to do" : "quests to do"));
 		tiles.add(stat(String.valueOf(byHand), byHand == 1 ? "level to train by hand" : "levels to train by hand"));
+		if (jy.trainHours > 0)
+		{
+			JPanel t = stat("≈ " + Ui.hours(jy.trainHours), "of training, at efficient rates");
+			t.setToolTipText("<html>Training time at Wise Old Man's efficient rates (EHP): the fastest known methods, so most players take longer."
+				+ (jy.noRate.isEmpty() ? "" : "<br>Not counted (no rate): " + Ui.esc(String.join(", ", jy.noRate))) + "</html>");
+			tiles.add(t);
+		}
 		if (!r.kills.isEmpty())
 		{
 			tiles.add(stat(String.valueOf(r.kills.size()), r.kills.size() == 1 ? "boss to kill" : "bosses to kill"));
@@ -956,6 +989,37 @@ public class AdventureLogView extends JPanel
 		bar.setAlignmentX(Component.LEFT_ALIGNMENT);
 		bar.setToolTipText(tip);
 		return bar;
+	}
+
+	/** Each task of a diary: what your account still lacks for it. How to do a task is Quest Helper's job. */
+	private void diaryTasks(String key)
+	{
+		List<Planner.DiaryTaskState> ts = planner.diaryTasks(key, account);
+		if (ts.isEmpty())
+		{
+			return;
+		}
+		long open = ts.stream().filter(t -> t.missing.isEmpty()).count();
+		routeBody.add(Ui.section("The tasks (" + open + " of " + ts.size() + " need nothing more)"));
+		routeBody.add(Ui.text("What each task needs that you don't have yet: levels, quests and combat. Items and how to do each task are "
+			+ "left to Quest Helper. The plugin can't see which tasks you've already done.", Ui.small(), Ui.DIM));
+		JPanel card = Ui.card(Ui.EDGE);
+		for (Planner.DiaryTaskState t : ts)
+		{
+			JPanel line = new JPanel(new BorderLayout(8, 0));
+			line.setOpaque(false);
+			line.setAlignmentX(Component.LEFT_ALIGNMENT);
+			line.add(Ui.label(t.missing.isEmpty() ? "✓" : "✗", Ui.body(), t.missing.isEmpty() ? Ui.OK : Ui.BAD), BorderLayout.WEST);
+			JPanel txt = Ui.column();
+			txt.add(Ui.text(t.task, Ui.body(), Ui.TEXT));
+			if (!t.missing.isEmpty())
+			{
+				txt.add(Ui.text("needs " + String.join(", ", t.missing), Ui.small(), Ui.BAD));
+			}
+			line.add(txt, BorderLayout.CENTER);
+			card.add(line);
+		}
+		routeBody.add(card);
 	}
 
 	/** A Combat Achievements tier: points so far, and the tasks to do next, grouped by monster. */
@@ -1051,6 +1115,7 @@ public class AdventureLogView extends JPanel
 	private JPanel taskSide()
 	{
 		taskModel.addElement(AUTO);
+		taskModel.addElement(BLOCKS);
 		new TreeMap<>(data.tasks).keySet().forEach(taskModel::addElement);
 		tasks.setCellRenderer(new DefaultListCellRenderer()
 		{
@@ -1059,7 +1124,7 @@ public class AdventureLogView extends JPanel
 			{
 				JLabel l = (JLabel) super.getListCellRendererComponent(list, value, index, sel, focus);
 				String v = (String) value;
-				l.setText(AUTO.equals(v) ? "<html><b>Current task</b>" + (currentTask != null ? " <font color='#958B7A'>" + Ui.esc(currentTask) + "</font>" : "") + "</html>" : v);
+				l.setText(BLOCKS.equals(v) ? "<html><b>Block &amp; skip advice</b></html>" : AUTO.equals(v) ? "<html><b>Current task</b>" + (currentTask != null ? " <font color='#958B7A'>" + Ui.esc(currentTask) + "</font>" : "") + "</html>" : v);
 				l.setFont(Ui.body());
 				l.setBorder(BorderFactory.createEmptyBorder(3, 6, 3, 6));
 				l.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
@@ -1117,6 +1182,11 @@ public class AdventureLogView extends JPanel
 
 	private void showSlayer()
 	{
+		if (BLOCKS.equals(tasks.getSelectedValue()))
+		{
+			showBlocks();
+			return;
+		}
 		String name = selectedTask();
 		GameData.SlayerTask t = advisor.find(name);
 		if (t == null)
@@ -1128,6 +1198,82 @@ public class AdventureLogView extends JPanel
 			return;
 		}
 		showCombat(slayerBody, t, false, name.equals(currentTask) && AUTO.equals(tasks.getSelectedValue()));
+	}
+
+	private String master = "Duradel";
+
+	/** Which of a Slayer master's tasks to block and skip, for your account and gear. */
+	private void showBlocks()
+	{
+		slayerBody.removeAll();
+		JPanel head = Ui.row(10);
+		head.add(Ui.label("Block & skip advice", Ui.title(), Ui.GOLD));
+		head.add(Ui.link("Slayer rewards", Ui.wiki("Slayer Rewards"), Ui.small()));
+		slayerBody.add(head);
+		JPanel masters = new JPanel(new GridLayout(0, 5, 3, 3));
+		masters.setOpaque(false);
+		masters.setAlignmentX(Component.LEFT_ALIGNMENT);
+		ButtonGroup mg = new ButtonGroup();
+		for (String m : data.weights.keySet())
+		{
+			JToggleButton b = Osrs.toggle(m, null, m.equals(master));
+			b.setFont(Ui.small());
+			b.addActionListener(e -> {
+				master = m;
+				showBlocks();
+			});
+			mg.add(b);
+			masters.add(b);
+		}
+		slayerBody.add(masters);
+		slayerBody.add(Ui.gap(6));
+		List<SlayerAdvisor.BlockRow> rows = advisor.blockAdvice(master, account, price, 6);
+		slayerBody.add(Ui.text("Block the tasks you'd get often that are slowest for your gear; skip the next few when you get them. Speed is "
+			+ "Slayer XP an hour from your own gear's DPS, counting fighting time only (no travel or banking). Chances are out of the tasks "
+			+ master + " can give you now. Tasks that need a Slayer unlock count as not unlocked, since the plugin can't see your rewards.",
+			Ui.small(), Ui.DIM));
+		String last = "";
+		JPanel card = null;
+		for (SlayerAdvisor.BlockRow r : rows)
+		{
+			String group = "block".equals(r.verdict) ? "Block" : "skip".equals(r.verdict) ? "Skip when given"
+				: !r.assignable ? "Not given to you yet" : r.xpHour != null ? "Keep" : "No estimate (no gear table on the Wiki)";
+			if (!group.equals(last))
+			{
+				last = group;
+				slayerBody.add(Ui.section(group));
+				card = Ui.card("Block".equals(group) ? Ui.BAD : "Keep".equals(group) ? Ui.OK : Ui.EDGE);
+				slayerBody.add(card);
+			}
+			JPanel line = Ui.row(8);
+			if (r.known)
+			{
+				JLabel name = Ui.label(r.task, Ui.body(), Ui.TEXT);
+				name.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+				name.setToolTipText("Open this task");
+				Ui.onClick(name, () -> tasks.setSelectedValue(r.task, true));
+				line.add(name);
+			}
+			else
+			{
+				line.add(Ui.label(r.task, Ui.body(), Ui.DIM));
+			}
+			line.add(Ui.label(r.assignable ? String.format(Locale.ENGLISH, "%.1f%%", r.chance * 100) : "weight " + r.weight, Ui.small(), Ui.GOLD));
+			if (r.xpHour != null)
+			{
+				line.add(Ui.label(String.format(Locale.ENGLISH, "about %,d Slayer XP/h", Math.round(r.xpHour / 1000) * 1000), Ui.small(), Ui.DIM));
+			}
+			else if (r.assignable)
+			{
+				line.add(Ui.label(r.known ? "no estimate" : "no task data", Ui.small(), Ui.DIM));
+			}
+			if (r.why != null)
+			{
+				line.add(Ui.label(r.why, Ui.small(), Ui.BAD));
+			}
+			card.add(line);
+		}
+		refresh(slayerBody);
 	}
 
 	private void showBoss()

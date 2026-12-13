@@ -178,6 +178,13 @@ public class ShowcaseTest
 		WindowPreviewTest.save(v[0], new File(dir, "12-quest-cape.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectBoss("Vorkath"));
 		WindowPreviewTest.save(v[0], new File(dir, "13-boss-tab.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectBlocks());
+		WindowPreviewTest.save(v[0], new File(dir, "14-block-and-skip.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Ardougne Hard Diary"));
+		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"));
+		BufferedImage diary = ImageIO.read(new File(dir, "tall.png"));
+		ImageIO.write(diary.getSubimage(0, 0, diary.getWidth(), Math.min(diary.getHeight(), 1400)), "png", new File(dir, "15-diary-tasks.png"));
+		new File(dir, "tall.png").delete();
 		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "All"));
 
 		// the sidebar

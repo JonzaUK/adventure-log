@@ -441,6 +441,14 @@ public class AdventureLogPanel extends PluginPanel
 		{
 			h.append("<div class=next>Next: ").append(stepHtml(first)).append("</div>");
 		}
+		if ("quest".equals(g.kind) && data.diaryTasks.containsKey(g.key) && !planner.impliedDone(account).contains(g.key))
+		{
+			List<Planner.DiaryTaskState> ts = planner.diaryTasks(g.key, account);
+			long open = ts.stream().filter(t -> t.missing.isEmpty()).count();
+			h.append("<h3>Tasks: ").append(open).append(" of ").append(ts.size()).append(" need nothing more</h3>");
+			ts.stream().filter(t -> !t.missing.isEmpty()).forEach(t -> h.append("<p>&bull; ").append(esc(t.task))
+				.append("<br><span class=bad>needs ").append(esc(String.join(", ", t.missing))).append("</span></p>"));
+		}
 		if (!jy.trained.isEmpty() || !jy.fromQuests.isEmpty())
 		{
 			h.append("<h3>Levels</h3><table>");
@@ -464,7 +472,12 @@ public class AdventureLogPanel extends PluginPanel
 		if (!jy.steps.isEmpty())
 		{
 			copyText = jy.toText(r.goal);
-			h.append("<h3>Step by step (").append(jy.steps.size()).append(") <a href='copy:'>copy</a></h3><ol>");
+			h.append("<h3>Step by step (").append(jy.steps.size()).append(") <a href='copy:'>copy</a></h3>");
+			if (jy.trainHours > 0)
+			{
+				h.append("<p class=dim>About ").append(Ui.hours(jy.trainHours)).append(" of training at efficient rates (Wise Old Man); most players take longer.</p>");
+			}
+			h.append("<ol>");
 			for (Route.Step st : jy.steps)
 			{
 				h.append("<li>").append(stepHtml(st)).append("</li>");

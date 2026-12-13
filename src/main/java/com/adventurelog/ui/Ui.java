@@ -291,6 +291,16 @@ final class Ui
 		return l;
 	}
 
+	/** "40 min", "3.5 h", "120 h". */
+	static String hours(double h)
+	{
+		if (h < 1)
+		{
+			return Math.max(1, Math.round(h * 60)) + " min";
+		}
+		return h < 10 ? String.format(java.util.Locale.ENGLISH, "%.1f h", h) : Math.round(h) + " h";
+	}
+
 	static String esc(String s)
 	{
 		return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");

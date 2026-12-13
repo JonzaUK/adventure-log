@@ -458,4 +458,26 @@ public class PlannerTest
 		a.caPoints = 1200;
 		assertEquals(0, planner.planCa("Elite", a, price).ca.left);
 	}
+
+	@Test
+	public void diaryTasksAndTrainingHours()
+	{
+		Account a = fresh(true);
+		List<Planner.DiaryTaskState> ts = planner.diaryTasks("ARDOUGNE_EASY", a);
+		assertEquals(10, ts.size());
+		// "Have Wizard Cromperty teleport you": needs Rune Mysteries, which a fresh account hasn't done
+		assertTrue(ts.get(0).missing.contains("Rune Mysteries"));
+		a.done.add("RUNE_MYSTERIES");
+		assertTrue(planner.diaryTasks("ARDOUGNE_EASY", a).get(0).missing.isEmpty());
+
+		// training hours: Agility 1-99 at efficient rates is tens of hours, not minutes or thousands
+		double agi = planner.trainingHours("Agility", 0, Planner.xpForLevel(99), false);
+		assertTrue(agi + " h", agi > 50 && agi < 1000);
+		assertEquals(0, planner.trainingHours("Agility", 1000, 1000, false), 1e-9);
+		Route r = planner.planQuest("DRAGON_SLAYER_II", fresh(true), price);
+		Route.Journey j = planner.journey(r, fresh(true), price);
+		System.out.println("DS2 fresh: " + Math.round(j.trainHours) + " h of training, no rate for " + j.noRate);
+		assertTrue(j.trainHours > 10);
+		assertTrue(j.steps.stream().anyMatch(s -> s.hours != null && s.hours > 0));
+	}
 }

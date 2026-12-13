@@ -70,6 +70,9 @@ public class Route
 		public final java.util.Map<String, Integer> trained = new java.util.LinkedHashMap<>();
 		/** Levels the quests' XP gives along the way, by skill (sum of levels gained from rewards). */
 		public final java.util.Map<String, Integer> fromQuests = new java.util.LinkedHashMap<>();
+		/** Hours of training on the way, at efficient rates; skills with no rate aren't counted (see noRate). */
+		public double trainHours;
+		public final java.util.Set<String> noRate = new java.util.LinkedHashSet<>();
 
 		public int quests()
 		{
@@ -133,6 +136,8 @@ public class Route
 		public String boss;
 		/** For kind "item": how to get the item. */
 		public ItemStep item;
+		/** For a training step: hours at efficient rates (null when a skill on it has no rate). */
+		public Double hours;
 
 		/** "Attack 1 → 30, Strength 1 → 30". */
 		public String levelText()

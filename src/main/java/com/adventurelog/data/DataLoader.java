@@ -25,10 +25,13 @@ public final class DataLoader
 		d.bosses = read(gson, "bosses.json", "bosses", new TypeToken<Map<String, GameData.Boss>>(){}.getType());
 		d.items = read(gson, "items.json", "items", new TypeToken<Map<String, GameData.Item>>(){}.getType());
 		d.tasks = read(gson, "slayer.json", "tasks", new TypeToken<Map<String, GameData.SlayerTask>>(){}.getType());
+		d.weights = read(gson, "slayer.json", "weights", new TypeToken<java.util.LinkedHashMap<String, java.util.LinkedHashMap<String, GameData.TaskWeight>>>(){}.getType());
 		d.prices = read(gson, "prices.json", "prices", new TypeToken<Map<String, GameData.Price>>(){}.getType());
 		d.gear = read(gson, "gear.json", "items", new TypeToken<Map<String, GameData.Bonuses>>(){}.getType());
 		d.wearQuests = read(gson, "gear.json", "wearQuests", new TypeToken<Map<String, java.util.List<String>>>(){}.getType());
 		d.spells = read(gson, "gear.json", "spells", new TypeToken<java.util.List<GameData.Spell>>(){}.getType());
+		d.diaryTasks = read(gson, "diary_tasks.json", "diaries", new TypeToken<Map<String, java.util.List<GameData.DiaryTask>>>(){}.getType());
+		d.trainingRates = read(gson, "training_rates.json", "rates", new TypeToken<Map<String, Map<String, java.util.List<GameData.Rate>>>>(){}.getType());
 		d.caTiers = read(gson, "combat_achievements.json", "tiers", new TypeToken<java.util.LinkedHashMap<String, GameData.CaTier>>(){}.getType());
 		d.caTasks = read(gson, "combat_achievements.json", "tasks", new TypeToken<java.util.List<GameData.CaTask>>(){}.getType());
 		return d;

@@ -169,6 +169,118 @@ public class SlayerAdvisor
 		public List<Upgrade> upgrades = new ArrayList<>();
 	}
 
+	/** One task of a master's list, for block and skip advice. */
+	public static class BlockRow
+	{
+		public String task;
+		public int weight;
+		/** Chance of getting it from this master, out of the tasks you can be given (0 when you can't). */
+		public double chance;
+		/** Whether the task is in the task data (gear, monsters). */
+		public boolean known;
+		public boolean assignable;
+		/** What stops you being given it: missing requirements, or the unlock to buy. */
+		public String why;
+		/** Slayer XP an hour with your own gear, counting combat time only (null when it can't be worked out). */
+		public Double xpHour;
+		/** "block", "skip" or null. */
+		public String verdict;
+	}
+
+	/**
+	 * Which of a master's tasks to block and skip. You can be given a task only if you meet its requirements
+	 * (and own its unlock); the chance of each is its weight over the total. The slowest tasks for your own
+	 * gear (Slayer XP an hour, from the DPS) that come up often are the ones to block; the next few, to skip.
+	 * Tasks that need an unlock count as not unlocked: the plugin can't see your Slayer rewards.
+	 */
+	public List<BlockRow> blockAdvice(String master, Account a, ToLongFunction<String> price, int blocks)
+	{
+		Map<String, GameData.TaskWeight> ws = data.weights.get(master);
+		List<BlockRow> out = new ArrayList<>();
+		if (ws == null)
+		{
+			return out;
+		}
+		Set<String> done = planner.impliedDone(a);
+		int total = 0;
+		for (Map.Entry<String, GameData.TaskWeight> e : ws.entrySet())
+		{
+			BlockRow r = new BlockRow();
+			r.task = e.getKey();
+			r.weight = e.getValue().weight;
+			GameData.SlayerTask t = data.tasks.get(e.getKey());
+			r.known = t != null;
+			List<String> missing = new ArrayList<>();
+			if (t != null)
+			{
+				for (Req q : t.requires)
+				{
+					if (!q.soft && !planner.has(q, a, done))
+					{
+						missing.add(planner.describe(q));
+					}
+				}
+			}
+			if (e.getValue().unlock != null)
+			{
+				missing.add("the " + e.getValue().unlock + " unlock");
+			}
+			r.assignable = missing.isEmpty();
+			r.why = missing.isEmpty() ? null : "needs " + String.join(", ", missing);
+			if (r.assignable)
+			{
+				total += r.weight;
+				if (t != null && !t.monsters.isEmpty())
+				{
+					// your fastest style: your own gear, or what the budget set would be if you own none for it
+					for (GameData.GearStyle st : t.styles)
+					{
+						try
+						{
+							Advice ad = advise(t, a, st.style, 0, price);
+							for (Build b : ad.builds.subList(0, Math.min(2, ad.builds.size())))
+							{
+								if (b.dps != null && b.dps.ttk > 0 && ad.monster != null && ad.monster.hp != null)
+								{
+									double x = ad.monster.hp * 3600 / b.dps.ttk;
+									r.xpHour = r.xpHour == null ? x : Math.max(r.xpHour, x);
+									break;
+								}
+							}
+						}
+						catch (RuntimeException ex)
+						{
+							// no estimate for this style
+						}
+					}
+				}
+			}
+			out.add(r);
+		}
+		for (BlockRow r : out)
+		{
+			r.chance = r.assignable && total > 0 ? r.weight / (double) total : 0;
+		}
+		// worst first: often given and slow. A task with no estimate is left alone.
+		List<BlockRow> rated = new ArrayList<>();
+		out.forEach(r -> {
+			if (r.assignable && r.xpHour != null)
+			{
+				rated.add(r);
+			}
+		});
+		rated.sort(Comparator.comparingDouble(r -> r.xpHour / r.chance));
+		for (int i = 0; i < rated.size(); i++)
+		{
+			rated.get(i).verdict = i < blocks ? "block" : i < blocks + 4 ? "skip" : null;
+		}
+		out.sort(Comparator.<BlockRow>comparingInt(r -> r.verdict == null ? 2 : "block".equals(r.verdict) ? 0 : 1)
+			.thenComparing(r -> !r.assignable)
+			.thenComparing(r -> r.xpHour == null)
+			.thenComparingDouble(r -> -r.chance));
+		return out;
+	}
+
 	public Advice advise(GameData.SlayerTask task, Account a, String style, long budget, ToLongFunction<String> price)
 	{
 		Advice ad = new Advice();

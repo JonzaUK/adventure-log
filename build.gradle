@@ -72,7 +72,7 @@ tasks.register('shadowJar', Jar) {
 // From prices.json only the item ids are used: live prices come from RuneLite's item manager.
 processResources {
 	from('data') {
-		include 'quests.json', 'bosses.json', 'items.json', 'slayer.json', 'prices.json', 'gear.json', 'combat_achievements.json'
+		include 'quests.json', 'bosses.json', 'items.json', 'slayer.json', 'prices.json', 'gear.json', 'combat_achievements.json', 'diary_tasks.json', 'training_rates.json'
 		into 'com/adventurelog/data'
 	}
 }
