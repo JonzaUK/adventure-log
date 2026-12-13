@@ -90,14 +90,31 @@ public class SlayerAdvisor
 		public long budgetPrice;
 	}
 
+	/** Added-up bonuses of one gear set, for the style's own offence. */
+	public static class Build
+	{
+		public String name;
+		public String attackType;
+		public int attack;
+		public int strength;
+		public double magicDamage;
+		public int prayer;
+		public int speed;
+		public int known;
+		public int items;
+	}
+
 	public static class Advice
 	{
+		public List<Build> builds = new ArrayList<>();
 		public GameData.SlayerTask task;
 		public List<Line> requirements = new ArrayList<>();
 		public List<Place> places = new ArrayList<>();
 		public GameData.Monster monster;
 		public String weakestStyle;
 		public String weakness;
+		/** The strongest spell of the weak element the player can cast, or the first they can unlock. */
+		public String weaknessSpell;
 		public String recommendedStyle;
 		public List<String> styles = new ArrayList<>();
 		public GameData.GearStyle gear;
@@ -126,6 +143,28 @@ public class SlayerAdvisor
 			ad.weakestStyle = weakestStyle(ad.monster);
 			ad.weakness = ad.monster.weakness == null || "None".equalsIgnoreCase(ad.monster.weakness) ? null
 				: capital(ad.monster.weakness) + (ad.monster.weaknessPct != null ? " (+" + ad.monster.weaknessPct + "%)" : "");
+			if (ad.weakness != null)
+			{
+				String el = capital(ad.monster.weakness.toLowerCase(Locale.ROOT));
+				GameData.Spell can = null, next = null;
+				for (GameData.Spell sp : data.spells)
+				{
+					if (!sp.element.equals(el))
+					{
+						continue;
+					}
+					if (sp.level <= a.level("Magic"))
+					{
+						can = sp;
+					}
+					else if (next == null)
+					{
+						next = sp;
+					}
+				}
+				ad.weaknessSpell = can != null ? can.name + (next != null ? " (" + next.name + " at " + next.level + " Magic)" : "")
+					: next != null ? next.name + " at " + next.level + " Magic" : null;
+			}
 		}
 		for (GameData.GearStyle g : task.styles)
 		{
@@ -136,6 +175,10 @@ public class SlayerAdvisor
 		if (ad.gear != null)
 		{
 			gear(ad, a, budget, price);
+			String fam = family(ad.gear.style);
+			ad.builds.add(build("Yours", fam, ad.slots, 0));
+			ad.builds.add(build("Budget", fam, ad.slots, 1));
+			ad.builds.add(build("Best", fam, ad.slots, 2));
 		}
 		return ad;
 	}
@@ -325,6 +368,64 @@ public class SlayerAdvisor
 			ad.budgetSpent += s.budgetPrice;
 			ad.slots.add(s);
 		}
+	}
+
+	private Build build(String name, String fam, List<Slot> slots, int tier)
+	{
+		Build b = new Build();
+		b.name = name;
+		int stab = 0, slash = 0, crush = 0;
+		for (Slot s : slots)
+		{
+			String item = tier == 0 ? s.yours : tier == 1 ? s.budget : s.bis;
+			if (item == null || "special".equals(s.slot))
+			{
+				continue;
+			}
+			b.items++;
+			GameData.Bonuses g = data.gear.get(item);
+			if (g == null)
+			{
+				continue;
+			}
+			b.known++;
+			stab += g.stab;
+			slash += g.slash;
+			crush += g.crush;
+			b.prayer += g.prayer;
+			if ("Ranged".equals(fam))
+			{
+				b.attack += g.ranged;
+				b.strength += g.rstr;
+			}
+			else if ("Magic".equals(fam))
+			{
+				b.attack += g.magic;
+				b.magicDamage += g.mdmg;
+			}
+			else
+			{
+				b.strength += g.str;
+			}
+			if ("weapon".equals(s.slot) || "2h".equals(g.slot))
+			{
+				b.speed = g.speed;
+			}
+		}
+		if ("Ranged".equals(fam))
+		{
+			b.attackType = "Ranged";
+		}
+		else if ("Magic".equals(fam))
+		{
+			b.attackType = "Magic";
+		}
+		else
+		{
+			b.attack = Math.max(stab, Math.max(slash, crush));
+			b.attackType = b.attack == slash ? "Slash" : b.attack == stab ? "Stab" : "Crush";
+		}
+		return b;
 	}
 
 	private static String capital(String s)

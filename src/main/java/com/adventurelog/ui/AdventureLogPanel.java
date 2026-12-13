@@ -48,6 +48,7 @@ public class AdventureLogPanel extends PluginPanel
 	private final SlayerAdvisor advisor;
 	private final AdventureLogConfig config;
 	private final ToLongFunction<String> price;
+	private final PanelActions actions;
 
 	private final JTextField search = new JTextField();
 	private final DefaultListModel<Goal> goalModel = new DefaultListModel<>();
@@ -60,11 +61,22 @@ public class AdventureLogPanel extends PluginPanel
 
 	private Account account = new Account();
 	private String currentTask;
+	private String taskArea;
+	private String shownKey = "";
 	private boolean filling;
 
-	public AdventureLogPanel(GameData data, Planner planner, SlayerAdvisor advisor, AdventureLogConfig config, ToLongFunction<String> price)
+	public AdventureLogPanel(GameData data, Planner planner, SlayerAdvisor advisor, AdventureLogConfig config, ToLongFunction<String> price,
+		PanelActions actions)
 	{
 		super(false);
+		this.actions = actions;
+		slayer.addHyperlinkListener(e -> {
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("path:"))
+			{
+				String[] p = e.getDescription().substring(5).split(",");
+				actions.pathTo(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
+			}
+		});
 		this.data = data;
 		this.planner = planner;
 		this.advisor = advisor;
@@ -144,10 +156,11 @@ public class AdventureLogPanel extends PluginPanel
 	}
 
 	/** Called by the plugin with a fresh snapshot of the account. */
-	public void update(Account a, String task, boolean jumpToTask)
+	public void update(Account a, String task, String area, boolean jumpToTask)
 	{
 		account = a;
 		currentTask = task;
+		taskArea = area;
 		if (jumpToTask)
 		{
 			taskBox.setSelectedItem(AUTO);
@@ -340,6 +353,7 @@ public class AdventureLogPanel extends PluginPanel
 		if (name == null)
 		{
 			slayer.setText(page("<p>No Slayer task right now. Get one from a Slayer master, or pick any task above to look it up.</p>"));
+			mapPlaces(null, new ArrayList<>());
 			return;
 		}
 		GameData.SlayerTask t = advisor.find(name);
@@ -348,6 +362,7 @@ public class AdventureLogPanel extends PluginPanel
 			GameData.Boss b = data.bosses.values().stream().filter(x -> x.name.equalsIgnoreCase(name)).findFirst().orElse(null);
 			slayer.setText(page("<h2>" + esc(name) + "</h2><p>" + (b != null ? "A boss task: pick it on the Goals tab for its requirements. "
 				: "This task is not in the bundled data yet. ") + "<a href='" + wiki(b != null ? b.name : name) + "'>Wiki page</a></p>"));
+			mapPlaces(null, new ArrayList<>());
 			return;
 		}
 		Object st = styleBox.getSelectedItem();
@@ -355,9 +370,10 @@ public class AdventureLogPanel extends PluginPanel
 		SlayerAdvisor.Advice ad = advisor.advise(t, account, style, config.gearBudget() * 1000L, price);
 		StringBuilder h = new StringBuilder();
 		h.append("<h2>").append(esc(t.name)).append("</h2>");
-		if (name.equals(currentTask) && AUTO.equals(taskBox.getSelectedItem()))
+		boolean current = name.equals(currentTask) && AUTO.equals(taskBox.getSelectedItem());
+		if (current)
 		{
-			h.append("<p class=dim>Your current task</p>");
+			h.append("<p class=dim>Your current task").append(taskArea != null ? ", assigned in <b>" + esc(taskArea) + "</b>" : "").append("</p>");
 		}
 		boolean allMet = ad.requirements.stream().allMatch(l -> l.met);
 		if (!allMet)
@@ -378,6 +394,10 @@ public class AdventureLogPanel extends PluginPanel
 			if (ad.weakness != null)
 			{
 				h.append("Elemental weakness: <b>").append(esc(ad.weakness)).append("</b><br>");
+				if (ad.weaknessSpell != null)
+				{
+					h.append("Spell: ").append(esc(ad.weaknessSpell)).append("<br>");
+				}
 			}
 			if (!m.attributes.isEmpty())
 			{
@@ -391,6 +411,10 @@ public class AdventureLogPanel extends PluginPanel
 		}
 
 		h.append("<h3>Where</h3>");
+		if (!ad.places.isEmpty() && config.showOnWorldMap())
+		{
+			h.append("<p class=dim>Marked on your world map. \"Show path\" uses the Shortest Path plugin if you have it.</p>");
+		}
 		if (ad.places.isEmpty())
 		{
 			h.append("<p class=dim>No locations in the data. <a href='").append(wiki(t.page)).append("'>Task page</a></p>");
@@ -402,7 +426,8 @@ public class AdventureLogPanel extends PluginPanel
 			{
 				GameData.Location l = p.loc;
 				String cls = p.access == SlayerAdvisor.Access.OPEN ? "ok" : p.access == SlayerAdvisor.Access.LOCKED ? "bad" : "dim";
-				h.append("<li class=").append(cls).append('>').append(esc(l.name));
+				boolean assigned = current && taskArea != null && sameArea(l.name, taskArea);
+				h.append("<li class=").append(cls).append('>').append(assigned ? "<b>&#9733; " : "").append(esc(l.name)).append(assigned ? "</b>" : "");
 				List<String> tags = new ArrayList<>();
 				if (l.amount != null)
 				{
@@ -444,6 +469,11 @@ public class AdventureLogPanel extends PluginPanel
 				{
 					h.append("<br><span class=dim>Access not known</span>");
 				}
+				int[] pin = centre(l);
+				if (pin != null)
+				{
+					h.append("<br><a href='path:").append(pin[0]).append(',').append(pin[1]).append(',').append(l.plane).append("'>Show path</a>");
+				}
 				h.append("</li>");
 			}
 			h.append("</ul>");
@@ -470,6 +500,21 @@ public class AdventureLogPanel extends PluginPanel
 				}
 				h.append("</p>");
 			}
+			h.append("<h3>The sets compared</h3><table><tr><th></th><th>Attack</th><th>Strength</th><th>Speed</th></tr>");
+			for (SlayerAdvisor.Build b : ad.builds)
+			{
+				if (b.items == 0)
+				{
+					continue;
+				}
+				String str = "Magic".equals(b.attackType) ? String.format(Locale.ENGLISH, "+%.0f%%", b.magicDamage) : "+" + b.strength;
+				h.append("<tr><td>").append(b.name).append("</td><td>+").append(b.attack).append(' ').append(b.attackType.toLowerCase(Locale.ROOT))
+					.append("</td><td>").append(str).append("</td><td>").append(b.speed > 0 ? b.speed + "t" : "&ndash;").append("</td></tr>");
+			}
+			h.append("</table><p class=dim>Equipment bonuses from the Wiki, summed; set effects (Slayer helmet, salve amulet, void) are not included.");
+			ad.builds.stream().filter(b -> b.known < b.items).findFirst()
+				.ifPresent(b -> h.append(" Some items have no bonuses table and count as zero."));
+			h.append("</p>");
 			h.append("<p class=dim>Budget ").append(gp(config.gearBudget() * 1000L)).append(", upgrades cost ").append(gp(ad.budgetSpent))
 				.append(". Rankings from the Wiki's recommended equipment.</p>");
 		}
@@ -481,6 +526,38 @@ public class AdventureLogPanel extends PluginPanel
 			.append(wiki(t.page)).append("'>Task page</a></p>");
 		slayer.setText(page(h.toString()));
 		slayer.setCaretPosition(0);
+		mapPlaces(t.name, ad.places);
+	}
+
+	private void mapPlaces(String task, List<SlayerAdvisor.Place> places)
+	{
+		StringBuilder key = new StringBuilder(String.valueOf(task)).append(config.showOnWorldMap());
+		places.forEach(p -> key.append(p.access.ordinal()));
+		if (!key.toString().equals(shownKey))
+		{
+			shownKey = key.toString();
+			actions.showOnMap(task, config.showOnWorldMap() ? places : new ArrayList<>());
+		}
+	}
+
+	/** The map pin nearest the middle of a location's pins. */
+	public static int[] centre(GameData.Location l)
+	{
+		if (l.pins.isEmpty())
+		{
+			return null;
+		}
+		double cx = l.pins.stream().mapToInt(p -> p[0]).average().orElse(0);
+		double cy = l.pins.stream().mapToInt(p -> p[1]).average().orElse(0);
+		return l.pins.stream().min(java.util.Comparator.comparingDouble(p -> Math.hypot(p[0] - cx, p[1] - cy))).orElse(null);
+	}
+
+	/** Does a Wiki location name match the area a Slayer master (Konar) named? */
+	static boolean sameArea(String place, String area)
+	{
+		String p = place.toLowerCase(Locale.ROOT).replace("the ", "");
+		String a = area.toLowerCase(Locale.ROOT).replace("the ", "");
+		return p.contains(a) || a.contains(p);
 	}
 
 	private String accountNote()
@@ -506,7 +583,7 @@ public class AdventureLogPanel extends PluginPanel
 		p.setEditorKit(kit);
 		p.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		p.addHyperlinkListener(e -> {
-			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getURL() != null)
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getURL() != null && e.getURL().getProtocol().startsWith("http"))
 			{
 				LinkBrowser.browse(e.getURL().toString());
 			}

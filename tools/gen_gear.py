@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Combat bonuses of every item the Slayer gear tables recommend -> data/gear.json.
+
+Source: the OSRS Wiki's Bucket:Infobox_bonuses. The plugin adds these up for each gear set it
+suggests (yours / budget / best), so a set's strengths can be compared at a glance.
+"""
+import datetime, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wiki
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIELDS = {"stab_attack_bonus": "stab", "slash_attack_bonus": "slash", "crush_attack_bonus": "crush", "range_attack_bonus": "ranged",
+          "magic_attack_bonus": "magic", "strength_bonus": "str", "ranged_strength_bonus": "rstr", "magic_damage_bonus": "mdmg",
+          "prayer_bonus": "prayer", "weapon_attack_speed": "speed"}
+
+def q(s): return s.replace("\\", "\\\\").replace("'", "\\'")
+
+def main():
+    slayer = json.load(open(os.path.join(ROOT, "data", "slayer.json")))
+    names = set()
+    for t in slayer["tasks"].values():
+        for st in t["styles"]:
+            for picks in st["slots"].values():
+                for p in picks:
+                    for n in [p["item"]] + p.get("or", []):
+                        names.add(n.split("#")[0].strip())
+    names = sorted(n for n in names if n)
+    out, sel = {}, ",".join(f"'{f}'" for f in ["page_name", "equipment_slot"] + list(FIELDS))
+    for i in range(0, len(names), 40):
+        batch = names[i:i + 40]
+        cond = ",".join(f"{{'page_name','{q(n)}'}}" for n in batch)
+        for r in wiki.bucket(f"bucket('infobox_bonuses').select({sel}).where(bucket.Or({cond})).limit(500).run()"):
+            n = r["page_name"]
+            if n in out: continue  # first version of a multi-version item
+            e = {"slot": r.get("equipment_slot")}
+            for f, k in FIELDS.items():
+                v = r.get(f)
+                if v not in (None, 0, ""): e[k] = v
+            out[n] = e
+    missing = [n for n in names if n not in out]
+
+    # Elemental combat spells (standard spellbook), for monsters with an elemental weakness
+    spells = []
+    for r in wiki.bucket("bucket('infobox_spell').select('page_name','spellbook','json').limit(1000).run()"):
+        j = json.loads(r["json"])
+        m = re.fullmatch(r"(Wind|Water|Earth|Fire) (Strike|Bolt|Blast|Wave|Surge)", r["page_name"])
+        if m and j.get("type") == "Combat" and str(j.get("level", "")).isdigit():
+            spells.append({"name": r["page_name"], "element": m.group(1).replace("Wind", "Air"), "level": int(j["level"])})
+    spells.sort(key=lambda x: x["level"])
+    data = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "source": {"name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses", "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
+                       "licence": "CC BY-NC-SA 3.0"},
+            "items": out, "missing": missing, "spells": spells}
+    json.dump(data, open(os.path.join(ROOT, "data", "gear.json"), "w"), indent=0, ensure_ascii=False)
+    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells")
+
+if __name__ == "__main__":
+    main()

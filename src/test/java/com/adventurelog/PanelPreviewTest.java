@@ -46,8 +46,17 @@ public class PanelPreviewTest
 		dir.mkdirs();
 		final AdventureLogPanel[] panel = new AdventureLogPanel[1];
 		SwingUtilities.invokeAndWait(() -> {
-			panel[0] = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, PlannerTest.price);
-			panel[0].update(a, "Abyssal demons", true);
+			panel[0] = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, PlannerTest.price, new com.adventurelog.ui.PanelActions()
+			{
+				public void showOnMap(String task, java.util.List<SlayerAdvisor.Place> places)
+				{
+				}
+
+				public void pathTo(int x, int y, int plane)
+				{
+				}
+			});
+			panel[0].update(a, "Abyssal demons", "Catacombs of Kourend", true);
 			find(panel[0], JTextField.class).setText("Dragon Slayer II");
 			JList<?> list = find(panel[0], JList.class);
 			list.setSelectedIndex(0);

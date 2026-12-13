@@ -6,6 +6,7 @@ import com.adventurelog.plan.Account;
 import com.adventurelog.plan.Planner;
 import com.adventurelog.slayer.SlayerAdvisor;
 import com.adventurelog.ui.AdventureLogPanel;
+import com.adventurelog.ui.PanelActions;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.google.inject.Provides;
@@ -13,6 +14,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +28,7 @@ import net.runelite.api.ItemContainer;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
+import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
@@ -35,13 +38,18 @@ import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
+import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.events.PluginMessage;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 
 @Slf4j
 @PluginDescriptor(
@@ -49,7 +57,7 @@ import net.runelite.client.ui.NavigationButton;
 	description = "Plans the route to a quest, boss or item, and shows where to do your Slayer task and what to wear",
 	tags = {"quest", "planner", "route", "requirements", "slayer", "gear"}
 )
-public class AdventureLogPlugin extends Plugin
+public class AdventureLogPlugin extends Plugin implements PanelActions
 {
 	private static final String BANK_KEY = "ownedItems";
 	private static final int QUEST_REFRESH_TICKS = 50;
@@ -72,6 +80,15 @@ public class AdventureLogPlugin extends Plugin
 	@Inject
 	private Gson gson;
 
+	@Inject
+	private ClientThread clientThread;
+
+	@Inject
+	private EventBus eventBus;
+
+	@Inject
+	private WorldMapPointManager worldMapPointManager;
+
 	private GameData data;
 	private AdventureLogPanel panel;
 	private NavigationButton navButton;
@@ -83,6 +100,7 @@ public class AdventureLogPlugin extends Plugin
 	private boolean questsDirty;
 	private int ticksSinceQuests;
 	private String task;
+	private String taskArea;
 
 	@Provides
 	AdventureLogConfig provideConfig(ConfigManager configManager)
@@ -95,7 +113,7 @@ public class AdventureLogPlugin extends Plugin
 	{
 		data = DataLoader.load(gson);
 		Planner planner = new Planner(data);
-		panel = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, this::price);
+		panel = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, this::price, this);
 		navButton = NavigationButton.builder()
 			.tooltip("Adventure Log")
 			.icon(icon())
@@ -114,6 +132,7 @@ public class AdventureLogPlugin extends Plugin
 	protected void shutDown()
 	{
 		clientToolbar.removeNavigation(navButton);
+		worldMapPointManager.removeIf(TaskMapPoint.class::isInstance);
 		containers.clear();
 		account = new Account();
 		task = null;
@@ -208,14 +227,16 @@ public class AdventureLogPlugin extends Plugin
 		}
 		Account a = readAccount(questsDirty);
 		String current = readTask();
+		String area = current == null ? null : readTaskArea();
 		boolean newTask = current != null && !current.equals(task);
 		task = current;
+		taskArea = area;
 		dirty = questsDirty = false;
 		account = a;
 		AdventureLogPanel p = panel;
 		if (p != null)
 		{
-			SwingUtilities.invokeLater(() -> p.update(a, current, newTask && config.followTask()));
+			SwingUtilities.invokeLater(() -> p.update(a, current, area, newTask && config.followTask()));
 		}
 	}
 
@@ -298,6 +319,23 @@ public class AdventureLogPlugin extends Plugin
 					a.started.add(key);
 				}
 			}
+			for (Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+			{
+				GameData.DoneVar v = e.getValue().doneVar;
+				if (v == null)
+				{
+					continue;
+				}
+				int now = "varp".equals(v.kind) ? client.getVarpValue(v.id) : client.getVarbitValue(v.id);
+				if (now >= v.value)
+				{
+					a.done.add(e.getKey());
+				}
+				else if (now > 0 && !"diary".equals(e.getValue().kind))
+				{
+					a.started.add(e.getKey());
+				}
+			}
 			ticksSinceQuests = 0;
 		}
 		else
@@ -345,6 +383,76 @@ public class AdventureLogPlugin extends Plugin
 			row = rows.get(0);
 		}
 		return (String) client.getDBTableField(row, DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0];
+	}
+
+	/** The area Konar assigned the task in, or null. */
+	private String readTaskArea()
+	{
+		int areaId = client.getVarpValue(VarPlayerID.SLAYER_AREA);
+		if (areaId <= 0)
+		{
+			return null;
+		}
+		List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerArea.ID, DBTableID.SlayerArea.COL_AREA_ID, 0, areaId);
+		return rows.isEmpty() ? null : (String) client.getDBTableField(rows.get(0), DBTableID.SlayerArea.COL_AREA_NAME_IN_HELPER, 0)[0];
+	}
+
+	@Override
+	public void showOnMap(String taskName, List<SlayerAdvisor.Place> places)
+	{
+		List<TaskMapPoint> points = new ArrayList<>();
+		for (SlayerAdvisor.Place p : places)
+		{
+			int[] c = AdventureLogPanel.centre(p.loc);
+			if (c == null)
+			{
+				continue;
+			}
+			String state = p.access == SlayerAdvisor.Access.OPEN ? "" : p.access == SlayerAdvisor.Access.LOCKED
+				? " (locked: needs " + String.join(", ", p.missing) + ")" : " (access not known)";
+			points.add(new TaskMapPoint(new WorldPoint(c[0], c[1], p.loc.plane), MAP_ICONS[p.access.ordinal()],
+				taskName + ": " + p.loc.name + state));
+		}
+		clientThread.invokeLater(() -> {
+			worldMapPointManager.removeIf(TaskMapPoint.class::isInstance);
+			points.forEach(worldMapPointManager::add);
+		});
+	}
+
+	@Override
+	public void pathTo(int x, int y, int plane)
+	{
+		Map<String, Object> data = new HashMap<>();
+		data.put("target", new WorldPoint(x, y, plane));
+		clientThread.invokeLater(() -> eventBus.post(new PluginMessage("shortestpath", "path", data)));
+	}
+
+	/** A world map marker for a Slayer location; its own class so the plugin can remove just its own markers. */
+	private static final class TaskMapPoint extends WorldMapPoint
+	{
+		TaskMapPoint(WorldPoint where, BufferedImage image, String tooltip)
+		{
+			super(where, image);
+			setTooltip(tooltip);
+			setName(tooltip);
+			setJumpOnClick(true);
+			setSnapToEdge(true);
+		}
+	}
+
+	private static final BufferedImage[] MAP_ICONS = {dot(new Color(0x4CAF50)), dot(new Color(0xE05040)), dot(new Color(0x9E9E9E))};
+
+	private static BufferedImage dot(Color c)
+	{
+		BufferedImage img = new BufferedImage(14, 14, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = img.createGraphics();
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setColor(Color.BLACK);
+		g.fillOval(0, 0, 14, 14);
+		g.setColor(c);
+		g.fillOval(2, 2, 10, 10);
+		g.dispose();
+		return img;
 	}
 
 	private static BufferedImage icon()

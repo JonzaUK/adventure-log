@@ -102,4 +102,33 @@ public class SlayerAdvisorTest
 		int h = s.indexOf('#');
 		return h >= 0 ? s.substring(0, h) : s;
 	}
+
+	@Test
+	public void suggestsSpellForElementalWeakness()
+	{
+		GameData.Monster m = new GameData.Monster();
+		m.name = "x";
+		m.combat = 1;
+		m.weakness = "Fire";
+		m.defence = new java.util.HashMap<>();
+		GameData.SlayerTask t = new GameData.SlayerTask();
+		t.name = "x";
+		t.monsters = java.util.Collections.singletonList(m);
+		Account a = new Account();
+		a.levels.put("Magic", 80);
+		String spell = advisor.advise(t, a, null, 0, price).weaknessSpell;
+		assertTrue(spell, spell.startsWith("Fire Wave") && spell.contains("Fire Surge at 95"));
+	}
+
+	@Test
+	public void buildsAddUpBonuses()
+	{
+		GameData.SlayerTask t = advisor.find("Abyssal demons");
+		GameData.GearStyle melee = t.styles.stream().filter(s -> s.style.startsWith("Melee")).findFirst().orElse(t.styles.get(0));
+		SlayerAdvisor.Advice best = advisor.advise(t, new Account(), melee.style, 0, price);
+		SlayerAdvisor.Build b = best.builds.stream().filter(x -> x.name.equals("Best")).findFirst().orElse(null);
+		assertNotNull(b);
+		assertTrue(b.known > 5);
+		assertTrue(b.strength > 50);
+	}
 }

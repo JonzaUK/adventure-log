@@ -12,6 +12,8 @@ Rerun it whenever Quest Helper updates. Unparsed requirements are reported and
 kept in the output as {"type": "unparsed"} so nothing is silently dropped.
 """
 import argparse, json, os, re, subprocess, sys, urllib.request, datetime, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gamevals
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "tools", ".cache")
@@ -156,8 +158,13 @@ def read_enum(qh):
         typ = next((a.split(".")[-1] for a in args if a.startswith("QuestDetails.Type.")), None)
         diff = next((a.split(".")[-1] for a in args if a.startswith("QuestDetails.Difficulty.")), None)
         num = next((int(a) for a in args[1:3] if re.fullmatch(r"\d+", a)), None)
+        var = next((tuple(a.split(".")) for a in args if re.fullmatch(r"(QuestVarbits|QuestVarPlayer)\.\w+", a)), None)
+        done = None  # the value the game variable reaches once the quest or diary is complete
+        if var:
+            i = args.index(".".join(var))
+            done = int(args[i + 1]) if i + 1 < len(args) and re.fullmatch(r"\d+", args[i + 1]) else None
         out.append({"enum": m.group(1), "helper": helper.group(1) if helper else None, "rl": rl,
-                    "literal": lit, "type": typ, "difficulty": diff, "num": num})
+                    "literal": lit, "type": typ, "difficulty": diff, "num": num, "var": var, "doneValue": done})
     return out
 
 def strip_comments(s):
@@ -303,6 +310,7 @@ def main():
 
     rl = read_rl_quests()
     enum = read_enum(qh)
+    qvars = gamevals.quest_vars(qh)
     names = {e["enum"] for e in enum}
     files = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(qh, "src/main/java/com/questhelper/helpers/**/*.java"), recursive=True)}
     problems, nodes = [], {}
@@ -319,6 +327,10 @@ def main():
         node = {"name": name, "kind": kind, "members": e["type"] != "F2P", "difficulty": (e["difficulty"] or "").title() or None}
         if kind == "diary": node["difficulty"] = name.split()[-2] if name.endswith("Diary") else None
         if e["rl"] in rl: node["gameId"] = rl[e["rl"]]["id"]
+        elif e["var"] and e["doneValue"] is not None:  # not in RuneLite's Quest enum: read its variable instead
+            v = qvars.get(e["var"])
+            if v: node["doneVar"] = {"kind": v[0], "id": v[1], "value": e["doneValue"]}
+            else: problems.append(f"{e['enum']}: game variable {'.'.join(e['var'])} not found")
         if game and game != name: node["gameName"] = game  # name the game/WikiSync use
         src = open(files[e["helper"]]).read() if e["helper"] in files else None
         reqs = []

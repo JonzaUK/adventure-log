@@ -30,6 +30,9 @@ The **Adventure Log** button in the sidebar opens two tabs:
 - **Goals**: search a quest, diary, boss or item; the route updates as you level and finish quests.
 - **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
   be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
+  The task's locations are marked on the world map (green: you can get there, red: locked, grey:
+  not known), with the area Konar picked starred. "Show path" hands the spot to the
+  [Shortest Path](https://github.com/Skretzo/shortest-path) plugin if you have it installed.
 
 ## Layout
 
@@ -40,6 +43,8 @@ The **Adventure Log** button in the sidebar opens two tabs:
 | `tools/crosscheck.py` | Compares Quest Helper with the Wiki's quest requirements → `data/crosscheck.md`; `--apply` adds Wiki-only prerequisite quests |
 | `tools/gen_items.py` | Wiki recipe Bucket + boss drops → `data/items.json`; Wiki real-time prices → `data/prices.json` |
 | `tools/gen_slayer.py` | Wiki Slayer task pages + `infobox_monster` / `recommended_equipment` buckets → `data/slayer.json` (task requirements, monsters, locations with map pins, ranked gear per style) |
+| `tools/gen_gear.py` | Wiki `infobox_bonuses` for every recommended gear item, and the elemental combat spells → `data/gear.json` |
+| `tools/gamevals.py` | RuneLite's game variable ids, used to read diary and miniquest completion and to map route gates to quests |
 | `tools/gen_access.py` | Shortest Path's map and transport data → what each Slayer location needs to reach it, added to `data/slayer.json` |
 | `tools/access_fixes.tsv` | The few quest gates Shortest Path's tables leave out (hand-kept, each with its Wiki source) |
 | `tools/dump_routes.js` | The web planner's route for every quest, so the plugin's Java planner can be tested against it |
@@ -76,8 +81,12 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   (level + 9) × (bonus + 64), with Magic defended by the monster's Magic level. Elemental weakness is shown.
 - **Gear**: the Wiki's recommended-equipment rankings for that style. *Yours* is the best-ranked item
   you own; *Budget* spends your budget slot by slot, weapon first, on the best-ranked item you can
-  afford; *Best* is the top of the ranking. The plugin links to the Wiki DPS calculator rather than
-  repeating its maths.
+  afford; *Best* is the top of the ranking. The three sets are compared by their summed equipment
+  bonuses for the style (attack, strength or magic damage, weapon speed). Set effects (Slayer helmet,
+  salve amulet, void) are not modelled: for full DPS the plugin links to the Wiki DPS calculator.
+- **Elemental weakness**: the strongest standard spell of that element your Magic level allows, and the next one up.
+- **Diaries and miniquests** not in RuneLite's quest list are read from the game variable Quest Helper
+  uses for each, resolved to ids from RuneLite's gameval tables.
 
 ## Data notes and known gaps
 
@@ -95,9 +104,9 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   Dungeon). Where a Wiki map pin has no floor or sits in a pen, access is judged from the nearest
   spot the route data reaches and marked as such. Shortest Path's tables miss a few quest gates;
   the ones found so far are in `tools/access_fixes.tsv`.
-- Slayer gear: the Wiki has recommended-equipment tables for about 40 of the 91 tasks. Equipment
-  level requirements are not checked yet.
-- Plugin: achievement diary completion is not read from the client yet, so diaries count as not done.
+- Slayer gear: the Wiki has recommended-equipment tables for 40 of the 91 tasks. Equipment level
+  requirements are not checked: the Wiki only states them in prose, not in a table a script can read.
+  72 of the 593 recommended items (mostly generic names such as "Barrows equipment") have no bonuses table.
 - Quest points: Hiscores don't include them, so the page counts QP from quests known to be done
   (a minimum) unless you type your total in.
 
@@ -107,8 +116,9 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 2. Real WikiSync fixture; achievement diary task-level progress.
 3. ~~RuneLite plugin on the same data~~ (first version; needs in-game testing).
 4. ~~Slayer: task locations, access, style and gear~~ (first version).
-5. Next: diary completion in the plugin; equipment level requirements; a Slayer tab on the web page;
-   send the missing dungeon entrances and quest gates upstream to Shortest Path.
+5. ~~Diary completion in the plugin; world map markers; Shortest Path hand-off; gear set comparison~~.
+6. Next: equipment level requirements; a Slayer tab on the web page; send the missing dungeon
+   entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences
 

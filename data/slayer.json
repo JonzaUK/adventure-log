@@ -1188,7 +1188,6 @@
 "safespot": true,
 "notes": "Task only. Safespot requires Teleport anchoring scroll permanent unlock.",
 "taskOnly": true,
-"accessApprox": true,
 "access": [
 [
 {
@@ -1220,7 +1219,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wilderness Slayer Cave",
@@ -2253,10 +2253,10 @@
 "Ankou (75)"
 ],
 "amount": 32,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "The Forgotten Cemetery",
@@ -4900,7 +4900,6 @@
 "Aviansie (69, 71, 73, 79, 83, 84, 89, 92, 94, 97, 131, 137, 148)"
 ],
 "amount": 36,
-"accessApprox": true,
 "access": [
 [
 {
@@ -4920,7 +4919,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wilderness God Wars Dungeon",
@@ -4989,7 +4989,6 @@
 "Kree'arra (580)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 [
 {
@@ -5009,7 +5008,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Godwars Dungeon, Armadyl bossroom",
@@ -5024,7 +5024,6 @@
 "Wingman Skree (143)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -5044,7 +5043,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": [
@@ -8455,7 +8455,6 @@
 "Death wing (83)"
 ],
 "amount": 8,
-"accessApprox": true,
 "access": [
 [
 {
@@ -8480,7 +8479,8 @@
 "level": 96
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Slayer Tower Entrance",
@@ -9086,8 +9086,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Dig"
+"type": "quest",
+"quest": "OLAFS_QUEST",
+"state": "started"
 }
 ]
 ]
@@ -9262,7 +9263,6 @@
 "Giant bat (27)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 [
 {
@@ -9289,7 +9289,8 @@
 "level": 10
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Outside Keep Le Faye",
@@ -10523,10 +10524,10 @@
 "Grizzly bear (21)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "North-west of Dark Warriors' Fortress",
@@ -10681,10 +10682,10 @@
 "Grizzly bear (21)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "North of Gloomthorn Trail",
@@ -13360,10 +13361,10 @@
 "Penguin (monster) (2)"
 ],
 "amount": 26,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Fisher Realm",
@@ -13548,18 +13549,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -14064,10 +14055,10 @@
 "Chicken (1)"
 ],
 "amount": 8,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "North-west of Miscellania (fairy ring AJS)",
@@ -14375,18 +14366,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -14561,7 +14542,6 @@
 "Bird (11)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -14569,7 +14549,8 @@
 "quest": "ENTER_THE_ABYSS"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "West of Northern Conch mine",
@@ -14603,18 +14584,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -14973,10 +14944,10 @@
 "Duck (1)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "North-west of Cape Conch",
@@ -15006,18 +14977,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -15195,10 +15156,10 @@
 "Seagull (3)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Falador Park",
@@ -15305,18 +15266,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -15385,10 +15336,10 @@
 "Duck (1)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Woodcutting Guild",
@@ -15449,10 +15400,10 @@
 "Seagull (2)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "East of The Summer Shore",
@@ -15474,18 +15425,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -15593,10 +15534,10 @@
 "Duckling (1)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Northern Entrana",
@@ -15721,8 +15662,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "3: Icyene Graveyard."
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 },
 {
 "type": "skill",
@@ -15732,32 +15674,35 @@
 ],
 [
 {
-"type": "other",
-"text": "3: Icyene Graveyard."
+"type": "quest",
+"quest": "SHADES_OF_MORTTON"
 },
 {
 "type": "quest",
-"quest": "SHADES_OF_MORTTON"
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "3: Icyene Graveyard."
-},
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 }
 ],
 [
 {
-"type": "other",
-"text": "3: Icyene Graveyard."
+"type": "quest",
+"quest": "DESERT_TREASURE"
 },
 {
 "type": "quest",
-"quest": "DESERT_TREASURE"
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 },
 {
 "type": "skill",
@@ -16985,7 +16930,6 @@
 "Balfrug Kreeyath (151)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -17015,7 +16959,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": [
@@ -18019,7 +17964,6 @@
 "Black dragon (227)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -18045,7 +17989,8 @@
 "quest": "LOST_CITY"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Catacombs of Kourend",
@@ -18119,7 +18064,6 @@
 "Black dragon (227)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -18127,7 +18071,8 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Lava Maze Dungeon",
@@ -19508,7 +19453,6 @@
 "Bloodveld (81)"
 ],
 "amount": 19,
-"accessApprox": true,
 "access": [
 [
 {
@@ -19528,7 +19472,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Catacombs of Kourend",
@@ -19774,7 +19719,6 @@
 "Bloodveld (76)"
 ],
 "amount": 12,
-"accessApprox": true,
 "access": [
 [
 {
@@ -19806,7 +19750,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Stronghold Slayer Cave",
@@ -20013,8 +19958,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -20752,10 +20698,10 @@
 "Blue dragon (111)"
 ],
 "amount": 6,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Catacombs of Kourend (north-west)",
@@ -20808,7 +20754,6 @@
 "Vorkath (392, 732)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -20816,7 +20761,8 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Dragon Nest",
@@ -21420,8 +21366,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Dig"
+"type": "quest",
+"quest": "OLAFS_QUEST",
+"state": "started"
 }
 ]
 ]
@@ -21637,7 +21584,6 @@
 "Cave crawler (23)"
 ],
 "amount": 7,
-"accessApprox": true,
 "access": [
 [
 {
@@ -21645,7 +21591,8 @@
 "quest": "THE_HEART_OF_DARKNESS"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Dorgesh-Kaan South Dungeon (fairy ring AJQ)",
@@ -25651,8 +25598,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave 31690"
+"type": "quest",
+"quest": "THE_DEPTHS_OF_DESPAIR",
+"state": "started"
 }
 ]
 ]
@@ -25928,7 +25876,6 @@
 "Rock Crab (13)"
 ],
 "amount": 18,
-"accessApprox": true,
 "access": [
 [
 {
@@ -25936,7 +25883,8 @@
 "quest": "THE_FREMENNIK_TRIALS"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Isle of Souls",
@@ -26096,7 +26044,6 @@
 "Frost Crab (15)"
 ],
 "amount": 16,
-"accessApprox": true,
 "access": [
 [
 {
@@ -26104,7 +26051,8 @@
 "quest": "THE_HEART_OF_DARKNESS"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Catacombs of Kourend",
@@ -26265,7 +26213,6 @@
 "Crab (21, 23)"
 ],
 "amount": 10,
-"accessApprox": true,
 "access": [
 [
 {
@@ -26273,7 +26220,8 @@
 "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Tonali Cavern",
@@ -26378,10 +26326,10 @@
 "Giant Rock Crab (137)"
 ],
 "amount": 9,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Tear of the Soul",
@@ -26685,8 +26633,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Dig"
+"type": "quest",
+"quest": "OLAFS_QUEST",
+"state": "started"
 }
 ]
 ]
@@ -27245,8 +27194,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -30399,7 +30349,6 @@
 "Dagannoth Prime (303)"
 ],
 "amount": 8,
-"accessApprox": true,
 "access": [
 [
 {
@@ -30418,7 +30367,8 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Waterbirth Island Dungeon (Slayer lair)",
@@ -30443,10 +30393,10 @@
 "Dagannoth Prime (303)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 }
 ],
 "styles": []
@@ -34629,10 +34579,10 @@
 "Dwarf (10, 11)"
 ],
 "amount": 8,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "White Wolf Mountain Tunnels",
@@ -34685,12 +34635,13 @@
 ],
 [
 {
-"type": "other",
-"text": "Ride Train cart 7028"
+"type": "quest",
+"quest": "FISHING_CONTEST"
 },
 {
 "type": "quest",
-"quest": "FISHING_CONTEST"
+"quest": "THE_GIANT_DWARF",
+"state": "started"
 }
 ]
 ]
@@ -35681,7 +35632,6 @@
 "Iorwerth Warrior (108)"
 ],
 "amount": 12,
-"accessApprox": true,
 "access": [
 [
 {
@@ -35689,7 +35639,8 @@
 "quest": "SONG_OF_THE_ELVES"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Prifddinas upper level",
@@ -36175,7 +36126,6 @@
 "Fire giant (86)"
 ],
 "amount": 16,
-"accessApprox": true,
 "access": [
 [
 {
@@ -36190,7 +36140,8 @@
 "text": "Climb Rope 30200"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Karuulm Slayer Dungeon",
@@ -36710,10 +36661,10 @@
 "Fire giant (86)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 }
 ],
 "styles": []
@@ -38398,7 +38349,6 @@
 "Gargoyle (111)"
 ],
 "amount": 12,
-"accessApprox": true,
 "access": [
 [
 {
@@ -38430,7 +38380,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Slayer Tower top floor",
@@ -40411,7 +40362,6 @@
 "Death wing (83)"
 ],
 "amount": 8,
-"accessApprox": true,
 "access": [
 [
 {
@@ -40436,7 +40386,8 @@
 "level": 96
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "The Forgotten Cemetery",
@@ -40844,10 +40795,10 @@
 "Forgotten Soul (20)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Crumbling Tower (floor 2)",
@@ -40874,10 +40825,10 @@
 "Forgotten Soul (20)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Varrock Sewers",
@@ -43143,7 +43094,6 @@
 "Goblin (God Wars Dungeon) (12, 13, 15, 17)"
 ],
 "amount": 16,
-"accessApprox": true,
 "access": [
 [
 {
@@ -43163,7 +43113,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Clock Tower Dungeon",
@@ -44007,7 +43958,6 @@
 "Sergeant Grimspike (142)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 [
 {
@@ -44027,7 +43977,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Tower in Goblin Village",
@@ -44046,10 +43997,10 @@
 "Goblin (Goblin Village) (5)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wilderness God Wars Dungeon",
@@ -44135,10 +44086,10 @@
 "Wormbrain (2)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "West of Mill Lane Mill",
@@ -44824,11 +44775,32 @@
 [
 {
 "type": "other",
-"text": "2: Travel into the chasm."
+"text": "Climb-through Opening 53622"
 },
+{
+"type": "quest",
+"quest": "TEARS_OF_GUTHIX",
+"state": "started"
+},
+{
+"type": "quest",
+"quest": "WHILE_GUTHIX_SLEEPS",
+"state": "started"
+}
+],
+[
 {
 "type": "other",
 "text": "Climb-through Opening 53622"
+},
+{
+"type": "quest",
+"quest": "TEARS_OF_GUTHIX",
+"state": "started"
+},
+{
+"type": "quest",
+"quest": "WHILE_GUTHIX_SLEEPS"
 }
 ]
 ]
@@ -44910,10 +44882,10 @@
 "Greater demon (92)"
 ],
 "amount": 17,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Catacombs of Kourend",
@@ -45111,7 +45083,6 @@
 "Greater demon (92)"
 ],
 "amount": 7,
-"accessApprox": true,
 "access": [
 [
 {
@@ -45126,7 +45097,8 @@
 "text": "Climb Rope 30200"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Isle of Souls Dungeon",
@@ -45196,10 +45168,10 @@
 "Greater demon (92)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wilderness near Demonic Ruins",
@@ -45256,7 +45228,6 @@
 "Greater demon (92)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 [
 {
@@ -45288,7 +45259,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Lava Maze Dungeon",
@@ -45354,7 +45326,6 @@
 "K'ril Tsutsaroth (650)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -45384,7 +45355,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": [
@@ -46307,7 +46279,6 @@
 "Green dragon (79)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -46315,7 +46286,8 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Crandor and Karamja Dungeon",
@@ -46330,7 +46302,6 @@
 "Elvarg (83)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -46338,7 +46309,8 @@
 "text": "Open Wall 2606"
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": [
@@ -47170,18 +47142,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -47271,18 +47233,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -48735,7 +48687,6 @@
 "Hellhound (127)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -48755,7 +48706,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Cerberus' Lair",
@@ -49647,7 +49599,6 @@
 "Cyclops (106)"
 ],
 "amount": 23,
-"accessApprox": true,
 "access": [
 [
 {
@@ -49656,7 +49607,8 @@
 "level": 50
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Catacombs of Kourend",
@@ -49874,7 +49826,6 @@
 "Cyclops (God Wars Dungeon) (81)"
 ],
 "amount": 13,
-"accessApprox": true,
 "access": [
 [
 {
@@ -49894,7 +49845,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Edgeville Dungeon",
@@ -50374,10 +50326,10 @@
 "Cyclops (Ardougne Zoo) (56)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Obor's Lair (Edgeville Dungeon)",
@@ -50813,7 +50765,6 @@
 "Hobgoblin (47)"
 ],
 "amount": 11,
-"accessApprox": true,
 "access": [
 [
 {
@@ -50833,7 +50784,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Hobgoblin Peninsula west of the Crafting Guild",
@@ -52816,7 +52768,6 @@
 "Icefiend (18)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -52836,7 +52787,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Ralos' Rise",
@@ -55972,7 +55924,6 @@
 "Earthen Nagua (128)"
 ],
 "amount": 8,
-"accessApprox": true,
 "access": [
 [
 {
@@ -55984,7 +55935,8 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": [
@@ -58462,7 +58414,6 @@
 "Grimy Lizard (50)"
 ],
 "amount": 10,
-"accessApprox": true,
 "access": [
 [
 {
@@ -58474,7 +58425,8 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "West of Ruins of Ullek",
@@ -58695,7 +58647,6 @@
 "Grimy Lizard (50)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -58708,7 +58659,8 @@
 "level": 46
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": []
@@ -63384,7 +63336,6 @@
 "Monkey Archer (86)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 [
 {
@@ -63425,7 +63376,8 @@
 "level": 90
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Temple of Marimbo (floor 1)",
@@ -63448,7 +63400,6 @@
 "Monkey Guard (167)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 [
 {
@@ -63489,7 +63440,8 @@
 "level": 90
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Marim (floor 1)",
@@ -63508,7 +63460,6 @@
 "Monkey Archer (86)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -63549,7 +63500,8 @@
 "level": 90
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": [
@@ -65323,7 +65275,6 @@
 "Moss giant (42)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 [
 {
@@ -65335,7 +65286,8 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "North east of Prifddinas",
@@ -65372,10 +65324,10 @@
 "Bryophyta (128)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Laguna Aurorae",
@@ -65776,7 +65728,6 @@
 "Nechryael (115)"
 ],
 "amount": 12,
-"accessApprox": true,
 "access": [
 [
 {
@@ -65808,7 +65759,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Slayer Tower Top Floor",
@@ -67027,21 +66979,23 @@
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6881"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6881"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ],
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6882"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6882"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ]
 ]
@@ -67184,10 +67138,10 @@
 "Ogress Warrior (82)"
 ],
 "amount": 32,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Feldip Hills",
@@ -67725,29 +67679,31 @@
 "Zogre (44)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6881"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6881"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ],
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6882"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6882"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Clock Tower Dungeon",
@@ -67795,7 +67751,6 @@
 "Ogre (58)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 [
 {
@@ -67815,7 +67770,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Mudskipper Point (fairy ring AIQ)",
@@ -68371,7 +68327,6 @@
 "Pyrelord (60)"
 ],
 "amount": 27,
-"accessApprox": true,
 "access": [
 [
 {
@@ -68403,7 +68358,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Smoke Dungeon",
@@ -68653,7 +68609,6 @@
 "Pyrefiend (48)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 [
 {
@@ -68673,7 +68628,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Isle of Souls",
@@ -71253,8 +71209,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "1: Burgh de Rott."
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 },
 {
 "type": "skill",
@@ -71264,8 +71221,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Open Gate 12817"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -71275,24 +71233,24 @@
 ],
 [
 {
-"type": "other",
-"text": "Open Gate 12816"
+"type": "quest",
+"quest": "SHADES_OF_MORTTON"
 },
 {
-"type": "skill",
-"skill": "Agility",
-"level": 65
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 }
 ],
 [
 {
-"type": "other",
-"text": "Jump-over Low fence 12776"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE",
+"state": "started"
 },
 {
-"type": "skill",
-"skill": "Agility",
-"level": 65
+"type": "quest",
+"quest": "SHADES_OF_MORTTON"
 }
 ]
 ]
@@ -72156,8 +72114,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Dig"
+"type": "quest",
+"quest": "OLAFS_QUEST",
+"state": "started"
 }
 ]
 ]
@@ -72257,8 +72216,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -72673,10 +72633,10 @@
 "Rat (1)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Dwarven Mines",
@@ -72952,10 +72912,10 @@
 "Rat (1)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "House west of McGrubor's Wood",
@@ -73107,10 +73067,10 @@
 "Rat (1)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Cabin Fever Boats, floor 1",
@@ -73518,10 +73478,10 @@
 "Rat (1)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Melzar's Maze (2nd Floor)",
@@ -73561,7 +73521,6 @@
 "Rat (1)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -73569,7 +73528,8 @@
 "text": "Open Wall 2606"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Meiyerditch Hideout (Myreque Hideout)",
@@ -73588,16 +73548,17 @@
 "Rat (1)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
-"type": "other",
-"text": "Climb-down Trapdoor 32578"
+"type": "quest",
+"quest": "A_TASTE_OF_HOPE",
+"state": "started"
 },
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -73607,12 +73568,14 @@
 ],
 [
 {
-"type": "other",
-"text": "Climb-down Trapdoor 32578"
+"type": "quest",
+"quest": "A_TASTE_OF_HOPE",
+"state": "started"
 },
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -73621,12 +73584,14 @@
 ],
 [
 {
-"type": "other",
-"text": "Climb-down Trapdoor 32578"
+"type": "quest",
+"quest": "A_TASTE_OF_HOPE",
+"state": "started"
 },
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -73635,12 +73600,14 @@
 ],
 [
 {
-"type": "other",
-"text": "Climb-down Trapdoor 32578"
+"type": "quest",
+"quest": "A_TASTE_OF_HOPE",
+"state": "started"
 },
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -73652,7 +73619,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wilderness Bandit Camp",
@@ -73967,7 +73935,6 @@
 "Rat (1)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -73986,7 +73953,8 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Vatrachos Island",
@@ -76432,22 +76400,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Climb-down Stairs 43959"
-},
-{
-"type": "other",
-"text": "Enter Entry 6643"
-}
-],
-[
-{
-"type": "other",
-"text": "Climb-down Stairs 43958"
-},
-{
-"type": "other",
-"text": "Enter Entry 6643"
+"type": "quest",
+"quest": "BENEATH_CURSED_SANDS",
+"state": "started"
 }
 ]
 ]
@@ -76540,16 +76495,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Climb Stairs 55785"
-},
-{
-"type": "other",
-"text": "Enter Entry 50201"
-},
-{
-"type": "other",
-"text": "Open Imposing doors 50211"
+"type": "quest",
+"quest": "THE_CURSE_OF_ARRAV",
+"state": "started"
 }
 ]
 ]
@@ -77921,10 +77869,10 @@
 "Pit Scorpion (28)"
 ],
 "amount": 7,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Karamja Volcano",
@@ -78196,10 +78144,10 @@
 "Scorpion (14)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Near the Grave of Scorpius",
@@ -78329,18 +78277,8 @@
 "access": [
 [
 {
-"type": "other",
-"text": "J: The Summer Shore"
-}
-],
-[
-{
-"type": "other",
-"text": "C J Q"
-},
-{
 "type": "quest",
-"quest": "FAIRYTALE_II__CURE_A_QUEEN",
+"quest": "TROUBLED_TORTUGANS",
 "state": "started"
 }
 ]
@@ -78538,7 +78476,6 @@
 "Giant lobster (45)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -78560,7 +78497,8 @@
 "quest": "SEA_SLUG"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Al Kharid (South of bank)",
@@ -79666,7 +79604,6 @@
 "Urium Shade (140)"
 ],
 "amount": 76,
-"accessApprox": true,
 "access": [
 [
 {
@@ -79698,7 +79635,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Mort'ton",
@@ -82801,7 +82739,6 @@
 "Skeleton (Lucien's camp) (132)"
 ],
 "amount": 24,
-"accessApprox": true,
 "access": [
 [
 {
@@ -82821,7 +82758,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Brine Rat Cavern",
@@ -82915,8 +82853,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Dig"
+"type": "quest",
+"quest": "OLAFS_QUEST",
+"state": "started"
 }
 ]
 ]
@@ -83010,10 +82949,10 @@
 "Skeleton (Shayzien Crypts) (132)"
 ],
 "amount": 20,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Crandor and Karamja Dungeon",
@@ -83283,10 +83222,10 @@
 "Undead one (61, 68, 73)"
 ],
 "amount": 19,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Ape Atoll Dungeon",
@@ -83631,7 +83570,6 @@
 "Skeleton (25, 45)"
 ],
 "amount": 15,
-"accessApprox": true,
 "access": [
 [
 {
@@ -83650,7 +83588,8 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wilderness, north of Edgeville",
@@ -84289,21 +84228,23 @@
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6881"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6881"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ],
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6882"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6882"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ]
 ]
@@ -84841,10 +84782,10 @@
 "Skeleton (45)"
 ],
 "amount": 6,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Melzar's Maze (floor 2)",
@@ -84953,7 +84894,6 @@
 "Skeleton (Barrows) (77)"
 ],
 "amount": 6,
-"accessApprox": true,
 "access": [
 [
 {
@@ -84978,8 +84918,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -85007,7 +84948,8 @@
 "level": 78
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Shayzien's Wall",
@@ -89707,7 +89649,6 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 22,
-"accessApprox": true,
 "access": [
 [
 {
@@ -89748,7 +89689,8 @@
 "level": 64
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Yanille Chain",
@@ -90265,7 +90207,6 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 16,
-"accessApprox": true,
 "access": [
 [
 {
@@ -90306,7 +90247,8 @@
 "level": 64
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Clock Tower dungeon",
@@ -90713,7 +90655,6 @@
 "Spider (1)"
 ],
 "amount": 11,
-"accessApprox": true,
 "access": [
 [
 {
@@ -90745,7 +90686,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Taverley Dungeon",
@@ -91447,10 +91389,10 @@
 "Ice spider (61)"
 ],
 "amount": 9,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Arceuus, outside the Tower of Magic",
@@ -91665,7 +91607,6 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 7,
-"accessApprox": true,
 "access": [
 [
 {
@@ -91706,7 +91647,8 @@
 "level": 90
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Ungael laboratory",
@@ -91982,7 +91924,6 @@
 "Giant crypt spider (79)"
 ],
 "amount": 6,
-"accessApprox": true,
 "access": [
 [
 {
@@ -92007,8 +91948,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -92018,15 +91960,17 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Near the trapdoor to the H.A.M. Hideout",
@@ -92272,7 +92216,6 @@
 "Crypt spider (56)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -92297,8 +92240,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -92308,15 +92252,17 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Southern Wyvern Cave",
@@ -92347,7 +92293,6 @@
 "Ice spider (61)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -92355,7 +92300,8 @@
 "quest": "BONE_VOYAGE"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Lumbridge Castle, Cellar",
@@ -92617,10 +92563,10 @@
 "Giant spider (2)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Kharazi Jungle",
@@ -92747,7 +92693,6 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -92788,7 +92733,8 @@
 "level": 90
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "South of Gu'Tanoth",
@@ -93002,7 +92948,6 @@
 "Spider (1)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -93010,7 +92955,8 @@
 "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Between Falador and Draynor Manor",
@@ -96870,7 +96816,6 @@
 "Frenzied ice troll grunt (102)"
 ],
 "amount": 27,
-"accessApprox": true,
 "access": [
 [
 {
@@ -96878,7 +96823,8 @@
 "quest": "THE_FREMENNIK_TRIALS"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Death Plateau",
@@ -97279,10 +97225,10 @@
 "Mountain troll (69, 71)"
 ],
 "amount": 16,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "South of Mount Quidamortem",
@@ -97825,10 +97771,10 @@
 "Troll general (113)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Troll Stronghold (Lower level)",
@@ -102264,8 +102210,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Jump-over Rocks 57666"
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 },
 {
 "type": "skill",
@@ -102275,8 +102222,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -102286,8 +102234,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -102296,8 +102245,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -102435,8 +102385,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "1: Burgh de Rott."
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 },
 {
 "type": "skill",
@@ -102446,8 +102397,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Open Gate 12817"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -102457,24 +102409,24 @@
 ],
 [
 {
-"type": "other",
-"text": "Open Gate 12816"
+"type": "quest",
+"quest": "SHADES_OF_MORTTON"
 },
 {
-"type": "skill",
-"skill": "Agility",
-"level": 65
+"type": "quest",
+"quest": "SINS_OF_THE_FATHER",
+"state": "started"
 }
 ],
 [
 {
-"type": "other",
-"text": "Jump-over Low fence 12776"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE",
+"state": "started"
 },
 {
-"type": "skill",
-"skill": "Agility",
-"level": 65
+"type": "quest",
+"quest": "SHADES_OF_MORTTON"
 }
 ]
 ]
@@ -102571,8 +102523,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -102582,8 +102535,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -102592,8 +102546,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -102602,8 +102557,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -102796,7 +102752,6 @@
 "Feral Vampyre (77)"
 ],
 "amount": 13,
-"accessApprox": true,
 "access": [
 [
 {
@@ -102816,7 +102771,8 @@
 "level": 61
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Virer Hunting Ground",
@@ -102878,24 +102834,13 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
-"quest": "IN_AID_OF_THE_MYREQUE"
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 },
 {
 "type": "skill",
@@ -102905,47 +102850,20 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
-{
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
 {
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
@@ -102953,6 +102871,26 @@
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES"
+},
+{
+"type": "skill",
+"skill": "Agility",
+"level": 65
 }
 ]
 ]
@@ -103079,24 +103017,13 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
-"quest": "IN_AID_OF_THE_MYREQUE"
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103106,47 +103033,20 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
-{
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
 {
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
@@ -103154,6 +103054,26 @@
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES"
+},
+{
+"type": "skill",
+"skill": "Agility",
+"level": 65
 }
 ]
 ]
@@ -103194,8 +103114,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103205,8 +103126,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103215,8 +103137,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103225,8 +103148,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103335,12 +103259,12 @@
 "Vyrewatch (110)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103350,8 +103274,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103360,8 +103285,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103379,7 +103305,8 @@
 "level": 65
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Ruined Village",
@@ -103413,24 +103340,13 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
-"quest": "IN_AID_OF_THE_MYREQUE"
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103440,47 +103356,20 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
-{
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
 {
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
@@ -103488,6 +103377,26 @@
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES"
+},
+{
+"type": "skill",
+"skill": "Agility",
+"level": 65
 }
 ]
 ]
@@ -103570,8 +103479,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103581,8 +103491,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103591,8 +103502,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103601,8 +103513,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103640,24 +103553,13 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
-"quest": "IN_AID_OF_THE_MYREQUE"
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103667,47 +103569,20 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
-{
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
 {
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
@@ -103715,6 +103590,26 @@
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES"
+},
+{
+"type": "skill",
+"skill": "Agility",
+"level": 65
 }
 ]
 ]
@@ -103759,8 +103654,9 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "skill",
@@ -103770,8 +103666,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -103780,8 +103677,9 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Door 32660"
+"type": "quest",
+"quest": "DARKNESS_OF_HALLOWVALE",
+"state": "started"
 },
 {
 "type": "quest",
@@ -104323,24 +104221,13 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
-"quest": "IN_AID_OF_THE_MYREQUE"
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 },
 {
 "type": "skill",
@@ -104350,47 +104237,20 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
-{
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
 {
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
@@ -104398,6 +104258,26 @@
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES"
+},
+{
+"type": "skill",
+"skill": "Agility",
+"level": 65
 }
 ]
 ]
@@ -104442,24 +104322,13 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
-"quest": "IN_AID_OF_THE_MYREQUE"
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 },
 {
 "type": "skill",
@@ -104469,47 +104338,20 @@
 ],
 [
 {
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
-{
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
 },
 {
 "type": "quest",
 "quest": "SHADES_OF_MORTTON"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
 }
 ],
 [
-{
-"type": "other",
-"text": "Enter Cave entrance 61191"
-},
-{
-"type": "other",
-"text": "Enter Entry 61203"
-},
-{
-"type": "other",
-"text": "Enter Portal 61214"
-},
-{
-"type": "other",
-"text": "Enter Tunnel 61197"
-},
 {
 "type": "quest",
 "quest": "IN_AID_OF_THE_MYREQUE"
@@ -104517,6 +104359,26 @@
 {
 "type": "quest",
 "quest": "PRIEST_IN_PERIL"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "IN_AID_OF_THE_MYREQUE"
+},
+{
+"type": "quest",
+"quest": "THE_BLOOD_MOON_RISES"
+},
+{
+"type": "skill",
+"skill": "Agility",
+"level": 65
 }
 ]
 ]
@@ -107189,7 +107051,6 @@
 "Dire Wolf (88)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -107197,7 +107058,8 @@
 "quest": "PERILOUS_MOON"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Weiss",
@@ -107228,7 +107090,6 @@
 "Ice wolf (132)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 [
 {
@@ -107236,7 +107097,8 @@
 "quest": "MAKING_FRIENDS_WITH_MY_ARM"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Arandar entrance",
@@ -107263,10 +107125,10 @@
 "Wolf (64)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "West of Sinclair Mansion",
@@ -107583,10 +107445,10 @@
 "Wolf (64)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Gnome maze",
@@ -107629,8 +107491,15 @@
 "access": [
 [
 {
-"type": "other",
-"text": "Climb-over Rubble 44003"
+"type": "quest",
+"quest": "BENEATH_CURSED_SANDS",
+"state": "started"
+}
+],
+[
+{
+"type": "quest",
+"quest": "BENEATH_CURSED_SANDS"
 }
 ],
 [
@@ -107709,7 +107578,6 @@
 "Dire Wolf Alpha (88)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -107717,7 +107585,8 @@
 "quest": "PERILOUS_MOON"
 }
 ]
-]
+],
+"accessApprox": true
 }
 ],
 "styles": []
@@ -108192,10 +108061,10 @@
 "Wyrmling (55)"
 ],
 "amount": 6,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Wyrmscraig Cavern",
@@ -112594,21 +112463,23 @@
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6881"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6881"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ],
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6882"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6882"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ]
 ]
@@ -112967,10 +112838,10 @@
 "Undead one (61, 68, 73)"
 ],
 "amount": 19,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Braindeath Island",
@@ -113054,7 +112925,6 @@
 "Zombie pirate (Braindeath Island) (57)"
 ],
 "amount": 18,
-"accessApprox": true,
 "access": [
 [
 {
@@ -113102,7 +112972,8 @@
 "level": 66
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Forthos Dungeon",
@@ -113270,10 +113141,10 @@
 "Zombie (Shayzien Crypts) (132)"
 ],
 "amount": 18,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Harmony Island",
@@ -113922,7 +113793,6 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 11,
-"accessApprox": true,
 "access": [
 [
 {
@@ -113941,7 +113811,8 @@
 "level": 65
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Alice's farm, west of the Ectofuntus",
@@ -114450,10 +114321,10 @@
 "Zombie (13, 24)"
 ],
 "amount": 5,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Entrana Dungeon",
@@ -114609,29 +114480,31 @@
 "Zogre (44)"
 ],
 "amount": 4,
-"accessApprox": true,
 "access": [
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6881"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6881"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ],
 [
 {
 "type": "other",
-"text": "Climb-down Stairs 6841"
+"text": "Climb-over Crushed barricade 6882"
 },
 {
-"type": "other",
-"text": "Climb-over Crushed barricade 6882"
+"type": "quest",
+"quest": "ZOGRE_FLESH_EATERS",
+"state": "started"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "South of Shayzien",
@@ -114712,10 +114585,10 @@
 "Zombie (24)"
 ],
 "amount": 3,
-"accessApprox": true,
 "access": [
 []
-]
+],
+"accessApprox": true
 },
 {
 "name": "Tree Gnome Village dungeon",
@@ -114838,7 +114711,6 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 2,
-"accessApprox": true,
 "access": [
 [
 {
@@ -114857,7 +114729,8 @@
 "level": 65
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Temple Trekking bridge encounter",
@@ -114887,7 +114760,6 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -114906,7 +114778,8 @@
 "level": 65
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Stronghold of Security, fourth level",
@@ -114936,7 +114809,6 @@
 "Vorkath (392, 732)"
 ],
 "amount": 1,
-"accessApprox": true,
 "access": [
 [
 {
@@ -114944,7 +114816,8 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-]
+],
+"accessApprox": true
 },
 {
 "name": "Zemouregal's Fort",

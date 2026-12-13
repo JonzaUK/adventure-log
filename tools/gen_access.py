@@ -16,6 +16,7 @@ import argparse, collections, glob, json, os, re, subprocess, sys, heapq
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_bosses import quest_index
+import gamevals
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "tools", ".cache")
@@ -89,12 +90,10 @@ class Tiles:
         return 0, None
 
 def var_quests(qh):
-    """Quest Helper's varbit / varplayer ids -> quest key."""
-    base = os.path.join(qh, "src/main/java/com/questhelper/questinfo")
+    """Game variable (kind, id) -> quest key, for the quest variables Quest Helper names."""
     out = {}
-    for f, kind in (("QuestVarbits.java", "b"), ("QuestVarPlayer.java", "p")):
-        for name, vid in re.findall(r"^\s*([A-Z0-9_]+)\((\d+)\)", open(os.path.join(base, f)).read(), re.M):
-            out[(kind, int(vid))] = re.sub(r"^QUEST_", "", name)
+    for (f, name), (kind, vid) in gamevals.quest_vars(qh).items():
+        out[("b" if kind == "varbit" else "p", vid)] = re.sub(r"^QUEST_", "", name)
     return out
 
 def parse_atoms(row, col, qidx, varq, quests, display):

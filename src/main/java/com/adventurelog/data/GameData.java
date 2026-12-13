@@ -13,6 +13,33 @@ public class GameData
 	public Map<String, SlayerTask> tasks = Collections.emptyMap();
 	/** Tradeable items by name: the id (for live prices) and the generator's snapshot price. */
 	public Map<String, Price> prices = Collections.emptyMap();
+	/** Combat bonuses of recommended gear, by item name. */
+	public Map<String, Bonuses> gear = Collections.emptyMap();
+
+	/** Elemental combat spells of the standard spellbook, lowest level first. */
+	public List<Spell> spells = Collections.emptyList();
+
+	public static class Spell
+	{
+		public String name;
+		public String element;
+		public int level;
+	}
+
+	public static class Bonuses
+	{
+		public String slot;
+		public int stab;
+		public int slash;
+		public int crush;
+		public int ranged;
+		public int magic;
+		public int str;
+		public int rstr;
+		public double mdmg;
+		public int prayer;
+		public int speed;
+	}
 
 	public static class Price
 	{
@@ -27,10 +54,19 @@ public class GameData
 		public boolean members;
 		public String difficulty;
 		public Integer gameId;
+		/** For entries not in RuneLite's Quest enum (diaries, some miniquests): the variable that marks them done. */
+		public DoneVar doneVar;
 		public int qpReward;
 		public boolean hidden;
 		public List<String> variants;
 		public List<Req> requires = Collections.emptyList();
+	}
+
+	public static class DoneVar
+	{
+		public String kind; // varbit or varp
+		public int id;
+		public int value;
 	}
 
 	public static class Boss

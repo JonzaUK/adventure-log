@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T00:54:43Z",
+ "generated": "2026-12-13T01:59:42Z",
  "source": {
   "name": "Quest Helper",
   "url": "https://github.com/Zoinkwiz/quest-helper",
@@ -4567,6 +4567,11 @@
    "kind": "quest",
    "members": true,
    "difficulty": "Novice",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 15889,
+    "value": 120
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/quests/aruffsituation/ARuffSituation.java",
    "qpReward": 1,
    "requires": [
@@ -5911,6 +5916,11 @@
    "kind": "miniquest",
    "members": true,
    "difficulty": "Miniquest",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 3909,
+    "value": 8
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/mischelpers/knightswaves/KnightWaves.java",
    "requires": [
     {
@@ -5924,6 +5934,11 @@
    "kind": "miniquest",
    "members": true,
    "difficulty": "Miniquest",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 2871,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/CraftingGuildBalloonFlight.java",
    "requires": [
     {
@@ -5942,6 +5957,11 @@
    "kind": "miniquest",
    "members": true,
    "difficulty": "Miniquest",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 2872,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/VarrockBalloonFlight.java",
    "requires": [
     {
@@ -5960,6 +5980,11 @@
    "kind": "miniquest",
    "members": true,
    "difficulty": "Miniquest",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 2869,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/CastleWarsBalloonFlight.java",
    "requires": [
     {
@@ -5978,6 +6003,11 @@
    "kind": "miniquest",
    "members": true,
    "difficulty": "Miniquest",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 2870,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/GrandTreeBalloonFlight.java",
    "requires": [
     {
@@ -5996,6 +6026,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4499,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneEasy.java",
    "requires": [
     {
@@ -6019,6 +6054,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4500,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneMedium.java",
    "requires": [
     {
@@ -6100,6 +6140,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4501,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneHard.java",
    "requires": [
     {
@@ -6168,6 +6213,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4502,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneElite.java",
    "requires": [
     {
@@ -6244,6 +6294,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4523,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertEasy.java",
    "requires": [
     {
@@ -6272,6 +6327,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4524,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertMedium.java",
    "requires": [
     {
@@ -6339,6 +6399,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4525,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertHard.java",
    "requires": [
     {
@@ -6418,6 +6483,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4526,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertElite.java",
    "requires": [
     {
@@ -6480,6 +6550,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4503,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorEasy.java",
    "requires": [
     {
@@ -6525,6 +6600,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4504,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorMedium.java",
    "requires": [
     {
@@ -6643,6 +6723,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4505,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorHard.java",
    "requires": [
     {
@@ -6742,6 +6827,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4506,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorElite.java",
    "requires": [
     {
@@ -6797,6 +6887,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4531,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikEasy.java",
    "requires": [
     {
@@ -6865,6 +6960,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4532,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikMedium.java",
    "requires": [
     {
@@ -6929,6 +7029,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4533,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikHard.java",
    "requires": [
     {
@@ -7005,6 +7110,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4534,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikElite.java",
    "requires": [
     {
@@ -7063,6 +7173,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4515,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinEasy.java",
    "requires": [
     {
@@ -7103,6 +7218,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4516,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinMedium.java",
    "requires": [
     {
@@ -7194,6 +7314,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4517,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinHard.java",
    "requires": [
     {
@@ -7299,6 +7424,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4518,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinElite.java",
    "requires": [
     {
@@ -7382,6 +7512,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 3577,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaEasy.java",
    "requires": [
     {
@@ -7403,6 +7538,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 3598,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaMedium.java",
    "requires": [
     {
@@ -7472,6 +7612,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 3610,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaHard.java",
    "requires": [
     {
@@ -7559,6 +7704,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4567,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaElite.java",
    "requires": [
     {
@@ -7586,6 +7736,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 7929,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendEasy.java",
    "requires": [
     {
@@ -7629,6 +7784,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 7930,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendMedium.java",
    "requires": [
     {
@@ -7715,6 +7875,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 7931,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendHard.java",
    "requires": [
     {
@@ -7778,6 +7943,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 7932,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendElite.java",
    "requires": [
     {
@@ -7847,6 +8017,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4535,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeEasy.java",
    "requires": [
     {
@@ -7900,6 +8075,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4536,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeMedium.java",
    "requires": [
     {
@@ -7981,6 +8161,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4537,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeHard.java",
    "requires": [
     {
@@ -8058,6 +8243,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4538,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeElite.java",
    "requires": [
     {
@@ -8126,6 +8316,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4527,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaEasy.java",
    "requires": [
     {
@@ -8189,6 +8384,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4528,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaMedium.java",
    "requires": [
     {
@@ -8262,6 +8462,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4529,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaHard.java",
    "requires": [
     {
@@ -8363,6 +8568,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4530,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaElite.java",
    "requires": [
     {
@@ -8449,6 +8659,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4519,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockEasy.java",
    "requires": [
     {
@@ -8498,6 +8713,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4520,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockMedium.java",
    "requires": [
     {
@@ -8568,6 +8788,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4521,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockHard.java",
    "requires": [
     {
@@ -8644,6 +8869,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4522,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockElite.java",
    "requires": [
     {
@@ -8713,6 +8943,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4511,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternEasy.java",
    "requires": [
     {
@@ -8752,6 +8987,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4512,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternMedium.java",
    "requires": [
     {
@@ -8829,6 +9069,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4513,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternHard.java",
    "requires": [
     {
@@ -8927,6 +9172,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4514,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternElite.java",
    "requires": [
     {
@@ -9032,6 +9282,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Easy",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4507,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessEasy.java",
    "requires": [
     {
@@ -9063,6 +9318,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Medium",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4508,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessMedium.java",
    "requires": [
     {
@@ -9130,6 +9390,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Hard",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4509,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessHard.java",
    "requires": [
     {
@@ -9202,6 +9467,11 @@
    "kind": "diary",
    "members": true,
    "difficulty": "Elite",
+   "doneVar": {
+    "kind": "varbit",
+    "id": 4510,
+    "value": 1
+   },
    "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessElite.java",
    "requires": [
     {

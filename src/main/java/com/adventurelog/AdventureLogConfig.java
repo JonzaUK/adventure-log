@@ -32,4 +32,15 @@ public interface AdventureLogConfig extends Config
 	{
 		return true;
 	}
+
+	@ConfigItem(
+		keyName = "showOnWorldMap",
+		name = "Mark Slayer spots on map",
+		description = "Mark the locations of the task shown in the Slayer tab on the world map",
+		position = 3
+	)
+	default boolean showOnWorldMap()
+	{
+		return true;
+	}
 }
