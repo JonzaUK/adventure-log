@@ -79,7 +79,7 @@ public class AdventureLogView extends JPanel
 	private final DefaultListModel<String> taskModel = new DefaultListModel<>();
 	private final JList<String> tasks = new JList<>(taskModel);
 	private final JPanel slayerBody = Ui.column();
-	private final JTabbedPane tabs = new JTabbedPane();
+	private final Osrs.Tabs tabs = new Osrs.Tabs();
 	private final Map<String, ImageIcon> iconCache = new HashMap<>();
 
 	private Account account = new Account();
@@ -110,8 +110,8 @@ public class AdventureLogView extends JPanel
 		header.add(accountLine, BorderLayout.EAST);
 		add(header, BorderLayout.NORTH);
 
-		tabs.addTab("Route planner", split(goalSide(), routeBody));
-		tabs.addTab("Slayer", split(taskSide(), slayerBody));
+		tabs.addTab("Route planner", icon(actions.itemImage("Quest point cape", tabs::repaint)), split(goalSide(), routeBody));
+		tabs.addTab("Slayer", icon(actions.skillIcon("Slayer")), split(taskSide(), slayerBody));
 		add(tabs, BorderLayout.CENTER);
 		showRoute();
 		showSlayer();
@@ -119,18 +119,25 @@ public class AdventureLogView extends JPanel
 
 	// ---- layout helpers -------------------------------------------------------------------------
 
-	private JSplitPane split(Component left, JPanel body)
+	private static ImageIcon icon(BufferedImage img)
+	{
+		return img == null ? null : new ImageIcon(img);
+	}
+
+	private JPanel split(Component left, JPanel body)
 	{
 		JPanel wrap = new TrackWidth();
 		wrap.setBackground(Ui.BG);
 		wrap.setBorder(BorderFactory.createEmptyBorder(10, 14, 14, 14));
 		wrap.add(body, BorderLayout.NORTH);
-		JScrollPane scroll = new JScrollPane(wrap, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-		scroll.getVerticalScrollBar().setUnitIncrement(16);
+		JScrollPane scroll = Osrs.scroll(new JScrollPane(wrap, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER));
 		scroll.setBorder(null);
-		JSplitPane sp = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, left, scroll);
-		sp.setDividerLocation(260);
-		sp.setBorder(null);
+		scroll.getViewport().setBackground(Ui.BG);
+		JPanel sp = new JPanel(new BorderLayout());
+		sp.setBackground(Ui.BG);
+		left.setPreferredSize(new Dimension(260, 0));
+		sp.add(left, BorderLayout.WEST);
+		sp.add(scroll, BorderLayout.CENTER);
 		return sp;
 	}
 
@@ -145,8 +152,7 @@ public class AdventureLogView extends JPanel
 		}
 		list.setBackground(Ui.CARD);
 		list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		JScrollPane s = new JScrollPane(list);
-		s.setBorder(BorderFactory.createLineBorder(Ui.EDGE));
+		JScrollPane s = Osrs.scroll(new JScrollPane(list));
 		p.add(s, BorderLayout.CENTER);
 		return p;
 	}
@@ -255,6 +261,7 @@ public class AdventureLogView extends JPanel
 		});
 		allGoals.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
 		search.setToolTipText("Search quests, diaries, bosses and items");
+		Osrs.field(search);
 		search.getDocument().addDocumentListener(new DocumentListener()
 		{
 			public void insertUpdate(DocumentEvent e)
@@ -324,7 +331,7 @@ public class AdventureLogView extends JPanel
 		{
 			goals.setSelectedIndex(0);
 		}
-		tabs.setSelectedIndex(0);
+		tabs.select(0);
 	}
 
 	private void showRoute()
@@ -635,21 +642,25 @@ public class AdventureLogView extends JPanel
 		JPanel out = Ui.column();
 		out.add(Ui.section("Gear"));
 		JPanel controls = Ui.row(6);
-		JComboBox<String> styles = new JComboBox<>();
-		t.styles.forEach(s -> styles.addItem(s.style));
-		styles.setSelectedItem(ad.gear.style);
-		styles.addActionListener(e -> {
-			style = (String) styles.getSelectedItem();
-			showSlayer();
-		});
-		controls.add(styles);
+		ButtonGroup styleGroup = new ButtonGroup();
+		JPanel styleRow = Ui.row(4);
+		for (GameData.GearStyle sg : t.styles)
+		{
+			JToggleButton b = Osrs.toggle(sg.style, icon(actions.skillIcon(styleSkill(sg.style))), sg.style.equals(ad.gear.style));
+			b.addActionListener(e -> {
+				style = sg.style;
+				showSlayer();
+			});
+			styleGroup.add(b);
+			styleRow.add(b);
+		}
+		out.add(styleRow);
 		ButtonGroup group = new ButtonGroup();
 		String[] names = {"Yours", "Budget", "Best"};
 		for (int i = 0; i < 3; i++)
 		{
 			final int ti = i;
-			JToggleButton b = new JToggleButton(names[i], tier == i);
-			b.setFocusPainted(false);
+			JToggleButton b = Osrs.toggle(names[i], null, tier == i);
 			b.addActionListener(e -> {
 				tier = ti;
 				showSlayer();
@@ -711,7 +722,7 @@ public class AdventureLogView extends JPanel
 			com.google.gson.JsonObject payload = DpsCalcLink.payload(ad, account, data);
 			if (payload != null)
 			{
-				JButton send = new JButton("Open these sets in the DPS calculator");
+				JToggleButton send = Osrs.button("Open these sets in the DPS calculator");
 				send.setToolTipText("Sends the three sets, your combat levels and the monster to the Wiki calculator's server");
 				send.addActionListener(e -> actions.openInCalculator(payload));
 				links.add(send);
@@ -719,6 +730,15 @@ public class AdventureLogView extends JPanel
 		}
 		out.add(links);
 		return out;
+	}
+
+	/** The skill whose icon stands for a gear style, e.g. "Magic - Ice Barrage" → Magic. */
+	private static String styleSkill(String style)
+	{
+		String s = style.toLowerCase(Locale.ROOT);
+		return s.contains("mag") || s.contains("barrage") || s.contains("burst") ? "Magic"
+			: s.contains("rang") || s.contains("bow") ? "Ranged"
+			: s.contains("prayer") ? "Prayer" : s.contains("melee") ? "Attack" : "Combat";
 	}
 
 	private String itemFor(SlayerAdvisor.Slot s)
@@ -935,7 +955,7 @@ public class AdventureLogView extends JPanel
 	/** Show a tab (0 route planner, 1 Slayer), redrawn with the latest account. */
 	public void showTab(int tab)
 	{
-		tabs.setSelectedIndex(tab);
+		tabs.select(tab);
 		showRoute();
 		showSlayer();
 	}
