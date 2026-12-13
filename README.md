@@ -93,8 +93,12 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   melee attack type, and the strongest standard spell you can cast for Magic. The Slayer helmet /
   black mask and salve amulet are counted; other set effects and special weapons (powered staves,
   demonbane, dragonbane) are not, so the panel also links to the Wiki DPS calculator, opened on the
-  task's monster. Gear can't be preloaded into it without sending your set to the calculator's own
-  server, which Plugin Hub rules would make an opt-in feature; that's left for later.
+  task's monster. With the setting **Send gear to DPS calculator** turned on (off by default, with a
+  warning), an "Open these sets in the DPS calculator" link sends the three sets, your combat levels
+  and the monster to the calculator's server (tools.runescape.wiki), which makes a share link that
+  opens with everything filled in. Nothing is sent unless you click it. The request format follows
+  the calculator's open-source import code (serialization version 13); it has not been tried against
+  the live server yet.
 - **Elemental weakness**: the strongest standard spell of that element your Magic level allows, and the next one up.
 - **Diaries and miniquests** not in RuneLite's quest list are read from the game variable Quest Helper
   uses for each, resolved to ids from RuneLite's gameval tables.
@@ -130,7 +134,8 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 5. ~~Diary completion in the plugin; world map markers; Shortest Path hand-off; gear set comparison~~.
 6. ~~Equipment level requirements; DPS per set~~.
 7. ~~Quest requirements for gear; DPS calculator opens on the monster~~.
-8. Next: special weapon effects in the DPS; an opt-in gear hand-off to the DPS calculator; a Slayer tab on the web page; send the missing dungeon
+8. ~~Opt-in gear hand-off to the DPS calculator~~ (needs a live test).
+9. Next: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

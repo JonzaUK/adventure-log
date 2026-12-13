@@ -43,4 +43,19 @@ public interface AdventureLogConfig extends Config
 	{
 		return true;
 	}
+
+	@ConfigItem(
+		keyName = "sendToDpsCalculator",
+		name = "Send gear to DPS calculator",
+		description = "Adds a link that sends your three suggested gear sets, your combat levels and the task's monster to the"
+			+ " OSRS Wiki DPS calculator's server (tools.runescape.wiki), which makes a share link and opens it."
+			+ " Nothing is sent unless you click that link.",
+		warning = "This sends your gear sets and combat levels to the OSRS Wiki DPS calculator's server, a third party"
+			+ " not controlled by RuneLite, when you click \"Open in DPS calculator\". Turn it on?",
+		position = 4
+	)
+	default boolean sendToDpsCalculator()
+	{
+		return false;
+	}
 }

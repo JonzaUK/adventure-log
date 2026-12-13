@@ -63,6 +63,7 @@ public class AdventureLogPanel extends PluginPanel
 	private String currentTask;
 	private String taskArea;
 	private String shownKey = "";
+	private com.google.gson.JsonObject calcPayload;
 	private boolean filling;
 
 	public AdventureLogPanel(GameData data, Planner planner, SlayerAdvisor advisor, AdventureLogConfig config, ToLongFunction<String> price,
@@ -71,6 +72,10 @@ public class AdventureLogPanel extends PluginPanel
 		super(false);
 		this.actions = actions;
 		slayer.addHyperlinkListener(e -> {
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && "calc:".equals(e.getDescription()) && calcPayload != null)
+			{
+				actions.openInCalculator(calcPayload);
+			}
 			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getDescription() != null && e.getDescription().startsWith("path:"))
 			{
 				String[] p = e.getDescription().substring(5).split(",");
@@ -529,6 +534,11 @@ public class AdventureLogPanel extends PluginPanel
 		else
 		{
 			h.append("<p class=dim>The Wiki has no recommended gear table for this task.</p>");
+		}
+		calcPayload = config.sendToDpsCalculator() ? com.adventurelog.slayer.DpsCalcLink.payload(ad, account, data) : null;
+		if (calcPayload != null)
+		{
+			h.append("<p><a href='calc:'>Open these sets in the DPS calculator</a> <span class=dim>(sends them to the Wiki's server)</span></p>");
 		}
 		String calc = "https://tools.runescape.wiki/osrs-dps/" + (ad.monster != null && ad.monster.npcId != null ? "?monster=" + ad.monster.npcId : "");
 		h.append("<p><a href='").append(calc).append("'>Wiki DPS calculator</a>")

@@ -192,4 +192,21 @@ public class SlayerAdvisorTest
 		a.done.add("RECIPE_FOR_DISASTER_FINALE");
 		assertTrue(advisor.wearNeeds("Barrows gloves", a).isEmpty());
 	}
+
+	@Test
+	public void dpsCalculatorPayloadHasSetsLevelsAndMonster()
+	{
+		GameData.SlayerTask t = advisor.find("Abyssal demons");
+		Account a = new Account();
+		a.levels.put("Attack", 80);
+		SlayerAdvisor.Advice ad = advisor.advise(t, a, null, 5_000_000L, price);
+		com.google.gson.JsonObject p = com.adventurelog.slayer.DpsCalcLink.payload(ad, a, data);
+		assertNotNull(p);
+		assertEquals(13, p.get("serializationVersion").getAsInt());
+		assertTrue(p.getAsJsonObject("monster").get("id").getAsInt() > 0);
+		com.google.gson.JsonObject best = p.getAsJsonArray("loadouts").get(p.getAsJsonArray("loadouts").size() - 1).getAsJsonObject();
+		assertEquals(80, best.getAsJsonObject("skills").get("atk").getAsInt());
+		assertTrue(best.getAsJsonObject("equipment").size() > 5);
+		assertTrue(best.getAsJsonObject("buffs").get("onSlayerTask").getAsBoolean());
+	}
 }

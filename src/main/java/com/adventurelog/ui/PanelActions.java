@@ -11,4 +11,7 @@ public interface PanelActions
 
 	/** Ask the Shortest Path plugin, if installed, to show the way to this tile. */
 	void pathTo(int x, int y, int plane);
+
+	/** Send these gear sets to the Wiki DPS calculator (only when the player has turned that on) and open the result. */
+	void openInCalculator(com.google.gson.JsonObject payload);
 }

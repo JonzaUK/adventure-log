@@ -55,6 +55,10 @@ public class PanelPreviewTest
 				public void pathTo(int x, int y, int plane)
 				{
 				}
+
+				public void openInCalculator(com.google.gson.JsonObject payload)
+				{
+				}
 			});
 			panel[0].update(a, "Abyssal demons", "Catacombs of Kourend", true);
 			find(panel[0], JTextField.class).setText("Dragon Slayer II");
