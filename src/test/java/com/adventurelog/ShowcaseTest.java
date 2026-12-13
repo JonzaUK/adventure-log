@@ -194,6 +194,39 @@ public class ShowcaseTest
 		WindowPreviewTest.save(v[0], new File(dir, "13-boss-tab.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectPoints());
 		WindowPreviewTest.save(v[0], new File(dir, "18-slayer-points.png"));
+		// a sample week of play for the progress log
+		long now = System.currentTimeMillis(), day = 24L * 60 * 60 * 1000;
+		PanelActions.HISTORY.clear();
+		Object[][] sampleLog = {
+			{6, "quest", "THE_GRAND_TREE", "The Grand Tree", 0}, {6, "level", "Agility", "Agility 61", 61},
+			{5, "level", "Herblore", "Herblore 57 → 59", 59}, {4, "quest", "TROLL_STRONGHOLD", "Troll Stronghold", 0},
+			{4, "level", "Hitpoints", "Hitpoints 78", 78}, {3, "diary", "ARDOUGNE_MEDIUM", "Ardougne Medium Diary", 0},
+			{2, "level", "Slayer", "Slayer 79", 79}, {1, "quest", "EADGARS_RUSE", "Eadgar's Ruse", 0},
+			{1, "level", "Herblore", "Herblore 60", 60}, {0, "miniquest", "BARBARIAN_TRAINING", "Barbarian Training", 0},
+			{0, "level", "Strength", "Strength 85", 85}};
+		for (Object[] e : sampleLog)
+		{
+			PanelActions.HISTORY.add(new com.adventurelog.plan.History.Entry(now - (int) e[0] * day, (String) e[1], (String) e[2], (String) e[3], (int) e[4]));
+		}
+		PanelActions.PROGRESS.clear();
+		SwingUtilities.invokeAndWait(() -> {
+			actions.setMyGoals(java.util.Arrays.asList(new String[]{"quest", "DRAGON_SLAYER_II", "Dragon Slayer II"},
+				new String[]{"item", "Ferocious gloves", "Ferocious gloves"}));
+			v[0].goalsChanged();
+			for (String[] g : actions.myGoals())
+			{
+				com.adventurelog.plan.Route gr = planner.planGoal(g[0], g[1], a, PlannerTest.price);
+				com.adventurelog.plan.History.record(PanelActions.PROGRESS, gr.goal, Math.max(0, gr.percent(a) - 12), now - 8 * day);
+			}
+			v[0].selectGoal("Progress log");
+		});
+		WindowPreviewTest.save(v[0], new File(dir, "19-progress-log.png"));
+		SwingUtilities.invokeAndWait(() -> {
+			actions.setMyGoals(new java.util.ArrayList<>());
+			v[0].goalsChanged();
+		});
+		PanelActions.HISTORY.clear();
+		PanelActions.PROGRESS.clear();
 		SwingUtilities.invokeAndWait(() -> v[0].selectBlocks());
 		WindowPreviewTest.save(v[0], new File(dir, "14-block-and-skip.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("80 Agility"));

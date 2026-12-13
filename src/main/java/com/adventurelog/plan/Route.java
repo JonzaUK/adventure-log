@@ -242,6 +242,20 @@ public class Route
 		}
 	}
 
+	/** How far along the route the account is, 0 to 100: done quests, met levels and owned items, or the cape's share. */
+	public int percent(Account a)
+	{
+		if (cape != null)
+		{
+			return Math.round(capeDone * 100f / Math.max(1, capeTotal));
+		}
+		long levelsLeft = skills.stream().filter(sk -> !sk.met()).count();
+		int total = quests.size() + skills.size() + steps.size();
+		int got = quests.size() - todo().size() + (int) (skills.size() - levelsLeft)
+			+ (int) steps.stream().filter(st -> a.owns(st.item)).count();
+		return total == 0 ? 100 : Math.round(got * 100f / total);
+	}
+
 	public List<QuestStep> todo()
 	{
 		List<QuestStep> out = new ArrayList<>();

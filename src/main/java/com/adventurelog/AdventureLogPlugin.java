@@ -3,6 +3,7 @@ package com.adventurelog;
 import com.adventurelog.data.DataLoader;
 import com.adventurelog.data.GameData;
 import com.adventurelog.plan.Account;
+import com.adventurelog.plan.History;
 import com.adventurelog.plan.Planner;
 import com.adventurelog.plan.Route;
 import com.adventurelog.ui.NextStepOverlay;
@@ -347,6 +348,125 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		window.toFront();
 	}
 
+	// ---- progress log: kept per account in its RuneLite profile settings, never sent anywhere
+
+	private static final String HISTORY_KEY = "history";
+	private static final String HISTORY_BASE_KEY = "historyBase";
+	private static final String PROGRESS_KEY = "goalProgress";
+	private final Object historyLock = new Object();
+	private String historyProfile;
+	private List<History.Entry> historyLog = new java.util.ArrayList<>();
+	private Map<String, java.util.TreeMap<Long, Integer>> progressLog = new HashMap<>();
+	private History.Base historyBase;
+
+	/** Load this account's log when the profile changes. Holds historyLock. */
+	private boolean historyLoaded()
+	{
+		String profile = configManager.getRSProfileKey();
+		if (profile == null)
+		{
+			return false;
+		}
+		if (!profile.equals(historyProfile))
+		{
+			historyProfile = profile;
+			try
+			{
+				List<History.Entry> log = gson.fromJson(configManager.getRSProfileConfiguration(AdventureLogConfig.GROUP, HISTORY_KEY),
+					new TypeToken<List<History.Entry>>(){}.getType());
+				Map<String, java.util.TreeMap<Long, Integer>> prog = gson.fromJson(configManager.getRSProfileConfiguration(AdventureLogConfig.GROUP, PROGRESS_KEY),
+					new TypeToken<Map<String, java.util.TreeMap<Long, Integer>>>(){}.getType());
+				historyLog = log != null ? new java.util.ArrayList<>(log) : new java.util.ArrayList<>();
+				progressLog = prog != null ? new HashMap<>(prog) : new HashMap<>();
+				historyBase = gson.fromJson(configManager.getRSProfileConfiguration(AdventureLogConfig.GROUP, HISTORY_BASE_KEY), History.Base.class);
+			}
+			catch (RuntimeException e)
+			{
+				// a damaged setting starts the log again
+				historyLog = new java.util.ArrayList<>();
+				progressLog = new HashMap<>();
+				historyBase = null;
+			}
+		}
+		return true;
+	}
+
+	/** Compare the account with the last read and log what was finished, including anything done while away. */
+	private void logProgress(Account a)
+	{
+		// until the client has the stats, every level reads 1 or 0
+		if (a.levels.getOrDefault("Hitpoints", 0) < 10)
+		{
+			return;
+		}
+		synchronized (historyLock)
+		{
+			if (!historyLoaded())
+			{
+				return;
+			}
+			List<History.Entry> add = History.diff(historyBase, a, data, System.currentTimeMillis());
+			History.Base now = History.Base.of(a);
+			boolean changed = historyBase == null || !historyBase.levels.equals(now.levels) || !historyBase.done.equals(now.done);
+			historyBase = now;
+			if (add != null && !add.isEmpty())
+			{
+				historyLog = History.append(historyLog, add);
+				configManager.setRSProfileConfiguration(AdventureLogConfig.GROUP, HISTORY_KEY, gson.toJson(historyLog));
+			}
+			if (changed)
+			{
+				configManager.setRSProfileConfiguration(AdventureLogConfig.GROUP, HISTORY_BASE_KEY, gson.toJson(historyBase));
+			}
+		}
+	}
+
+	@Override
+	public List<History.Entry> history()
+	{
+		synchronized (historyLock)
+		{
+			return historyLoaded() ? new java.util.ArrayList<>(historyLog) : List.of();
+		}
+	}
+
+	@Override
+	public void recordProgress(String goal, int pct)
+	{
+		synchronized (historyLock)
+		{
+			if (historyLoaded() && History.record(progressLog, goal, pct, System.currentTimeMillis()))
+			{
+				configManager.setRSProfileConfiguration(AdventureLogConfig.GROUP, PROGRESS_KEY, gson.toJson(progressLog));
+			}
+		}
+	}
+
+	@Override
+	public Integer progressBefore(String goal, int days)
+	{
+		synchronized (historyLock)
+		{
+			return historyLoaded() ? History.before(progressLog, goal, days, System.currentTimeMillis()) : null;
+		}
+	}
+
+	/** Empty the progress log (from the window's "Clear the log" link). */
+	@Override
+	public void clearHistory()
+	{
+		synchronized (historyLock)
+		{
+			if (historyLoaded())
+			{
+				historyLog = new java.util.ArrayList<>();
+				progressLog = new HashMap<>();
+				configManager.unsetRSProfileConfiguration(AdventureLogConfig.GROUP, HISTORY_KEY);
+				configManager.unsetRSProfileConfiguration(AdventureLogConfig.GROUP, PROGRESS_KEY);
+			}
+		}
+	}
+
 	@Override
 	public List<String[]> myGoals()
 	{
@@ -432,6 +552,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		}
 		Route.Journey j = planner.journey(r, a, this::price);
 		nextState = new NextStepOverlay.State(r, j, a);
+		recordProgress(r.goal, r.percent(a));
 		checkReadyGoals(a, notify);
 		Route.Step was = before != null && before.route.goal.equals(r.goal) ? before.journey.first() : null;
 		if (notify && was != null && stepDone(was, a))
@@ -637,6 +758,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		taskArea = area;
 		dirty = questsDirty = false;
 		account = a;
+		logProgress(a);
 		// the regular quest check finds nothing new most of the time: only redraw when something changed
 		String snap = snapshot(a, current, area);
 		if (!force && snap.equals(lastSnapshot))

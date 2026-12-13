@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 public class PlannerTest
 {
@@ -546,5 +547,44 @@ public class PlannerTest
 		System.out.println("DS2 fresh: " + Math.round(j.trainHours) + " h of training, no rate for " + j.noRate);
 		assertTrue(j.trainHours > 10);
 		assertTrue(j.steps.stream().anyMatch(s -> s.hours != null && s.hours > 0));
+	}
+
+	@Test
+	public void progressLog()
+	{
+		Account before = new Account();
+		before.levels.put("Attack", 58);
+		before.levels.put("Herblore", 40);
+		before.done.add("COOKS_ASSISTANT");
+		Account now = new Account();
+		now.levels.put("Attack", 60);
+		now.levels.put("Herblore", 41);
+		now.done.add("COOKS_ASSISTANT");
+		now.done.add("DRAGON_SLAYER_I");
+		long t = 1_700_000_000_000L;
+		List<com.adventurelog.plan.History.Entry> add = com.adventurelog.plan.History.diff(com.adventurelog.plan.History.Base.of(before), now, data, t);
+		assertEquals(3, add.size());
+		assertEquals("Dragon Slayer I", add.get(0).text);
+		assertEquals("Attack 58 → 60", add.get(1).text);
+		assertEquals("Herblore 41", add.get(2).text);
+		com.adventurelog.plan.History.Summary s = com.adventurelog.plan.History.since(add, t - 1);
+		assertEquals(1, s.quests);
+		assertEquals(3, s.levels);
+		assertEquals("1 quest, 3 levels", s.text());
+
+		// a read that went backwards (stats not loaded yet, or another account) logs nothing
+		Account blank = new Account();
+		blank.levels.put("Attack", 1);
+		blank.levels.put("Herblore", 1);
+		assertNull(com.adventurelog.plan.History.diff(com.adventurelog.plan.History.Base.of(now), blank, data, t));
+
+		// a goal's progress a week ago
+		java.util.Map<String, java.util.TreeMap<Long, Integer>> prog = new java.util.HashMap<>();
+		long day = 24L * 60 * 60 * 1000;
+		com.adventurelog.plan.History.record(prog, "Dragon Slayer II", 40, t - 9 * day);
+		com.adventurelog.plan.History.record(prog, "Dragon Slayer II", 52, t - 3 * day);
+		com.adventurelog.plan.History.record(prog, "Dragon Slayer II", 64, t);
+		assertEquals(Integer.valueOf(40), com.adventurelog.plan.History.before(prog, "Dragon Slayer II", 7, t));
+		assertNull(com.adventurelog.plan.History.before(prog, "Fire cape", 7, t));
 	}
 }

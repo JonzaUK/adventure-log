@@ -3,6 +3,7 @@ package com.adventurelog.ui;
 import com.adventurelog.AdventureLogConfig;
 import com.adventurelog.data.GameData;
 import com.adventurelog.plan.Account;
+import com.adventurelog.plan.History;
 import com.adventurelog.plan.Planner;
 import com.adventurelog.plan.Route;
 import com.adventurelog.slayer.SlayerAdvisor;
@@ -329,6 +330,17 @@ public class AdventureLogView extends JPanel
 			{
 				JLabel l = (JLabel) super.getListCellRendererComponent(list, value, index, sel, focus);
 				Goal g = (Goal) value;
+				if ("log".equals(g.kind))
+				{
+					History.Summary wk = History.since(actions.history(), System.currentTimeMillis() - WEEK);
+					l.setText("<html><b>" + Ui.esc(g.name) + "</b> <font color='#958B7A'>this week: " + Ui.esc(wk.text()) + "</font></html>");
+					l.setFont(Ui.body());
+					l.setIcon(null);
+					l.setBorder(BorderFactory.createEmptyBorder(5, 4, 5, 4));
+					l.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
+					l.setForeground(Ui.GOLD);
+					return l;
+				}
 				if ("multi".equals(g.kind))
 				{
 					int n = actions.myGoals().size();
@@ -412,7 +424,7 @@ public class AdventureLogView extends JPanel
 
 	private boolean ready(Goal g)
 	{
-		if ("multi".equals(g.kind) || "cape".equals(g.kind) || "ca".equals(g.kind))
+		if ("multi".equals(g.kind) || "log".equals(g.kind) || "cape".equals(g.kind) || "ca".equals(g.kind))
 		{
 			return false;
 		}
@@ -436,6 +448,10 @@ public class AdventureLogView extends JPanel
 		if (!mine.isEmpty() && "all".equals(category) && (q.isEmpty() || Planner.MY_GOALS.toLowerCase(Locale.ROOT).contains(q)))
 		{
 			goalModel.addElement(new Goal("multi", "", Planner.MY_GOALS));
+		}
+		if ("all".equals(category) && (q.isEmpty() || PROGRESS_LOG.toLowerCase(Locale.ROOT).contains(q)))
+		{
+			goalModel.addElement(new Goal("log", "", PROGRESS_LOG));
 		}
 		// "70 agility" or "agility 70": a skill level goal
 		String typed = Planner.parseSkillGoal(q);
@@ -527,6 +543,11 @@ public class AdventureLogView extends JPanel
 		{
 			routeBody.add(Ui.label("Pick a goal on the left to see the route to it.", Ui.body(), Ui.DIM));
 			refresh(routeBody);
+			return;
+		}
+		if ("log".equals(g.kind))
+		{
+			showLog();
 			return;
 		}
 		onGoal.accept(new String[]{g.kind, g.key, g.name});
@@ -973,12 +994,10 @@ public class AdventureLogView extends JPanel
 	private JPanel summary(Route r, Route.Journey jy)
 	{
 		List<Route.QuestStep> todo = r.todo();
-		long levelsLeft = r.skills.stream().filter(sk -> !sk.met()).count();
 		int byHand = jy.trained.values().stream().mapToInt(Integer::intValue).sum();
-		int total = r.quests.size() + r.skills.size() + r.steps.size();
-		int got = r.quests.size() - todo.size() + (int) (r.skills.size() - levelsLeft)
-			+ (int) r.steps.stream().filter(st -> account.owns(st.item)).count();
-		int pct = r.cape != null ? Math.round(r.capeDone * 100f / Math.max(1, r.capeTotal)) : total == 0 ? 100 : Math.round(got * 100f / total);
+		int pct = r.percent(account);
+		actions.recordProgress(r.goal, pct);
+		Integer weekAgo = actions.progressBefore(r.goal, 7);
 		JPanel out = Ui.column();
 		JPanel tiles = new JPanel(new GridLayout(1, 0, 8, 0));
 		tiles.setOpaque(false);
@@ -1000,7 +1019,13 @@ public class AdventureLogView extends JPanel
 		{
 			tiles.add(stat(String.valueOf(r.kills.size()), r.kills.size() == 1 ? "boss to kill" : "bosses to kill"));
 		}
-		tiles.add(stat(pct + "%", "of the way there"));
+		int gained = weekAgo == null ? 0 : pct - weekAgo;
+		JPanel pt = stat(pct + "%", gained > 0 ? "of the way there, +" + gained + "% this week" : "of the way there");
+		if (weekAgo != null)
+		{
+			pt.setToolTipText(weekAgo + "% a week ago (or when you first opened this goal, if later)");
+		}
+		tiles.add(pt);
 		out.add(tiles);
 		out.add(Ui.gap(6));
 		out.add(progressBar(pct, pct + (r.cape != null ? "% of the " + (r.cape.startsWith("Quest") ? "quests" : "diaries") + " for the cape are done"
@@ -1123,6 +1148,123 @@ public class AdventureLogView extends JPanel
 			card.add(line);
 			card.add(Ui.text(k.task, Ui.small(), Ui.TEXT));
 		}
+	}
+
+	private static final String PROGRESS_LOG = "Progress log";
+	private static final long DAY = 24L * 60 * 60 * 1000;
+	private static final long WEEK = 7 * DAY;
+
+	/** What the player has finished: counts for the week and month, then the log by day, newest first. */
+	private void showLog()
+	{
+		List<History.Entry> log = actions.history();
+		long now = System.currentTimeMillis();
+		routeBody.add(Ui.label(PROGRESS_LOG, Ui.title(), Ui.GOLD));
+		routeBody.add(Ui.gap(4));
+		routeBody.add(Ui.text("Quests, diaries and levels you finish, noticed by the plugin while you play (and anything done "
+			+ "elsewhere, the next time you log in with it). Kept in your RuneLite settings for this account only.", Ui.small(), Ui.DIM));
+		routeBody.add(Ui.gap(8));
+		JPanel tiles = new JPanel(new GridLayout(1, 0, 8, 0));
+		tiles.setOpaque(false);
+		tiles.setAlignmentX(Component.LEFT_ALIGNMENT);
+		History.Summary wk = History.since(log, now - WEEK);
+		History.Summary month = History.since(log, now - 30 * DAY);
+		tiles.add(stat(String.valueOf(wk.quests), "quests this week"));
+		tiles.add(stat(String.valueOf(wk.levels), "levels this week"));
+		tiles.add(stat(String.valueOf(wk.diaries), "diaries this week"));
+		tiles.add(stat(String.valueOf(month.quests + month.diaries), "quests done, 30 days"));
+		tiles.add(stat(String.valueOf(month.levels), "levels, 30 days"));
+		routeBody.add(tiles);
+		routeBody.add(Ui.gap(10));
+
+		// how the goals on the list moved this week
+		JPanel goalsMoved = Ui.column();
+		for (String[] m : actions.myGoals())
+		{
+			Integer was = null;
+			Integer today;
+			try
+			{
+				Route gr = planner.planGoal(m[0], m[1], account, price);
+				was = actions.progressBefore(gr.goal, 7);
+				today = gr.percent(account);
+				actions.recordProgress(gr.goal, today);
+			}
+			catch (RuntimeException ex)
+			{
+				today = null;
+			}
+			if (was != null && today != null && !was.equals(today))
+			{
+				goalsMoved.add(Ui.label(m[2] + ": " + was + "% → " + today + "%", Ui.body(), Ui.TEXT));
+			}
+		}
+		if (goalsMoved.getComponentCount() > 0)
+		{
+			routeBody.add(Ui.section("Your goals this week"));
+			routeBody.add(goalsMoved);
+			routeBody.add(Ui.gap(10));
+		}
+
+		if (log.isEmpty())
+		{
+			routeBody.add(Ui.text("Nothing logged yet. Finish a quest or gain a level and it shows up here.", Ui.body(), Ui.DIM));
+			refresh(routeBody);
+			return;
+		}
+		java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH);
+		java.time.LocalDate today = History.date(now);
+		java.time.LocalDate day = null;
+		JPanel card = null;
+		int shown = 0;
+		for (int i = log.size() - 1; i >= 0 && shown < 150; i--, shown++)
+		{
+			History.Entry e = log.get(i);
+			java.time.LocalDate d = History.date(e.t);
+			if (!d.equals(day))
+			{
+				day = d;
+				String name = d.equals(today) ? "Today" : d.equals(today.minusDays(1)) ? "Yesterday" : d.format(fmt);
+				routeBody.add(Ui.section(name));
+				card = Ui.card(Ui.GOLD);
+				routeBody.add(card);
+				routeBody.add(Ui.gap(6));
+			}
+			JLabel l;
+			if ("level".equals(e.kind))
+			{
+				l = Ui.label("Level up: " + e.text, Ui.body(), Ui.TEXT);
+				BufferedImage ic = actions.skillIcon(e.key);
+				if (ic != null)
+				{
+					l.setIcon(icon(ic));
+				}
+			}
+			else
+			{
+				String what = "diary".equals(e.kind) ? "Diary done: " : "miniquest".equals(e.kind) ? "Miniquest done: " : "Quest done: ";
+				l = Ui.label(what + e.text, Ui.body(), Ui.GOLD);
+			}
+			card.add(l);
+		}
+		routeBody.add(Ui.gap(8));
+		JLabel clear = Ui.label("Clear the log", Ui.small(), Ui.LINK);
+		clear.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+		clear.addMouseListener(new java.awt.event.MouseAdapter()
+		{
+			@Override
+			public void mouseClicked(java.awt.event.MouseEvent ev)
+			{
+				if (javax.swing.JOptionPane.showConfirmDialog(routeBody, "Delete the whole progress log for this account?", PROGRESS_LOG,
+					javax.swing.JOptionPane.YES_NO_OPTION) == javax.swing.JOptionPane.YES_OPTION)
+				{
+					actions.clearHistory();
+					showRoute();
+				}
+			}
+		});
+		routeBody.add(clear);
+		refresh(routeBody);
 	}
 
 	private JPanel stat(String big, String what)

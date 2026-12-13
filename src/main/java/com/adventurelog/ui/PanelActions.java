@@ -41,6 +41,35 @@ public interface PanelActions
 		}
 	}
 
+	/** The progress log, oldest first. */
+	default List<com.adventurelog.plan.History.Entry> history()
+	{
+		return HISTORY;
+	}
+
+	/** Note a goal's progress for today, to show how far it moved this week. */
+	default void recordProgress(String goal, int pct)
+	{
+		com.adventurelog.plan.History.record(PROGRESS, goal, pct, System.currentTimeMillis());
+	}
+
+	/** A goal's progress at least this many days ago (or the earliest noted, if later), or null if none before today. */
+	default Integer progressBefore(String goal, int days)
+	{
+		return com.adventurelog.plan.History.before(PROGRESS, goal, days, System.currentTimeMillis());
+	}
+
+	/** Empty the progress log. */
+	default void clearHistory()
+	{
+		HISTORY.clear();
+		PROGRESS.clear();
+	}
+
+	/** Where the defaults keep the log and progress, for tests and previews. */
+	List<com.adventurelog.plan.History.Entry> HISTORY = new java.util.concurrent.CopyOnWriteArrayList<>();
+	java.util.Map<String, java.util.TreeMap<Long, Integer>> PROGRESS = new java.util.concurrent.ConcurrentHashMap<>();
+
 	/** Where the defaults keep the list, for tests and previews. */
 	List<String[]> MEMORY = new java.util.concurrent.CopyOnWriteArrayList<>();
 }
