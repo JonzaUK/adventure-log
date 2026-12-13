@@ -1,0 +1,543 @@
+package com.adventurelog.ui;
+
+import com.adventurelog.AdventureLogConfig;
+import com.adventurelog.data.GameData;
+import com.adventurelog.plan.Account;
+import com.adventurelog.plan.Planner;
+import com.adventurelog.plan.Route;
+import com.adventurelog.slayer.SlayerAdvisor;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.TreeMap;
+import java.util.function.ToLongFunction;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.JComboBox;
+import javax.swing.JEditorPane;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.HyperlinkEvent;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
+import net.runelite.client.ui.ColorScheme;
+import net.runelite.client.ui.PluginPanel;
+import net.runelite.client.util.LinkBrowser;
+
+/** Sidebar: a goal planner tab and a Slayer tab. Only touched on the Swing thread. */
+public class AdventureLogPanel extends PluginPanel
+{
+	private static final String WIKI = "https://oldschool.runescape.wiki/w/";
+	private static final String AUTO = "Current task";
+	private static final int MAX_RESULTS = 200;
+
+	private final GameData data;
+	private final Planner planner;
+	private final SlayerAdvisor advisor;
+	private final AdventureLogConfig config;
+	private final ToLongFunction<String> price;
+
+	private final JTextField search = new JTextField();
+	private final DefaultListModel<Goal> goalModel = new DefaultListModel<>();
+	private final JList<Goal> goals = new JList<>(goalModel);
+	private final JEditorPane route = html();
+	private final JComboBox<String> taskBox = new JComboBox<>();
+	private final JComboBox<String> styleBox = new JComboBox<>();
+	private final JEditorPane slayer = html();
+	private final List<Goal> allGoals = new ArrayList<>();
+
+	private Account account = new Account();
+	private String currentTask;
+	private boolean filling;
+
+	public AdventureLogPanel(GameData data, Planner planner, SlayerAdvisor advisor, AdventureLogConfig config, ToLongFunction<String> price)
+	{
+		super(false);
+		this.data = data;
+		this.planner = planner;
+		this.advisor = advisor;
+		this.config = config;
+		this.price = price;
+		setLayout(new BorderLayout());
+		setBackground(ColorScheme.DARK_GRAY_COLOR);
+
+		buildGoals();
+		JPanel goalTab = new JPanel(new BorderLayout(0, 4));
+		goalTab.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+		search.setToolTipText("Search quests, bosses, items and diaries");
+		goals.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		goals.setVisibleRowCount(8);
+		JScrollPane goalScroll = new JScrollPane(goals);
+		goalScroll.setPreferredSize(new Dimension(0, 150));
+		JPanel top = new JPanel(new BorderLayout(0, 4));
+		top.add(search, BorderLayout.NORTH);
+		top.add(goalScroll, BorderLayout.CENTER);
+		goalTab.add(top, BorderLayout.NORTH);
+		goalTab.add(new JScrollPane(route), BorderLayout.CENTER);
+
+		JPanel slayerTab = new JPanel(new BorderLayout(0, 4));
+		slayerTab.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+		JPanel boxes = new JPanel(new GridLayout(2, 1, 0, 4));
+		taskBox.addItem(AUTO);
+		new TreeMap<>(data.tasks).keySet().forEach(taskBox::addItem);
+		boxes.add(taskBox);
+		boxes.add(styleBox);
+		slayerTab.add(boxes, BorderLayout.NORTH);
+		slayerTab.add(new JScrollPane(slayer), BorderLayout.CENTER);
+
+		JTabbedPane tabs = new JTabbedPane();
+		tabs.addTab("Goals", goalTab);
+		tabs.addTab("Slayer", slayerTab);
+		add(tabs, BorderLayout.CENTER);
+
+		search.getDocument().addDocumentListener(new DocumentListener()
+		{
+			public void insertUpdate(DocumentEvent e)
+			{
+				filter();
+			}
+
+			public void removeUpdate(DocumentEvent e)
+			{
+				filter();
+			}
+
+			public void changedUpdate(DocumentEvent e)
+			{
+				filter();
+			}
+		});
+		goals.addListSelectionListener(e -> {
+			if (!e.getValueIsAdjusting())
+			{
+				showRoute();
+			}
+		});
+		taskBox.addActionListener(e -> {
+			if (!filling)
+			{
+				fillStyles();
+				showSlayer();
+			}
+		});
+		styleBox.addActionListener(e -> {
+			if (!filling)
+			{
+				showSlayer();
+			}
+		});
+		filter();
+		fillStyles();
+		showSlayer();
+	}
+
+	/** Called by the plugin with a fresh snapshot of the account. */
+	public void update(Account a, String task, boolean jumpToTask)
+	{
+		account = a;
+		currentTask = task;
+		if (jumpToTask)
+		{
+			taskBox.setSelectedItem(AUTO);
+		}
+		showRoute();
+		if (AUTO.equals(taskBox.getSelectedItem()))
+		{
+			fillStyles();
+		}
+		showSlayer();
+	}
+
+	private static final class Goal
+	{
+		final String kind;
+		final String key;
+		final String label;
+
+		Goal(String kind, String key, String label)
+		{
+			this.kind = kind;
+			this.key = key;
+			this.label = label;
+		}
+
+		@Override
+		public String toString()
+		{
+			return label;
+		}
+	}
+
+	private void buildGoals()
+	{
+		data.quests.forEach((k, q) -> {
+			if (!q.hidden)
+			{
+				allGoals.add(new Goal("quest", k, q.name + ("diary".equals(q.kind) ? "" : "miniquest".equals(q.kind) ? " (miniquest)" : " (quest)")));
+			}
+		});
+		data.bosses.keySet().forEach(b -> allGoals.add(new Goal("boss", b, b + " (boss)")));
+		data.items.forEach((k, it) -> {
+			if (!it.materialOnly && !it.recipes.isEmpty() || !it.drops.isEmpty() && !it.materialOnly)
+			{
+				allGoals.add(new Goal("item", k, k + " (item)"));
+			}
+		});
+		allGoals.sort((a, b) -> a.label.compareToIgnoreCase(b.label));
+	}
+
+	private void filter()
+	{
+		String q = search.getText().trim().toLowerCase(Locale.ROOT);
+		goalModel.clear();
+		for (Goal g : allGoals)
+		{
+			if (goalModel.size() >= MAX_RESULTS)
+			{
+				break;
+			}
+			if (q.isEmpty() || g.label.toLowerCase(Locale.ROOT).contains(q))
+			{
+				goalModel.addElement(g);
+			}
+		}
+	}
+
+	private void showRoute()
+	{
+		Goal g = goals.getSelectedValue();
+		if (g == null)
+		{
+			route.setText(page("<p>Pick a goal above to see what to do first.</p>" + accountNote()));
+			return;
+		}
+		Route r = "quest".equals(g.kind) ? planner.planQuest(g.key, account, price)
+			: "boss".equals(g.kind) ? planner.planBoss(g.key, account, price) : planner.planItem(g.key, account, price);
+		StringBuilder h = new StringBuilder();
+		h.append("<h2>").append(esc(r.goal)).append("</h2>");
+		List<Route.QuestStep> todo = r.todo();
+		boolean nothing = todo.isEmpty() && r.skills.stream().allMatch(Route.SkillNeed::met)
+			&& (r.qp == null || r.qp.met()) && (r.combat == null || r.combat.met()) && r.others.stream().allMatch(o -> o.met || !o.blocking);
+		if (nothing)
+		{
+			h.append("<p class=ok>You meet every requirement.</p>");
+		}
+		else if (r.next != null)
+		{
+			h.append("<div class=next>Next: <a href='").append(wiki(r.next.name)).append("'>").append(esc(r.next.name)).append("</a>")
+				.append(r.next.startOnly ? " (start it)" : "").append("</div>");
+		}
+		else if (!todo.isEmpty())
+		{
+			h.append("<div class=next>Train the skills below before the next quest.</div>");
+		}
+		List<Route.SkillNeed> short_ = new ArrayList<>();
+		r.skills.stream().filter(s -> !s.met()).forEach(short_::add);
+		if (!short_.isEmpty())
+		{
+			h.append("<h3>Skills to train</h3><table>");
+			for (Route.SkillNeed s : short_)
+			{
+				h.append("<tr><td>").append(s.skill).append("</td><td>").append(s.have).append(" &rarr; <b>").append(s.level).append("</b>")
+					.append(s.boostable ? " <span class=dim>(boost ok)</span>" : "").append("</td></tr>");
+			}
+			h.append("</table>");
+		}
+		if (r.qp != null && !r.qp.met())
+		{
+			h.append("<p>Quest points: ").append(r.qp.have).append(" / ").append(r.qp.need).append("</p>");
+		}
+		if (r.combat != null && !r.combat.met())
+		{
+			h.append("<p>Combat level: ").append(r.combat.have).append(" / ").append(r.combat.need).append("</p>");
+		}
+		if (!todo.isEmpty())
+		{
+			h.append("<h3>Quests in order (").append(todo.size()).append(")</h3><ol>");
+			for (Route.QuestStep q : todo)
+			{
+				h.append("<li>").append(q.ready ? "" : "<span class=dim>").append("<a href='").append(wiki(q.name)).append("'>")
+					.append(esc(q.name)).append("</a>").append(q.startOnly ? " (start)" : "")
+					.append(q.unlocks != null ? " (unlocks " + q.unlocks + ")" : "").append(q.ready ? "" : "</span>").append("</li>");
+			}
+			h.append("</ol>");
+		}
+		if (!r.kills.isEmpty() && !"boss".equals(g.kind))
+		{
+			h.append("<h3>Bosses</h3><ul>");
+			r.kills.forEach(k -> h.append("<li>").append(esc(k)).append("</li>"));
+			h.append("</ul>");
+		}
+		if (!r.steps.isEmpty())
+		{
+			h.append("<h3>Items</h3><ul>");
+			for (Route.ItemStep s : r.steps)
+			{
+				h.append("<li>").append(s.how.substring(0, 1).toUpperCase(Locale.ROOT)).append(s.how.substring(1)).append(' ')
+					.append(s.qty > 1 ? s.qty + " &times; " : "").append(esc(s.item)).append(s.from != null ? " from " + esc(s.from) : "");
+				long p = price.applyAsLong(s.item);
+				if ("buy".equals(s.how) && p > 0)
+				{
+					h.append(" <span class=dim>~").append(gp(p * s.qty)).append("</span>");
+				}
+				h.append(account.owns(s.item) ? " <span class=ok>(have)</span>" : "").append("</li>");
+			}
+			h.append("</ul>");
+		}
+		List<String> also = new ArrayList<>();
+		r.others.stream().filter(o -> !o.met).forEach(o -> also.add(esc(o.text) + (o.blocking ? "" : " <span class=dim>(optional)</span>")));
+		r.choices.forEach(c -> also.add("<span class=dim>Chose the closest of: " + esc(c) + "</span>"));
+		if (!also.isEmpty())
+		{
+			h.append("<h3>Also needed</h3><ul>");
+			also.forEach(x -> h.append("<li>").append(x).append("</li>"));
+			h.append("</ul>");
+		}
+		h.append(accountNote());
+		route.setText(page(h.toString()));
+		route.setCaretPosition(0);
+	}
+
+	private String selectedTask()
+	{
+		Object sel = taskBox.getSelectedItem();
+		return AUTO.equals(sel) ? currentTask : (String) sel;
+	}
+
+	private void fillStyles()
+	{
+		filling = true;
+		Object keep = styleBox.getSelectedItem();
+		styleBox.removeAllItems();
+		styleBox.addItem("Suggested style");
+		GameData.SlayerTask t = advisor.find(selectedTask());
+		if (t != null)
+		{
+			t.styles.forEach(s -> styleBox.addItem(s.style));
+		}
+		if (keep != null)
+		{
+			styleBox.setSelectedItem(keep);
+		}
+		filling = false;
+	}
+
+	private void showSlayer()
+	{
+		String name = selectedTask();
+		if (name == null)
+		{
+			slayer.setText(page("<p>No Slayer task right now. Get one from a Slayer master, or pick any task above to look it up.</p>"));
+			return;
+		}
+		GameData.SlayerTask t = advisor.find(name);
+		if (t == null)
+		{
+			GameData.Boss b = data.bosses.values().stream().filter(x -> x.name.equalsIgnoreCase(name)).findFirst().orElse(null);
+			slayer.setText(page("<h2>" + esc(name) + "</h2><p>" + (b != null ? "A boss task: pick it on the Goals tab for its requirements. "
+				: "This task is not in the bundled data yet. ") + "<a href='" + wiki(b != null ? b.name : name) + "'>Wiki page</a></p>"));
+			return;
+		}
+		Object st = styleBox.getSelectedItem();
+		String style = st == null || "Suggested style".equals(st) ? null : (String) st;
+		SlayerAdvisor.Advice ad = advisor.advise(t, account, style, config.gearBudget() * 1000L, price);
+		StringBuilder h = new StringBuilder();
+		h.append("<h2>").append(esc(t.name)).append("</h2>");
+		if (name.equals(currentTask) && AUTO.equals(taskBox.getSelectedItem()))
+		{
+			h.append("<p class=dim>Your current task</p>");
+		}
+		boolean allMet = ad.requirements.stream().allMatch(l -> l.met);
+		if (!allMet)
+		{
+			h.append("<h3>To be assigned this task</h3><ul>");
+			ad.requirements.forEach(l -> h.append("<li class=").append(l.met ? "ok" : "bad").append('>').append(esc(l.text)).append("</li>"));
+			h.append("</ul>");
+		}
+
+		if (ad.monster != null)
+		{
+			GameData.Monster m = ad.monster;
+			h.append("<h3>").append(esc(m.name)).append(m.combat != null ? " (level " + m.combat + ")" : "").append("</h3><p>");
+			if (ad.weakestStyle != null)
+			{
+				h.append("Weakest against: <b>").append(ad.weakestStyle).append("</b><br>");
+			}
+			if (ad.weakness != null)
+			{
+				h.append("Elemental weakness: <b>").append(esc(ad.weakness)).append("</b><br>");
+			}
+			if (!m.attributes.isEmpty())
+			{
+				h.append("Type: ").append(esc(String.join(", ", m.attributes))).append("<br>");
+			}
+			if (!m.attackStyle.isEmpty())
+			{
+				h.append("Attacks with: ").append(esc(String.join(", ", m.attackStyle))).append("<br>");
+			}
+			h.append("<a href='").append(wiki(m.page != null ? m.page : m.name)).append("'>Monster page</a></p>");
+		}
+
+		h.append("<h3>Where</h3>");
+		if (ad.places.isEmpty())
+		{
+			h.append("<p class=dim>No locations in the data. <a href='").append(wiki(t.page)).append("'>Task page</a></p>");
+		}
+		else
+		{
+			h.append("<ul>");
+			for (SlayerAdvisor.Place p : ad.places)
+			{
+				GameData.Location l = p.loc;
+				String cls = p.access == SlayerAdvisor.Access.OPEN ? "ok" : p.access == SlayerAdvisor.Access.LOCKED ? "bad" : "dim";
+				h.append("<li class=").append(cls).append('>').append(esc(l.name));
+				List<String> tags = new ArrayList<>();
+				if (l.amount != null)
+				{
+					tags.add(l.amount + " spawns");
+				}
+				if (l.multi)
+				{
+					tags.add("multi");
+				}
+				if (l.cannon)
+				{
+					tags.add("cannon");
+				}
+				if (l.safespot)
+				{
+					tags.add("safespot");
+				}
+				if (l.inWilderness())
+				{
+					tags.add(l.wilderness.isNumber() ? "Wilderness " + l.wilderness.getAsInt() : "Wilderness");
+				}
+				if (l.taskOnly)
+				{
+					tags.add("task only");
+				}
+				if (!tags.isEmpty())
+				{
+					h.append(" <span class=dim>(").append(String.join(", ", tags)).append(")</span>");
+				}
+				if (l.accessApprox && p.access != SlayerAdvisor.Access.UNKNOWN)
+				{
+					h.append("<br><span class=dim>Access judged from the nearest mapped spot</span>");
+				}
+				if (p.access == SlayerAdvisor.Access.LOCKED)
+				{
+					h.append("<br><span class=bad>Needs ").append(esc(String.join(", ", p.missing))).append("</span>");
+				}
+				else if (p.access == SlayerAdvisor.Access.UNKNOWN)
+				{
+					h.append("<br><span class=dim>Access not known</span>");
+				}
+				h.append("</li>");
+			}
+			h.append("</ul>");
+		}
+
+		if (ad.gear != null)
+		{
+			h.append("<h3>Gear: ").append(esc(ad.gear.style)).append("</h3>");
+			if (!account.bankSeen)
+			{
+				h.append("<p class=dim>Open your bank once so your own gear can be included.</p>");
+			}
+			h.append("<table><tr><th>Slot</th><th>Yours</th><th>Budget</th><th>Best</th></tr>");
+			for (SlayerAdvisor.Slot s : ad.slots)
+			{
+				h.append("<tr><td>").append(s.slot).append("</td><td>").append(s.yours != null ? esc(s.yours) : "&ndash;").append("</td><td>")
+					.append(s.budget == null ? "&ndash;" : s.budget.equals(s.yours) ? "<span class=dim>same</span>" : esc(s.budget) + "<br><span class=dim>" + gp(s.budgetPrice) + "</span>")
+					.append("</td><td>").append(esc(s.bis)).append("</td></tr>");
+			}
+			h.append("</table><p class=dim>Budget ").append(gp(config.gearBudget() * 1000L)).append(", upgrades cost ").append(gp(ad.budgetSpent))
+				.append(". Rankings from the Wiki's recommended equipment.</p>");
+		}
+		else
+		{
+			h.append("<p class=dim>The Wiki has no recommended gear table for this task.</p>");
+		}
+		h.append("<p><a href='https://tools.runescape.wiki/osrs-dps/'>Wiki DPS calculator</a> &middot; <a href='")
+			.append(wiki(t.page)).append("'>Task page</a></p>");
+		slayer.setText(page(h.toString()));
+		slayer.setCaretPosition(0);
+	}
+
+	private String accountNote()
+	{
+		return account.levels.isEmpty() ? "<p class=dim>Log in to check the route against your account.</p>" : "";
+	}
+
+	private static JEditorPane html()
+	{
+		JEditorPane p = new JEditorPane();
+		p.setEditable(false);
+		HTMLEditorKit kit = new HTMLEditorKit();
+		StyleSheet css = kit.getStyleSheet();
+		css.addRule("body { font-family: sans-serif; font-size: 10px; color: #c8c8c8; background: #282828; margin: 4px; }");
+		css.addRule("h2 { font-size: 12px; color: #ff981f; margin: 2px 0; }");
+		css.addRule("h3 { font-size: 11px; color: #e8c66a; margin: 8px 0 2px 0; }");
+		css.addRule("a { color: #6ab0ff; }");
+		css.addRule(".ok { color: #6fcf6f; } .bad { color: #e07060; } .dim { color: #8c8c8c; }");
+		css.addRule(".next { color: #ffffff; background: #3c3226; padding: 4px; }");
+		css.addRule("td, th { font-size: 9px; padding: 1px 2px; vertical-align: top; } th { color: #e8c66a; text-align: left; }");
+		css.addRule("ul, ol { margin-left: 14px; margin-top: 2px; }");
+		p.setEditorKit(kit);
+		p.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		p.addHyperlinkListener(e -> {
+			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getURL() != null)
+			{
+				LinkBrowser.browse(e.getURL().toString());
+			}
+		});
+		return p;
+	}
+
+	private static String page(String body)
+	{
+		return "<html><body>" + body + "</body></html>";
+	}
+
+	private static String wiki(String page)
+	{
+		try
+		{
+			return WIKI + URLEncoder.encode(page.replace(' ', '_'), StandardCharsets.UTF_8.name()).replace("%2F", "/");
+		}
+		catch (java.io.UnsupportedEncodingException e)
+		{
+			return WIKI;
+		}
+	}
+
+	private static String gp(long v)
+	{
+		if (v >= 10_000_000)
+		{
+			return (v / 1_000_000) + "M";
+		}
+		if (v >= 100_000)
+		{
+			return (v / 1000) + "k";
+		}
+		return NumberFormat.getIntegerInstance(Locale.ENGLISH).format(v) + " gp";
+	}
+
+	private static String esc(String s)
+	{
+		return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+	}
+}

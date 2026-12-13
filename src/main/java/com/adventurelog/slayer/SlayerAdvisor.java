@@ -1,0 +1,334 @@
+package com.adventurelog.slayer;
+
+import com.adventurelog.data.GameData;
+import com.adventurelog.data.Req;
+import com.adventurelog.plan.Account;
+import com.adventurelog.plan.Planner;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.ToLongFunction;
+import java.util.stream.Collectors;
+
+/**
+ * What to know for a Slayer task: can you do it, where you can reach the monsters, which
+ * combat style suits them, and gear for that style three ways (yours, within a budget, best in slot).
+ * Gear rankings are the Wiki's recommended-equipment tables; this class only picks from them.
+ */
+public class SlayerAdvisor
+{
+	public static final List<String> SLOTS = Arrays.asList("weapon", "shield", "head", "body", "legs", "cape", "neck",
+		"ammo", "hands", "feet", "ring", "special");
+
+	private final GameData data;
+	private final Planner planner;
+
+	public SlayerAdvisor(GameData data, Planner planner)
+	{
+		this.data = data;
+		this.planner = planner;
+	}
+
+	public GameData.SlayerTask find(String name)
+	{
+		if (name == null)
+		{
+			return null;
+		}
+		GameData.SlayerTask t = data.tasks.get(name);
+		if (t != null)
+		{
+			return t;
+		}
+		String n = name.trim().toLowerCase(Locale.ROOT);
+		for (GameData.SlayerTask x : data.tasks.values())
+		{
+			if (x.name.toLowerCase(Locale.ROOT).equals(n))
+			{
+				return x;
+			}
+		}
+		return null;
+	}
+
+	public static class Line
+	{
+		public final String text;
+		public final boolean met;
+
+		Line(String text, boolean met)
+		{
+			this.text = text;
+			this.met = met;
+		}
+	}
+
+	public enum Access
+	{
+		OPEN, LOCKED, UNKNOWN
+	}
+
+	public static class Place
+	{
+		public GameData.Location loc;
+		public Access access;
+		/** For a locked place: the closest set of things still missing. */
+		public List<String> missing = new ArrayList<>();
+	}
+
+	public static class Slot
+	{
+		public String slot;
+		public String bis;
+		public String yours;
+		public String budget;
+		public long budgetPrice;
+	}
+
+	public static class Advice
+	{
+		public GameData.SlayerTask task;
+		public List<Line> requirements = new ArrayList<>();
+		public List<Place> places = new ArrayList<>();
+		public GameData.Monster monster;
+		public String weakestStyle;
+		public String weakness;
+		public String recommendedStyle;
+		public List<String> styles = new ArrayList<>();
+		public GameData.GearStyle gear;
+		public List<Slot> slots = new ArrayList<>();
+		public long budgetSpent;
+	}
+
+	public Advice advise(GameData.SlayerTask task, Account a, String style, long budget, ToLongFunction<String> price)
+	{
+		Advice ad = new Advice();
+		ad.task = task;
+		Set<String> done = planner.impliedDone(a);
+		for (Req r : task.requires)
+		{
+			ad.requirements.add(new Line(planner.describe(r) + (r.soft ? " (masters can be asked to ignore)" : ""), planner.has(r, a, done)));
+		}
+		for (GameData.Location l : task.locations)
+		{
+			ad.places.add(place(l, a, done));
+		}
+		ad.places.sort(Comparator.comparingInt(p -> p.access.ordinal()));
+
+		ad.monster = task.monsters.stream().filter(m -> m.combat != null).findFirst().orElse(task.monsters.isEmpty() ? null : task.monsters.get(0));
+		if (ad.monster != null)
+		{
+			ad.weakestStyle = weakestStyle(ad.monster);
+			ad.weakness = ad.monster.weakness == null || "None".equalsIgnoreCase(ad.monster.weakness) ? null
+				: capital(ad.monster.weakness) + (ad.monster.weaknessPct != null ? " (+" + ad.monster.weaknessPct + "%)" : "");
+		}
+		for (GameData.GearStyle g : task.styles)
+		{
+			ad.styles.add(g.style);
+		}
+		ad.gear = pickStyle(task, style, ad);
+		ad.recommendedStyle = ad.gear != null ? ad.gear.style : ad.weakestStyle;
+		if (ad.gear != null)
+		{
+			gear(ad, a, budget, price);
+		}
+		return ad;
+	}
+
+	private Place place(GameData.Location l, Account a, Set<String> done)
+	{
+		Place p = new Place();
+		p.loc = l;
+		if (l.access == null)
+		{
+			p.access = Access.UNKNOWN;
+			return p;
+		}
+		List<String> best = null;
+		for (List<Req> set : l.access)
+		{
+			List<String> miss = set.stream().filter(r -> !planner.has(r, a, done)).map(planner::describe).collect(Collectors.toList());
+			if (miss.isEmpty())
+			{
+				p.access = Access.OPEN;
+				return p;
+			}
+			if (best == null || miss.size() < best.size())
+			{
+				best = miss;
+			}
+		}
+		p.access = l.access.isEmpty() ? Access.UNKNOWN : Access.LOCKED;
+		if (best != null)
+		{
+			p.missing = best;
+		}
+		return p;
+	}
+
+	/**
+	 * Melee, Ranged or Magic: whichever gives the monster the lowest defence roll, (level + 9) * (bonus + 64).
+	 * Melee and Ranged are defended with its Defence level, Magic with its Magic level.
+	 */
+	static String weakestStyle(GameData.Monster m)
+	{
+		Map<String, Integer> d = m.defence;
+		int def = m.defenceLevel != null ? m.defenceLevel : 1;
+		int mag = m.magicLevel != null ? m.magicLevel : 1;
+		Integer melee = min(d.get("stab"), d.get("slash"), d.get("crush"));
+		Integer ranged = min(d.get("range"), d.get("light_range"), d.get("standard_range"), d.get("heavy_range"));
+		Integer magic = d.get("magic");
+		Map<String, Long> by = new LinkedHashMap<>();
+		if (melee != null)
+		{
+			by.put("Melee", (long) (def + 9) * (melee + 64));
+		}
+		if (ranged != null)
+		{
+			by.put("Ranged", (long) (def + 9) * (ranged + 64));
+		}
+		if (magic != null)
+		{
+			by.put("Magic", (long) (mag + 9) * (magic + 64));
+		}
+		return by.entrySet().stream().min(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+	}
+
+	private static Integer min(Integer... xs)
+	{
+		Integer out = null;
+		for (Integer x : xs)
+		{
+			if (x != null && (out == null || x < out))
+			{
+				out = x;
+			}
+		}
+		return out;
+	}
+
+	private static String family(String style)
+	{
+		String s = style.toLowerCase(Locale.ROOT);
+		return s.startsWith("mag") ? "Magic" : s.startsWith("ran") ? "Ranged" : s.startsWith("mel") ? "Melee" : style;
+	}
+
+	private static GameData.GearStyle pickStyle(GameData.SlayerTask t, String wanted, Advice ad)
+	{
+		if (t.styles.isEmpty())
+		{
+			return null;
+		}
+		if (wanted != null)
+		{
+			for (GameData.GearStyle g : t.styles)
+			{
+				if (g.style.equals(wanted))
+				{
+					return g;
+				}
+			}
+		}
+		if (ad.weakestStyle != null)
+		{
+			for (GameData.GearStyle g : t.styles)
+			{
+				if (family(g.style).equals(ad.weakestStyle))
+				{
+					return g;
+				}
+			}
+		}
+		return t.styles.get(0);
+	}
+
+	static String clean(String item)
+	{
+		int h = item.indexOf('#');
+		return h >= 0 ? item.substring(0, h) : item;
+	}
+
+	private static List<String> names(GameData.GearPick p)
+	{
+		List<String> out = new ArrayList<>();
+		out.add(clean(p.item));
+		for (String o : p.or)
+		{
+			out.add(clean(o));
+		}
+		return out;
+	}
+
+	private void gear(Advice ad, Account a, long budget, ToLongFunction<String> price)
+	{
+		long left = Math.max(0, budget);
+		List<String> order = new ArrayList<>(SLOTS);
+		for (String s : ad.gear.slots.keySet())
+		{
+			if (!order.contains(s))
+			{
+				order.add(s);
+			}
+		}
+		for (String slotName : order)
+		{
+			List<GameData.GearPick> picks = ad.gear.slots.get(slotName);
+			if (picks == null || picks.isEmpty())
+			{
+				continue;
+			}
+			Slot s = new Slot();
+			s.slot = slotName;
+			s.bis = clean(picks.get(0).item);
+			int ownedRank = Integer.MAX_VALUE;
+			for (int i = 0; i < picks.size() && s.yours == null; i++)
+			{
+				for (String n : names(picks.get(i)))
+				{
+					if (a.owns(n))
+					{
+						s.yours = n;
+						ownedRank = i;
+						break;
+					}
+				}
+			}
+			// Budget: the best-ranked option you own or can afford with what is left, slots taken
+			// weapon first. Untradeable items you do not own cannot be bought.
+			s.budget = s.yours;
+			for (int i = 0; i < Math.min(ownedRank, picks.size()); i++)
+			{
+				String cheapest = null;
+				long cost = Long.MAX_VALUE;
+				for (String n : names(picks.get(i)))
+				{
+					long p = price.applyAsLong(n);
+					if (p >= 0 && p < cost)
+					{
+						cost = p;
+						cheapest = n;
+					}
+				}
+				if (cheapest != null && cost <= left)
+				{
+					s.budget = cheapest;
+					s.budgetPrice = cost;
+					left -= cost;
+					break;
+				}
+			}
+			ad.budgetSpent += s.budgetPrice;
+			ad.slots.add(s);
+		}
+	}
+
+	private static String capital(String s)
+	{
+		return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
+	}
+}

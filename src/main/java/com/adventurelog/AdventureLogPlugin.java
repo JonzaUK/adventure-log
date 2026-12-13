@@ -1,0 +1,357 @@
+package com.adventurelog;
+
+import com.adventurelog.data.DataLoader;
+import com.adventurelog.data.GameData;
+import com.adventurelog.plan.Account;
+import com.adventurelog.plan.Planner;
+import com.adventurelog.slayer.SlayerAdvisor;
+import com.adventurelog.ui.AdventureLogPanel;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.google.inject.Provides;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.inject.Inject;
+import javax.swing.SwingUtilities;
+import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.Client;
+import net.runelite.api.GameState;
+import net.runelite.api.Item;
+import net.runelite.api.ItemContainer;
+import net.runelite.api.Quest;
+import net.runelite.api.QuestState;
+import net.runelite.api.Skill;
+import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.GameTick;
+import net.runelite.api.events.ItemContainerChanged;
+import net.runelite.api.events.StatChanged;
+import net.runelite.api.events.VarbitChanged;
+import net.runelite.api.gameval.DBTableID;
+import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarPlayerID;
+import net.runelite.api.gameval.VarbitID;
+import net.runelite.client.config.ConfigManager;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.game.ItemManager;
+import net.runelite.client.plugins.Plugin;
+import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.ui.ClientToolbar;
+import net.runelite.client.ui.NavigationButton;
+
+@Slf4j
+@PluginDescriptor(
+	name = "Adventure Log",
+	description = "Plans the route to a quest, boss or item, and shows where to do your Slayer task and what to wear",
+	tags = {"quest", "planner", "route", "requirements", "slayer", "gear"}
+)
+public class AdventureLogPlugin extends Plugin
+{
+	private static final String BANK_KEY = "ownedItems";
+	private static final int QUEST_REFRESH_TICKS = 50;
+
+	@Inject
+	private Client client;
+
+	@Inject
+	private ClientToolbar clientToolbar;
+
+	@Inject
+	private ItemManager itemManager;
+
+	@Inject
+	private ConfigManager configManager;
+
+	@Inject
+	private AdventureLogConfig config;
+
+	@Inject
+	private Gson gson;
+
+	private GameData data;
+	private AdventureLogPanel panel;
+	private NavigationButton navButton;
+
+	/** Item name -> quantity, per container (bank, worn, inventory). */
+	private final Map<Integer, Map<String, Integer>> containers = new HashMap<>();
+	private Account account = new Account();
+	private boolean dirty;
+	private boolean questsDirty;
+	private int ticksSinceQuests;
+	private String task;
+
+	@Provides
+	AdventureLogConfig provideConfig(ConfigManager configManager)
+	{
+		return configManager.getConfig(AdventureLogConfig.class);
+	}
+
+	@Override
+	protected void startUp() throws Exception
+	{
+		data = DataLoader.load(gson);
+		Planner planner = new Planner(data);
+		panel = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, this::price);
+		navButton = NavigationButton.builder()
+			.tooltip("Adventure Log")
+			.icon(icon())
+			.priority(7)
+			.panel(panel)
+			.build();
+		clientToolbar.addNavigation(navButton);
+		if (client.getGameState() == GameState.LOGGED_IN)
+		{
+			loadSavedItems();
+			dirty = questsDirty = true;
+		}
+	}
+
+	@Override
+	protected void shutDown()
+	{
+		clientToolbar.removeNavigation(navButton);
+		containers.clear();
+		account = new Account();
+		task = null;
+		panel = null;
+	}
+
+	/** Live Grand Exchange price, or -1 for an item that cannot be traded. */
+	private long price(String name)
+	{
+		GameData.Price p = data.prices.get(name);
+		if (p == null)
+		{
+			return -1;
+		}
+		long live = itemManager.getItemPrice(p.id);
+		return live > 0 ? live : p.price;
+	}
+
+	@Subscribe
+	public void onGameStateChanged(GameStateChanged e)
+	{
+		if (e.getGameState() == GameState.LOGGED_IN)
+		{
+			loadSavedItems();
+			dirty = questsDirty = true;
+		}
+		else if (e.getGameState() == GameState.LOGIN_SCREEN)
+		{
+			containers.clear();
+			task = null;
+		}
+	}
+
+	@Subscribe
+	public void onStatChanged(StatChanged e)
+	{
+		dirty = true;
+	}
+
+	@Subscribe
+	public void onVarbitChanged(VarbitChanged e)
+	{
+		int varp = e.getVarpId();
+		if (varp == VarPlayerID.SLAYER_TARGET || varp == VarPlayerID.SLAYER_COUNT || varp == VarPlayerID.SLAYER_AREA
+			|| varp == VarPlayerID.QP || e.getVarbitId() == VarbitID.SLAYER_TARGET_BOSSID)
+		{
+			dirty = true;
+		}
+		if (varp == VarPlayerID.QP)
+		{
+			questsDirty = true; // quest points only change when a quest does
+		}
+	}
+
+	@Subscribe
+	public void onItemContainerChanged(ItemContainerChanged e)
+	{
+		int id = e.getContainerId();
+		if (id != InventoryID.BANK && id != InventoryID.WORN && id != InventoryID.INV)
+		{
+			return;
+		}
+		containers.put(id, names(e.getItemContainer()));
+		if (id == InventoryID.BANK)
+		{
+			account.bankSeen = true;
+			configManager.setRSProfileConfiguration(AdventureLogConfig.GROUP, BANK_KEY, gson.toJson(containers.get(id)));
+		}
+		dirty = true;
+	}
+
+	@Subscribe
+	public void onGameTick(GameTick t)
+	{
+		if (++ticksSinceQuests >= QUEST_REFRESH_TICKS)
+		{
+			questsDirty = true;
+		}
+		if (!dirty && !questsDirty)
+		{
+			return;
+		}
+		Account a = readAccount(questsDirty);
+		String current = readTask();
+		boolean newTask = current != null && !current.equals(task);
+		task = current;
+		dirty = questsDirty = false;
+		account = a;
+		AdventureLogPanel p = panel;
+		if (p != null)
+		{
+			SwingUtilities.invokeLater(() -> p.update(a, current, newTask && config.followTask()));
+		}
+	}
+
+	private Map<String, Integer> names(ItemContainer c)
+	{
+		Map<String, Integer> out = new HashMap<>();
+		if (c == null)
+		{
+			return out;
+		}
+		for (Item it : c.getItems())
+		{
+			if (it.getId() <= 0 || it.getQuantity() <= 0)
+			{
+				continue;
+			}
+			String n = itemManager.getItemComposition(itemManager.canonicalize(it.getId())).getName();
+			out.merge(n, it.getQuantity(), Integer::sum);
+		}
+		return out;
+	}
+
+	private void loadSavedItems()
+	{
+		String saved = configManager.getRSProfileConfiguration(AdventureLogConfig.GROUP, BANK_KEY);
+		if (saved != null && !containers.containsKey(InventoryID.BANK))
+		{
+			try
+			{
+				Map<String, Integer> m = gson.fromJson(saved, new TypeToken<Map<String, Integer>>(){}.getType());
+				if (m != null)
+				{
+					containers.put(InventoryID.BANK, m);
+					account.bankSeen = true;
+				}
+			}
+			catch (RuntimeException ex)
+			{
+				log.debug("Ignoring unreadable saved bank", ex);
+			}
+		}
+	}
+
+	/** Runs on the client thread (game tick). */
+	private Account readAccount(boolean quests)
+	{
+		Account a = new Account();
+		for (Skill s : Skill.values())
+		{
+			if ("Overall".equals(s.getName()))
+			{
+				continue;
+			}
+			a.levels.put(s.getName(), client.getRealSkillLevel(s));
+		}
+		if (quests || account.done.isEmpty())
+		{
+			Map<Integer, String> byId = new HashMap<>();
+			for (Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+			{
+				if (e.getValue().gameId != null)
+				{
+					byId.put(e.getValue().gameId, e.getKey());
+				}
+			}
+			for (Quest q : Quest.values())
+			{
+				String key = byId.get(q.getId());
+				if (key == null)
+				{
+					continue;
+				}
+				QuestState st = q.getState(client);
+				if (st == QuestState.FINISHED)
+				{
+					a.done.add(key);
+				}
+				else if (st == QuestState.IN_PROGRESS)
+				{
+					a.started.add(key);
+				}
+			}
+			ticksSinceQuests = 0;
+		}
+		else
+		{
+			a.done.addAll(account.done);
+			a.started.addAll(account.started);
+		}
+		a.qp = client.getVarpValue(VarPlayerID.QP);
+		a.kudos = client.getVarbitValue(VarbitID.VM_KUDOS);
+		a.ironman = client.getVarbitValue(VarbitID.IRONMAN) > 0;
+		for (Map<String, Integer> c : containers.values())
+		{
+			c.forEach((k, v) -> a.owned.merge(k, v, Integer::sum));
+		}
+		a.bankSeen = containers.containsKey(InventoryID.BANK);
+		return a;
+	}
+
+	/** The current Slayer task's name, looked up the same way as RuneLite's Slayer plugin. Null when none. */
+	private String readTask()
+	{
+		if (client.getVarpValue(VarPlayerID.SLAYER_COUNT) <= 0)
+		{
+			return null;
+		}
+		int taskId = client.getVarpValue(VarPlayerID.SLAYER_TARGET);
+		int row;
+		if (taskId == 98) // boss task
+		{
+			List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTaskSublist.ID, DBTableID.SlayerTaskSublist.COL_TASK_SUBTABLE_ID,
+				0, client.getVarbitValue(VarbitID.SLAYER_TARGET_BOSSID));
+			if (rows.isEmpty())
+			{
+				return null;
+			}
+			row = (Integer) client.getDBTableField(rows.get(0), DBTableID.SlayerTaskSublist.COL_TASK, 0)[0];
+		}
+		else
+		{
+			List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTask.ID, DBTableID.SlayerTask.COL_ID, 0, taskId);
+			if (rows.isEmpty())
+			{
+				return null;
+			}
+			row = rows.get(0);
+		}
+		return (String) client.getDBTableField(row, DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0];
+	}
+
+	private static BufferedImage icon()
+	{
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = img.createGraphics();
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setColor(new Color(0x8B5A2B));
+		g.fillRoundRect(2, 1, 12, 14, 3, 3);
+		g.setColor(new Color(0xE8C66A));
+		g.fillRect(4, 3, 8, 10);
+		g.setColor(new Color(0x5A3A1A));
+		for (int y = 5; y <= 11; y += 3)
+		{
+			g.drawLine(5, y, 10, y);
+		}
+		g.dispose();
+		return img;
+	}
+}

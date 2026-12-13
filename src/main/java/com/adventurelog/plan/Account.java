@@ -1,0 +1,32 @@
+package com.adventurelog.plan;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/** What the planner knows about the player: read from the client by the plugin, or built by tests. */
+public class Account
+{
+	public final Map<String, Integer> levels = new HashMap<>();
+	public final Set<String> done = new HashSet<>();
+	public final Set<String> started = new HashSet<>();
+	/** Quest points from the client; null when unknown (then estimated from completed quests). */
+	public Integer qp;
+	public Integer kudos;
+	public boolean ironman;
+	/** Item name -> quantity across bank, equipment and inventory. Empty until the bank has been opened. */
+	public final Map<String, Integer> owned = new HashMap<>();
+	public boolean bankSeen;
+
+	public int level(String skill)
+	{
+		Integer v = levels.get(skill);
+		return v != null ? v : "Hitpoints".equals(skill) ? 10 : 1;
+	}
+
+	public boolean owns(String item)
+	{
+		return owned.getOrDefault(item, 0) > 0;
+	}
+}

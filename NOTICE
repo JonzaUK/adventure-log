@@ -27,5 +27,10 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ----
+Slayer location access is derived from the Shortest Path RuneLite plugin
+(https://github.com/Skretzo/shortest-path) by Skretzo and contributors: its routing
+components and transport tables. BSD 2-Clause License, under the same terms as above.
+
+----
 Quest names and ids are derived from RuneLite (https://github.com/runelite/runelite), BSD 2-Clause.
 Data derived from the Old School RuneScape Wiki is licensed CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/).

@@ -1,0 +1,7 @@
+# Quest gates that Shortest Path's transport tables leave out (its pathfinder is about travel time,
+# not access). Hand-kept: each row names the transport by its "menuOption menuTarget objectID" text
+# and gives the Wiki page that states the requirement. Remove a row once Shortest Path carries it.
+# Transport	Quest key	State	Source
+Pass-through Holy barrier 3443	PRIEST_IN_PERIL	finished	https://oldschool.runescape.wiki/w/Holy_barrier
+Open Door 2406	LOST_CITY	started	https://oldschool.runescape.wiki/w/Zanaris
+Travel Daero 1445	MONKEY_MADNESS_I	started	https://oldschool.runescape.wiki/w/Daero

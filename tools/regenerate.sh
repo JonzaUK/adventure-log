@@ -7,4 +7,8 @@ python3 tools/gen_quests.py "$@"      # Quest Helper source -> data/quests.json
 python3 tools/gen_bosses.py           # Wiki Boss + Raids pages -> data/bosses.json
 python3 tools/crosscheck.py --apply   # Wiki quest requirements -> data/crosscheck.md (+ Wiki-only prerequisites)
 python3 tools/gen_items.py            # Wiki recipes + drops -> data/items.json, Wiki prices -> data/prices.json
+python3 tools/gen_slayer.py           # Wiki Slayer task pages + monster/gear buckets -> data/slayer.json
+python3 tools/gen_access.py           # Shortest Path routes -> what each Slayer location needs, in data/slayer.json
+node tools/dump_routes.js             # web planner's routes, for the plugin's parity test
 node --test tests/test.js
+./gradlew test -q                     # plugin: Java planner and Slayer advisor against the same data

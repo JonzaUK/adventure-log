@@ -1,0 +1,87 @@
+package com.adventurelog.plan;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** A planned route to one goal, as the panel shows it. */
+public class Route
+{
+	public String goal;
+	public final List<QuestStep> quests = new ArrayList<>();
+	public QuestStep next;
+	public final List<SkillNeed> skills = new ArrayList<>();
+	public Need qp;
+	public Need combat;
+	public final List<Other> others = new ArrayList<>();
+	public final List<String> choices = new ArrayList<>();
+	public final List<String> kills = new ArrayList<>();
+	public final List<ItemStep> steps = new ArrayList<>();
+
+	public List<QuestStep> todo()
+	{
+		List<QuestStep> out = new ArrayList<>();
+		for (QuestStep q : quests)
+		{
+			if (!q.done)
+			{
+				out.add(q);
+			}
+		}
+		return out;
+	}
+
+	public static class QuestStep
+	{
+		public String key;
+		public String name;
+		public boolean done;
+		public boolean startOnly;
+		public boolean ready;
+		public String unlocks;
+		public List<String> missing = new ArrayList<>();
+	}
+
+	public static class SkillNeed
+	{
+		public String skill;
+		public int level;
+		public int have;
+		public boolean boostable;
+		public List<String> why = new ArrayList<>();
+
+		public boolean met()
+		{
+			return have >= level;
+		}
+	}
+
+	public static class Need
+	{
+		public int need;
+		public int have;
+		public boolean estimated;
+		public String why;
+
+		public boolean met()
+		{
+			return have >= need;
+		}
+	}
+
+	public static class Other
+	{
+		public String text;
+		public String why;
+		public boolean met;
+		public boolean blocking = true;
+	}
+
+	public static class ItemStep
+	{
+		public String item;
+		public String how; // make, drop, buy, obtain
+		public String from;
+		public int qty;
+		public String why;
+	}
+}

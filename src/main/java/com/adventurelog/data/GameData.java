@@ -1,0 +1,130 @@
+package com.adventurelog.data;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+/** Everything in data/*.json that the plugin uses, as Gson reads it. */
+public class GameData
+{
+	public Map<String, Quest> quests = Collections.emptyMap();
+	public Map<String, Boss> bosses = Collections.emptyMap();
+	public Map<String, Item> items = Collections.emptyMap();
+	public Map<String, SlayerTask> tasks = Collections.emptyMap();
+	/** Tradeable items by name: the id (for live prices) and the generator's snapshot price. */
+	public Map<String, Price> prices = Collections.emptyMap();
+
+	public static class Price
+	{
+		public int id;
+		public long price;
+	}
+
+	public static class Quest
+	{
+		public String name;
+		public String kind; // quest, miniquest, diary
+		public boolean members;
+		public String difficulty;
+		public Integer gameId;
+		public int qpReward;
+		public boolean hidden;
+		public List<String> variants;
+		public List<Req> requires = Collections.emptyList();
+	}
+
+	public static class Boss
+	{
+		public String name;
+		public String wiki;
+		public List<Req> requires = Collections.emptyList();
+		public List<String> drops = Collections.emptyList();
+	}
+
+	public static class Item
+	{
+		public String name;
+		public boolean materialOnly;
+		public List<String> drops = Collections.emptyList();
+		public List<Recipe> recipes = Collections.emptyList();
+	}
+
+	public static class Recipe
+	{
+		public List<Material> materials = Collections.emptyList();
+		public List<Req> skills = Collections.emptyList();
+		public String tools;
+		public String facility;
+	}
+
+	public static class Material
+	{
+		public String item;
+		public int qty;
+	}
+
+	public static class SlayerTask
+	{
+		public String name;
+		public String page;
+		public List<Req> requires = Collections.emptyList();
+		public List<Monster> monsters = Collections.emptyList();
+		public List<Location> locations = Collections.emptyList();
+		public List<GearStyle> styles = Collections.emptyList();
+	}
+
+	public static class Monster
+	{
+		public String name;
+		public String page;
+		public String version;
+		public Integer combat;
+		public Integer hp;
+		public Map<String, Integer> defence = Collections.emptyMap();
+		public Integer defenceLevel;
+		public Integer magicLevel;
+		public List<String> attributes = Collections.emptyList();
+		public List<String> attackStyle = Collections.emptyList();
+		public String weakness;
+		public Integer weaknessPct;
+		public String cannonImmune;
+		public String aggressive;
+	}
+
+	public static class Location
+	{
+		public String name;
+		public List<int[]> pins = Collections.emptyList();
+		public int plane;
+		public Integer amount;
+		public boolean multi;
+		public boolean cannon;
+		public boolean safespot;
+		/** true, or the lowest Wilderness level of the spot; absent outside the Wilderness. */
+		public com.google.gson.JsonPrimitive wilderness;
+		public boolean taskOnly;
+		public String notes;
+		/** Alternative requirement sets; any one opens a route. Null when no route was found. */
+		public List<List<Req>> access;
+		/** The pin itself is not on the route data's map: access was judged from the nearest place it reaches. */
+		public boolean accessApprox;
+
+		public boolean inWilderness()
+		{
+			return wilderness != null && (wilderness.isNumber() || wilderness.getAsBoolean());
+		}
+	}
+
+	public static class GearStyle
+	{
+		public String style;
+		public Map<String, List<GearPick>> slots = Collections.emptyMap();
+	}
+
+	public static class GearPick
+	{
+		public String item;
+		public List<String> or = Collections.emptyList();
+		public String note;
+	}
+}

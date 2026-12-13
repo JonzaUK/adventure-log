@@ -1,2 +1,12 @@
-tools/.cache/
+*.class
+.classpath
+.gradle
+.idea/
+.project
+.settings/
 __pycache__/
+build
+nb-configuration.xml
+nbactions.xml
+nbproject/
+tools/.cache

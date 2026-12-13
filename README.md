@@ -4,6 +4,33 @@ Pick a goal (a quest, diary, boss or item) and get the route to it: which quests
 what order, which bosses to kill, which skill levels to train, and anything else in the way,
 checked against your own account. It says *what* to do next; Quest Helper says *how*.
 
+It also covers Slayer: for your current task it shows where the monsters are and which of those
+places your account can reach, which combat style suits them, and gear for that style from your
+bank, within a budget, or best in slot.
+
+There are two front ends on the same generated data:
+
+- **RuneLite plugin** (the main one): reads quest states, levels, your Slayer task and your bank
+  straight from the client. Source in `src/`.
+- **Web page** (`web/`): the same planner, with levels from Hiscores or WikiSync pasted in.
+
+## Running the plugin
+
+You need Java 11 or newer. From the repo root:
+
+```
+./gradlew run
+```
+
+This starts a RuneLite client with the plugin loaded. To log in with a Jagex account, follow
+RuneLite's guide: https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
+
+The **Adventure Log** button in the sidebar opens two tabs:
+
+- **Goals**: search a quest, diary, boss or item; the route updates as you level and finish quests.
+- **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
+  be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
+
 ## Layout
 
 | Path | What it is |
@@ -12,7 +39,12 @@ checked against your own account. It says *what* to do next; Quest Helper says *
 | `tools/gen_bosses.py` | OSRS Wiki "Boss" + "Raids" pages and Collection log → `data/bosses.json` (requirements, drops) |
 | `tools/crosscheck.py` | Compares Quest Helper with the Wiki's quest requirements → `data/crosscheck.md`; `--apply` adds Wiki-only prerequisite quests |
 | `tools/gen_items.py` | Wiki recipe Bucket + boss drops → `data/items.json`; Wiki real-time prices → `data/prices.json` |
-| `tools/regenerate.sh` | Runs all of the above, then the tests |
+| `tools/gen_slayer.py` | Wiki Slayer task pages + `infobox_monster` / `recommended_equipment` buckets → `data/slayer.json` (task requirements, monsters, locations with map pins, ranked gear per style) |
+| `tools/gen_access.py` | Shortest Path's map and transport data → what each Slayer location needs to reach it, added to `data/slayer.json` |
+| `tools/access_fixes.tsv` | The few quest gates Shortest Path's tables leave out (hand-kept, each with its Wiki source) |
+| `tools/dump_routes.js` | The web planner's route for every quest, so the plugin's Java planner can be tested against it |
+| `tools/regenerate.sh` | Runs all of the above, then the web and plugin tests |
+| `src/` | The RuneLite plugin: `plan/Planner.java` (port of `planner.js`), `slayer/SlayerAdvisor.java`, `ui/AdventureLogPanel.java`. The JSON in `data/` is bundled at build time |
 | `web/planner.js` | The route planner (pure JS; used by the page and the tests) |
 | `web/account.js` | Hiscores / WikiSync parsers, boss kill → quest inference |
 | `web/index.html` | The page. Serve `web/` with `data/` beside it (`web/data` is a symlink) |
@@ -30,6 +62,23 @@ asked for each skill, and picks the closest-to-done option inside each `any`. It
 Wiki recipe; materials that drop from a boss route through that boss; other tradeable materials are
 bought. "Next step" is the first quest on the route whose requirements are all met.
 
+## Slayer: locations and gear
+
+- **Locations** come from each task's Wiki page (its Locations table), or from the monsters' own pages
+  when the task page has none.
+- **Access**: Shortest Path's map gives the walkable areas and its transport tables give the doors,
+  shortcuts, boats, spells and networks (fairy rings, spirit trees, gliders) between them, each with
+  the quests and levels it needs. A search from Lumbridge keeps, for every area, the smallest sets of
+  requirements that get you there. A location is *open* if your account meets one of its sets.
+  Item teleports are left out (what an item needs is not in the tables), and item costs such as
+  coins are ignored: they make travel quicker, they rarely open new places.
+- **Style**: the one the monster's defence is lowest against, worked out as a defence roll,
+  (level + 9) × (bonus + 64), with Magic defended by the monster's Magic level. Elemental weakness is shown.
+- **Gear**: the Wiki's recommended-equipment rankings for that style. *Yours* is the best-ranked item
+  you own; *Budget* spends your budget slot by slot, weapon first, on the best-ranked item you can
+  afford; *Best* is the top of the ranking. The plugin links to the Wiki DPS calculator rather than
+  repeating its maths.
+
 ## Data notes and known gaps
 
 - Quest Helper and the Wiki agree exactly on 161 of 214 quests; the rest are listed in
@@ -41,6 +90,14 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 - WikiSync: the parser follows the format the Wiki's own reader uses
   (`MediaWiki:Gadget-wikisync-core.js`), tested on a synthetic sample. The test account has no
   WikiSync data yet; replace `tests/fixtures/wikisync_format_sample.json` with a real response once it syncs.
+- Slayer access: about 1 in 10 locations can't be judged (shown as "access not known"), mostly
+  dungeons Shortest Path has no entrance for (e.g. Karuulm Slayer Dungeon, Waterbirth Island
+  Dungeon). Where a Wiki map pin has no floor or sits in a pen, access is judged from the nearest
+  spot the route data reaches and marked as such. Shortest Path's tables miss a few quest gates;
+  the ones found so far are in `tools/access_fixes.tsv`.
+- Slayer gear: the Wiki has recommended-equipment tables for about 40 of the 91 tasks. Equipment
+  level requirements are not checked yet.
+- Plugin: achievement diary completion is not read from the client yet, so diaries count as not done.
 - Quest points: Hiscores don't include them, so the page counts QP from quests known to be done
   (a minimum) unless you type your total in.
 
@@ -48,17 +105,18 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 
 1. ~~Quest requirements from Quest Helper~~ · ~~Boss and item data from the Wiki~~ · ~~Wire into the page, real Hiscores~~ · ~~Prices~~
 2. Real WikiSync fixture; achievement diary task-level progress.
-3. RuneLite plugin on the same data (example-plugin template, Plugin Hub rules, planner only): reads
-   quest states, levels and bank from the client; RuneLite's own item prices.
-4. Slayer and gear (requested): current task → where those monsters are and which locations the
-   account can reach; gear from bank / budget / best-in-slot with DPS against the monster's weaknesses.
-   Candidate Wiki sources: Bucket `infobox_monster` (defence stats, weaknesses, Slayer category),
-   `locline` (spawn locations), `infobox_bonuses` (gear stats), `recommended_equipment` (Wiki strategy pages).
-   Slayer task and bank need the plugin; the web page can only take them by paste.
+3. ~~RuneLite plugin on the same data~~ (first version; needs in-game testing).
+4. ~~Slayer: task locations, access, style and gear~~ (first version).
+5. Next: diary completion in the plugin; equipment level requirements; a Slayer tab on the web page;
+   send the missing dungeon entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences
 
 - Quest requirements: [Quest Helper](https://github.com/Zoinkwiz/quest-helper), BSD 2-Clause, Copyright (c) 2020, Zoinkwiz. Its licence text is reproduced in `NOTICE`.
+- Slayer location access: [Shortest Path](https://github.com/Skretzo/shortest-path) by Skretzo and contributors, BSD 2-Clause.
+- Plugin template: [RuneLite example-plugin](https://github.com/runelite/example-plugin).
 - Quest names and ids: [RuneLite](https://github.com/runelite/runelite), BSD 2-Clause.
-- Bosses, drops, recipes, quest cross-check, prices: [Old School RuneScape Wiki](https://oldschool.runescape.wiki), CC BY-NC-SA 3.0. Generated data that comes from the Wiki carries that licence.
+- Bosses, drops, recipes, Slayer tasks, monsters, locations, recommended gear, quest cross-check, prices: [Old School RuneScape Wiki](https://oldschool.runescape.wiki), CC BY-NC-SA 3.0. Generated data that comes from the Wiki carries that licence.
 - Old School RuneScape is a trademark of Jagex Ltd. This project is not affiliated with Jagex.
+
+This project's own code is BSD 2-Clause licensed (`LICENSE`).
