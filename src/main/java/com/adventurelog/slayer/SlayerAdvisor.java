@@ -88,6 +88,8 @@ public class SlayerAdvisor
 		/** Levels still needed to wear the best-in-slot item; empty when none (or not known). */
 		public List<String> bisNeeds = new ArrayList<>();
 		public String yours;
+		/** Yours is not on the Wiki's list for this task: picked by stats from what you own. */
+		public boolean yoursOffList;
 		public String budget;
 		public long budgetPrice;
 	}
@@ -123,6 +125,8 @@ public class SlayerAdvisor
 		public GameData.GearStyle gear;
 		public List<Slot> slots = new ArrayList<>();
 		public long budgetSpent;
+		/** Nothing within the budget beats your own gear, so the budget set is yours. */
+		public boolean budgetNoBetter;
 	}
 
 	public Advice advise(GameData.SlayerTask task, Account a, String style, long budget, ToLongFunction<String> price)
@@ -200,6 +204,21 @@ public class SlayerAdvisor
 					b.dps = Dps.of(fam, items, ad.monster, a, b, spell);
 				}
 				ad.builds.add(b);
+			}
+			// spending money to hit less hard is never advice: then the budget set is just yours
+			Build yours = ad.builds.get(0);
+			Build cheap = ad.builds.get(1);
+			if (yours.dps != null && cheap.dps != null && cheap.dps.dps < yours.dps.dps)
+			{
+				ad.slots.forEach(sl -> {
+					sl.budget = sl.yours;
+					sl.budgetPrice = 0;
+				});
+				ad.budgetSpent = 0;
+				ad.budgetNoBetter = true;
+				Build again = build("Budget", fam, ad.slots, 1);
+				again.dps = yours.dps;
+				ad.builds.set(1, again);
 			}
 		}
 		return ad;
@@ -384,6 +403,41 @@ public class SlayerAdvisor
 		return out;
 	}
 
+	/** Offence an item adds for a style, from its bonuses; 0 when its stats aren't known. */
+	private double score(String item, String style)
+	{
+		GameData.Bonuses b = data.gear.get(item);
+		if (b == null)
+		{
+			return 0;
+		}
+		return "Magic".equals(style) ? b.magic + b.mdmg * 3
+			: "Ranged".equals(style) ? b.ranged + b.rstr
+			: Math.max(b.stab, Math.max(b.slash, b.crush)) + b.str;
+	}
+
+	/** The owned item for a slot with the most offence for a style, from the gear data's stats. */
+	private String bestOwned(String slot, String style, Account a)
+	{
+		String best = null;
+		double bestScore = 0;
+		for (Map.Entry<String, GameData.Bonuses> e : data.gear.entrySet())
+		{
+			GameData.Bonuses b = e.getValue();
+			if (!slot.equals(b.slot) || !a.owns(e.getKey()) || !wearNeeds(e.getKey(), a, data.quests.keySet()).isEmpty())
+			{
+				continue;
+			}
+			double score = score(e.getKey(), style);
+			if (score > bestScore)
+			{
+				best = e.getKey();
+				bestScore = score;
+			}
+		}
+		return best;
+	}
+
 	private void gear(Advice ad, Account a, long budget, ToLongFunction<String> price)
 	{
 		Set<String> done = planner.impliedDone(a);
@@ -428,8 +482,15 @@ public class SlayerAdvisor
 					}
 				}
 			}
+			if (s.yours == null)
+			{
+				// nothing you own is on the Wiki's list for this slot: your best owned item for the style
+				s.yours = bestOwned(slotName, family(ad.gear.style), a);
+				s.yoursOffList = s.yours != null;
+			}
 			// Budget: the best-ranked option you own or can afford with what is left, slots taken
-			// weapon first. Untradeable items you do not own cannot be bought.
+			// weapon first. Untradeable items you do not own cannot be bought, and money is never spent
+			// on an item with less offence than the one you already have for the slot.
 			s.budget = s.yours;
 			for (int i = 0; i < Math.min(ownedRank, picks.size()); i++)
 			{
@@ -444,7 +505,7 @@ public class SlayerAdvisor
 						cheapest = n;
 					}
 				}
-				if (cheapest != null && cost <= left)
+				if (cheapest != null && cost <= left && !(s.yours != null && score(cheapest, family(ad.gear.style)) <= score(s.yours, family(ad.gear.style))))
 				{
 					s.budget = cheapest;
 					s.budgetPrice = cost;

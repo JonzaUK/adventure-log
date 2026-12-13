@@ -146,6 +146,11 @@ public class AdventureLogPanel extends PluginPanel
 			if (!e.getValueIsAdjusting())
 			{
 				showRoute();
+				Goal g = goals.getSelectedValue();
+				if (g != null)
+				{
+					onGoal.accept(new String[]{g.kind, g.key, g.label});
+				}
 			}
 		});
 		taskBox.addActionListener(e -> {
@@ -183,6 +188,9 @@ public class AdventureLogPanel extends PluginPanel
 		}
 		showSlayer();
 	}
+
+	/** Called with {kind, key, label} when a goal is picked. */
+	public java.util.function.Consumer<String[]> onGoal = g -> { };
 
 	private static final class Goal
 	{
@@ -360,7 +368,7 @@ public class AdventureLogPanel extends PluginPanel
 				: "xp".equals(st.reason) ? " <span class=dim>(saves training)</span>" : "";
 			return ("start".equals(st.kind) ? "Start " : "") + "<a href='" + wiki(st.quest.name) + "'>" + esc(st.quest.name) + "</a>" + why
 				+ (st.levels.isEmpty() ? "" : " <span class=ok>" + esc(st.levelText()) + "</span>")
-				+ st.lamps.entrySet().stream().map(e -> " <span class=gold>lamp: " + Math.round(e.getValue()) + " " + e.getKey() + "</span>")
+				+ st.lamps.entrySet().stream().map(e -> " <span class=gold>lamp: " + java.text.NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(e.getValue())) + " " + e.getKey() + "</span>")
 				.collect(java.util.stream.Collectors.joining())
 				+ (st.lampsKept > 0 ? " <span class=dim>(keep " + st.lampsKept + " lamp" + (st.lampsKept == 1 ? "" : "s") + ")</span>" : "");
 		}

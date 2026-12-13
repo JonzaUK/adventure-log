@@ -4,6 +4,8 @@ import com.adventurelog.data.DataLoader;
 import com.adventurelog.data.GameData;
 import com.adventurelog.plan.Account;
 import com.adventurelog.plan.Planner;
+import com.adventurelog.plan.Route;
+import com.adventurelog.ui.NextStepOverlay;
 import com.adventurelog.slayer.SlayerAdvisor;
 import com.adventurelog.ui.AdventureLogPanel;
 import com.adventurelog.ui.PanelActions;
@@ -56,6 +58,8 @@ import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.Notifier;
+import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.PluginMessage;
 import net.runelite.client.eventbus.Subscribe;
@@ -179,7 +183,17 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	@Inject
 	private SkillIconManager skillIconManager;
 
+	@Inject
+	private OverlayManager overlayManager;
+
+	@Inject
+	private Notifier notifier;
+
 	private GameData data;
+	private NextStepOverlay overlay;
+	/** The goal the on-screen box follows: {kind, key}, the last one picked in the panel or window. */
+	private volatile String[] pinned;
+	private volatile NextStepOverlay.State nextState;
 	private AdventureLogPanel panel;
 	private AdventureLogView view;
 	private JFrame window;
@@ -220,6 +234,11 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			.panel(panel)
 			.build();
 		clientToolbar.addNavigation(navButton);
+		panel.onGoal = this::pin;
+		String p = configManager.getConfiguration(AdventureLogConfig.GROUP, "pinnedGoal");
+		pinned = p != null && p.contains("\t") ? p.split("\t", 2) : null;
+		overlay = new NextStepOverlay(() -> nextState, config::showNextStep, this::liveXp);
+		overlayManager.add(overlay);
 		if (client.getGameState() == GameState.LOGGED_IN)
 		{
 			loadSavedItems();
@@ -231,6 +250,9 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	protected void shutDown()
 	{
 		clientToolbar.removeNavigation(navButton);
+		overlayManager.remove(overlay);
+		overlay = null;
+		nextState = null;
 		worldMapPointManager.removeIf(TaskMapPoint.class::isInstance);
 		containers.clear();
 		account = new Account();
@@ -310,12 +332,78 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 			{
 				view.selectGoal(last);
 			}
-			view.onGoal = g -> configManager.setConfiguration(AdventureLogConfig.GROUP, "lastGoal", g);
+			view.onGoal = g -> {
+				configManager.setConfiguration(AdventureLogConfig.GROUP, "lastGoal", g[2]);
+				pin(g);
+			};
 			window = AdventureLogView.frame(view, icon());
 		}
 		view.showTab(0);
 		window.setVisible(true);
 		window.toFront();
+	}
+
+	/** Follow a goal on screen: {kind, key, ...} as the panel and window give it. Runs on the Swing thread. */
+	private void pin(String[] g)
+	{
+		if (pinned != null && pinned[0].equals(g[0]) && pinned[1].equals(g[1]))
+		{
+			return;
+		}
+		pinned = new String[]{g[0], g[1]};
+		configManager.setConfiguration(AdventureLogConfig.GROUP, "pinnedGoal", g[0] + "\t" + g[1]);
+		planNextStep(account, false);
+	}
+
+	/**
+	 * Work out the pinned goal's plan for the on-screen box, and say so when the step it showed is done.
+	 * Runs on the Swing thread, like the panel's own planning.
+	 */
+	private void planNextStep(Account a, boolean notify)
+	{
+		String[] g = pinned;
+		if (g == null || data == null)
+		{
+			nextState = null;
+			return;
+		}
+		NextStepOverlay.State before = nextState;
+		Route r = planner.planGoal(g[0], g[1], a, this::price);
+		Route.Journey j = planner.journey(r, a, this::price);
+		nextState = new NextStepOverlay.State(r, j, a);
+		Route.Step was = before != null && before.route.goal.equals(r.goal) ? before.journey.first() : null;
+		if (notify && was != null && stepDone(was, a))
+		{
+			Route.Step now = j.first();
+			notifier.notify(config.notifyNextStep(), "Adventure Log: " + was.text() + " done. "
+				+ (now == null ? "You meet every requirement for " + r.goal + "." : "Next: " + now.text() + "."));
+		}
+	}
+
+	private static boolean stepDone(Route.Step s, Account a)
+	{
+		if (s.quest != null)
+		{
+			return "start".equals(s.kind) ? a.started.contains(s.quest.key) || a.done.contains(s.quest.key) : a.done.contains(s.quest.key);
+		}
+		if ("combat".equals(s.kind) && s.levels.isEmpty())
+		{
+			return Planner.combatLevel(a) >= s.need;
+		}
+		return s.levels.entrySet().stream().allMatch(e -> a.level(e.getKey()) >= e.getValue()[1]);
+	}
+
+	/** XP in a skill right now; the overlay draws on the client thread, where this may be read. */
+	private int liveXp(String skill)
+	{
+		try
+		{
+			return client.getSkillExperience(Skill.valueOf(skill.toUpperCase(Locale.ROOT)));
+		}
+		catch (IllegalArgumentException e)
+		{
+			return account.xp.getOrDefault(skill, 0);
+		}
 	}
 
 	/** Live Grand Exchange price, or -1 for an item that cannot be traded. */
@@ -342,6 +430,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			containers.clear();
 			task = null;
+			nextState = null; // a different account may log in next
 		}
 	}
 
@@ -439,6 +528,7 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			SwingUtilities.invokeLater(() -> {
 				p.update(a, current, area, newTask && config.followTask());
+				planNextStep(a, true);
 				AdventureLogView v = view;
 				if (v != null)
 				{

@@ -966,6 +966,19 @@ public class Planner
 		return new Run(goalName, account, price).go(requires, goalQuest);
 	}
 
+	/** A goal by kind (quest, diary, miniquest, boss, item) and key, as the goal lists hold them. */
+	public Route planGoal(String kind, String key, Account a, ToLongFunction<String> price)
+	{
+		return "boss".equals(kind) ? planBoss(key, a, price) : "item".equals(kind) ? planItem(key, a, price) : planQuest(key, a, price);
+	}
+
+	/** The route's full step-by-step plan, with quests for quest points and quests whose XP saves training. */
+	public Route.Journey journey(Route r, Account a, ToLongFunction<String> price)
+	{
+		Route.QpPlan qp = planQuestPoints(r, a, price);
+		return planJourney(r, a, qp, planXpQuests(r, a, price, qp));
+	}
+
 	public Route planQuest(String key, Account a, ToLongFunction<String> price)
 	{
 		return plan(data.quests.get(key).name, Collections.emptyList(), key, a, price);

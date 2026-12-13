@@ -1,5 +1,9 @@
 # Adventure Log
 
+![Adventure Log preview](docs/screenshots/adventure-log-preview.png)
+
+*Sample account; pictures drawn outside the game by `ShowcaseTest` (`./gradlew test --tests "*ShowcaseTest*"`, saved to `build/showcase/`).*
+
 Pick a goal (a quest, diary, boss or item) and get the route to it: which quests to do and in
 what order, which bosses to kill, which skill levels to train, and anything else in the way,
 checked against your own account. It says *what* to do next; Quest Helper says *how*.
@@ -48,6 +52,9 @@ The **Adventure Log** button in the sidebar opens two tabs:
   finish a quest or change a setting.
 - **Achievement diaries** count as done once every task is done (RuneLite's diary-complete varbits),
   even before the reward is claimed; the planner then reminds you to claim it.
+- **On screen**: a small box (Alt + drag to move) follows the goal you last picked in the sidebar or
+  window: the next quest, or what to train with a live XP bar per skill. When you finish the step it
+  shows, a notification says what's next. Both can be turned off in the settings.
 - **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
   be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
   The task's locations are marked on the world map (green: you can get there, red: locked, grey:
@@ -110,8 +117,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 - **Style**: the one the monster's defence is lowest against, worked out as a defence roll,
   (level + 9) × (bonus + 64), with Magic defended by the monster's Magic level. Elemental weakness is shown.
 - **Gear**: the Wiki's recommended-equipment rankings for that style. *Yours* is the best-ranked item
-  you own; *Budget* spends your budget slot by slot, weapon first, on the best-ranked item you can
-  afford; *Best* is the top of the ranking. Gear you lack the levels to wear is left out of *Yours*
+  you own, or, when you own nothing on the list for a slot, your best owned item for it by its
+  bonuses ("best by stats"); *Budget* spends your budget slot by slot, weapon first, on the
+  best-ranked item you can afford, never on one with less offence than what you have, and falls back
+  to your own set if the result would hit less hard; *Best* is the top of the ranking. Gear you lack the levels to wear is left out of *Yours*
   and *Budget*, and *Best* says what it needs. Level requirements are read in the client from the
   game's own item data (its `statreq` item params). Quest requirements come from two Wiki sources,
   merged by `gen_gear.py`: each quest's rewards box ("Ability to buy and wield the [[Dragon scimitar]]",

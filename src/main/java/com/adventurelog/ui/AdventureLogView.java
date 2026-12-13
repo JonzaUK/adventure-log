@@ -86,7 +86,8 @@ public class AdventureLogView extends JPanel
 	private final Map<Goal, Boolean> readyCache = new HashMap<>();
 	private String category = "all";
 	/** Told which goal is picked, so the plugin can remember it. */
-	public java.util.function.Consumer<String> onGoal = g -> { };
+	/** Called with {kind, key, name} when a goal is picked. */
+	public java.util.function.Consumer<String[]> onGoal = g -> { };
 
 	private Account account = new Account();
 	private String currentTask;
@@ -408,7 +409,7 @@ public class AdventureLogView extends JPanel
 			refresh(routeBody);
 			return;
 		}
-		onGoal.accept(g.name);
+		onGoal.accept(new String[]{g.kind, g.key, g.name});
 		Route r = plan(g);
 
 		JPanel head = Ui.row(8);
@@ -961,7 +962,8 @@ public class AdventureLogView extends JPanel
 			c.add(Ui.label("+" + b.attack + " " + (b.attackType == null ? "" : b.attackType.toLowerCase(Locale.ROOT)) + " · " + str, Ui.small(), Ui.DIM));
 			if (i == 1)
 			{
-				c.add(Ui.label("Upgrades: " + Ui.gp(ad.budgetSpent) + " of " + Ui.gp(config.gearBudget() * 1000L), Ui.small(), Ui.DIM));
+				c.add(Ui.label(ad.budgetNoBetter ? "Nothing within " + Ui.gp(config.gearBudget() * 1000L) + " beats your gear"
+					: "Upgrades: " + Ui.gp(ad.budgetSpent) + " of " + Ui.gp(config.gearBudget() * 1000L), Ui.small(), ad.budgetNoBetter ? Ui.OK : Ui.DIM));
 			}
 			final int ti = i;
 			Ui.onClick(c, () -> {
@@ -1112,7 +1114,12 @@ public class AdventureLogView extends JPanel
 			}
 			if (item != null && account.owns(item))
 			{
-				row.add(Ui.chip("owned", Ui.OK, Ui.CARD_HI));
+				JLabel owned = Ui.chip(s.yoursOffList && item.equals(s.yours) ? "owned · best by stats" : "owned", Ui.OK, Ui.CARD_HI);
+				if (s.yoursOffList && item.equals(s.yours))
+				{
+					owned.setToolTipText("Not on the Wiki's gear list for this task: your best item for this slot by its bonuses.");
+				}
+				row.add(owned);
 			}
 			if (tier == 2 && !s.bisNeeds.isEmpty())
 			{

@@ -42,7 +42,7 @@ public class WindowPreviewTest
 	private static final File CACHE = new File("build/icon-cache");
 	private final Map<String, BufferedImage> icons = new HashMap<>();
 
-	private BufferedImage wikiIcon(String item)
+	BufferedImage wikiIcon(String item)
 	{
 		return icons.computeIfAbsent(item, n -> {
 			File f = new File(CACHE, n.replaceAll("[^A-Za-z0-9()'+-]", "_") + ".png");
@@ -187,7 +187,7 @@ public class WindowPreviewTest
 		assertTrue(new File(dir, "window-slayer.png").length() > 0);
 	}
 
-	private static void click(Component c, String text)
+	static void click(Component c, String text)
 	{
 		if (c instanceof AbstractButton && text.equals(((AbstractButton) c).getText()))
 		{
@@ -203,7 +203,7 @@ public class WindowPreviewTest
 		}
 	}
 
-	private static void save(Component c, File f) throws Exception
+	static void save(Component c, File f) throws Exception
 	{
 		SwingUtilities.invokeAndWait(() -> {
 			c.setSize(1040, 740);
@@ -227,7 +227,7 @@ public class WindowPreviewTest
 	}
 
 	/** The route page at its full height, to see everything on it. */
-	private static void saveTall(AdventureLogView v, File f) throws Exception
+	static void saveTall(AdventureLogView v, File f) throws Exception
 	{
 		SwingUtilities.invokeAndWait(() -> {
 			javax.swing.JScrollPane sp = null;

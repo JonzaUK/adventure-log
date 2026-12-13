@@ -1,0 +1,253 @@
+package com.adventurelog;
+
+import com.adventurelog.data.GameData;
+import com.adventurelog.plan.Account;
+import com.adventurelog.plan.Planner;
+import com.adventurelog.plan.Route;
+import com.adventurelog.slayer.SlayerAdvisor;
+import com.adventurelog.ui.AdventureLogPanel;
+import com.adventurelog.ui.AdventureLogView;
+import com.adventurelog.ui.NextStepOverlay;
+import com.adventurelog.ui.PanelActions;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.GradientPaint;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.List;
+import java.util.Locale;
+import javax.imageio.ImageIO;
+import javax.swing.JList;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+import net.runelite.client.ui.FontManager;
+import net.runelite.client.ui.overlay.components.PanelComponent;
+import org.junit.Test;
+import static org.junit.Assert.assertNotNull;
+
+/**
+ * Sample pictures of the plugin for showing people, with a made-up mid-game account: the window's route
+ * planner and Slayer tab, the sidebar, and the on-screen next-step box. Drawn outside the game, so the
+ * box sits on a plain background; saved to build/showcase/.
+ */
+public class ShowcaseTest
+{
+	static Account sample(GameData data, Planner planner)
+	{
+		Account a = new Account();
+		int[] lv = {70, 72, 65, 68, 52, 66, 40, 45, 72, 55, 48, 58, 60, 62, 61, 45, 64, 60, 65, 68, 60, 70, 50, 1};
+		for (int i = 0; i < Planner.SKILLS.size(); i++)
+		{
+			String s = Planner.SKILLS.get(i);
+			a.levels.put(s, lv[i]);
+			// part-way into each level, so the bars show progress
+			a.xp.put(s, (int) (Planner.xpForLevel(lv[i]) + 0.55 * (Planner.xpForLevel(lv[i] + 1) - Planner.xpForLevel(lv[i]))));
+		}
+		for (String q : new String[]{"MONKEY_MADNESS_I", "HEROES_QUEST", "THE_FREMENNIK_TRIALS", "LOST_CITY", "HORROR_FROM_THE_DEEP",
+			"ANIMAL_MAGNETISM", "THE_DIG_SITE", "REGICIDE", "BONE_VOYAGE", "DRAGON_SLAYER_I", "WATERFALL_QUEST", "PRIEST_IN_PERIL"})
+		{
+			a.done.add(q);
+		}
+		// a mid-game player has done most of the easier quests their levels allow
+		for (int pass = 0; pass < 6; pass++)
+		{
+			for (java.util.Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+			{
+				GameData.Quest q = e.getValue();
+				if (!q.hidden && "quest".equals(q.kind) && ("Novice".equals(q.difficulty) || "Intermediate".equals(q.difficulty))
+					&& !e.getKey().startsWith("DRAGON_SLAYER_II") && q.requires.stream().allMatch(r -> !"qp".equals(r.type) && planner.has(r, a, planner.impliedDone(a))))
+				{
+					a.done.add(e.getKey());
+				}
+			}
+		}
+		a.members = true;
+		a.kudos = 153;
+		for (String it : new String[]{"Abyssal whip", "Dragon defender", "Barrows gloves", "Amulet of fury", "Helm of neitiznot",
+			"Fighter torso", "Dragon boots", "Rune platelegs", "Berserker ring", "Magic shortbow", "Black d'hide body"})
+		{
+			a.owned.put(it, 1);
+		}
+		a.bankSeen = true;
+		return a;
+	}
+
+	@Test
+	public void showcase() throws Exception
+	{
+		System.setProperty("java.awt.headless", "true");
+		PlannerTest.load();
+		GameData data = PlannerTest.data;
+		Planner planner = new Planner(data);
+		AdventureLogConfig config = new AdventureLogConfig()
+		{
+		};
+		Account a = sample(data, planner);
+		a.started.add("LEGENDS_QUEST");
+		File dir = new File("build/showcase");
+		dir.mkdirs();
+		WindowPreviewTest icons = new WindowPreviewTest();
+		PanelActions actions = new PanelActions()
+		{
+			public void showOnMap(String task, List<SlayerAdvisor.Place> places)
+			{
+			}
+
+			public void pathTo(int x, int y, int plane)
+			{
+			}
+
+			public void openInCalculator(com.google.gson.JsonObject payload)
+			{
+			}
+
+			public BufferedImage itemImage(String item, Runnable onLoaded)
+			{
+				return icons.wikiIcon(item);
+			}
+
+			public BufferedImage skillIcon(String skill)
+			{
+				return icons.wikiIcon(skill.substring(0, 1).toUpperCase(Locale.ROOT) + skill.substring(1).toLowerCase(Locale.ROOT) + "_icon");
+			}
+
+			public void openWindow()
+			{
+			}
+		};
+
+		// the window
+		AdventureLogView[] v = new AdventureLogView[1];
+		SwingUtilities.invokeAndWait(() -> {
+			v[0] = new AdventureLogView(data, planner, new SlayerAdvisor(data, planner), config, PlannerTest.price, actions);
+			v[0].forceRedraw = true;
+			v[0].update(a, "Abyssal demons", "Catacombs of Kourend");
+			v[0].selectGoal("Dragon Slayer II");
+		});
+		WindowPreviewTest.save(v[0], new File(dir, "1-route-planner.png"));
+		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"));
+		BufferedImage tall = ImageIO.read(new File(dir, "tall.png"));
+		ImageIO.write(tall.getSubimage(0, 0, tall.getWidth(), Math.min(tall.getHeight(), 1500)), "png", new File(dir, "2-step-by-step.png"));
+		new File(dir, "tall.png").delete();
+		SwingUtilities.invokeAndWait(() -> v[0].showTab(1));
+		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Melee"));
+		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Yours"));
+		WindowPreviewTest.save(v[0], new File(dir, "3-slayer-your-gear.png"));
+		SwingUtilities.invokeAndWait(() -> WindowPreviewTest.click(v[0], "Best"));
+		WindowPreviewTest.save(v[0], new File(dir, "4-slayer-best-in-slot.png"));
+
+		// the sidebar
+		AdventureLogPanel[] p = new AdventureLogPanel[1];
+		SwingUtilities.invokeAndWait(() -> {
+			p[0] = new AdventureLogPanel(data, planner, new SlayerAdvisor(data, planner), config, PlannerTest.price, actions);
+			p[0].update(a, "Abyssal demons", "Catacombs of Kourend", true);
+			find(p[0], JTextField.class).setText("Dragon Slayer II");
+			find(p[0], JList.class).setSelectedIndex(0);
+		});
+		SwingUtilities.invokeAndWait(() -> {
+			p[0].setSize(242, 760);
+			layout(p[0]);
+			BufferedImage img = new BufferedImage(242, 760, BufferedImage.TYPE_INT_RGB);
+			p[0].paint(img.getGraphics());
+			try
+			{
+				ImageIO.write(img, "png", new File(dir, "5-sidebar.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+		});
+
+		// the on-screen box: the next quest, and a training step with live XP bars
+		Route r = planner.planQuest("DRAGON_SLAYER_II", a, PlannerTest.price);
+		overlay(new NextStepOverlay.State(r, planner.journey(r, a, PlannerTest.price), a), a, new File(dir, "6-on-screen-next-quest.png"));
+		// a goal whose next step is training: the one with the smallest gap
+		NextStepOverlay.State training = null;
+		int smallest = Integer.MAX_VALUE;
+		List<String[]> goals = new java.util.ArrayList<>();
+		data.bosses.keySet().forEach(k -> goals.add(new String[]{"boss", k}));
+		data.quests.forEach((k, q) -> {
+			if (!q.hidden && !a.done.contains(k))
+			{
+				goals.add(new String[]{"quest", k});
+			}
+		});
+		for (String[] goal : goals)
+		{
+			Route t = planner.planGoal(goal[0], goal[1], a, PlannerTest.price);
+			Route.Journey j = planner.journey(t, a, PlannerTest.price);
+			Route.Step first = j.first();
+			if (first == null || first.quest != null || first.levels.isEmpty() || first.levels.size() > 2)
+			{
+				continue;
+			}
+			int gap = first.levels.values().stream().mapToInt(x -> x[1] - x[0]).sum();
+			if (gap >= 3 && gap < smallest)
+			{
+				smallest = gap;
+				training = new NextStepOverlay.State(t, j, a);
+			}
+		}
+		assertNotNull("a goal whose next step is training", training);
+		overlay(training, a, new File(dir, "7-on-screen-training.png"));
+	}
+
+	private static void overlay(NextStepOverlay.State s, Account a, File f) throws Exception
+	{
+		PanelComponent panel = new PanelComponent();
+		panel.setPreferredSize(new Dimension(200, 0));
+		NextStepOverlay.fill(panel, s, sk -> a.xp.getOrDefault(sk, 0));
+		BufferedImage img = new BufferedImage(260, 220, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = img.createGraphics();
+		g.setPaint(new GradientPaint(0, 0, new Color(0x3B4A2E), 260, 220, new Color(0x2A2418)));
+		g.fillRect(0, 0, 260, 220);
+		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
+		g.setFont(FontManager.getRunescapeFont());
+		g.translate(12, 12);
+		// the panel sizes its background from the previous frame's layout, as it does in game: draw twice
+		Graphics2D scratch = new BufferedImage(260, 220, BufferedImage.TYPE_INT_RGB).createGraphics();
+		scratch.setFont(FontManager.getRunescapeFont());
+		panel.render(scratch);
+		Dimension d = panel.render(g);
+		g.dispose();
+		ImageIO.write(img.getSubimage(0, 0, Math.min(260, d.width + 24), Math.min(220, d.height + 24)), "png", f);
+	}
+
+	private static void layout(Component c)
+	{
+		c.doLayout();
+		if (c instanceof Container)
+		{
+			for (Component k : ((Container) c).getComponents())
+			{
+				layout(k);
+			}
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private static <T> T find(Component c, Class<T> type)
+	{
+		if (type.isInstance(c))
+		{
+			return (T) c;
+		}
+		if (c instanceof Container)
+		{
+			for (Component k : ((Container) c).getComponents())
+			{
+				T t = find(k, type);
+				if (t != null)
+				{
+					return t;
+				}
+			}
+		}
+		return null;
+	}
+}

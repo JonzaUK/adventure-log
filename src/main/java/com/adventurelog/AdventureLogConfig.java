@@ -5,6 +5,7 @@ import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.Units;
 import net.runelite.api.Skill;
+import net.runelite.client.config.Notification;
 
 @ConfigGroup(AdventureLogConfig.GROUP)
 public interface AdventureLogConfig extends Config
@@ -87,6 +88,30 @@ public interface AdventureLogConfig extends Config
 	default Skill lampSkill()
 	{
 		return Skill.AGILITY;
+	}
+
+	@ConfigItem(
+		keyName = "showNextStep",
+		name = "Show next step on screen",
+		description = "A small box on the game screen with the next step towards the goal you last picked."
+			+ " Move it with Alt + drag.",
+		position = 7
+	)
+	default boolean showNextStep()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "notifyNextStep",
+		name = "Notify when a step is done",
+		description = "A notification when you finish a quest on your route or reach the levels a training step asks"
+			+ " for, saying what's next.",
+		position = 8
+	)
+	default Notification notifyNextStep()
+	{
+		return Notification.ON;
 	}
 
 	@ConfigItem(
