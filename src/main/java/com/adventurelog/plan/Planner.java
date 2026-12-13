@@ -242,6 +242,337 @@ public class Planner
 		return plan;
 	}
 
+	/** The account as the journey goes: XP per skill, quests done or started, quest points. */
+	private static class Sim
+	{
+		final Map<String, Double> xp = new HashMap<>();
+		final Set<String> done = new HashSet<>();
+		final Set<String> started = new HashSet<>();
+		int qp;
+		int combatFloor;
+
+		int level(String skill)
+		{
+			return levelForXp(xp.get(skill));
+		}
+
+		int combat()
+		{
+			Account a = new Account();
+			for (String s : SKILLS)
+			{
+				a.levels.put(s, level(s));
+			}
+			return Math.max(combatFloor, combatLevel(a));
+		}
+	}
+
+	/** Gaps a set of requirements leaves: skill -> level (Combat for combat level); false when blocked outright. */
+	private boolean gaps(List<Req> reqs, Sim sim, Map<String, Integer> gaps, Set<String> boost)
+	{
+		for (Req r : reqs)
+		{
+			switch (r.type == null ? "" : r.type)
+			{
+				case "quest":
+					if (!sim.done.contains(r.quest) && !(r.startedIsEnough() && sim.started.contains(r.quest)))
+					{
+						return false;
+					}
+					break;
+				case "skill":
+					if (sim.level(r.skill) < r.level)
+					{
+						gaps.merge(r.skill, r.level, Math::max);
+						if (r.boostable)
+						{
+							boost.add(r.skill);
+						}
+					}
+					break;
+				case "qp":
+					if (sim.qp < r.amount)
+					{
+						return false;
+					}
+					break;
+				case "combat":
+					if (!r.soft && sim.combat() < r.level)
+					{
+						gaps.merge("Combat", r.level, Math::max);
+					}
+					break;
+				case "all":
+					if (!gaps(r.of, sim, gaps, boost))
+					{
+						return false;
+					}
+					break;
+				case "any":
+				{
+					Map<String, Integer> best = null;
+					double bestCost = 0;
+					for (Req o : r.of)
+					{
+						Map<String, Integer> g = new HashMap<>();
+						if (gaps(Collections.singletonList(o), sim, g, new HashSet<>()))
+						{
+							double c = trainCost(g, sim);
+							if (best == null || c < bestCost)
+							{
+								best = g;
+								bestCost = c;
+							}
+						}
+					}
+					if (best == null)
+					{
+						return false;
+					}
+					best.forEach((k, v) -> gaps.merge(k, v, Math::max));
+					break;
+				}
+				default:
+					break; // kudos, items and the like are listed separately, not ordered
+			}
+		}
+		return true;
+	}
+
+	private static double trainCost(Map<String, Integer> gaps, Sim sim)
+	{
+		double c = 0;
+		for (Map.Entry<String, Integer> g : gaps.entrySet())
+		{
+			c += "Combat".equals(g.getKey()) ? 60000.0 * (g.getValue() - sim.combat())
+				: Math.max(0, xpForLevel(g.getValue()) - sim.xp.get(g.getKey()));
+		}
+		return c;
+	}
+
+	/**
+	 * The way to the goal, step by step. Quests are done as soon as they can be, so their XP comes before
+	 * any training; only when no quest left can be done without more levels does a training step appear,
+	 * for the quest that needs the least training, and only up to the level it needs. Quests for quest
+	 * points and quests whose XP saves training are fitted in the same way.
+	 */
+	public Route.Journey planJourney(Route route, Account a, Route.QpPlan qp, Route.XpPlan xpPlan)
+	{
+		Route.Journey j = new Route.Journey();
+		Sim sim = new Sim();
+		for (String s : SKILLS)
+		{
+			sim.xp.put(s, startXp(a, s));
+		}
+		sim.done.addAll(impliedDone(a));
+		sim.started.addAll(a.started);
+		sim.qp = questPoints(a);
+
+		// the quests to fit in, in order of preference when several can be done
+		Map<String, Route.QuestStep> pool = new LinkedHashMap<>();
+		Map<String, String> reason = new HashMap<>();
+		for (Route.QuestStep q : route.quests)
+		{
+			if (!q.done)
+			{
+				pool.put(q.key, q);
+				reason.put(q.key, "route");
+			}
+		}
+		if (xpPlan != null)
+		{
+			for (Route.XpQuest xq : xpPlan.quests)
+			{
+				for (Route.QuestStep q : xq.chain)
+				{
+					pool.putIfAbsent(q.key, q);
+					reason.putIfAbsent(q.key, "xp");
+				}
+			}
+		}
+		if (qp != null)
+		{
+			for (Route.QuestStep q : qp.quests)
+			{
+				pool.putIfAbsent(q.key, q);
+				reason.putIfAbsent(q.key, "qp");
+			}
+		}
+
+		// the most each skill is needed at for the goal itself; a quest picked only for its XP is dropped
+		// if it would need training beyond that
+		Map<String, Integer> top = new HashMap<>();
+		route.skills.forEach(n -> top.put(n.skill, n.level));
+		int topCombat = route.combat != null ? route.combat.need : 0;
+
+		while (!pool.isEmpty())
+		{
+			String pick = null;
+			Map<String, Integer> pickGaps = null;
+			Set<String> pickBoost = null;
+			double pickCost = 0;
+			for (Map.Entry<String, Route.QuestStep> e : pool.entrySet())
+			{
+				GameData.Quest q = data.quests.get(e.getKey());
+				Map<String, Integer> g = new LinkedHashMap<>();
+				Set<String> boost = new HashSet<>();
+				if (!gaps(q.requires, sim, g, boost))
+				{
+					continue;
+				}
+				if ("xp".equals(reason.get(e.getKey())) && g.entrySet().stream().anyMatch(x -> "Combat".equals(x.getKey())
+					? x.getValue() > topCombat : x.getValue() > top.getOrDefault(x.getKey(), 0)))
+				{
+					continue;
+				}
+				double c = trainCost(g, sim);
+				if (pick == null || c < pickCost)
+				{
+					pick = e.getKey();
+					pickGaps = g;
+					pickBoost = boost;
+					pickCost = c;
+				}
+				if (c == 0)
+				{
+					break; // the first quest that can be done now
+				}
+			}
+			if (pick == null)
+			{
+				for (Map.Entry<String, Route.QuestStep> e : pool.entrySet())
+				{
+					if (!"xp".equals(reason.get(e.getKey())))
+					{
+						j.stuck.add(e.getValue().name);
+					}
+				}
+				break;
+			}
+			Route.QuestStep q = pool.remove(pick);
+			GameData.Quest gq = data.quests.get(pick);
+			if (!pickGaps.isEmpty())
+			{
+				Integer cb = pickGaps.remove("Combat");
+				if (!pickGaps.isEmpty())
+				{
+					j.steps.add(train(pickGaps, sim, q.name, pickBoost));
+				}
+				if (cb != null && sim.combat() < cb)
+				{
+					Route.Step s = new Route.Step();
+					s.kind = "combat";
+					s.need = cb;
+					s.have = sim.combat();
+					s.forWhat = q.name;
+					sim.combatFloor = cb;
+					j.steps.add(s);
+				}
+			}
+			Route.Step s = new Route.Step();
+			s.quest = q;
+			s.reason = reason.get(pick);
+			if (q.startOnly)
+			{
+				s.kind = "start";
+				sim.started.add(pick);
+			}
+			else
+			{
+				s.kind = "quest";
+				sim.done.add(pick);
+				s.qpGain = gq.qpReward;
+				sim.qp += gq.qpReward;
+				for (Map.Entry<String, Double> x : gq.xpReward.entrySet())
+				{
+					Double cur = sim.xp.get(x.getKey());
+					if (cur == null)
+					{
+						continue;
+					}
+					int before = levelForXp(cur);
+					sim.xp.put(x.getKey(), cur + x.getValue());
+					int after = levelForXp(cur + x.getValue());
+					s.xp.put(x.getKey(), x.getValue());
+					if (after > before)
+					{
+						s.levels.put(x.getKey(), new int[]{before, after});
+						j.fromQuests.merge(x.getKey(), after - before, Integer::sum);
+					}
+				}
+			}
+			s.qpAfter = sim.qp;
+			j.steps.add(s);
+		}
+
+		// the goal's own requirements (a boss, an item): what's left after every quest
+		Map<String, Integer> last = new LinkedHashMap<>();
+		Set<String> boost = new HashSet<>();
+		for (Route.SkillNeed n : route.skills)
+		{
+			if (sim.level(n.skill) < n.level)
+			{
+				last.put(n.skill, n.level);
+				if (n.boostable)
+				{
+					boost.add(n.skill);
+				}
+			}
+		}
+		if (!last.isEmpty())
+		{
+			Route.Step t = train(last, sim, route.goal, boost);
+			t.kind = "final";
+			j.steps.add(t);
+		}
+		if (route.combat != null && sim.combat() < route.combat.need)
+		{
+			Route.Step s = new Route.Step();
+			s.kind = "combat";
+			s.need = route.combat.need;
+			s.have = sim.combat();
+			s.forWhat = route.combat.why;
+			j.steps.add(s);
+		}
+		for (String sk : SKILLS)
+		{
+			int sum = 0;
+			for (Route.Step s : j.steps)
+			{
+				if (("train".equals(s.kind) || "final".equals(s.kind)) && s.levels.containsKey(sk))
+				{
+					sum += s.levels.get(sk)[1] - s.levels.get(sk)[0];
+				}
+			}
+			if (sum > 0)
+			{
+				j.trained.put(sk, sum);
+			}
+		}
+		return j;
+	}
+
+	private Route.Step train(Map<String, Integer> gaps, Sim sim, String forWhat, Set<String> boost)
+	{
+		Route.Step t = new Route.Step();
+		t.kind = "train";
+		t.forWhat = forWhat;
+		List<String> order = new ArrayList<>(gaps.keySet());
+		order.sort(Comparator.comparingInt(SKILLS::indexOf));
+		for (String sk : order)
+		{
+			int to = gaps.get(sk);
+			int from = sim.level(sk);
+			if (to > from)
+			{
+				t.levels.put(sk, new int[]{from, to});
+				sim.xp.put(sk, (double) xpForLevel(to));
+				t.boostable |= boost.contains(sk);
+			}
+		}
+		return t;
+	}
+
 	/**
 	 * When a route needs more quest points than you have, pick quests to earn them: the ones that give the
 	 * most quest points for the least effort (difficulty, levels to train, prerequisite quests), together

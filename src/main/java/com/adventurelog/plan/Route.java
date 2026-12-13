@@ -18,6 +18,79 @@ public class Route
 	public final List<ItemStep> steps = new ArrayList<>();
 	/** Quests on the route whose rewards let you choose the skill (lamps etc.): "Quest: reward". Not counted. */
 	public final List<String> xpChoices = new ArrayList<>();
+	public Journey journey;
+
+	/**
+	 * The whole way to the goal as one ordered list (see Planner.planJourney): the route's quests, the quests
+	 * for quest points and the quests whose XP saves training, with a training step only where the next
+	 * quest can't be done without it, and only for the levels the quests before it don't give.
+	 */
+	public static class Journey
+	{
+		public final List<Step> steps = new ArrayList<>();
+		/** Quests that couldn't be fitted in (e.g. not enough quest points on a free account), with why. */
+		public final List<String> stuck = new ArrayList<>();
+		/** Levels trained by hand along the way, by skill. */
+		public final java.util.Map<String, Integer> trained = new java.util.LinkedHashMap<>();
+		/** Levels the quests' XP gives along the way, by skill (sum of levels gained from rewards). */
+		public final java.util.Map<String, Integer> fromQuests = new java.util.LinkedHashMap<>();
+
+		public int quests()
+		{
+			return (int) steps.stream().filter(s -> s.quest != null).count();
+		}
+
+		public Step first()
+		{
+			return steps.isEmpty() ? null : steps.get(0);
+		}
+	}
+
+	public static class Step
+	{
+		/** quest, start (only start the quest), train, combat, final (the goal's own requirements). */
+		public String kind;
+		public QuestStep quest;
+		/** Why a quest is here: route (on the way to the goal), qp (for quest points), xp (its XP saves training). */
+		public String reason;
+		/** For train / final: skill -> {from, to}. For a quest: the levels its XP reward takes you through. */
+		public final java.util.Map<String, int[]> levels = new java.util.LinkedHashMap<>();
+		/** A quest's fixed XP reward. */
+		public final java.util.Map<String, Double> xp = new java.util.LinkedHashMap<>();
+		public int qpGain;
+		/** Quest points you have after this step. */
+		public int qpAfter;
+		/** What a training step is for. */
+		public String forWhat;
+		/** For combat: the level needed and the level you'd be. */
+		public int need;
+		public int have;
+		public boolean boostable;
+
+		/** "Attack 1 → 30, Strength 1 → 30". */
+		public String levelText()
+		{
+			StringBuilder b = new StringBuilder();
+			levels.forEach((k, v) -> b.append(b.length() > 0 ? ", " : "").append(k).append(' ').append(v[0]).append(" \u2192 ").append(v[1]));
+			return b.toString();
+		}
+
+		/** What the step says to do, in a line. */
+		public String text()
+		{
+			switch (kind)
+			{
+				case "quest":
+					return quest.name;
+				case "start":
+					return "Start " + quest.name;
+				case "combat":
+					return "Raise your combat level from " + have + " to " + need + " for " + forWhat;
+				default:
+					return "Train " + levelText() + " for " + forWhat;
+			}
+		}
+	}
 
 	/** Quests off the route whose XP rewards replace some of the training (see Planner.planXpQuests). */
 	public static class XpPlan

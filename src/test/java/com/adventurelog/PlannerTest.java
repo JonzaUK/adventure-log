@@ -11,6 +11,8 @@ import com.google.gson.JsonObject;
 import java.io.FileReader;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -18,9 +20,11 @@ import java.util.function.ToLongFunction;
 import java.util.stream.Collectors;
 import org.junit.BeforeClass;
 import org.junit.Test;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
 
 public class PlannerTest
 {
@@ -208,5 +212,53 @@ public class PlannerTest
 	{
 		Route r = planner.planQuest("SONG_OF_THE_ELVES", new Account(), price);
 		assertTrue(r.quests.stream().anyMatch(q -> q.key.equals("DRUIDIC_RITUAL")));
+	}
+
+	/** Quests come before training: on a fresh account Waterfall Quest takes Attack to 30, so Attack is never trained to 30. */
+	@Test
+	public void journeyDoesQuestsBeforeTraining()
+	{
+		Account a = fresh(true);
+		Route r = planner.planQuest("DRAGON_SLAYER_II", a, price);
+		Route.QpPlan qp = planner.planQuestPoints(r, a, price);
+		Route.Journey j = planner.planJourney(r, a, qp, planner.planXpQuests(r, a, price, qp));
+		assertTrue(j.stuck.isEmpty());
+		Route.Step last = j.steps.get(j.steps.size() - 1);
+		assertEquals("Dragon Slayer II", last.quest.name);
+		assertTrue("the first step is a quest", j.steps.get(0).quest != null);
+
+		int waterfall = -1;
+		for (int i = 0; i < j.steps.size(); i++)
+		{
+			Route.Step s = j.steps.get(i);
+			if (s.quest != null && s.quest.name.equals("Waterfall Quest"))
+			{
+				waterfall = i;
+				assertArrayEquals(new int[]{1, 30}, s.levels.get("Attack"));
+			}
+			if (waterfall < 0 && s.quest == null)
+			{
+				assertFalse("no Attack training before Waterfall Quest", s.levels.containsKey("Attack"));
+			}
+		}
+		assertTrue(waterfall >= 0);
+		assertFalse("quests cover Attack", j.trained.containsKey("Attack"));
+
+		// every quest is done only once its requirements are met, and quest points are enough when needed
+		Set<String> seen = new HashSet<>();
+		for (Route.Step s : j.steps)
+		{
+			if (s.quest != null)
+			{
+				assertTrue(s.quest.name + " twice", seen.add(s.quest.key));
+			}
+		}
+		assertTrue(last.qpAfter >= 200);
+
+		// what's trained by hand is at most what the requirements alone would need
+		for (Route.SkillNeed n : r.skills)
+		{
+			assertTrue(n.skill, j.trained.getOrDefault(n.skill, 0) <= n.level - n.have);
+		}
 	}
 }

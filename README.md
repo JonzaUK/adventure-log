@@ -27,18 +27,20 @@ RuneLite's guide: https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
 
 The **Adventure Log** button in the sidebar opens two tabs:
 
-- **Goals**: search a quest, diary, boss or item; the route updates as you level and finish quests.
-  When a route needs more quest points than you'll have, it adds a "Quests for quest points"
-  list: quests picked for the most quest points for the least effort (difficulty, levels to train,
-  prerequisite quests), with their prerequisites, and only free quests on a free-to-play account.
-  Levels to train count the experience the route's quests give: each requirement is weighed against
-  the rewards of the quests before it (in route order), using your exact XP from the client, so
-  "1 → 46 Strength (50 with quest XP)" means training to 46 is enough. Lamps and rewards where you
-  pick the skill (Legends' Quest, Monkey Madness I) are listed but not counted.
-  "Quests that cut the training" then suggests quests off the route whose XP rewards save more
-  grinding than they cost (e.g. Olaf's Quest for Defence, Haunted Mine for Strength), with the
-  levels you'd train to after doing them. A quest's XP in a skill doesn't count when the quest
-  itself needs that skill higher than your target.
+- **Goals**: search a quest, diary, boss or item and get the way there as one numbered list, "Step by
+  step". Quests come first, as soon as you can do them, so their XP comes before any training: on a
+  fresh account Waterfall Quest takes Attack and Strength from 1 to 30, so you never train those to 30
+  by hand. A "Train" step appears only where no quest left can be done without more levels; it picks the
+  quest that needs the least training and trains only the gap left after the quests before it. Fitted
+  into the same list:
+  - quests for quest points, when the goal needs more than you'll have (the most quest points for the
+    least effort; free quests only on a free-to-play account);
+  - quests off the route whose XP rewards save training ("saves training"), dropped again if they would
+    need training beyond what the goal needs anyway.
+  The "Levels to reach" tiles split each level into what you train yourself and what quests give. XP
+  comes from each quest's fixed rewards on the Wiki and your exact XP from the client; lamps and rewards
+  where you pick the skill (Legends' Quest, Monkey Madness I) are listed but not counted. The list is
+  worked out again whenever you level up or finish a quest.
 - **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
   be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
   The task's locations are marked on the world map (green: you can get there, red: locked, grey:

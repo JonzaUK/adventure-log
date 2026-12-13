@@ -424,7 +424,8 @@ public class AdventureLogView extends JPanel
 		boolean met = met(r);
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
 		Route.XpPlan xpPlan = planner.planXpQuests(r, account, price, qpPlan);
-		routeBody.add(summary(r, todo, qpPlan));
+		Route.Journey jy = planner.planJourney(r, account, qpPlan, xpPlan);
+		routeBody.add(summary(r, jy));
 		long membersQuests = todo.stream().filter(q -> data.quests.get(q.key).members).count();
 		if (Boolean.FALSE.equals(account.members) && membersQuests > 0)
 		{
@@ -451,25 +452,15 @@ public class AdventureLogView extends JPanel
 		}
 		JPanel next = Ui.card(met ? Ui.OK : Ui.GOLD);
 		next.setBackground(Ui.CARD_HI);
+		Route.Step first = jy.first();
 		if (met)
 		{
 			next.add(Ui.label("You meet every requirement.", Ui.heading(), Ui.OK));
 		}
-		else if (r.next != null || qpPlan != null && qpPlan.quests.stream().anyMatch(q -> q.ready))
+		else if (first != null)
 		{
-			Route.QuestStep n = r.next != null ? r.next : qpPlan.quests.stream().filter(q -> q.ready).findFirst().get();
-			next.add(Ui.label(r.next != null ? "Next step" : "Next step: earn quest points", Ui.small(), Ui.DIM));
-			JPanel line = Ui.row(6);
-			line.add(Ui.link(n.name, Ui.wiki(n.name), Ui.heading()));
-			if (n.startOnly)
-			{
-				line.add(Ui.chip("start it", Ui.PARCHMENT, Ui.CARD));
-			}
-			next.add(line);
-		}
-		else if (r.skills.stream().anyMatch(sk -> !sk.met()))
-		{
-			next.add(Ui.label("Train the skills below before the next quest.", Ui.heading(), Ui.PARCHMENT));
+			next.add(Ui.label("Next step", Ui.small(), Ui.DIM));
+			next.add(stepLine(first, true));
 		}
 		else
 		{
@@ -479,7 +470,7 @@ public class AdventureLogView extends JPanel
 
 		List<Route.SkillNeed> skills = new ArrayList<>();
 		r.skills.forEach(s -> {
-			if (!s.met())
+			if (s.have < s.level)
 			{
 				skills.add(s);
 			}
@@ -492,13 +483,14 @@ public class AdventureLogView extends JPanel
 			grid.setAlignmentX(Component.LEFT_ALIGNMENT);
 			for (Route.SkillNeed s : skills)
 			{
-				String note = s.fromQuests() > 0 ? s.level + " with quest XP" : null;
-				JPanel tile = levelTile(actions.skillIcon(s.skill), s.skill, s.have, s.train, String.join(", ", s.why), note);
-				if (!s.helpedBy.isEmpty())
-				{
-					tile.setToolTipText("<html>For " + Ui.esc(String.join(", ", s.why)) + "<br>Train to " + s.train + "; the XP from "
-						+ Ui.esc(String.join(", ", s.helpedBy)) + " takes you to " + s.level + ".</html>");
-				}
+				int t = jy.trained.getOrDefault(s.skill, 0);
+				int q = s.level - s.have - t;
+				String note = t == 0 ? "quests cover it" : q > 0 ? "train " + t + ", quests " + q : "train " + t;
+				JPanel tile = levelTile(actions.skillIcon(s.skill), s.skill, s.have, s.level, String.join(", ", s.why), note);
+				tile.setToolTipText("<html>For " + Ui.esc(String.join(", ", s.why)) + "<br>" + (t == 0
+					? "The XP from quests in the steps below gets you there: no training needed."
+					: "Train " + t + " level" + (t == 1 ? "" : "s") + " yourself" + (q > 0 ? "; the quests' XP gives the other " + q : "")
+					+ ". The steps say when.") + "</html>");
 				grid.add(tile);
 			}
 			if (r.qp != null && !r.qp.met())
@@ -511,14 +503,6 @@ public class AdventureLogView extends JPanel
 			}
 			routeBody.add(grid);
 		}
-		List<String> covered = new ArrayList<>();
-		r.skills.stream().filter(sk -> sk.met() && sk.have < sk.level)
-			.forEach(sk -> covered.add(sk.level + " " + sk.skill + " (" + String.join(", ", sk.helpedBy) + ")"));
-		if (!covered.isEmpty())
-		{
-			routeBody.add(Ui.gap(4));
-			routeBody.add(Ui.text("Quest XP on the route covers: " + String.join("; ", covered) + ".", Ui.small(), Ui.OK));
-		}
 		if (!r.xpChoices.isEmpty())
 		{
 			java.util.Set<String> from = new java.util.LinkedHashSet<>();
@@ -528,65 +512,48 @@ public class AdventureLogView extends JPanel
 			StringBuilder tip = new StringBuilder("<html><div style='width:420px'>");
 			r.xpChoices.forEach(c -> tip.append("• ").append(Ui.esc(c)).append("<br>"));
 			t.setToolTipText(tip.append("</div></html>").toString());
+			routeBody.add(Ui.gap(4));
 			routeBody.add(t);
 		}
-
-		if (xpPlan != null)
+		if (qpPlan != null && !qpPlan.enough())
 		{
-			routeBody.add(xpSection(r, xpPlan));
-		}
-		if (qpPlan != null && !qpPlan.quests.isEmpty())
-		{
-			routeBody.add(qpSection(r, qpPlan));
-		}
-		else if (qpPlan != null && !qpPlan.enough())
-		{
-			routeBody.add(Ui.section("Quest points"));
-			routeBody.add(Ui.label("No quests you can do are left to earn the " + qpPlan.need + " quest points.", Ui.body(), Ui.BAD));
+			routeBody.add(Ui.gap(4));
+			routeBody.add(Ui.text("Quests you can do give only " + (qpPlan.base + qpPlan.gain) + " of the " + qpPlan.need + " quest points needed"
+				+ (Boolean.FALSE.equals(account.members) ? "; the rest need a members account." : "."), Ui.body(), Ui.BAD));
 		}
 
-		if (!r.quests.isEmpty())
+		if (!jy.steps.isEmpty())
 		{
-			int doneN = r.quests.size() - todo.size();
-			routeBody.add(Ui.section("Quests in order (" + todo.size() + " left" + (doneN > 0 ? ", " + doneN + " done" : "") + ")"));
-			int i = 1;
-			for (Route.QuestStep q : r.quests)
+			routeBody.add(Ui.section("Step by step (" + jy.steps.size() + ")"));
+			routeBody.add(Ui.text("Quests first, as soon as you can do them, so their XP comes before any training. "
+				+ "Train only where a step says so, and only to the level that step needs.", Ui.small(), Ui.DIM));
+			List<String> doneOnRoute = new ArrayList<>();
+			r.quests.stream().filter(q -> q.done).forEach(q -> doneOnRoute.add(q.name));
+			if (!doneOnRoute.isEmpty())
 			{
-				if (q.done)
+				routeBody.add(Ui.text("✓ Already done: " + String.join(", ", doneOnRoute), Ui.small(), Ui.OK));
+			}
+			routeBody.add(Ui.gap(4));
+			int i = 1;
+			for (Route.Step st : jy.steps)
+			{
+				boolean training = st.quest == null;
+				JPanel row = Ui.card(training ? Ui.GOLD : i == 1 ? Ui.OK : Ui.EDGE);
+				if (training)
 				{
-					JPanel row = Ui.card(new Color(0x2F4A2F));
-					JPanel line = Ui.row(6);
-					line.add(Ui.label("✓", Ui.body(), Ui.OK));
-					line.add(Ui.label(q.name, Ui.body(), Ui.DIM));
-					row.add(line);
-					routeBody.add(row);
-					routeBody.add(Ui.gap(3));
-					continue;
+					row.setBackground(Ui.CARD_HI);
 				}
-				JPanel row = Ui.card(q.ready ? Ui.OK : Ui.EDGE);
 				JPanel line = Ui.row(6);
 				line.add(Ui.label(i++ + ".", Ui.body(), Ui.DIM));
-				line.add(Ui.link(q.name, Ui.wiki(q.name), Ui.body()));
-				if (q.startOnly)
-				{
-					line.add(Ui.chip("start", Ui.PARCHMENT, Ui.CARD_HI));
-				}
-				if (q.unlocks != null)
-				{
-					line.add(Ui.chip("unlocks " + q.unlocks, Ui.PARCHMENT, Ui.CARD_HI));
-				}
-				if (q.ready)
-				{
-					line.add(Ui.chip("ready", Ui.OK, Ui.CARD_HI));
-				}
+				line.add(stepLine(st, false));
 				row.add(line);
-				if (!q.ready && !q.missing.isEmpty())
-				{
-					row.add(Ui.text("Needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
-				}
 				routeBody.add(row);
 				routeBody.add(Ui.gap(3));
 			}
+		}
+		if (!jy.stuck.isEmpty())
+		{
+			routeBody.add(Ui.text("Can't be fitted in yet: " + String.join(", ", jy.stuck), Ui.body(), Ui.BAD));
 		}
 
 		if (!r.kills.isEmpty() && !"boss".equals(g.kind))
@@ -641,103 +608,68 @@ public class AdventureLogView extends JPanel
 		refresh(routeBody);
 	}
 
+	/** One step: a quest with the levels its XP gives, or what to train and what for. */
+	private JPanel stepLine(Route.Step st, boolean big)
+	{
+		JPanel line = Ui.row(6);
+		java.awt.Font f = big ? Ui.heading() : Ui.body();
+		if (st.quest != null)
+		{
+			if ("start".equals(st.kind))
+			{
+				line.add(Ui.label("Start", f, Ui.TEXT));
+			}
+			line.add(Ui.link(st.quest.name, Ui.wiki(st.quest.name), f));
+			if ("qp".equals(st.reason))
+			{
+				line.add(Ui.chip("+" + st.qpGain + " QP", Ui.GOLD, Ui.CARD_HI));
+			}
+			else if ("xp".equals(st.reason))
+			{
+				line.add(Ui.chip("saves training", Ui.OK, Ui.CARD_HI));
+			}
+			if (st.quest.unlocks != null)
+			{
+				line.add(Ui.chip("unlocks " + st.quest.unlocks, Ui.PARCHMENT, Ui.CARD_HI));
+			}
+			st.levels.forEach((sk, v) -> {
+				JLabel l = Ui.chip(sk + " " + v[0] + " → " + v[1], Ui.OK, Ui.CARD_HI);
+				BufferedImage ic = actions.skillIcon(sk);
+				if (ic != null)
+				{
+					l.setIcon(new ImageIcon(ic.getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH)));
+				}
+				line.add(l);
+			});
+			return line;
+		}
+		if ("combat".equals(st.kind))
+		{
+			line.add(Ui.label("Raise your combat level " + st.have + " → " + st.need, f, Ui.GOLD));
+		}
+		else
+		{
+			line.add(Ui.label("Train", f, Ui.GOLD));
+			st.levels.forEach((sk, v) -> {
+				JLabel l = Ui.chip(sk + " " + v[0] + " → " + v[1], Ui.GOLD, Ui.CARD);
+				BufferedImage ic = actions.skillIcon(sk);
+				if (ic != null)
+				{
+					l.setIcon(new ImageIcon(ic.getScaledInstance(14, 14, java.awt.Image.SCALE_SMOOTH)));
+				}
+				line.add(l);
+			});
+		}
+		line.add(Ui.label("for " + st.forWhat + (st.boostable ? " (a boost is fine)" : ""), Ui.small(), Ui.DIM));
+		return line;
+	}
+
 	/** The prototype's summary: quests left, levels to train, bosses to kill and how far along the route you are. */
-	/** Quests off the route whose XP rewards replace some of the training. */
-	private JPanel xpSection(Route r, Route.XpPlan p)
+	private JPanel summary(Route r, Route.Journey jy)
 	{
-		JPanel out = Ui.column();
-		out.add(Ui.section("Quests that cut the training (" + p.quests.size() + ")"));
-		List<String> after = new ArrayList<>();
-		for (Route.SkillNeed sk : r.skills)
-		{
-			Integer t = p.trainAfter.get(sk.skill);
-			if (t != null && t < sk.train)
-			{
-				after.add(sk.skill + " " + sk.train + " → " + (t <= sk.have ? "none" : String.valueOf(t)));
-			}
-		}
-		out.add(Ui.text("Quicker than grinding: their XP rewards mean training less. With them, train " + String.join(", ", after) + ".",
-			Ui.small(), Ui.DIM));
-		out.add(Ui.gap(4));
-		for (Route.XpQuest xq : p.quests)
-		{
-			Route.QuestStep q = xq.quest();
-			JPanel row = Ui.card(xq.chain.get(0).ready ? Ui.OK : Ui.EDGE);
-			JPanel line = Ui.row(6);
-			line.add(Ui.link(q.name, Ui.wiki(q.name), Ui.body()));
-			xq.gives.forEach((skill, x) -> line.add(Ui.chip("+" + NumberFormat.getIntegerInstance(Locale.ENGLISH).format(Math.round(x)) + " " + skill, Ui.OK, Ui.CARD_HI)));
-			if (xq.alsoForQp)
-			{
-				line.add(Ui.chip("also for quest points", Ui.GOLD, Ui.CARD_HI));
-			}
-			row.add(line);
-			if (xq.chain.size() > 1)
-			{
-				List<String> first = new ArrayList<>();
-				xq.chain.subList(0, xq.chain.size() - 1).forEach(c -> first.add(c.name));
-				row.add(Ui.text("Do first: " + String.join(", ", first), Ui.small(), Ui.DIM));
-			}
-			else if (!q.ready && !q.missing.isEmpty())
-			{
-				row.add(Ui.text("Needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
-			}
-			out.add(row);
-			out.add(Ui.gap(3));
-		}
-		return out;
-	}
-
-	/** The quests picked to earn the quest points the route needs. */
-	private JPanel qpSection(Route r, Route.QpPlan p)
-	{
-		JPanel out = Ui.column();
-		out.add(Ui.section("Quests for quest points (" + p.quests.size() + ")"));
-		String from = p.base > r.qp.have ? "The quests on the route give you " + p.base + " quest points. " : "";
-		out.add(Ui.text(from + (p.enough()
-			? "Fit these in before " + r.qp.why + ": they bring you to " + (p.base + p.gain) + " of the " + p.need + " needed. "
-			+ "Picked for the most quest points for the least effort; a few need quests from the route first."
-			: "These bring you to " + (p.base + p.gain) + " of " + p.need + ": not enough on their own"
-			+ (Boolean.FALSE.equals(account.members) ? ". The rest need a members account." : ".")),
-			Ui.small(), p.enough() ? Ui.DIM : Ui.BAD));
-		if (!p.skills.isEmpty())
-		{
-			JPanel row = Ui.row(6);
-			row.add(Ui.label("They need:", Ui.small(), Ui.DIM));
-			p.skills.forEach(sk -> row.add(Ui.chip(sk.train + " " + sk.skill, Ui.TEXT, Ui.CARD)));
-			out.add(row);
-		}
-		out.add(Ui.gap(4));
-		int i = 1;
-		for (Route.QuestStep q : p.quests)
-		{
-			GameData.Quest gq = data.quests.get(q.key);
-			JPanel row = Ui.card(q.ready ? Ui.OK : Ui.EDGE);
-			JPanel line = Ui.row(6);
-			line.add(Ui.label(i++ + ".", Ui.body(), Ui.DIM));
-			line.add(Ui.link(q.name, Ui.wiki(q.name), Ui.body()));
-			line.add(Ui.chip("+" + gq.qpReward + " QP", Ui.GOLD, Ui.CARD_HI));
-			if (gq.difficulty != null)
-			{
-				line.add(Ui.label(gq.difficulty, Ui.small(), Ui.DIM));
-			}
-			if (q.ready)
-			{
-				line.add(Ui.chip("ready", Ui.OK, Ui.CARD_HI));
-			}
-			row.add(line);
-			if (!q.ready && !q.missing.isEmpty())
-			{
-				row.add(Ui.text("Needs " + String.join(", ", q.missing), Ui.small(), Ui.DIM));
-			}
-			out.add(row);
-			out.add(Ui.gap(3));
-		}
-		return out;
-	}
-
-	private JPanel summary(Route r, List<Route.QuestStep> todo, Route.QpPlan qp)
-	{
+		List<Route.QuestStep> todo = r.todo();
 		long levelsLeft = r.skills.stream().filter(sk -> !sk.met()).count();
+		int byHand = jy.trained.values().stream().mapToInt(Integer::intValue).sum();
 		int total = r.quests.size() + r.skills.size() + r.steps.size();
 		int got = r.quests.size() - todo.size() + (int) (r.skills.size() - levelsLeft)
 			+ (int) r.steps.stream().filter(st -> account.owns(st.item)).count();
@@ -746,12 +678,8 @@ public class AdventureLogView extends JPanel
 		JPanel tiles = new JPanel(new GridLayout(1, 0, 8, 0));
 		tiles.setOpaque(false);
 		tiles.setAlignmentX(Component.LEFT_ALIGNMENT);
-		tiles.add(stat(String.valueOf(todo.size()), todo.size() == 1 ? "quest left" : "quests left"));
-		tiles.add(stat(String.valueOf(levelsLeft), levelsLeft == 1 ? "level to train" : "levels to train"));
-		if (qp != null && !qp.quests.isEmpty())
-		{
-			tiles.add(stat(String.valueOf(qp.quests.size()), "quests for quest points"));
-		}
+		tiles.add(stat(String.valueOf(jy.quests()), jy.quests() == 1 ? "quest to do" : "quests to do"));
+		tiles.add(stat(String.valueOf(byHand), byHand == 1 ? "level to train by hand" : "levels to train by hand"));
 		if (!r.kills.isEmpty())
 		{
 			tiles.add(stat(String.valueOf(r.kills.size()), r.kills.size() == 1 ? "boss to kill" : "bosses to kill"));

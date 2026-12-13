@@ -273,76 +273,44 @@ public class AdventureLogPanel extends PluginPanel
 		{
 			h.append("<p class=ok>You meet every requirement.</p>");
 		}
-		else if (r.next != null)
+		Route.Journey jy = planner.planJourney(r, account, qpPlan, xpPlan);
+		Route.Step first = jy.first();
+		if (!nothing && first != null)
 		{
-			h.append("<div class=next>Next: <a href='").append(wiki(r.next.name)).append("'>").append(esc(r.next.name)).append("</a>")
-				.append(r.next.startOnly ? " (start it)" : "").append("</div>");
+			h.append("<div class=next>Next: ").append(stepHtml(first)).append("</div>");
 		}
-		else if (qpPlan != null && qpPlan.quests.stream().anyMatch(q -> q.ready))
+		if (!jy.trained.isEmpty() || !jy.fromQuests.isEmpty())
 		{
-			Route.QuestStep n = qpPlan.quests.stream().filter(q -> q.ready).findFirst().get();
-			h.append("<div class=next>Next, for quest points: <a href='").append(wiki(n.name)).append("'>").append(esc(n.name)).append("</a></div>");
-		}
-		else if (r.skills.stream().anyMatch(s -> !s.met()))
-		{
-			h.append("<div class=next>Train the skills below before the next quest.</div>");
-		}
-		List<Route.SkillNeed> short_ = new ArrayList<>();
-		r.skills.stream().filter(s -> !s.met()).forEach(short_::add);
-		if (!short_.isEmpty())
-		{
-			h.append("<h3>Skills to train</h3><table>");
-			for (Route.SkillNeed s : short_)
+			h.append("<h3>Levels</h3><table>");
+			for (Route.SkillNeed s : r.skills)
 			{
-				h.append("<tr><td>").append(s.skill).append("</td><td>").append(s.have).append(" &rarr; <b>").append(s.train).append("</b>")
-					.append(s.fromQuests() > 0 ? " <span class=ok>(quests give " + s.level + ")</span>" : "")
-					.append(s.boostable ? " <span class=dim>(boost ok)</span>" : "").append("</td></tr>");
+				if (s.have >= s.level)
+				{
+					continue;
+				}
+				int t = jy.trained.getOrDefault(s.skill, 0);
+				h.append("<tr><td>").append(s.skill).append("</td><td>").append(s.have).append(" &rarr; <b>").append(s.level).append("</b> ")
+					.append(t == 0 ? "<span class=ok>(quests cover it)</span>" : "<span class=dim>(train " + t + ")</span>").append("</td></tr>");
 			}
 			h.append("</table>");
 		}
-		if (xpPlan != null)
+		if (qpPlan != null && !qpPlan.enough())
 		{
-			h.append("<h3>Quests that cut the training</h3><ul>");
-			for (Route.XpQuest xq : xpPlan.quests)
+			h.append("<p class=bad>Only ").append(qpPlan.base + qpPlan.gain).append(" of ").append(qpPlan.need).append(" quest points from quests you can do")
+				.append(Boolean.FALSE.equals(account.members) ? "; the rest need membership." : ".").append("</p>");
+		}
+		if (!jy.steps.isEmpty())
+		{
+			h.append("<h3>Step by step (").append(jy.steps.size()).append(")</h3><ol>");
+			for (Route.Step st : jy.steps)
 			{
-				StringBuilder gv = new StringBuilder();
-				xq.gives.forEach((skill, x) -> gv.append(gv.length() > 0 ? ", " : "").append(Math.round(x)).append(' ').append(skill));
-				h.append("<li><a href='").append(wiki(xq.quest().name)).append("'>").append(esc(xq.quest().name)).append("</a> <span class=ok>")
-					.append(gv).append(" XP</span>").append(xq.chain.size() > 1 ? " <span class=dim>(" + (xq.chain.size() - 1) + " quests first)</span>" : "").append("</li>");
-			}
-			h.append("</ul>");
-		}
-		if (r.qp != null && !r.qp.met())
-		{
-			h.append("<p>Quest points: ").append(r.qp.have).append(" / ").append(r.qp.need).append("</p>");
-		}
-		if (r.combat != null && !r.combat.met())
-		{
-			h.append("<p>Combat level: ").append(r.combat.have).append(" / ").append(r.combat.need).append("</p>");
-		}
-		if (qpPlan != null && !qpPlan.quests.isEmpty())
-		{
-			h.append("<h3>For quest points (").append(qpPlan.quests.size()).append(")</h3>");
-			h.append("<p class=dim>").append(qpPlan.enough() ? "These bring you to " + (qpPlan.base + qpPlan.gain) + " of " + qpPlan.need + "."
-				: "Only " + (qpPlan.base + qpPlan.gain) + " of " + qpPlan.need + " from quests you can do"
-				+ (Boolean.FALSE.equals(account.members) ? "; the rest need membership." : ".")).append("</p><ol>");
-			for (Route.QuestStep q : qpPlan.quests)
-			{
-				h.append("<li>").append(q.ready ? "" : "<span class=dim>").append("<a href='").append(wiki(q.name)).append("'>")
-					.append(esc(q.name)).append("</a> +").append(data.quests.get(q.key).qpReward).append(q.ready ? "" : "</span>").append("</li>");
+				h.append("<li>").append(stepHtml(st)).append("</li>");
 			}
 			h.append("</ol>");
 		}
-		if (!todo.isEmpty())
+		if (!jy.stuck.isEmpty())
 		{
-			h.append("<h3>Quests in order (").append(todo.size()).append(")</h3><ol>");
-			for (Route.QuestStep q : todo)
-			{
-				h.append("<li>").append(q.ready ? "" : "<span class=dim>").append("<a href='").append(wiki(q.name)).append("'>")
-					.append(esc(q.name)).append("</a>").append(q.startOnly ? " (start)" : "")
-					.append(q.unlocks != null ? " (unlocks " + q.unlocks + ")" : "").append(q.ready ? "" : "</span>").append("</li>");
-			}
-			h.append("</ol>");
+			h.append("<p class=bad>Can't fit in yet: ").append(esc(String.join(", ", jy.stuck))).append("</p>");
 		}
 		if (!r.kills.isEmpty() && !"boss".equals(g.kind))
 		{
@@ -378,6 +346,18 @@ public class AdventureLogPanel extends PluginPanel
 		h.append(accountNote());
 		route.setText(page(h.toString()));
 		route.setCaretPosition(0);
+	}
+
+	private String stepHtml(Route.Step st)
+	{
+		if (st.quest != null)
+		{
+			String why = "qp".equals(st.reason) ? " <span class=dim>(+" + st.qpGain + " QP)</span>"
+				: "xp".equals(st.reason) ? " <span class=dim>(saves training)</span>" : "";
+			return ("start".equals(st.kind) ? "Start " : "") + "<a href='" + wiki(st.quest.name) + "'>" + esc(st.quest.name) + "</a>" + why
+				+ (st.levels.isEmpty() ? "" : " <span class=ok>" + esc(st.levelText()) + "</span>");
+		}
+		return "<b class=gold>" + esc(st.text()) + "</b>" + (st.boostable ? " <span class=dim>(a boost is fine)</span>" : "");
 	}
 
 	private String selectedTask()
@@ -648,7 +628,7 @@ public class AdventureLogPanel extends PluginPanel
 		css.addRule("h2 { font-size: 12px; color: #ff981f; margin: 2px 0; }");
 		css.addRule("h3 { font-size: 11px; color: #e8c66a; margin: 8px 0 2px 0; }");
 		css.addRule("a { color: #6ab0ff; }");
-		css.addRule(".ok { color: #6fcf6f; } .bad { color: #e07060; } .dim { color: #8c8c8c; }");
+		css.addRule(".ok { color: #6fcf6f; } .bad { color: #e07060; } .dim { color: #8c8c8c; } .gold { color: #ffb83f; }");
 		css.addRule(".next { color: #ffffff; background: #3c3226; padding: 4px; }");
 		css.addRule("td, th { font-size: 9px; padding: 1px 2px; vertical-align: top; } th { color: #e8c66a; text-align: left; }");
 		css.addRule("ul, ol { margin-left: 14px; margin-top: 2px; }");
