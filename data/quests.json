@@ -1,0 +1,9290 @@
+{
+ "generated": "2026-12-13T00:54:43Z",
+ "source": {
+  "name": "Quest Helper",
+  "url": "https://github.com/Zoinkwiz/quest-helper",
+  "commit": "df988ff892503fb1ef1402e45253039f4687d444",
+  "licence": "BSD-2-Clause",
+  "copyright": "Copyright (c) 2020, Zoinkwiz"
+ },
+ "names": {
+  "name": "RuneLite Quest enum",
+  "url": "https://github.com/runelite/runelite",
+  "licence": "BSD-2-Clause"
+ },
+ "quests": {
+  "BELOW_ICE_MOUNTAIN": {
+   "name": "Below Ice Mountain",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 6,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/belowicemountain/BelowIceMountain.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 16
+    }
+   ]
+  },
+  "BLACK_KNIGHTS_FORTRESS": {
+   "name": "Black Knights' Fortress",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Intermediate",
+   "gameId": 10,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/blackknightfortress/BlackKnightFortress.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 12
+    }
+   ]
+  },
+  "COOKS_ASSISTANT": {
+   "name": "Cook's Assistant",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 17,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/cooksassistant/CooksAssistant.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "THE_CORSAIR_CURSE": {
+   "name": "The Corsair Curse",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Intermediate",
+   "gameId": 18,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thecorsaircurse/TheCorsairCurse.java",
+   "qpReward": 2,
+   "requires": []
+  },
+  "DEMON_SLAYER": {
+   "name": "Demon Slayer",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 25,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/demonslayer/DemonSlayer.java",
+   "qpReward": 3,
+   "requires": []
+  },
+  "DORICS_QUEST": {
+   "name": "Doric's Quest",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 30,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/doricsquest/DoricsQuest.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "DRAGON_SLAYER_I": {
+   "name": "Dragon Slayer I",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Experienced",
+   "gameId": 31,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/dragonslayer/DragonSlayer.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 32
+    }
+   ]
+  },
+  "ERNEST_THE_CHICKEN": {
+   "name": "Ernest the Chicken",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 44,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ernestthechicken/ErnestTheChicken.java",
+   "qpReward": 4,
+   "requires": []
+  },
+  "GOBLIN_DIPLOMACY": {
+   "name": "Goblin Diplomacy",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 64,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/goblindiplomacy/GoblinDiplomacy.java",
+   "qpReward": 5,
+   "requires": []
+  },
+  "IMP_CATCHER": {
+   "name": "Imp Catcher",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 76,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/impcatcher/ImpCatcher.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "THE_IDES_OF_MILK": {
+   "name": "The Ides of Milk",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 9645,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theidesofmilk/TheIdesOfMilk.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "THE_KNIGHTS_SWORD": {
+   "name": "The Knight's Sword",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Intermediate",
+   "gameId": 83,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theknightssword/TheKnightsSword.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 10,
+     "boostable": true
+    }
+   ]
+  },
+  "MISTHALIN_MYSTERY": {
+   "name": "Misthalin Mystery",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 94,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/misthalinmystery/MisthalinMystery.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "PIRATES_TREASURE": {
+   "name": "Pirate's Treasure",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 108,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/piratestreasure/PiratesTreasure.java",
+   "qpReward": 2,
+   "requires": []
+  },
+  "PRINCE_ALI_RESCUE": {
+   "name": "Prince Ali Rescue",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 112,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/princealirescue/PrinceAliRescue.java",
+   "qpReward": 3,
+   "requires": []
+  },
+  "THE_RESTLESS_GHOST": {
+   "name": "The Restless Ghost",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 120,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/therestlessghost/TheRestlessGhost.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "ROMEO__JULIET": {
+   "name": "Romeo & Juliet",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 121,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/romeoandjuliet/RomeoAndJuliet.java",
+   "qpReward": 5,
+   "requires": []
+  },
+  "RUNE_MYSTERIES": {
+   "name": "Rune Mysteries",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 125,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/runemysteries/RuneMysteries.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "SHEEP_SHEARER": {
+   "name": "Sheep Shearer",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 131,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/sheepshearer/SheepShearer.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "SHIELD_OF_ARRAV_PHOENIX_GANG": {
+   "name": "Shield of Arrav - Phoenix Gang",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 132,
+   "gameName": "Shield of Arrav",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/shieldofarrav/ShieldOfArravPhoenixGang.java",
+   "qpReward": 1,
+   "requires": [],
+   "variantOf": "SHIELD_OF_ARRAV",
+   "hidden": true
+  },
+  "SHIELD_OF_ARRAV_BLACK_ARM_GANG": {
+   "name": "Shield of Arrav - Black Arm Gang",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 132,
+   "gameName": "Shield of Arrav",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/shieldofarrav/ShieldOfArravBlackArmGang.java",
+   "qpReward": 1,
+   "requires": [],
+   "variantOf": "SHIELD_OF_ARRAV",
+   "hidden": true
+  },
+  "VAMPYRE_SLAYER": {
+   "name": "Vampyre Slayer",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Intermediate",
+   "gameId": 155,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/vampyreslayer/VampyreSlayer.java",
+   "qpReward": 3,
+   "requires": []
+  },
+  "WITCHS_POTION": {
+   "name": "Witch's Potion",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 161,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/witchspotion/WitchsPotion.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "X_MARKS_THE_SPOT": {
+   "name": "X Marks the Spot",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 162,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/xmarksthespot/XMarksTheSpot.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "MUDFOOTS_BIG_ADVENTURE": {
+   "name": "Mudfoot's Big Adventure",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 17230,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/mudfootsbigadventure/MudfootsBigAdventure.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "ANIMAL_MAGNETISM": {
+   "name": "Animal Magnetism",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 0,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/animalmagnetism/AnimalMagnetism.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 18
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 19
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 35
+    },
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST"
+    },
+    {
+     "type": "quest",
+     "quest": "ERNEST_THE_CHICKEN"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ]
+  },
+  "ANOTHER_SLICE_OF_HAM": {
+   "name": "Another Slice of H.A.M.",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 1,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/anothersliceofham/AnotherSliceOfHam.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DEATH_TO_THE_DORGESHUUN"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GIANT_DWARF"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_DIG_SITE"
+    },
+    {
+     "type": "skill",
+     "skill": "Attack",
+     "level": 15
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 25
+    }
+   ]
+  },
+  "BENEATH_CURSED_SANDS": {
+   "name": "Beneath Cursed Sands",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 168,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/beneathcursedsands/BeneathCursedSands.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CONTACT"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 62
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 55
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 55
+    }
+   ]
+  },
+  "BETWEEN_A_ROCK": {
+   "name": "Between a Rock...",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 7,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/betweenarock/BetweenARock.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DWARF_CANNON"
+    },
+    {
+     "type": "quest",
+     "quest": "FISHING_CONTEST"
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 50,
+     "boostable": true
+    }
+   ]
+  },
+  "BIG_CHOMPY_BIRD_HUNTING": {
+   "name": "Big Chompy Bird Hunting",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 8,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/bigchompybirdhunting/BigChompyBirdHunting.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 5,
+     "boostable": true
+    }
+   ]
+  },
+  "BIOHAZARD": {
+   "name": "Biohazard",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 9,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/biohazard/Biohazard.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PLAGUE_CITY"
+    }
+   ]
+  },
+  "CABIN_FEVER": {
+   "name": "Cabin Fever",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 12,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/cabinfever/CabinFever.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PIRATES_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "RUM_DEAL"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 42
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 45
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 40
+    }
+   ]
+  },
+  "CLOCK_TOWER": {
+   "name": "Clock Tower",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 14,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/clocktower/ClockTower.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "COLD_WAR": {
+   "name": "Cold War",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 15,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/coldwar/ColdWar.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 10
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 34
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 15
+    },
+    {
+     "type": "other",
+     "text": "Access to a Crafting Table 3"
+    }
+   ]
+  },
+  "CONTACT": {
+   "name": "Contact!",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 16,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/contact/Contact.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRINCE_ALI_RESCUE"
+    },
+    {
+     "type": "quest",
+     "quest": "ICTHLARINS_LITTLE_HELPER"
+    }
+   ]
+  },
+  "CRAB_QUEST": {
+   "name": "Crab Quest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 16972,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/crabquest/CrabQuest.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Sailing",
+     "level": 40,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 30,
+     "boostable": false
+    },
+    {
+     "type": "other",
+     "text": "Free inventory space",
+     "blocking": false
+    }
+   ]
+  },
+  "CREATURE_OF_FENKENSTRAIN": {
+   "name": "Creature of Fenkenstrain",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 19,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/creatureoffenkenstrain/CreatureOfFenkenstrain.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 25,
+     "boostable": true
+    }
+   ]
+  },
+  "DARKNESS_OF_HALLOWVALE": {
+   "name": "Darkness of Hallowvale",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 22,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/darknessofhallowvale/DarknessOfHallowvale.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "IN_AID_OF_THE_MYREQUE"
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 5
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 22
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 26
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 32
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 33
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 40
+    }
+   ]
+  },
+  "DEATH_PLATEAU": {
+   "name": "Death Plateau",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 23,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/deathplateau/DeathPlateau.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "DEATH_TO_THE_DORGESHUUN": {
+   "name": "Death to the Dorgeshuun",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 24,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/deathtothedorgeshuun/DeathToTheDorgeshuun.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_LOST_TRIBE"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 23,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 23
+    }
+   ]
+  },
+  "THE_DEPTHS_OF_DESPAIR": {
+   "name": "The Depths of Despair",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 26,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thedepthsofdespair/TheDepthsOfDespair.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CLIENT_OF_KOUREND"
+    },
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 18,
+     "boostable": false
+    }
+   ]
+  },
+  "DESERT_TREASURE": {
+   "name": "Desert Treasure I",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 27,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/deserttreasure/DesertTreasure.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_DIG_SITE"
+    },
+    {
+     "type": "quest",
+     "quest": "TEMPLE_OF_IKOV"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_TOURIST_TRAP"
+    },
+    {
+     "type": "quest",
+     "quest": "TROLL_STRONGHOLD"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "quest",
+     "quest": "WATERFALL_QUEST"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 53
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Slayer",
+       "level": 10,
+       "boostable": false
+      },
+      {
+       "type": "quest",
+       "quest": "PLAGUE_CITY",
+       "state": "started"
+      }
+     ],
+     "text": "10 Slayer for face mask, or started Plague City for Gas mask"
+    }
+   ]
+  },
+  "DESERT_TREASURE_II": {
+   "name": "Desert Treasure II - The Fallen Empire",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 2343,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/deserttreasureii/DesertTreasureII.java",
+   "qpReward": 5,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "SECRETS_OF_THE_NORTH"
+    },
+    {
+     "type": "quest",
+     "quest": "ENAKHRAS_LAMENT"
+    },
+    {
+     "type": "quest",
+     "quest": "TEMPLE_OF_THE_EYE"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GARDEN_OF_DEATH"
+    },
+    {
+     "type": "quest",
+     "quest": "BELOW_ICE_MOUNTAIN"
+    },
+    {
+     "type": "quest",
+     "quest": "HIS_FAITHFUL_SERVANTS"
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 75
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 75
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 62
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 60
+    },
+    {
+     "type": "other",
+     "text": "On the Ancient spellbook",
+     "blocking": false
+    }
+   ]
+  },
+  "DEVIOUS_MINDS": {
+   "name": "Devious Minds",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 28,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/deviousminds/DeviousMinds.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "WANTED"
+    },
+    {
+     "type": "quest",
+     "quest": "TROLL_STRONGHOLD"
+    },
+    {
+     "type": "quest",
+     "quest": "DORICS_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "ENTER_THE_ABYSS"
+    },
+    {
+     "type": "other",
+     "text": "Talked to the Zamorak Mage in Varrock after Enter the Abyss"
+    }
+   ]
+  },
+  "THE_DIG_SITE": {
+   "name": "The Dig Site",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 29,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thedigsite/TheDigSite.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 10,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 10,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 25
+    }
+   ]
+  },
+  "DRAGON_SLAYER_II": {
+   "name": "Dragon Slayer II",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 32,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/dragonslayerii/DragonSlayerII.java",
+   "qpReward": 5,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 200
+    },
+    {
+     "type": "quest",
+     "quest": "LEGENDS_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "DREAM_MENTOR"
+    },
+    {
+     "type": "quest",
+     "quest": "A_TAIL_OF_TWO_CATS"
+    },
+    {
+     "type": "quest",
+     "quest": "ANIMAL_MAGNETISM"
+    },
+    {
+     "type": "quest",
+     "quest": "GHOSTS_AHOY"
+    },
+    {
+     "type": "quest",
+     "quest": "BONE_VOYAGE"
+    },
+    {
+     "type": "quest",
+     "quest": "CLIENT_OF_KOUREND"
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 75
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 68
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 62
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 60,
+     "boostable": false,
+     "text": "60 Agility (higher recommended)"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Hitpoints",
+     "level": 50
+    },
+    {
+     "type": "other",
+     "text": "Unlocked the Ancient Caverns during Barbarian Training"
+    }
+   ]
+  },
+  "DREAM_MENTOR": {
+   "name": "Dream Mentor",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 33,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/dreammentor/DreamMentor.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "combat",
+     "level": 85
+    },
+    {
+     "type": "quest",
+     "quest": "LUNAR_DIPLOMACY"
+    },
+    {
+     "type": "quest",
+     "quest": "EADGARS_RUSE"
+    }
+   ]
+  },
+  "DRUIDIC_RITUAL": {
+   "name": "Druidic Ritual",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 34,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/druidicritual/DruidicRitual.java",
+   "qpReward": 4,
+   "requires": []
+  },
+  "DWARF_CANNON": {
+   "name": "Dwarf Cannon",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 35,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/dwarfcannon/DwarfCannon.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "EADGARS_RUSE": {
+   "name": "Eadgar's Ruse",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 36,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/eadgarsruse/EadgarsRuse.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL"
+    },
+    {
+     "type": "quest",
+     "quest": "TROLL_STRONGHOLD"
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 31,
+     "boostable": true
+    }
+   ]
+  },
+  "EAGLES_PEAK": {
+   "name": "Eagles' Peak",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 37,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/eaglespeak/EaglesPeak.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 27,
+     "boostable": true
+    }
+   ]
+  },
+  "ELEMENTAL_WORKSHOP_I": {
+   "name": "Elemental Workshop I",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 38,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/elementalworkshopi/ElementalWorkshopI.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 20
+    }
+   ]
+  },
+  "ELEMENTAL_WORKSHOP_II": {
+   "name": "Elemental Workshop II",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 39,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/elementalworkshopii/ElementalWorkshopII.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ELEMENTAL_WORKSHOP_I"
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 30,
+     "boostable": true
+    }
+   ]
+  },
+  "ENAKHRAS_LAMENT": {
+   "name": "Enakhra's Lament",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 40,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/enakhraslament/EnakhrasLament.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 43
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 39
+    }
+   ]
+  },
+  "ENLIGHTENED_JOURNEY": {
+   "name": "Enlightened Journey",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 42,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/EnlightenedJourney.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 36,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_EYES_OF_GLOUPHRIE": {
+   "name": "The Eyes of Glouphrie",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 45,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theeyesofglouphrie/TheEyesOfGlouphrie.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_GRAND_TREE"
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 5
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 46
+    }
+   ]
+  },
+  "THE_PATH_OF_GLOUPHRIE": {
+   "name": "The Path of Glouphrie",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 3425,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thepathofglouphrie/ThePathOfGlouphrie.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_EYES_OF_GLOUPHRIE"
+    },
+    {
+     "type": "quest",
+     "quest": "WATERFALL_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "TREE_GNOME_VILLAGE"
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 56
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 56
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 47
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 45
+    }
+   ]
+  },
+  "FAIRYTALE_I__GROWING_PAINS": {
+   "name": "Fairytale I - Growing Pains",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 46,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/fairytalei/FairytaleI.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "LOST_CITY"
+    },
+    {
+     "type": "quest",
+     "quest": "NATURE_SPIRIT"
+    }
+   ]
+  },
+  "FAIRYTALE_II__CURE_A_QUEEN": {
+   "name": "Fairytale II - Cure a Queen",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 47,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/fairytaleii/FairytaleII.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "FAIRYTALE_I__GROWING_PAINS"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 40
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 49,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 57,
+     "boostable": true
+    }
+   ]
+  },
+  "FAMILY_CREST": {
+   "name": "Family Crest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 48,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/familycrest/FamilyCrest.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 59,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 40,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_FEUD": {
+   "name": "The Feud",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 50,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thefeud/TheFeud.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 30
+    }
+   ]
+  },
+  "FIGHT_ARENA": {
+   "name": "Fight Arena",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 51,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/fightarena/FightArena.java",
+   "qpReward": 2,
+   "requires": []
+  },
+  "FISHING_CONTEST": {
+   "name": "Fishing Contest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 52,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/fishingcontest/FishingContest.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 10
+    }
+   ]
+  },
+  "FORGETTABLE_TALE": {
+   "name": "Forgettable Tale...",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 53,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/forgettabletale/ForgettableTale.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 22,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 17,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GIANT_DWARF"
+    },
+    {
+     "type": "quest",
+     "quest": "FISHING_CONTEST"
+    }
+   ]
+  },
+  "BONE_VOYAGE": {
+   "name": "Bone Voyage",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 11,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/bonevoyage/BoneVoyage.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "kudos",
+     "amount": 100
+    },
+    {
+     "type": "quest",
+     "quest": "THE_DIG_SITE"
+    }
+   ]
+  },
+  "THE_FREMENNIK_ISLES": {
+   "name": "The Fremennik Isles",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 56,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thefremennikisles/TheFremennikIsles.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "ironman",
+       "is": false
+      },
+      {
+       "type": "skill",
+       "skill": "Woodcutting",
+       "level": 56,
+       "boostable": true
+      }
+     ],
+     "text": "56 Woodcutting if an Ironman"
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "ironman",
+       "is": false
+      },
+      {
+       "type": "skill",
+       "skill": "Crafting",
+       "level": 46,
+       "boostable": true
+      }
+     ],
+     "text": "46 Crafting if an Ironman"
+    }
+   ]
+  },
+  "THE_FREMENNIK_TRIALS": {
+   "name": "The Fremennik Trials",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 57,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thefremenniktrials/TheFremennikTrials.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 40,
+     "boostable": true
+    }
+   ]
+  },
+  "GARDEN_OF_TRANQUILLITY": {
+   "name": "Garden of Tranquillity",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 58,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/gardenoftranquility/GardenOfTranquillity.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CREATURE_OF_FENKENSTRAIN"
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 25
+    }
+   ]
+  },
+  "GERTRUDES_CAT": {
+   "name": "Gertrude's Cat",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 60,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/gertrudescat/GertrudesCat.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "GHOSTS_AHOY": {
+   "name": "Ghosts Ahoy",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 62,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ghostsahoy/GhostsAhoy.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 20,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_GIANT_DWARF": {
+   "name": "The Giant Dwarf",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 63,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thegiantdwarf/TheGiantDwarf.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "other",
+     "text": "On the Normal spellbook",
+     "blocking": false
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 12
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 16
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 33,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 14,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_GOLEM": {
+   "name": "The Golem",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 65,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thegolem/TheGolem.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 25,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_GRAND_TREE": {
+   "name": "The Grand Tree",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 66,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thegrandtree/TheGrandTree.java",
+   "qpReward": 5,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 25,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_GREAT_BRAIN_ROBBERY": {
+   "name": "The Great Brain Robbery",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 67,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thegreatbrainrobbery/TheGreatBrainRobbery.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CREATURE_OF_FENKENSTRAIN"
+    },
+    {
+     "type": "other",
+     "text": "Finished RFD - Pirate Pete"
+    },
+    {
+     "type": "quest",
+     "quest": "RUM_DEAL"
+    },
+    {
+     "type": "quest",
+     "quest": "CABIN_FEVER"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 16
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 50
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE",
+     "from": "wiki"
+    }
+   ]
+  },
+  "GRIM_TALES": {
+   "name": "Grim Tales",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 68,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/grimtales/GrimTales.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "WITCHS_HOUSE"
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 52,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 58,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 59,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 71,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_HAND_IN_THE_SAND": {
+   "name": "The Hand in the Sand",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 69,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thehandinthesand/TheHandInTheSand.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 17
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 49
+    }
+   ]
+  },
+  "HAUNTED_MINE": {
+   "name": "Haunted Mine",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 70,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/hauntedmine/HauntedMine.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 35
+    }
+   ]
+  },
+  "HAZEEL_CULT": {
+   "name": "Hazeel Cult",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 71,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/hazeelcult/HazeelCult.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "HEROES_QUEST": {
+   "name": "Heroes' Quest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 72,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/heroesquest/HeroesQuest.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 55
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "SHIELD_OF_ARRAV",
+     "text": "Finished Shield of Arrav"
+    },
+    {
+     "type": "quest",
+     "quest": "LOST_CITY"
+    },
+    {
+     "type": "quest",
+     "quest": "MERLINS_CRYSTAL"
+    },
+    {
+     "type": "quest",
+     "quest": "DRAGON_SLAYER_I"
+    }
+   ]
+  },
+  "HOLY_GRAIL": {
+   "name": "Holy Grail",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 73,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/holygrail/HolyGrail.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "MERLINS_CRYSTAL"
+    },
+    {
+     "type": "skill",
+     "skill": "Attack",
+     "level": 20
+    }
+   ]
+  },
+  "HORROR_FROM_THE_DEEP": {
+   "name": "Horror from the Deep",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 74,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/horrorfromthedeep/HorrorFromTheDeep.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "ALFRED_GRIMHANDS_BARCRAWL"
+    }
+   ]
+  },
+  "ICTHLARINS_LITTLE_HELPER": {
+   "name": "Icthlarin's Little Helper",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 75,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/icthlarinslittlehelper/IcthlarinsLittleHelper.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "GERTRUDES_CAT"
+    }
+   ]
+  },
+  "IN_AID_OF_THE_MYREQUE": {
+   "name": "In Aid of the Myreque",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 77,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/inaidofthemyreque/InAidOfTheMyreque.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "IN_SEARCH_OF_THE_MYREQUE"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 25
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 15
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 7
+    }
+   ]
+  },
+  "IN_SEARCH_OF_THE_MYREQUE": {
+   "name": "In Search of the Myreque",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 79,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/insearchofthemyreque/InSearchOfTheMyreque.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "NATURE_SPIRIT"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 25,
+     "boostable": true
+    }
+   ]
+  },
+  "JUNGLE_POTION": {
+   "name": "Jungle Potion",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 80,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/junglepotion/JunglePotion.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL"
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 3,
+     "boostable": false
+    }
+   ]
+  },
+  "KINGS_RANSOM": {
+   "name": "King's Ransom",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 82,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/kingsransom/KingsRansom.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "BLACK_KNIGHTS_FORTRESS"
+    },
+    {
+     "type": "quest",
+     "quest": "HOLY_GRAIL"
+    },
+    {
+     "type": "quest",
+     "quest": "MURDER_MYSTERY"
+    },
+    {
+     "type": "quest",
+     "quest": "ONE_SMALL_FAVOUR"
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 45
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 65
+    }
+   ]
+  },
+  "LAND_OF_THE_GOBLINS": {
+   "name": "Land of the Goblins",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 165,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/landofthegoblins/LandOfTheGoblins.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ANOTHER_SLICE_OF_HAM"
+    },
+    {
+     "type": "quest",
+     "quest": "FISHING_CONTEST"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 38,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 40,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 45,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 48,
+     "boostable": false
+    }
+   ]
+  },
+  "LEGENDS_QUEST": {
+   "name": "Legends' Quest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 85,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/legendsquest/LegendsQuest.java",
+   "qpReward": 4,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 107
+    },
+    {
+     "type": "quest",
+     "quest": "FAMILY_CREST"
+    },
+    {
+     "type": "quest",
+     "quest": "HEROES_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "type": "quest",
+     "quest": "UNDERGROUND_PASS"
+    },
+    {
+     "type": "quest",
+     "quest": "WATERFALL_QUEST"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 56,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 52,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 50,
+     "boostable": true
+    }
+   ]
+  },
+  "LOST_CITY": {
+   "name": "Lost City",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 86,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/lostcity/LostCity.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 31,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 36,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_LOST_TRIBE": {
+   "name": "The Lost Tribe",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 87,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thelosttribe/TheLostTribe.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "GOBLIN_DIPLOMACY"
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 13,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 13,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 17,
+     "boostable": true
+    }
+   ]
+  },
+  "LUNAR_DIPLOMACY": {
+   "name": "Lunar Diplomacy",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 88,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/lunardiplomacy/LunarDiplomacy.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
+     "type": "quest",
+     "quest": "LOST_CITY"
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "type": "quest",
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 5
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 61
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 40
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 49
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 65
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 55
+    },
+    {
+     "type": "other",
+     "text": "Access to the following altars: \nAir, Earth, Fire, Water"
+    }
+   ]
+  },
+  "MAKING_FRIENDS_WITH_MY_ARM": {
+   "name": "Making Friends with My Arm",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 91,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/makingfriendswithmyarm/MakingFriendsWithMyArm.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "MY_ARMS_BIG_ADVENTURE"
+    },
+    {
+     "type": "quest",
+     "quest": "SWAN_SONG"
+    },
+    {
+     "type": "quest",
+     "quest": "COLD_WAR"
+    },
+    {
+     "type": "quest",
+     "quest": "ROMEO__JULIET"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 66
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 72,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 68,
+     "boostable": true,
+     "text": "68 Agility (but higher is better)"
+    }
+   ]
+  },
+  "MAKING_HISTORY": {
+   "name": "Making History",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 92,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/makinghistory/MakingHistory.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST",
+     "state": "started"
+    }
+   ]
+  },
+  "MERLINS_CRYSTAL": {
+   "name": "Merlin's Crystal",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 93,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/merlinscrystal/MerlinsCrystal.java",
+   "qpReward": 6,
+   "requires": []
+  },
+  "MONKEY_MADNESS_I": {
+   "name": "Monkey Madness I",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 95,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/monkeymadnessi/MonkeyMadnessI.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_GRAND_TREE"
+    },
+    {
+     "type": "quest",
+     "quest": "TREE_GNOME_VILLAGE"
+    }
+   ]
+  },
+  "MONKEY_MADNESS_II": {
+   "name": "Monkey Madness II",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 96,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/monkeymadnessii/MonkeyMadnessII.java",
+   "qpReward": 4,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    },
+    {
+     "type": "other",
+     "text": "Unlocked the Tree Gnome Stronghold balloon route"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_EYES_OF_GLOUPHRIE"
+    },
+    {
+     "type": "other",
+     "text": "Finished the 'Freeing King Awowogei' subquest of RFD"
+    },
+    {
+     "type": "quest",
+     "quest": "TROLL_STRONGHOLD"
+    },
+    {
+     "type": "quest",
+     "quest": "WATCHTOWER"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 69
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 55
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 55
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 60
+    }
+   ]
+  },
+  "MONKS_FRIEND": {
+   "name": "Monk's Friend",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 97,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/monksfriend/MonksFriend.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "MOUNTAIN_DAUGHTER": {
+   "name": "Mountain Daughter",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 98,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/mountaindaughter/MountainDaughter.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 20,
+     "boostable": true
+    }
+   ]
+  },
+  "MOURNINGS_END_PART_I": {
+   "name": "Mourning's End Part I",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 99,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/mourningsendparti/MourningsEndPartI.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ROVING_ELVES"
+    },
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "SHEEP_HERDER"
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 50
+    }
+   ]
+  },
+  "MOURNINGS_END_PART_II": {
+   "name": "Mourning's End Part II",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 100,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/mourningsendpartii/MourningsEndPartII.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "MOURNINGS_END_PART_I"
+    }
+   ]
+  },
+  "MURDER_MYSTERY": {
+   "name": "Murder Mystery",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 101,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/murdermystery/MurderMystery.java",
+   "qpReward": 3,
+   "requires": []
+  },
+  "MY_ARMS_BIG_ADVENTURE": {
+   "name": "My Arm's Big Adventure",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 102,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/myarmsbigadventure/MyArmsBigAdventure.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "EADGARS_RUSE"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FEUD"
+    },
+    {
+     "type": "quest",
+     "quest": "JUNGLE_POTION"
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 10
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 29,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "At least 60% favor in the Tai Bwo Wannai Cleanup minigame"
+    }
+   ]
+  },
+  "NATURE_SPIRIT": {
+   "name": "Nature Spirit",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 103,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/naturespirit/NatureSpirit.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ]
+  },
+  "OBSERVATORY_QUEST": {
+   "name": "Observatory Quest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 105,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/observatoryquest/ObservatoryQuest.java",
+   "qpReward": 2,
+   "requires": []
+  },
+  "OLAFS_QUEST": {
+   "name": "Olaf's Quest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 106,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/olafsquest/OlafsQuest.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 50,
+     "boostable": true
+    }
+   ]
+  },
+  "ONE_SMALL_FAVOUR": {
+   "name": "One Small Favour",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 107,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/onesmallfavour/OneSmallFavour.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL"
+    },
+    {
+     "type": "quest",
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 36,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 18,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 30,
+     "boostable": true
+    }
+   ]
+  },
+  "PLAGUE_CITY": {
+   "name": "Plague City",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 109,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/plaguecity/PlagueCity.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "PRIEST_IN_PERIL": {
+   "name": "Priest in Peril",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 111,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/priestinperil/PriestInPeril.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "THE_QUEEN_OF_THIEVES": {
+   "name": "The Queen of Thieves",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 113,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thequeenofthieves/TheQueenOfThieves.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 20
+    },
+    {
+     "type": "quest",
+     "quest": "CLIENT_OF_KOUREND"
+    },
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    }
+   ]
+  },
+  "RAG_AND_BONE_MAN_I": {
+   "name": "Rag and Bone Man I",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 114,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ragandboneman/RagAndBoneManI.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "RAG_AND_BONE_MAN_II": {
+   "name": "Rag and Bone Man II",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 115,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ragandboneman/RagAndBoneManII.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 20
+    },
+    {
+     "type": "quest",
+     "quest": "RAG_AND_BONE_MAN_I"
+    },
+    {
+     "type": "quest",
+     "quest": "SKIPPY_AND_THE_MOGRES"
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "other",
+       "text": "VarbitRequirement FENK_COFFIN"
+      },
+      {
+       "type": "other",
+       "text": "VarplayerRequirement QUEST_CREATURE_OF_FENKENSTRAIN"
+      }
+     ]
+    },
+    {
+     "type": "other",
+     "text": "Partial completion of Zogre Flesh Eaters"
+    }
+   ]
+  },
+  "RATCATCHERS": {
+   "name": "Ratcatchers",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 116,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ratcatchers/RatCatchers.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ICTHLARINS_LITTLE_HELPER"
+    },
+    {
+     "type": "other",
+     "text": "Started The Giant Dwarf"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_START": {
+   "name": "RFD - Start",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Another Cook's Quest",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDStart.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "COOKS_ASSISTANT"
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 10
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_DWARF": {
+   "name": "RFD - Mountain Dwarf",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Mountain Dwarf",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDDwarf.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "other",
+     "text": "Started Recipe for Disaster"
+    },
+    {
+     "type": "quest",
+     "quest": "FISHING_CONTEST"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE": {
+   "name": "RFD - Wartface & Bentnoze",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Wartface & Bentnoze",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDGoblins.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "other",
+     "text": "Started Recipe for Disaster"
+    },
+    {
+     "type": "quest",
+     "quest": "GOBLIN_DIPLOMACY"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_PIRATE_PETE": {
+   "name": "RFD - Pirate Pete",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Pirate Pete",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDPiratePete.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 31
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Crafting",
+       "level": 42,
+       "boostable": true
+      },
+      {
+       "type": "quest",
+       "quest": "RUM_DEAL",
+       "state": "started"
+      }
+     ],
+     "text": "42 Crafting or started Rum Deal for a fishbowl"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_LUMBRIDGE_GUIDE": {
+   "name": "RFD - Lumbridge Guide",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Lumbridge Guide",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDLumbridgeGuide.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "BIOHAZARD"
+    },
+    {
+     "type": "quest",
+     "quest": "DEMON_SLAYER"
+    },
+    {
+     "type": "quest",
+     "quest": "MURDER_MYSTERY"
+    },
+    {
+     "type": "quest",
+     "quest": "NATURE_SPIRIT"
+    },
+    {
+     "type": "quest",
+     "quest": "WITCHS_HOUSE"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_EVIL_DAVE": {
+   "name": "RFD - Evil Dave",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Evil Dave",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDEvilDave.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "other",
+     "text": "Started Recipe for Disaster"
+    },
+    {
+     "type": "quest",
+     "quest": "GERTRUDES_CAT"
+    },
+    {
+     "type": "quest",
+     "quest": "SHADOW_OF_THE_STORM"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR": {
+   "name": "RFD - King Awowogei",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - King Awowogei",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDAwowogei.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "other",
+     "text": "Started Recipe for Disaster"
+    },
+    {
+     "type": "quest",
+     "quest": "MONKEY_MADNESS_I"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 48
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_SIR_AMIK_VARZE": {
+   "name": "RFD - Sir Amik Varze",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Sir Amik Varze",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDSirAmikVarze.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 107
+    },
+    {
+     "type": "other",
+     "text": "Started Legends' Quest to access the Kharazi Jungle"
+    },
+    {
+     "type": "quest",
+     "quest": "FAMILY_CREST"
+    },
+    {
+     "type": "quest",
+     "quest": "HEROES_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "type": "quest",
+     "quest": "UNDERGROUND_PASS"
+    },
+    {
+     "type": "quest",
+     "quest": "WATERFALL_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_SKRACH_UGLOGWEE": {
+   "name": "RFD - Skrach Uglogwee",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Skrach Uglogwee",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDSkrachUglogwee.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 41,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECIPE_FOR_DISASTER_FINALE": {
+   "name": "RFD - Finale",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 117,
+   "gameName": "Recipe for Disaster - Culinaromancer",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recipefordisaster/RFDFinal.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 175
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "HORROR_FROM_THE_DEEP"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_DWARF",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_EVIL_DAVE",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_LUMBRIDGE_GUIDE",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_SIR_AMIK_VARZE",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_SKRACH_UGLOGWEE",
+     "from": "wiki"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE",
+     "from": "wiki"
+    }
+   ]
+  },
+  "RECRUITMENT_DRIVE": {
+   "name": "Recruitment Drive",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 118,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/recruitmentdrive/RecruitmentDrive.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "BLACK_KNIGHTS_FORTRESS"
+    },
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL"
+    }
+   ]
+  },
+  "REGICIDE": {
+   "name": "Regicide",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 119,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/regicide/Regicide.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "UNDERGROUND_PASS"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 10
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 56,
+     "boostable": true
+    }
+   ]
+  },
+  "ROVING_ELVES": {
+   "name": "Roving Elves",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 122,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/rovingelves/RovingElves.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "REGICIDE"
+    },
+    {
+     "type": "quest",
+     "quest": "WATERFALL_QUEST"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 56,
+     "boostable": true
+    }
+   ]
+  },
+  "ROYAL_TROUBLE": {
+   "name": "Royal Trouble",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 123,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/royaltrouble/RoyalTrouble.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THRONE_OF_MISCELLANIA"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 40,
+     "boostable": true
+    }
+   ]
+  },
+  "RUM_DEAL": {
+   "name": "Rum Deal",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 124,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/rumdeal/RumDeal.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ZOGRE_FLESH_EATERS"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 47,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 42
+    },
+    {
+     "type": "other",
+     "text": "47 prayer points",
+     "blocking": false
+    }
+   ]
+  },
+  "SCORPION_CATCHER": {
+   "name": "Scorpion Catcher",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 126,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/scorpioncatcher/ScorpionCatcher.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ALFRED_GRIMHANDS_BARCRAWL"
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 31
+    }
+   ]
+  },
+  "SEA_SLUG": {
+   "name": "Sea Slug",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 127,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/seaslug/SeaSlug.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 30,
+     "boostable": true
+    }
+   ]
+  },
+  "SHADES_OF_MORTTON": {
+   "name": "Shades of Mort'ton",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 128,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/shadesofmortton/ShadesOfMortton.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 5
+    }
+   ]
+  },
+  "SHADOW_OF_THE_STORM": {
+   "name": "Shadow of the Storm",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 129,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/shadowofthestorm/ShadowOfTheStorm.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_GOLEM"
+    },
+    {
+     "type": "quest",
+     "quest": "DEMON_SLAYER"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 30,
+     "boostable": true
+    }
+   ]
+  },
+  "SHEEP_HERDER": {
+   "name": "Sheep Herder",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 130,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/sheepherder/SheepHerder.java",
+   "qpReward": 4,
+   "requires": []
+  },
+  "SHILO_VILLAGE": {
+   "name": "Shilo Village",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 133,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/shilovillage/ShiloVillage.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "JUNGLE_POTION"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 32
+    }
+   ]
+  },
+  "SLEEPING_GIANTS": {
+   "name": "Sleeping Giants",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 169,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/sleepinggiants/SleepingGiants.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 15
+    }
+   ]
+  },
+  "THE_SLUG_MENACE": {
+   "name": "The Slug Menace",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 136,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theslugmenace/TheSlugMenace.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "WANTED"
+    },
+    {
+     "type": "quest",
+     "quest": "SEA_SLUG"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 30
+    }
+   ]
+  },
+  "A_SOULS_BANE": {
+   "name": "A Soul's Bane",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 138,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/asoulsbane/ASoulsBane.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "SPIRITS_OF_THE_ELID": {
+   "name": "Spirits of the Elid",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 139,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/spiritsoftheelid/SpiritsOfTheElid.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 33,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "On the Normal spellbook",
+     "blocking": false
+    }
+   ]
+  },
+  "SWAN_SONG": {
+   "name": "Swan Song",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 140,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/swansong/SwanSong.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 100
+    },
+    {
+     "type": "quest",
+     "quest": "ONE_SMALL_FAVOUR"
+    },
+    {
+     "type": "quest",
+     "quest": "GARDEN_OF_TRANQUILLITY"
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 66,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 62,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 62,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 42
+    }
+   ]
+  },
+  "TAI_BWO_WANNAI_TRIO": {
+   "name": "Tai Bwo Wannai Trio",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 141,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/taibwowannaitrio/TaiBwoWannaiTrio.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "JUNGLE_POTION"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 30,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 15,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 30,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 5,
+     "boostable": false
+    },
+    {
+     "type": "other",
+     "text": "65 Fishing for Raw Karambwan if any type of Ironman account, if you burn the one given to you."
+    }
+   ]
+  },
+  "A_TAIL_OF_TWO_CATS": {
+   "name": "A Tail of Two Cats",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 142,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/atailoftwocats/ATailOfTwoCats.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ICTHLARINS_LITTLE_HELPER"
+    }
+   ]
+  },
+  "TALE_OF_THE_RIGHTEOUS": {
+   "name": "Tale of the Righteous",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 143,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/taleoftherighteous/TaleOfTheRighteous.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    },
+    {
+     "type": "quest",
+     "quest": "CLIENT_OF_KOUREND"
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 16
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 10
+    }
+   ]
+  },
+  "A_TASTE_OF_HOPE": {
+   "name": "A Taste of Hope",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 144,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/atasteofhope/ATasteOfHope.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DARKNESS_OF_HALLOWVALE"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 48
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 45
+    },
+    {
+     "type": "skill",
+     "skill": "Attack",
+     "level": 40
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 40
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 38
+    }
+   ]
+  },
+  "TEARS_OF_GUTHIX": {
+   "name": "Tears of Guthix",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 145,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/tearsofguthix/TearsOfGuthix.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 43
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 49,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 20
+    }
+   ]
+  },
+  "TEMPLE_OF_IKOV": {
+   "name": "Temple of Ikov",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 146,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/templeofikov/TempleOfIkov.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 40
+    }
+   ]
+  },
+  "TEMPLE_OF_THE_EYE": {
+   "name": "Temple of the Eye",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 167,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/templeoftheeye/TempleOfTheEye.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ENTER_THE_ABYSS"
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 10
+    }
+   ]
+  },
+  "THRONE_OF_MISCELLANIA": {
+   "name": "Throne of Miscellania",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 147,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/throneofmiscellania/ThroneOfMiscellania.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "HEROES_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 45,
+     "boostable": false,
+     "text": "45 Woodcutting (or any of the other skill requirements)"
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 10,
+     "boostable": false,
+     "text": "10 Farming (or any of the other skill requirements)"
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 30,
+     "boostable": false,
+     "text": "30 Mining (or any of the other skill requirements)"
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 35,
+     "boostable": false,
+     "text": "35 Smithing (or any of the other skill requirements)"
+    }
+   ]
+  },
+  "THE_TOURIST_TRAP": {
+   "name": "The Tourist Trap",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 148,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thetouristtrap/TheTouristTrap.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 10,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 20,
+     "boostable": true
+    }
+   ]
+  },
+  "TOWER_OF_LIFE": {
+   "name": "Tower of Life",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 149,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/toweroflife/TowerOfLife.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 10
+    }
+   ]
+  },
+  "TREE_GNOME_VILLAGE": {
+   "name": "Tree Gnome Village",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 150,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/treegnomevillage/TreeGnomeVillage.java",
+   "qpReward": 2,
+   "requires": []
+  },
+  "TRIBAL_TOTEM": {
+   "name": "Tribal Totem",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 151,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/tribaltotem/TribalTotem.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 21,
+     "boostable": true
+    }
+   ]
+  },
+  "TROLL_ROMANCE": {
+   "name": "Troll Romance",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 152,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/trollromance/TrollRomance.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "TROLL_STRONGHOLD"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 28
+    }
+   ]
+  },
+  "TROLL_STRONGHOLD": {
+   "name": "Troll Stronghold",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 153,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/trollstronghold/TrollStronghold.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DEATH_PLATEAU"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 15,
+     "boostable": true,
+     "text": "15 Agility (47+ Agility is recommended)"
+    }
+   ]
+  },
+  "UNDERGROUND_PASS": {
+   "name": "Underground Pass",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 154,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/undergroundpass/UndergroundPass.java",
+   "qpReward": 5,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "BIOHAZARD"
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 25
+    }
+   ]
+  },
+  "CLIENT_OF_KOUREND": {
+   "name": "Client of Kourend",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 13,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/clientofkourend/ClientOfKourend.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    }
+   ]
+  },
+  "WANTED": {
+   "name": "Wanted!",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 156,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/wanted/Wanted.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 32
+    },
+    {
+     "type": "quest",
+     "quest": "ENTER_THE_ABYSS"
+    },
+    {
+     "type": "quest",
+     "quest": "RECRUITMENT_DRIVE"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_LOST_TRIBE"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ]
+  },
+  "WATCHTOWER": {
+   "name": "Watchtower",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 157,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/watchtower/Watchtower.java",
+   "qpReward": 4,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 15
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 15
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 14,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    }
+   ]
+  },
+  "WATERFALL_QUEST": {
+   "name": "Waterfall Quest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 158,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/waterfallquest/WaterfallQuest.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "WHAT_LIES_BELOW": {
+   "name": "What Lies Below",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 159,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/whatliesbelow/WhatLiesBelow.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 35
+    }
+   ]
+  },
+  "WITCHS_HOUSE": {
+   "name": "Witch's House",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 160,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/witchshouse/WitchsHouse.java",
+   "qpReward": 4,
+   "requires": []
+  },
+  "ZOGRE_FLESH_EATERS": {
+   "name": "Zogre Flesh Eaters",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 163,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/zogreflesheaters/ZogreFleshEaters.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "JUNGLE_POTION"
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 4
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 8
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 30
+    }
+   ]
+  },
+  "THE_ASCENT_OF_ARCEUUS": {
+   "name": "The Ascent of Arceuus",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 3,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theascentofarceuus/TheAscentOfArceuus.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    },
+    {
+     "type": "quest",
+     "quest": "CLIENT_OF_KOUREND"
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 12
+    }
+   ]
+  },
+  "THE_FORSAKEN_TOWER": {
+   "name": "The Forsaken Tower",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 54,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theforsakentower/TheForsakenTower.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    },
+    {
+     "type": "quest",
+     "quest": "CLIENT_OF_KOUREND"
+    }
+   ]
+  },
+  "SONG_OF_THE_ELVES": {
+   "name": "Song of the Elves",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 137,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/songoftheelves/SongOfTheElves.java",
+   "qpReward": 4,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "MOURNINGS_END_PART_II"
+    },
+    {
+     "type": "quest",
+     "quest": "MAKING_HISTORY"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 70
+    },
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL",
+     "from": "wiki"
+    }
+   ]
+  },
+  "THE_FREMENNIK_EXILES": {
+   "name": "The Fremennik Exiles",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 55,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thefremennikexiles/TheFremennikExiles.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 65
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 55
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_ISLES"
+    },
+    {
+     "type": "quest",
+     "quest": "LUNAR_DIPLOMACY"
+    },
+    {
+     "type": "quest",
+     "quest": "MOUNTAIN_DAUGHTER"
+    },
+    {
+     "type": "quest",
+     "quest": "HEROES_QUEST"
+    }
+   ]
+  },
+  "SINS_OF_THE_FATHER": {
+   "name": "Sins of the Father",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 134,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/sinsofthefather/SinsOfTheFather.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "VAMPYRE_SLAYER"
+    },
+    {
+     "type": "quest",
+     "quest": "A_TASTE_OF_HOPE"
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 62
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 60
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 56
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 52
+    },
+    {
+     "type": "skill",
+     "skill": "Attack",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 49
+    }
+   ]
+  },
+  "GETTING_AHEAD": {
+   "name": "Getting Ahead",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 61,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/gettingahead/GettingAhead.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 26
+    }
+   ]
+  },
+  "A_PORCINE_OF_INTEREST": {
+   "name": "A Porcine of Interest",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 110,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/aporcineofinterest/APorcineOfInterest.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "A_KINGDOM_DIVIDED": {
+   "name": "A Kingdom Divided",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 81,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/akingdomdivided/AKingdomDivided.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 54
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 52
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 52
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 50
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 42
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 38
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 35
+    },
+    {
+     "type": "quest",
+     "quest": "X_MARKS_THE_SPOT"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_QUEEN_OF_THIEVES"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_DEPTHS_OF_DESPAIR"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_ASCENT_OF_ARCEUUS"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FORSAKEN_TOWER"
+    },
+    {
+     "type": "quest",
+     "quest": "TALE_OF_THE_RIGHTEOUS"
+    },
+    {
+     "type": "other",
+     "text": "On the Normal spellbook",
+     "blocking": false
+    }
+   ]
+  },
+  "A_NIGHT_AT_THE_THEATRE": {
+   "name": "A Night at the Theatre",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 104,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/anightatthetheatre/ANightAtTheTheatre.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "A_TASTE_OF_HOPE"
+    }
+   ]
+  },
+  "A_RUFF_SITUATION": {
+   "name": "A Ruff Situation",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/aruffsituation/ARuffSituation.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 15
+    }
+   ]
+  },
+  "A_SHELL_OF_A_FRIEND": {
+   "name": "A Shell of a Friend",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 17315,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ashellofafriend/AShellOfAFriend.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL"
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 16,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 15,
+     "boostable": false
+    },
+    {
+     "type": "other",
+     "text": "Free inventory space",
+     "blocking": false
+    }
+   ]
+  },
+  "THE_GARDEN_OF_DEATH": {
+   "name": "The Garden of Death",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 180,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thegardenofdeath/TheGardenOfDeath.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 20
+    }
+   ]
+  },
+  "SECRETS_OF_THE_NORTH": {
+   "name": "Secrets of the North",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 2338,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/secretsofthenorth/SecretsOfTheNorth.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "MAKING_FRIENDS_WITH_MY_ARM"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GENERALS_SHADOW"
+    },
+    {
+     "type": "quest",
+     "quest": "DEVIOUS_MINDS"
+    },
+    {
+     "type": "quest",
+     "quest": "HAZEEL_CULT"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 69,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 64,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 56,
+     "boostable": false
+    }
+   ]
+  },
+  "CHILDREN_OF_THE_SUN": {
+   "name": "Children of the Sun",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 3450,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/childrenofthesun/ChildrenOfTheSun.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "DEFENDER_OF_VARROCK": {
+   "name": "Defender of Varrock",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 3466,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/defenderofvarrock/DefenderOfVarrock.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 55
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 52
+    },
+    {
+     "type": "quest",
+     "quest": "SHIELD_OF_ARRAV",
+     "text": "Finished Shield of Arrav"
+    },
+    {
+     "type": "quest",
+     "quest": "TEMPLE_OF_IKOV"
+    },
+    {
+     "type": "quest",
+     "quest": "BELOW_ICE_MOUNTAIN"
+    },
+    {
+     "type": "quest",
+     "quest": "FAMILY_CREST"
+    },
+    {
+     "type": "quest",
+     "quest": "GARDEN_OF_TRANQUILLITY"
+    },
+    {
+     "type": "quest",
+     "quest": "WHAT_LIES_BELOW"
+    },
+    {
+     "type": "quest",
+     "quest": "ROMEO__JULIET"
+    },
+    {
+     "type": "quest",
+     "quest": "DEMON_SLAYER"
+    }
+   ]
+  },
+  "AT_FIRST_LIGHT": {
+   "name": "At First Light",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 3513,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/atfirstlight/AtFirstLight.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 46
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 30
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 27
+    },
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "type": "quest",
+     "quest": "EAGLES_PEAK"
+    }
+   ]
+  },
+  "PERILOUS_MOON": {
+   "name": "Perilous Moons",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 3514,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/perilousmoon/PerilousMoon.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "TWILIGHTS_PROMISE"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 48
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 10
+    }
+   ]
+  },
+  "THE_RIBBITING_TALE_OF_A_LILY_PAD_LABOUR_DISPUTE": {
+   "name": "The Ribbiting Tale of a Lily Pad Labour Dispute",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 3515,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theribbitingtaleofalilypadlabourdispute/TheRibbitingTaleOfALilyPadLabourDispute.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 15
+    },
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ]
+  },
+  "TWILIGHTS_PROMISE": {
+   "name": "Twilight's Promise",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 3512,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/twilightspromise/TwilightsPromise.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ]
+  },
+  "WHILE_GUTHIX_SLEEPS": {
+   "name": "While Guthix Sleeps",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 3467,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/whileguthixsleeps/WhileGuthixSleeps.java",
+   "qpReward": 5,
+   "requires": [
+    {
+     "type": "qp",
+     "amount": 180
+    },
+    {
+     "type": "quest",
+     "quest": "DEFENDER_OF_VARROCK"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_PATH_OF_GLOUPHRIE"
+    },
+    {
+     "type": "quest",
+     "quest": "FIGHT_ARENA"
+    },
+    {
+     "type": "quest",
+     "quest": "DREAM_MENTOR"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_HAND_IN_THE_SAND"
+    },
+    {
+     "type": "quest",
+     "quest": "WANTED"
+    },
+    {
+     "type": "quest",
+     "quest": "TEMPLE_OF_THE_EYE"
+    },
+    {
+     "type": "quest",
+     "quest": "A_TAIL_OF_TWO_CATS"
+    },
+    {
+     "type": "quest",
+     "quest": "TEARS_OF_GUTHIX"
+    },
+    {
+     "type": "quest",
+     "quest": "NATURE_SPIRIT"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 72
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 67
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 66
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 65
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 65
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 62
+    },
+    {
+     "type": "any",
+     "text": "Warriors' Guild access (Attack + Strength 130, or 99 in either)",
+     "of": [
+      {
+       "type": "skillsum",
+       "skills": [
+        "Attack",
+        "Strength"
+       ],
+       "level": 130
+      },
+      {
+       "type": "skill",
+       "skill": "Attack",
+       "level": 99
+      },
+      {
+       "type": "skill",
+       "skill": "Strength",
+       "level": 99
+      }
+     ]
+    }
+   ]
+  },
+  "ETHICALLY_ACQUIRED_ANTIQUITIES": {
+   "name": "Ethically Acquired Antiquities",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 3713,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ethicallyacquiredantiquities/EthicallyAcquiredAntiquities.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "type": "quest",
+     "quest": "SHIELD_OF_ARRAV",
+     "text": "Finished Shield of Arrav"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 25,
+     "boostable": false
+    }
+   ]
+  },
+  "DEATH_ON_THE_ISLE": {
+   "name": "Death on the Isle",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 3711,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/deathontheisle/DeathOnTheIsle.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 34
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 32
+    }
+   ]
+  },
+  "MEAT_AND_GREET": {
+   "name": "Meat and Greet",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 3712,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/meatandgreet/MeatAndGreet.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ]
+  },
+  "THE_HEART_OF_DARKNESS": {
+   "name": "The Heart of Darkness",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 3710,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theheartofdarkness/TheHeartOfDarkness.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 55
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 48
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 48
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 46
+    },
+    {
+     "type": "quest",
+     "quest": "TWILIGHTS_PROMISE"
+    }
+   ]
+  },
+  "THE_CURSE_OF_ARRAV": {
+   "name": "The Curse of Arrav",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 3937,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thecurseofarrav/TheCurseOfArrav.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DEFENDER_OF_VARROCK"
+    },
+    {
+     "type": "quest",
+     "quest": "TROLL_ROMANCE"
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 64
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 62
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 62
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 61
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 58
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 37
+    }
+   ]
+  },
+  "THE_FINAL_DAWN": {
+   "name": "The Final Dawn",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Master",
+   "gameId": 5189,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thefinaldawn/TheFinalDawn.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_HEART_OF_DARKNESS"
+    },
+    {
+     "type": "quest",
+     "quest": "PERILOUS_MOON"
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 66
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 52
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 52
+    }
+   ]
+  },
+  "THE_BIRDS_AND_THE_WASPS": {
+   "name": "The Birds and the Wasps",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 17316,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thebirdsandthewasps/TheBirdsAndTheWasps.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "SHADOWS_OF_CUSTODIA": {
+   "name": "Shadows of Custodia",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 5190,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/shadowsofcustodia/ShadowsOfCustodia.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 54
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 45
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 41
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 36
+    }
+   ]
+  },
+  "SCRAMBLED": {
+   "name": "Scrambled!",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 5191,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/scrambled/Scrambled.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 38
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 36
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 35
+    }
+   ]
+  },
+  "PANDEMONIUM": {
+   "name": "Pandemonium",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 7103,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/pandemonium/Pandemonium.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "PRYING_TIMES": {
+   "name": "Prying Times",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 7104,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/pryingtimes/PryingTimes.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Sailing",
+     "level": 12
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 30
+    },
+    {
+     "type": "quest",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_KNIGHTS_SWORD"
+    },
+    {
+     "type": "other",
+     "text": "Free inventory space",
+     "blocking": false
+    }
+   ]
+  },
+  "CURRENT_AFFAIRS": {
+   "name": "Current Affairs",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 7105,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/currentaffairs/CurrentAffairs.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "type": "skill",
+     "skill": "Sailing",
+     "level": 22,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 10,
+     "boostable": false
+    },
+    {
+     "type": "other",
+     "text": "Free inventory space",
+     "blocking": false
+    }
+   ]
+  },
+  "TROUBLED_TORTUGANS": {
+   "name": "Troubled Tortugans",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 7106,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/troubledtortugans/TroubledTortugans.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Sailing",
+     "level": 45,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 51,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 45,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 48,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 34,
+     "boostable": true
+    }
+   ]
+  },
+  "THE_RED_REEF": {
+   "name": "The Red Reef",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 7107,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/theredreef/TheRedReef.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "TROUBLED_TORTUGANS"
+    },
+    {
+     "type": "skill",
+     "skill": "Sailing",
+     "level": 52,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 48,
+     "boostable": false
+    }
+   ]
+  },
+  "THE_BLOOD_MOON_RISES": {
+   "name": "The Blood Moon Rises",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Grandmaster",
+   "gameId": 16414,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thebloodmoonrises/TheBloodMoonRises.java",
+   "qpReward": 4,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "A_NIGHT_AT_THE_THEATRE"
+    },
+    {
+     "type": "quest",
+     "quest": "SINS_OF_THE_FATHER"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 74,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 74,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 72,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 72,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 66,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 65,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 64,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 64,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 57,
+     "boostable": false
+    }
+   ]
+  },
+  "FALLEN_FROM_GRACE": {
+   "name": "Fallen From Grace",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 7133,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/fallenfromgrace/FallenFromGrace.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "type": "skill",
+     "skill": "Sailing",
+     "level": 62,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 60,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 47,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 53,
+     "boostable": false
+    }
+   ]
+  },
+  "THE_WRITINGS_ON_THE_WALL": {
+   "name": "The Writing's on the Wall",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 17231,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/thewritingsonthewall/TheWritingsOnTheWall.java",
+   "qpReward": 1,
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 22,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 20,
+     "boostable": false
+    }
+   ]
+  },
+  "A_NEW_LEAF": {
+   "name": "A New Leaf",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Intermediate",
+   "gameId": 13708,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/anewleaf/ANewLeaf.java",
+   "qpReward": 2,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 45
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 35
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 32
+    }
+   ]
+  },
+  "DADDYS_HOME": {
+   "name": "Daddy's Home",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Novice",
+   "gameId": 17229,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/daddyshome/DaddysHome.java",
+   "qpReward": 1,
+   "requires": []
+  },
+  "RAG_AND_BONE_MAN_III": {
+   "name": "Rag and Bone Man III",
+   "kind": "quest",
+   "members": true,
+   "difficulty": "Experienced",
+   "gameId": 13730,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/ragandbonemaniii/RagAndBoneManIII.java",
+   "qpReward": 3,
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "RAG_AND_BONE_MAN_II"
+    },
+    {
+     "type": "quest",
+     "quest": "DRAGON_SLAYER_I"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GREAT_BRAIN_ROBBERY"
+    },
+    {
+     "type": "quest",
+     "quest": "DEFENDER_OF_VARROCK"
+    },
+    {
+     "type": "quest",
+     "quest": "TOWER_OF_LIFE"
+    },
+    {
+     "type": "quest",
+     "quest": "A_SOULS_BANE"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 58,
+     "boostable": false
+    }
+   ]
+  },
+  "ENTER_THE_ABYSS": {
+   "name": "Enter the Abyss",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 43,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/entertheabyss/EnterTheAbyss.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    }
+   ]
+  },
+  "BEAR_YOUR_SOUL": {
+   "name": "Bear Your Soul",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 5,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/bearyoursoul/BearYourSoul.java",
+   "requires": []
+  },
+  "ALFRED_GRIMHANDS_BARCRAWL": {
+   "name": "Alfred Grimhand's Barcrawl",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 4,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/alfredgrimhandsbarcrawl/AlfredGrimhandsBarcrawl.java",
+   "requires": []
+  },
+  "CURSE_OF_THE_EMPTY_LORD": {
+   "name": "Curse of the Empty Lord",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 20,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/curseoftheemptylord/CurseOfTheEmptyLord.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST",
+     "state": "started"
+    }
+   ]
+  },
+  "ENCHANTED_KEY": {
+   "name": "The Enchanted Key",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 41,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/enchantedkey/EnchantedKey.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "MAKING_HISTORY"
+    }
+   ]
+  },
+  "THE_GENERALS_SHADOW": {
+   "name": "The General's Shadow",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 59,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/thegeneralsshadow/TheGeneralsShadow.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CURSE_OF_THE_EMPTY_LORD"
+    },
+    {
+     "type": "quest",
+     "quest": "FIGHT_ARENA"
+    }
+   ]
+  },
+  "SKIPPY_AND_THE_MOGRES": {
+   "name": "Skippy and the Mogres",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 135,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/skippyandthemogres/SkippyAndTheMogres.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 20
+    }
+   ]
+  },
+  "THE_MAGE_ARENA": {
+   "name": "Mage Arena I",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 89,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/themagearenai/TheMageArenaI.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 60
+    }
+   ]
+  },
+  "LAIR_OF_TARN_RAZORLOR": {
+   "name": "Lair of Tarn Razorlor",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 84,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/lairoftarnrazorlor/LairOfTarnRazorlor.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "HAUNTED_MINE"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 40
+    }
+   ]
+  },
+  "FAMILY_PEST": {
+   "name": "Family Pest",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 49,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/familypest/FamilyPest.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "FAMILY_CREST"
+    }
+   ]
+  },
+  "THE_MAGE_ARENA_II": {
+   "name": "Mage Arena II",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 90,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/themagearenaii/TheMageArenaII.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 75
+    },
+    {
+     "type": "quest",
+     "quest": "THE_MAGE_ARENA"
+    },
+    {
+     "type": "other",
+     "text": "Unlocked Saradomin Strike"
+    },
+    {
+     "type": "other",
+     "text": "Unlocked Claws of Guthix"
+    },
+    {
+     "type": "other",
+     "text": "Unlocked Flames of Zamorak"
+    }
+   ]
+  },
+  "IN_SEARCH_OF_KNOWLEDGE": {
+   "name": "In Search of Knowledge",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 78,
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/insearchofknowledge/InSearchOfKnowledge.java",
+   "requires": []
+  },
+  "HOPESPEARS_WILL": {
+   "name": "Hopespear's Will",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 166,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/hopespearswill/HopespearsWill.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_RESTLESS_GHOST",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "FAIRYTALE_II__CURE_A_QUEEN"
+    },
+    {
+     "type": "quest",
+     "quest": "LAND_OF_THE_GOBLINS"
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 50,
+     "boostable": false
+    }
+   ]
+  },
+  "HIS_FAITHFUL_SERVANTS": {
+   "name": "His Faithful Servants",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 3250,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/hisfaithfulservants/HisFaithfulServants.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ]
+  },
+  "BARBARIAN_TRAINING": {
+   "name": "Barbarian Training",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 3451,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/barbariantraining/BarbarianTraining.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "TAI_BWO_WANNAI_TRIO"
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 55,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 35
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 15
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 15
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 11
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 5,
+     "boostable": true
+    }
+   ]
+  },
+  "VALE_TOTEMS": {
+   "name": "Vale Totems",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 5194,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/valetotems/ValeTotems.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 20
+    }
+   ]
+  },
+  "THE_FRACTURED_ARCHIVE": {
+   "name": "The Fractured Archive",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "gameId": 17027,
+   "helperFile": "src/main/java/com/questhelper/helpers/miniquests/thefracturedarchive/TheFracturedArchive.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "WHILE_GUTHIX_SLEEPS"
+    }
+   ]
+  },
+  "KNIGHT_WAVES_TRAINING_GROUNDS": {
+   "name": "Knight Waves Training Grounds",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "helperFile": "src/main/java/com/questhelper/helpers/mischelpers/knightswaves/KnightWaves.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "KINGS_RANSOM"
+    }
+   ]
+  },
+  "BALLOON_TRANSPORT_CRAFTING_GUILD": {
+   "name": "Balloon Transport - Crafting Guild",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/CraftingGuildBalloonFlight.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 30
+    }
+   ]
+  },
+  "BALLOON_TRANSPORT_VARROCK": {
+   "name": "Balloon Transport - Varrock",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/VarrockBalloonFlight.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 40
+    }
+   ]
+  },
+  "BALLOON_TRANSPORT_CASTLE_WARS": {
+   "name": "Balloon Transport - Castle Wars",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/CastleWarsBalloonFlight.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50
+    }
+   ]
+  },
+  "BALLOON_TRANSPORT_GRAND_TREE": {
+   "name": "Balloon Transport - Grand Tree",
+   "kind": "miniquest",
+   "members": true,
+   "difficulty": "Miniquest",
+   "helperFile": "src/main/java/com/questhelper/helpers/quests/enlightenedjourney/GrandTreeBalloonFlight.java",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 60
+    }
+   ]
+  },
+  "ARDOUGNE_EASY": {
+   "name": "Ardougne Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 5,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "type": "quest",
+     "quest": "BIOHAZARD"
+    }
+   ]
+  },
+  "ARDOUGNE_MEDIUM": {
+   "name": "Ardougne Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 39,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 31,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 51,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 38,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 21,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 38,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "Partial completion of Fairytale II for access to fairy rings"
+    },
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_HAND_IN_THE_SAND"
+    },
+    {
+     "type": "quest",
+     "quest": "WATCHTOWER",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "SEA_SLUG",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "TOWER_OF_LIFE"
+    },
+    {
+     "type": "quest",
+     "quest": "UNDERGROUND_PASS"
+    }
+   ]
+  },
+  "ARDOUGNE_HARD": {
+   "name": "Ardougne Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 59,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 66,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 68,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 72,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "MONKEY_MADNESS_I",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "LEGENDS_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "MOURNINGS_END_PART_II"
+    },
+    {
+     "type": "quest",
+     "quest": "WATCHTOWER"
+    }
+   ]
+  },
+  "ARDOUGNE_ELITE": {
+   "name": "Ardougne Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/ardougne/ArdougneElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 90,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 91,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 10,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 81,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 69,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 94,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 91,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 82,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "On the Ancient spellbook",
+     "blocking": false
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "HAUNTED_MINE"
+    }
+   ]
+  },
+  "DESERT_EASY": {
+   "name": "Desert Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 5,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 21,
+     "boostable": false
+    },
+    {
+     "type": "quest",
+     "quest": "ICTHLARINS_LITTLE_HELPER",
+     "state": "partial",
+     "var": 2,
+     "text": "Icthlarin's Little Helper Started"
+    }
+   ]
+  },
+  "DESERT_MEDIUM": {
+   "name": "Desert Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 20,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 36,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 47,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 22,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GOLEM"
+    },
+    {
+     "type": "quest",
+     "quest": "EAGLES_PEAK"
+    },
+    {
+     "type": "quest",
+     "quest": "SPIRITS_OF_THE_ELID"
+    },
+    {
+     "type": "quest",
+     "quest": "ENAKHRAS_LAMENT"
+    }
+   ]
+  },
+  "DESERT_HARD": {
+   "name": "Desert Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Attack",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 10,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 68,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 68,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "CONTACT"
+    },
+    {
+     "type": "quest",
+     "quest": "DREAM_MENTOR"
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FEUD"
+    }
+   ]
+  },
+  "DESERT_ELITE": {
+   "name": "Desert Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/desert/DesertElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 78,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 95,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 94,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 85,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 91,
+     "boostable": false
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "ICTHLARINS_LITTLE_HELPER",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_TOURIST_TRAP"
+    }
+   ]
+  },
+  "FALADOR_EASY": {
+   "name": "Falador Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 5,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 16,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 10,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 13,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DORICS_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_KNIGHTS_SWORD"
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    }
+   ]
+  },
+  "FALADOR_MEDIUM": {
+   "name": "Falador Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 20,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 47,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 59,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 59,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 23,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 49,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 10,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 19,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 32,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "RATCATCHERS",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "RECRUITMENT_DRIVE"
+    },
+    {
+     "type": "quest",
+     "quest": "SKIPPY_AND_THE_MOGRES"
+    }
+   ]
+  },
+  "FALADOR_HARD": {
+   "name": "Falador Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Runecraft",
+       "level": 56,
+       "boostable": true,
+       "text": "56 Runecraft"
+      },
+      {
+       "type": "other",
+       "text": "42 with Raiments of the Eye set",
+       "class": "ItemRequirements"
+      }
+     ],
+     "text": "56 Runecraft or 42 with Raiments of the Eye set"
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 72,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "text": "Warriors' Guild access (Attack + Strength 130, or 99 in either)",
+     "of": [
+      {
+       "type": "skillsum",
+       "skills": [
+        "Attack",
+        "Strength"
+       ],
+       "level": 130
+      },
+      {
+       "type": "skill",
+       "skill": "Attack",
+       "level": 99
+      },
+      {
+       "type": "skill",
+       "skill": "Strength",
+       "level": 99
+      }
+     ]
+    },
+    {
+     "type": "quest",
+     "quest": "GRIM_TALES"
+    },
+    {
+     "type": "quest",
+     "quest": "HEROES_QUEST"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_SLUG_MENACE"
+    }
+   ]
+  },
+  "FALADOR_ELITE": {
+   "name": "Falador Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/falador/FaladorElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 80,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 91,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 81,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Runecraft",
+       "level": 88,
+       "boostable": true,
+       "text": "88 Runecraft"
+      },
+      {
+       "type": "other",
+       "text": "55 with Raiments of the Eye set",
+       "class": "ItemRequirements"
+      }
+     ],
+     "text": "88 Runecraft or 55 with Raiments of the Eye set"
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "WANTED"
+    }
+   ]
+  },
+  "FREMENNIK_EASY": {
+   "name": "Fremennik Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 23,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 11,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 5,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GIANT_DWARF",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "TROLL_STRONGHOLD"
+    },
+    {
+     "type": "quest",
+     "quest": "DEATH_PLATEAU"
+    }
+   ]
+  },
+  "FREMENNIK_MEDIUM": {
+   "name": "Fremennik Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 47,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 43,
+     "boostable": false,
+     "text": "43 Prayer for protection prayers"
+    },
+    {
+     "type": "quest",
+     "quest": "OLAFS_QUEST",
+     "text": "Partial completion of Olaf's Quest to access the Brine Rat Cavern"
+    },
+    {
+     "type": "quest",
+     "quest": "EAGLES_PEAK"
+    },
+    {
+     "type": "quest",
+     "quest": "BETWEEN_A_ROCK",
+     "text": "Mostly completed Between a Rock for access to the Arzinian Mine"
+    },
+    {
+     "type": "quest",
+     "quest": "HORROR_FROM_THE_DEEP"
+    }
+   ]
+  },
+  "FREMENNIK_HARD": {
+   "name": "Fremennik Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 66,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 55,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 72,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 60,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 56,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "Normal and Lunar spellbooks"
+    },
+    {
+     "type": "quest",
+     "quest": "EADGARS_RUSE"
+    },
+    {
+     "type": "quest",
+     "quest": "LUNAR_DIPLOMACY"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GIANT_DWARF",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FREMENNIK_ISLES"
+    },
+    {
+     "type": "quest",
+     "quest": "THRONE_OF_MISCELLANIA"
+    }
+   ]
+  },
+  "FREMENNIK_ELITE": {
+   "name": "Fremennik Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/fremennik/FremennikElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 80,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 80,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hitpoints",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 82,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 83,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 43,
+     "boostable": false,
+     "text": "At least 43 Prayer for protection prayers"
+    }
+   ]
+  },
+  "KANDARIN_EASY": {
+   "name": "Kandarin Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 13,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 16,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "other",
+       "text": "VarplayerRequirement ELEMENTAL_WORKSHOP_BITS"
+      },
+      {
+       "type": "quest",
+       "quest": "ELEMENTAL_WORKSHOP_I"
+      }
+     ]
+    }
+   ]
+  },
+  "KANDARIN_MEDIUM": {
+   "name": "Kandarin Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 36,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 43,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 26,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 46,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 48,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 22,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 47,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "ALFRED_GRIMHANDS_BARCRAWL"
+    },
+    {
+     "type": "quest",
+     "quest": "ELEMENTAL_WORKSHOP_II"
+    },
+    {
+     "type": "quest",
+     "quest": "WATERFALL_QUEST"
+    },
+    {
+     "type": "other",
+     "text": "Partial completion of Fairytale II for access to fairy rings"
+    }
+   ]
+  },
+  "KANDARIN_HARD": {
+   "name": "Kandarin Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 56,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "TAI_BWO_WANNAI_TRIO"
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "item",
+     "text": "Completed Barbarian fishing"
+    },
+    {
+     "type": "item",
+     "text": "Unlocked the Ancient Caverns through Barbarian Firemaking"
+    },
+    {
+     "type": "item",
+     "text": "Completed Barbarian Smithing"
+    },
+    {
+     "type": "quest",
+     "quest": "KNIGHT_WAVES_TRAINING_GROUNDS"
+    }
+   ]
+  },
+  "KANDARIN_ELITE": {
+   "name": "Kandarin Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kandarin/KandarinElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 80,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 79,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 76,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 86,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 87,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 90,
+     "boostable": true
+    },
+    {
+     "type": "item",
+     "text": "Completed Barbarian herblore"
+    },
+    {
+     "type": "item",
+     "text": "Unlocked the Ancient Caverns through Barbarian Firemaking"
+    },
+    {
+     "type": "item",
+     "text": "Completed Barbarian Smithing"
+    },
+    {
+     "type": "quest",
+     "quest": "FAMILY_CREST"
+    },
+    {
+     "type": "quest",
+     "quest": "LUNAR_DIPLOMACY"
+    }
+   ]
+  },
+  "KARAMJA_EASY": {
+   "name": "Karamja Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    }
+   ]
+  },
+  "KARAMJA_MEDIUM": {
+   "name": "Karamja Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 12,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 16,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 27,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 41,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GRAND_TREE"
+    },
+    {
+     "type": "quest",
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "text": "Partial completion of Tai Bwo Wannai Trio to fish karambwan"
+    },
+    {
+     "type": "quest",
+     "quest": "DRAGON_SLAYER_I",
+     "text": "Partial completion of Dragon Slayer I for access to Crandor"
+    },
+    {
+     "type": "quest",
+     "quest": "SHILO_VILLAGE"
+    }
+   ]
+  },
+  "KARAMJA_HARD": {
+   "name": "Karamja Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaHard.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 100
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 52,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 44,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "TAI_BWO_WANNAI_TRIO"
+    },
+    {
+     "type": "other",
+     "text": "Partial completion of Legends' Quest"
+    }
+   ]
+  },
+  "KARAMJA_ELITE": {
+   "name": "Karamja Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/karamja/KaramjaElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 72,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 87,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 91,
+     "boostable": true
+    }
+   ]
+  },
+  "KOUREND_EASY": {
+   "name": "Kourend & Kebos Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 25,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 12,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DRUIDIC_RITUAL"
+    }
+   ]
+  },
+  "KOUREND_MEDIUM": {
+   "name": "Kourend & Kebos Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 49,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 43,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "FAIRYTALE_II__CURE_A_QUEEN",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_DEPTHS_OF_DESPAIR"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_QUEEN_OF_THIEVES"
+    },
+    {
+     "type": "quest",
+     "quest": "TALE_OF_THE_RIGHTEOUS"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FORSAKEN_TOWER"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_ASCENT_OF_ARCEUUS"
+    },
+    {
+     "type": "quest",
+     "quest": "EAGLES_PEAK"
+    }
+   ]
+  },
+  "KOUREND_HARD": {
+   "name": "Kourend & Kebos Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendHard.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 85
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 74,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 66,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 62,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 49,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DREAM_MENTOR"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_FORSAKEN_TOWER"
+    }
+   ]
+  },
+  "KOUREND_ELITE": {
+   "name": "Kourend & Kebos Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/kourend/KourendElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 84,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 38,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 82,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 90,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 38,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 77,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 95,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 90,
+     "boostable": true
+    }
+   ]
+  },
+  "LUMBRIDGE_EASY": {
+   "name": "Lumbridge & Draynor Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 5,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 7,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "type": "quest",
+     "quest": "COOKS_ASSISTANT"
+    }
+   ]
+  },
+  "LUMBRIDGE_MEDIUM": {
+   "name": "Lumbridge & Draynor Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeMedium.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 38,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 31,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 23,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 19,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 38,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "Partial completion of Fairytale II for access to fairy rings"
+    },
+    {
+     "type": "quest",
+     "quest": "ANIMAL_MAGNETISM"
+    }
+   ]
+  },
+  "LUMBRIDGE_HARD": {
+   "name": "Lumbridge & Draynor Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 46,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 63,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 52,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 59,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 57,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "TEARS_OF_GUTHIX"
+    },
+    {
+     "type": "quest",
+     "quest": "ANOTHER_SLICE_OF_HAM"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_START"
+    },
+    {
+     "type": "quest",
+     "quest": "LOST_CITY"
+    },
+    {
+     "type": "other",
+     "text": "Bones to peaches unlocked"
+    }
+   ]
+  },
+  "LUMBRIDGE_ELITE": {
+   "name": "Lumbridge & Draynor Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/lumbridgeanddraynor/LumbridgeElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Runecraft",
+       "level": 76,
+       "boostable": true,
+       "text": "76 Runecraft"
+      },
+      {
+       "type": "other",
+       "text": "57 with Raiments of the Eye set",
+       "class": "ItemRequirements"
+      }
+     ],
+     "text": "76 Runecraft or 57 with Raiments of the Eye set"
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 88,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 78,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "All quests completed",
+     "class": "VarComparisonRequirement"
+    }
+   ]
+  },
+  "MORYTANIA_EASY": {
+   "name": "Morytania Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaEasy.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 20
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 12,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 23,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "quest",
+       "quest": "TROUBLED_TORTUGANS"
+      },
+      {
+       "type": "skill",
+       "skill": "Farming",
+       "level": 47,
+       "boostable": true
+      }
+     ],
+     "text": "47 Farming OR Finished Troubled Tortugans for a watermelon"
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 23,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "NATURE_SPIRIT"
+    }
+   ]
+  },
+  "MORYTANIA_MEDIUM": {
+   "name": "Morytania Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaMedium.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 40,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 22,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 29,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 45,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DWARF_CANNON"
+    },
+    {
+     "type": "quest",
+     "quest": "GHOSTS_AHOY"
+    },
+    {
+     "type": "quest",
+     "quest": "LAIR_OF_TARN_RAZORLOR"
+    },
+    {
+     "type": "quest",
+     "quest": "CABIN_FEVER"
+    },
+    {
+     "type": "quest",
+     "quest": "IN_AID_OF_THE_MYREQUE",
+     "state": "started",
+     "text": "Defeated Gadderanks in In Aid of The Myreque"
+    }
+   ]
+  },
+  "MORYTANIA_HARD": {
+   "name": "Morytania Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 71,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 66,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 55,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 58,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "CABIN_FEVER"
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    },
+    {
+     "type": "quest",
+     "quest": "HAUNTED_MINE"
+    },
+    {
+     "type": "quest",
+     "quest": "IN_AID_OF_THE_MYREQUE"
+    },
+    {
+     "type": "quest",
+     "quest": "KINGS_RANSOM"
+    },
+    {
+     "type": "quest",
+     "quest": "KNIGHT_WAVES_TRAINING_GROUNDS"
+    },
+    {
+     "type": "quest",
+     "quest": "NATURE_SPIRIT"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_GREAT_BRAIN_ROBBERY"
+    }
+   ]
+  },
+  "MORYTANIA_ELITE": {
+   "name": "Morytania Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/morytania/MorytaniaElite.java",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Attack",
+       "level": 70,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Ranged",
+       "level": 70,
+       "boostable": false
+      }
+     ],
+     "text": "70 Attack or Ranged"
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 84,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Defence",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 80,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 96,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 83,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 76,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "IN_AID_OF_THE_MYREQUE"
+    },
+    {
+     "type": "quest",
+     "quest": "SHADES_OF_MORTTON"
+    },
+    {
+     "type": "quest",
+     "quest": "LUNAR_DIPLOMACY"
+    },
+    {
+     "type": "other",
+     "text": "barbariantrainingfinishedharpoon",
+     "class": "RuneliteRequirement"
+    }
+   ]
+  },
+  "VARROCK_EASY": {
+   "name": "Varrock Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 13,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Crafting",
+     "level": 8,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Runecraft",
+     "level": 9,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 5,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    }
+   ]
+  },
+  "VARROCK_MEDIUM": {
+   "name": "Varrock Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockMedium.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 40
+    },
+    {
+     "type": "qp",
+     "amount": 32
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 30,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 25,
+     "boostable": true
+    },
+    {
+     "type": "other",
+     "text": "On the Normal spellbook",
+     "blocking": false
+    },
+    {
+     "type": "quest",
+     "quest": "GARDEN_OF_TRANQUILLITY"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_DIG_SITE"
+    },
+    {
+     "type": "quest",
+     "quest": "TREE_GNOME_VILLAGE"
+    },
+    {
+     "type": "quest",
+     "quest": "GERTRUDES_CAT"
+    },
+    {
+     "type": "quest",
+     "quest": "A_SOULS_BANE"
+    },
+    {
+     "type": "quest",
+     "quest": "ENLIGHTENED_JOURNEY"
+    }
+   ]
+  },
+  "VARROCK_HARD": {
+   "name": "Varrock Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockHard.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 51,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 50,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 68,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 66,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 69,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 54,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Prayer",
+     "level": 52,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "kudos",
+     "amount": 153
+    },
+    {
+     "type": "other",
+     "text": "On the Ancient spellbook",
+     "blocking": false
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    }
+   ]
+  },
+  "VARROCK_ELITE": {
+   "name": "Varrock Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/varrock/VarrockElite.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 95,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 81,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Herblore",
+     "level": 90,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 86,
+     "boostable": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Runecraft",
+       "level": 78,
+       "boostable": true,
+       "text": "78 Runecraft"
+      },
+      {
+       "type": "other",
+       "text": "52 with Raiments of the Eye set",
+       "class": "ItemRequirements"
+      }
+     ],
+     "text": "78 Runecraft or 52 with Raiments of the Eye set"
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 89,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DREAM_MENTOR"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_TOURIST_TRAP"
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    }
+   ]
+  },
+  "WESTERN_EASY": {
+   "name": "Western Provinces Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternEasy.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 40
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 20,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 9,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "RUNE_MYSTERIES"
+    }
+   ]
+  },
+  "WESTERN_MEDIUM": {
+   "name": "Western Provinces Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternMedium.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 70
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 37,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 42,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 46,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 31,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 40,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 35,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "EAGLES_PEAK"
+    },
+    {
+     "type": "quest",
+     "quest": "MONKEY_MADNESS_I",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_EYES_OF_GLOUPHRIE"
+    },
+    {
+     "type": "quest",
+     "quest": "ONE_SMALL_FAVOUR",
+     "state": "started"
+    }
+   ]
+  },
+  "WESTERN_HARD": {
+   "name": "Western Provinces Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternHard.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 100
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 48,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Construction",
+     "level": 65,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 62,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 68,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 62,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 69,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 70,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 64,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 70,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "MOURNINGS_END_PART_I",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR"
+    },
+    {
+     "type": "quest",
+     "quest": "SWAN_SONG"
+    }
+   ]
+  },
+  "WESTERN_ELITE": {
+   "name": "Western Provinces Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/westernprovinces/WesternElite.java",
+   "requires": [
+    {
+     "type": "combat",
+     "level": 40
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fletching",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 93,
+     "boostable": false
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "all",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Attack",
+       "level": 42,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Strength",
+       "level": 42,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Defence",
+       "level": 42,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Hitpoints",
+       "level": 42,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Ranged",
+       "level": 42,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Magic",
+       "level": 42,
+       "boostable": false
+      },
+      {
+       "type": "skill",
+       "skill": "Prayer",
+       "level": 22,
+       "boostable": false
+      }
+     ],
+     "text": "Base 42s in all combat skills and 22 prayer"
+    },
+    {
+     "type": "quest",
+     "quest": "BIG_CHOMPY_BIRD_HUNTING"
+    },
+    {
+     "type": "quest",
+     "quest": "MOURNINGS_END_PART_I",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "REGICIDE",
+     "state": "started"
+    }
+   ]
+  },
+  "WILDERNESS_EASY": {
+   "name": "Wilderness Easy Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Easy",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessEasy.java",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 21,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 15,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "ENTER_THE_ABYSS"
+    }
+   ]
+  },
+  "WILDERNESS_MEDIUM": {
+   "name": "Wilderness Medium Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Medium",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessMedium.java",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Agility",
+       "level": 60
+      },
+      {
+       "type": "skill",
+       "skill": "Strength",
+       "level": 60
+      }
+     ],
+     "text": "60 Agility or Strength"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 52,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 60,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 55,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 50,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 61,
+     "boostable": false
+    },
+    {
+     "type": "quest",
+     "quest": "BETWEEN_A_ROCK",
+     "state": "started",
+     "text": "Schematic to make gold helmet in Between a Rock"
+    }
+   ]
+  },
+  "WILDERNESS_HARD": {
+   "name": "Wilderness Hard Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Hard",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessHard.java",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "skill",
+       "skill": "Agility",
+       "level": 60,
+       "boostable": true
+      },
+      {
+       "type": "skill",
+       "skill": "Strength",
+       "level": 60,
+       "boostable": true
+      }
+     ],
+     "text": "60 Agility or Strength"
+    },
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 64,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 53,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Hunter",
+     "level": 67,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 66,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 68,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DEATH_PLATEAU",
+     "state": "started"
+    },
+    {
+     "type": "quest",
+     "quest": "THE_MAGE_ARENA"
+    }
+   ]
+  },
+  "WILDERNESS_ELITE": {
+   "name": "Wilderness Elite Diary",
+   "kind": "diary",
+   "members": true,
+   "difficulty": "Elite",
+   "helperFile": "src/main/java/com/questhelper/helpers/achievementdiaries/wilderness/WildernessElite.java",
+   "requires": [
+    {
+     "type": "other",
+     "text": "60 Strength or Agility"
+    },
+    {
+     "type": "skill",
+     "skill": "Cooking",
+     "level": 90,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 96,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Mining",
+     "level": 85,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 83,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Smithing",
+     "level": 90,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Thieving",
+     "level": 84,
+     "boostable": true
+    },
+    {
+     "type": "skill",
+     "skill": "Woodcutting",
+     "level": 75,
+     "boostable": true
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE"
+    }
+   ]
+  },
+  "SHIELD_OF_ARRAV": {
+   "name": "Shield of Arrav",
+   "kind": "quest",
+   "members": false,
+   "difficulty": "Novice",
+   "gameId": 132,
+   "variants": [
+    "SHIELD_OF_ARRAV_PHOENIX_GANG",
+    "SHIELD_OF_ARRAV_BLACK_ARM_GANG"
+   ],
+   "requires": [],
+   "qpReward": 1
+  }
+ },
+ "problems": [],
+ "wikiCrosscheck": {
+  "addedEdgesFrom": "OSRS Wiki Bucket:quest",
+  "at": "2025-08-15T17:11:24Z"
+ }
+}

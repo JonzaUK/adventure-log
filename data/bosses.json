@@ -1,0 +1,1664 @@
+{
+ "generated": "2026-12-13T00:54:43Z",
+ "source": {
+  "page": "Boss",
+  "revid": 15424058,
+  "timestamp": "2026-12-05T04:30:38Z",
+  "name": "Old School RuneScape Wiki",
+  "url": "https://oldschool.runescape.wiki/w/Boss",
+  "licence": "CC BY-NC-SA 3.0"
+ },
+ "bosses": {
+  "Ahrim the Blighted": {
+   "name": "Ahrim the Blighted",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Ahrim's hood",
+    "Ahrim's robetop",
+    "Ahrim's robeskirt",
+    "Ahrim's staff",
+    "Bolt rack"
+   ],
+   "wiki": "Ahrim_the_Blighted"
+  },
+  "Karil the Tainted": {
+   "name": "Karil the Tainted",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Karil's coif",
+    "Karil's leathertop",
+    "Karil's leatherskirt",
+    "Karil's crossbow",
+    "Bolt rack"
+   ],
+   "wiki": "Karil_the_Tainted"
+  },
+  "Dharok the Wretched": {
+   "name": "Dharok the Wretched",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Dharok's helm",
+    "Dharok's platebody",
+    "Dharok's platelegs",
+    "Dharok's greataxe",
+    "Bolt rack"
+   ],
+   "wiki": "Dharok_the_Wretched"
+  },
+  "Guthan the Infested": {
+   "name": "Guthan the Infested",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Guthan's helm",
+    "Guthan's platebody",
+    "Guthan's chainskirt",
+    "Guthan's warspear",
+    "Bolt rack"
+   ],
+   "wiki": "Guthan_the_Infested"
+  },
+  "Torag the Corrupted": {
+   "name": "Torag the Corrupted",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Torag's helm",
+    "Torag's platebody",
+    "Torag's platelegs",
+    "Torag's hammers",
+    "Bolt rack"
+   ],
+   "wiki": "Torag_the_Corrupted"
+  },
+  "Verac the Defiled": {
+   "name": "Verac the Defiled",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Verac's helm",
+    "Verac's brassard",
+    "Verac's plateskirt",
+    "Verac's flail",
+    "Bolt rack"
+   ],
+   "wiki": "Verac_the_Defiled"
+  },
+  "Gemstone Crab": {
+   "name": "Gemstone Crab",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ],
+   "drops": [],
+   "wiki": "Gemstone_Crab"
+  },
+  "Scurrius": {
+   "name": "Scurrius",
+   "requires": [],
+   "drops": [
+    "Scurrius' spine",
+    "Scurry"
+   ],
+   "wiki": "Scurrius"
+  },
+  "Giant Mole": {
+   "name": "Giant Mole",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Light source",
+     "text": "Light source"
+    },
+    {
+     "type": "item",
+     "item": "Spade",
+     "text": "Spade"
+    }
+   ],
+   "drops": [
+    "Baby Mole",
+    "Immaculate mole skin",
+    "Mole skin",
+    "Mole claw"
+   ],
+   "wiki": "Giant_Mole"
+  },
+  "Deranged Archaeologist": {
+   "name": "Deranged Archaeologist",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "BONE_VOYAGE"
+    }
+   ],
+   "drops": [
+    "Steel ring"
+   ],
+   "wiki": "Deranged_Archaeologist"
+  },
+  "Dagannoth Supreme": {
+   "name": "Dagannoth Supreme",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "other",
+       "text": "Another player"
+      },
+      {
+       "type": "all",
+       "of": [
+        {
+         "type": "item",
+         "item": "Pet rock",
+         "text": "Pet rock"
+        },
+        {
+         "type": "item",
+         "item": "Rune thrownaxe",
+         "text": "Rune thrownaxe"
+        }
+       ]
+      },
+      {
+       "type": "skill",
+       "skill": "Agility",
+       "level": 85
+      }
+     ],
+     "text": "Another player or Pet rock and Rune thrownaxe or 85 Agility"
+    }
+   ],
+   "drops": [
+    "Pet Dagannoth Supreme",
+    "Archers ring",
+    "Dragon axe",
+    "Seercull"
+   ],
+   "wiki": "Dagannoth_Supreme"
+  },
+  "Dagannoth Rex": {
+   "name": "Dagannoth Rex",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "other",
+       "text": "Another player"
+      },
+      {
+       "type": "all",
+       "of": [
+        {
+         "type": "item",
+         "item": "Pet rock",
+         "text": "Pet rock"
+        },
+        {
+         "type": "item",
+         "item": "Rune thrownaxe",
+         "text": "Rune thrownaxe"
+        }
+       ]
+      },
+      {
+       "type": "skill",
+       "skill": "Agility",
+       "level": 85
+      }
+     ],
+     "text": "Another player or Pet rock and Rune thrownaxe or 85 Agility"
+    }
+   ],
+   "drops": [
+    "Pet Dagannoth Rex",
+    "Berserker ring",
+    "Warrior ring",
+    "Dragon axe"
+   ],
+   "wiki": "Dagannoth_Rex"
+  },
+  "Dagannoth Prime": {
+   "name": "Dagannoth Prime",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "other",
+       "text": "Another player"
+      },
+      {
+       "type": "all",
+       "of": [
+        {
+         "type": "item",
+         "item": "Pet rock",
+         "text": "Pet rock"
+        },
+        {
+         "type": "item",
+         "item": "Rune thrownaxe",
+         "text": "Rune thrownaxe"
+        }
+       ]
+      },
+      {
+       "type": "skill",
+       "skill": "Agility",
+       "level": 85
+      }
+     ],
+     "text": "Another player or Pet rock and Rune thrownaxe or 85 Agility"
+    }
+   ],
+   "drops": [
+    "Pet Dagannoth Prime",
+    "Seers ring",
+    "Dragon axe",
+    "Mud battlestaff"
+   ],
+   "wiki": "Dagannoth_Prime"
+  },
+  "Sarachnis": {
+   "name": "Sarachnis",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "item",
+       "item": "Slash weapon",
+       "text": "Slash weapon"
+      },
+      {
+       "type": "item",
+       "item": "Knife",
+       "text": "Knife"
+      },
+      {
+       "type": "item",
+       "item": "Aranea boots",
+       "text": "Aranea boots"
+      }
+     ],
+     "text": "Slash weapon or Knife or Aranea boots"
+    }
+   ],
+   "drops": [
+    "Sraracha",
+    "Jar of Eyes",
+    "Giant egg sac",
+    "Sarachnis cudgel",
+    "Pristine spider silk"
+   ],
+   "wiki": "Sarachnis"
+  },
+  "Blood Moon": {
+   "name": "Blood Moon",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PERILOUS_MOON"
+    }
+   ],
+   "drops": [
+    "Blood Moon helm",
+    "Blood Moon chestplate",
+    "Blood Moon tassets",
+    "Dual macuahuitl",
+    "Atlatl dart"
+   ],
+   "wiki": "Blood_Moon"
+  },
+  "Blue Moon": {
+   "name": "Blue Moon",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PERILOUS_MOON"
+    }
+   ],
+   "drops": [
+    "Blue Moon helm",
+    "Blue Moon chestplate",
+    "Blue Moon tassets",
+    "Blue Moon spear",
+    "Atlatl dart"
+   ],
+   "wiki": "Blue_Moon"
+  },
+  "Eclipse Moon": {
+   "name": "Eclipse Moon",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PERILOUS_MOON"
+    }
+   ],
+   "drops": [
+    "Eclipse Moon helm",
+    "Eclipse Moon chestplate",
+    "Eclipse Moon tassets",
+    "Eclipse atlatl",
+    "Atlatl dart"
+   ],
+   "wiki": "Eclipse_Moon"
+  },
+  "Kalphite Queen": {
+   "name": "Kalphite Queen",
+   "requires": [
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "item",
+       "item": "Rope",
+       "text": "Rope (x2)"
+      },
+      {
+       "type": "quest",
+       "quest": "DESERT_HARD"
+      }
+     ],
+     "text": "Rope (x2) or Hard Desert Diary"
+    }
+   ],
+   "drops": [
+    "Kalphite Princess",
+    "Kq head",
+    "Jar of Sand",
+    "Dragon 2h sword",
+    "Dragon chainbody",
+    "Dragon pickaxe"
+   ],
+   "wiki": "Kalphite_Queen"
+  },
+  "Kree'arra": {
+   "name": "Kree'arra",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Ranged",
+     "level": 70
+    },
+    {
+     "type": "item",
+     "item": "Mith grapple",
+     "text": "Mith grapple"
+    }
+   ],
+   "drops": [
+    "Pet Kree'arra",
+    "Armadyl helmet",
+    "Armadyl chestplate",
+    "Armadyl chainskirt",
+    "Armadyl hilt",
+    "Godsword shard"
+   ],
+   "wiki": "Kree'arra"
+  },
+  "Commander Zilyana": {
+   "name": "Commander Zilyana",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Agility",
+     "level": 70
+    },
+    {
+     "type": "item",
+     "item": "Rope",
+     "text": "Rope (x2) (first time only)",
+     "qty": 2,
+     "firstTimeOnly": true
+    }
+   ],
+   "drops": [
+    "Pet Zilyana",
+    "Armadyl crossbow",
+    "Saradomin hilt",
+    "Saradomin sword",
+    "Saradomin's light",
+    "Godsword shard"
+   ],
+   "wiki": "Commander_Zilyana"
+  },
+  "General Graardor": {
+   "name": "General Graardor",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Strength",
+     "level": 70
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "item",
+       "item": "Hammer",
+       "text": "Hammer"
+      },
+      {
+       "type": "item",
+       "item": "Dragon warhammer",
+       "text": "Dragon warhammer"
+      },
+      {
+       "type": "item",
+       "item": "Elder maul",
+       "text": "Elder maul"
+      }
+     ],
+     "text": "Hammer or Dragon warhammer or Elder maul"
+    }
+   ],
+   "drops": [
+    "Pet General Graardor",
+    "Bandos chestplate",
+    "Bandos tassets",
+    "Bandos boots",
+    "Bandos hilt",
+    "Godsword shard"
+   ],
+   "wiki": "General_Graardor"
+  },
+  "K'ril Tsutsaroth": {
+   "name": "K'ril Tsutsaroth",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Hitpoints",
+     "level": 70
+    }
+   ],
+   "drops": [
+    "Pet K'ril Tsutsaroth",
+    "Staff of the Dead",
+    "Zamorakian spear",
+    "Steam battlestaff",
+    "Zamorak hilt",
+    "Godsword shard"
+   ],
+   "wiki": "K'ril_Tsutsaroth"
+  },
+  "The Hueycoatl": {
+   "name": "The Hueycoatl",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ],
+   "drops": [
+    "Huberte",
+    "Dragon hunter wand",
+    "Hueycoatl hide",
+    "Tome of Earth (empty)",
+    "Soiled page",
+    "Huasca seed"
+   ],
+   "wiki": "The_Hueycoatl"
+  },
+  "Corporeal Beast": {
+   "name": "Corporeal Beast",
+   "requires": [],
+   "drops": [
+    "Pet dark core",
+    "Elysian sigil",
+    "Spectral sigil",
+    "Arcane sigil",
+    "Holy elixir",
+    "Spirit shield",
+    "Jar of Spirits"
+   ],
+   "wiki": "Corporeal_Beast"
+  },
+  "Nex": {
+   "name": "Nex",
+   "requires": [
+    {
+     "type": "other",
+     "text": "The Frozen Door"
+    }
+   ],
+   "drops": [
+    "Nexling",
+    "Ancient hilt",
+    "Nihil horn",
+    "Zaryte vambraces",
+    "Torva full helm (damaged)",
+    "Torva platebody (damaged)",
+    "Torva platelegs (damaged)",
+    "Nihil shard"
+   ],
+   "wiki": "Nex"
+  },
+  "Chaos Fanatic": {
+   "name": "Chaos Fanatic",
+   "requires": [],
+   "drops": [
+    "Pet chaos elemental",
+    "Odium shard 1",
+    "Malediction shard 1"
+   ],
+   "wiki": "Chaos_Fanatic"
+  },
+  "Crazy archaeologist": {
+   "name": "Crazy archaeologist",
+   "requires": [],
+   "drops": [
+    "Odium shard 2",
+    "Malediction shard 2",
+    "Fedora"
+   ],
+   "wiki": "Crazy_archaeologist"
+  },
+  "Scorpia": {
+   "name": "Scorpia",
+   "requires": [],
+   "drops": [
+    "Scorpia's offspring",
+    "Odium shard 3",
+    "Malediction shard 3",
+    "Dragon 2h sword"
+   ],
+   "wiki": "Scorpia"
+  },
+  "King Black Dragon": {
+   "name": "King Black Dragon",
+   "requires": [],
+   "drops": [
+    "Prince Black Dragon",
+    "Kbd heads",
+    "Dragon pickaxe",
+    "Draconic visage"
+   ],
+   "wiki": "King_Black_Dragon"
+  },
+  "Chaos Elemental": {
+   "name": "Chaos Elemental",
+   "requires": [],
+   "drops": [
+    "Pet chaos elemental",
+    "Dragon pickaxe",
+    "Dragon 2h sword"
+   ],
+   "wiki": "Chaos_Elemental"
+  },
+  "Revenant maledictus": {
+   "name": "Revenant maledictus",
+   "requires": [],
+   "drops": [
+    "Amulet of avarice",
+    "Craw's bow (u)",
+    "Thammaron's sceptre (u)",
+    "Viggora's chainmace (u)",
+    "Ancient crystal",
+    "Ancient relic"
+   ],
+   "wiki": "Revenant_maledictus"
+  },
+  "Calvar'ion": {
+   "name": "Calvar'ion",
+   "requires": [],
+   "drops": [
+    "Vet'ion Jr.",
+    "Ring of the gods",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Skull of Vet'ion",
+    "Voidwaker blade"
+   ],
+   "wiki": "Calvar'ion"
+  },
+  "Vet'ion": {
+   "name": "Vet'ion",
+   "requires": [],
+   "drops": [
+    "Vet'ion Jr.",
+    "Ring of the gods",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Skull of Vet'ion",
+    "Voidwaker blade"
+   ],
+   "wiki": "Vet'ion"
+  },
+  "Spindel": {
+   "name": "Spindel",
+   "requires": [],
+   "drops": [
+    "Venenatis spiderling",
+    "Treasonous ring",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Fangs of Venenatis",
+    "Voidwaker gem"
+   ],
+   "wiki": "Spindel"
+  },
+  "Venenatis": {
+   "name": "Venenatis",
+   "requires": [],
+   "drops": [
+    "Venenatis spiderling",
+    "Treasonous ring",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Fangs of Venenatis",
+    "Voidwaker gem"
+   ],
+   "wiki": "Venenatis"
+  },
+  "Artio": {
+   "name": "Artio",
+   "requires": [],
+   "drops": [
+    "Callisto cub",
+    "Tyrannical ring",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Claws of Callisto",
+    "Voidwaker hilt"
+   ],
+   "wiki": "Artio"
+  },
+  "Callisto": {
+   "name": "Callisto",
+   "requires": [],
+   "drops": [
+    "Callisto cub",
+    "Tyrannical ring",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Claws of Callisto",
+    "Voidwaker hilt"
+   ],
+   "wiki": "Callisto"
+  },
+  "Brutus": {
+   "name": "Brutus",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_IDES_OF_MILK"
+    }
+   ],
+   "drops": [
+    "Beef",
+    "Mooleta",
+    "Bottomless milk bucket (empty)",
+    "Cow slippers"
+   ],
+   "wiki": "Brutus"
+  },
+  "Demonic Brutus": {
+   "name": "Demonic Brutus",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_IDES_OF_MILK"
+    },
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE_II"
+    }
+   ],
+   "drops": [
+    "Beef",
+    "Mooleta",
+    "Bottomless milk bucket (empty)",
+    "Cow slippers"
+   ],
+   "wiki": "Demonic_Brutus"
+  },
+  "Obor": {
+   "name": "Obor",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Giant key",
+     "text": "Giant key (first time only)",
+     "firstTimeOnly": true
+    }
+   ],
+   "drops": [
+    "Hill giant club"
+   ],
+   "wiki": "Obor"
+  },
+  "Bryophyta": {
+   "name": "Bryophyta",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Mossy key",
+     "text": "Mossy key (first time only)",
+     "firstTimeOnly": true
+    }
+   ],
+   "drops": [
+    "Bryophyta's essence"
+   ],
+   "wiki": "Bryophyta"
+  },
+  "Amoxliatl": {
+   "name": "Amoxliatl",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_HEART_OF_DARKNESS"
+    }
+   ],
+   "drops": [
+    "Moxi",
+    "Glacial temotli",
+    "Pendant of Ates (inert)",
+    "Frozen tear"
+   ],
+   "wiki": "Amoxliatl"
+  },
+  "Royal Titans": {
+   "name": "Royal Titans",
+   "requires": [],
+   "drops": [
+    "Bran",
+    "Deadeye prayer scroll",
+    "Mystic vigour prayer scroll",
+    "Fire element staff crown",
+    "Ice element staff crown",
+    "Giantsoul amulet",
+    "Desiccated page"
+   ],
+   "wiki": "Royal_Titans"
+  },
+  "Doom of Mokhaiotl": {
+   "name": "Doom of Mokhaiotl",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_FINAL_DAWN"
+    }
+   ],
+   "drops": [
+    "Dom",
+    "Avernic treads",
+    "Eye of Ayak (uncharged)",
+    "Mokhaiotl cloth",
+    "Mokhaiotl waystone",
+    "Demon tear"
+   ],
+   "wiki": "Doom_of_Mokhaiotl"
+  },
+  "Mad Angel": {
+   "name": "Mad Angel",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "FALLEN_FROM_GRACE"
+    }
+   ],
+   "drops": [
+    "Aggy",
+    "Hallowfell",
+    "Jar of Light",
+    "Granite dust",
+    "Ardeaglais teleport"
+   ],
+   "wiki": "Mad_Angel"
+  },
+  "Zulrah": {
+   "name": "Zulrah",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "REGICIDE"
+    }
+   ],
+   "drops": [
+    "Pet Snakeling",
+    "Tanzanite mutagen",
+    "Magma mutagen",
+    "Jar of Swamp",
+    "Magic fang",
+    "Serpentine visage",
+    "Tanzanite fang",
+    "Zul-andra teleport",
+    "Uncut onyx",
+    "Zulrah's scales"
+   ],
+   "wiki": "Zulrah"
+  },
+  "Vorkath": {
+   "name": "Vorkath",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DRAGON_SLAYER_II"
+    }
+   ],
+   "drops": [
+    "Vorki",
+    "Vorkath's head",
+    "Draconic visage",
+    "Skeletal visage",
+    "Jar of Decay",
+    "Dragonbone necklace"
+   ],
+   "wiki": "Vorkath"
+  },
+  "Phantom Muspah": {
+   "name": "Phantom Muspah",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "SECRETS_OF_THE_NORTH"
+    }
+   ],
+   "drops": [
+    "Muphin",
+    "Venator shard",
+    "Ancient icon",
+    "Charged ice",
+    "Frozen cache",
+    "Ancient essence"
+   ],
+   "wiki": "Phantom_Muspah"
+  },
+  "Maggot King": {
+   "name": "Maggot King",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "THE_BLOOD_MOON_RISES"
+    }
+   ],
+   "drops": [
+    "Maggot marquess",
+    "Crimson kisten",
+    "Elder venator fang"
+   ],
+   "wiki": "Maggot_King"
+  },
+  "The Nightmare": {
+   "name": "The Nightmare",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Little Nightmare",
+    "Inquisitor's mace",
+    "Inquisitor's great helm",
+    "Inquisitor's hauberk",
+    "Inquisitor's plateskirt",
+    "Nightmare staff",
+    "Volatile orb",
+    "Harmonised orb",
+    "Eldritch orb",
+    "Jar of Dreams",
+    "Slepey tablet",
+    "Parasitic egg"
+   ],
+   "wiki": "The_Nightmare"
+  },
+  "Phosani's Nightmare": {
+   "name": "Phosani's Nightmare",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Little Nightmare",
+    "Inquisitor's mace",
+    "Inquisitor's great helm",
+    "Inquisitor's hauberk",
+    "Inquisitor's plateskirt",
+    "Nightmare staff",
+    "Volatile orb",
+    "Harmonised orb",
+    "Eldritch orb",
+    "Jar of Dreams",
+    "Slepey tablet",
+    "Parasitic egg"
+   ],
+   "wiki": "Phosani's_Nightmare"
+  },
+  "Yama": {
+   "name": "Yama",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "A_KINGDOM_DIVIDED"
+    }
+   ],
+   "drops": [
+    "Yami",
+    "Soulflame horn",
+    "Oathplate helm",
+    "Oathplate chest",
+    "Oathplate legs",
+    "Oathplate shards",
+    "Barrel of demonic tallow",
+    "Forgotten lockbox",
+    "Dossier",
+    "Diabolic worms",
+    "Chasm teleport scroll"
+   ],
+   "wiki": "Yama"
+  },
+  "Duke Sucellus": {
+   "name": "Duke Sucellus",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE_II"
+    }
+   ],
+   "drops": [
+    "Virtus mask",
+    "Virtus robe top",
+    "Virtus robe bottom",
+    "Chromium ingot",
+    "Awakener's orb",
+    "Magus vestige",
+    "Eye of the Duke",
+    "Ice quartz",
+    "Frozen tablet",
+    "Baron"
+   ],
+   "wiki": "Duke_Sucellus"
+  },
+  "The Leviathan": {
+   "name": "The Leviathan",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE_II"
+    }
+   ],
+   "drops": [
+    "Virtus mask",
+    "Virtus robe top",
+    "Virtus robe bottom",
+    "Chromium ingot",
+    "Awakener's orb",
+    "Venator vestige",
+    "Leviathan's lure",
+    "Smoke quartz",
+    "Scarred tablet",
+    "Lil'viathan"
+   ],
+   "wiki": "The_Leviathan"
+  },
+  "The Whisperer": {
+   "name": "The Whisperer",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE_II"
+    }
+   ],
+   "drops": [
+    "Virtus mask",
+    "Virtus robe top",
+    "Virtus robe bottom",
+    "Chromium ingot",
+    "Awakener's orb",
+    "Bellator vestige",
+    "Siren's staff",
+    "Shadow quartz",
+    "Sirenic tablet",
+    "Wisp"
+   ],
+   "wiki": "The_Whisperer"
+  },
+  "Vardorvis": {
+   "name": "Vardorvis",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "DESERT_TREASURE_II"
+    }
+   ],
+   "drops": [
+    "Virtus mask",
+    "Virtus robe top",
+    "Virtus robe bottom",
+    "Chromium ingot",
+    "Awakener's orb",
+    "Ultor vestige",
+    "Executioner's axe head",
+    "Blood quartz",
+    "Strangled tablet",
+    "Butch"
+   ],
+   "wiki": "Vardorvis"
+  },
+  "The Mimic": {
+   "name": "The Mimic",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Mimic",
+     "text": "Mimic"
+    }
+   ],
+   "drops": [
+    "Ring of 3rd Age"
+   ],
+   "wiki": "The_Mimic"
+  },
+  "Hespori": {
+   "name": "Hespori",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Hespori seed",
+     "text": "Hespori seed"
+    },
+    {
+     "type": "skill",
+     "skill": "Farming",
+     "level": 65
+    }
+   ],
+   "drops": [
+    "Bottomless compost bucket",
+    "Iasor seed",
+    "Kronos seed",
+    "Attas seed"
+   ],
+   "wiki": "Hespori"
+  },
+  "Skotizo": {
+   "name": "Skotizo",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Dark totem",
+     "text": "Dark totem"
+    }
+   ],
+   "drops": [
+    "Skotos",
+    "Jar of Darkness",
+    "Dark claw",
+    "Dark totem",
+    "Uncut onyx",
+    "Ancient shard"
+   ],
+   "wiki": "Skotizo"
+  },
+  "Shellbane gryphon": {
+   "name": "Shellbane gryphon",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 51
+    },
+    {
+     "type": "combat",
+     "level": 60,
+     "soft": true
+    },
+    {
+     "type": "quest",
+     "quest": "TROUBLED_TORTUGANS"
+    },
+    {
+     "type": "task",
+     "text": "Gryphon Slayer task"
+    }
+   ],
+   "drops": [
+    "Gull (pet)",
+    "Jar of Feathers",
+    "Belle's folly (tarnished)",
+    "Gryphon feather"
+   ],
+   "wiki": "Shellbane_gryphon"
+  },
+  "Grotesque Guardians": {
+   "name": "Grotesque Guardians",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 75
+    },
+    {
+     "type": "combat",
+     "level": 70,
+     "soft": true
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "item",
+     "item": "Brittle key",
+     "text": "Brittle key (first time only)",
+     "firstTimeOnly": true
+    },
+    {
+     "type": "task",
+     "text": "Gargoyle or Grotesque Guardians Slayer task"
+    }
+   ],
+   "drops": [
+    "Noon",
+    "Black tourmaline core",
+    "Granite gloves",
+    "Granite ring",
+    "Granite hammer",
+    "Jar of Stone",
+    "Granite dust"
+   ],
+   "wiki": "Grotesque_Guardians"
+  },
+  "Abyssal Sire": {
+   "name": "Abyssal Sire",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 85
+    },
+    {
+     "type": "combat",
+     "level": 85,
+     "soft": true
+    },
+    {
+     "type": "any",
+     "of": [
+      {
+       "type": "quest",
+       "quest": "ENTER_THE_ABYSS"
+      },
+      {
+       "type": "quest",
+       "quest": "FAIRYTALE_II__CURE_A_QUEEN",
+       "state": "started"
+      }
+     ],
+     "text": "Enter the Abyss or Fairytale II - Cure a Queen (partially)"
+    },
+    {
+     "type": "task",
+     "text": "Abyssal demon or Abyssal Sire Slayer task"
+    }
+   ],
+   "drops": [
+    "Abyssal orphan",
+    "Unsired",
+    "Abyssal head",
+    "Bludgeon spine",
+    "Bludgeon claw",
+    "Bludgeon axon",
+    "Jar of Miasma",
+    "Abyssal dagger",
+    "Abyssal whip"
+   ],
+   "wiki": "Abyssal_Sire"
+  },
+  "Kraken": {
+   "name": "Kraken",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 87
+    },
+    {
+     "type": "skill",
+     "skill": "Magic",
+     "level": 50
+    },
+    {
+     "type": "combat",
+     "level": 80,
+     "soft": true
+    },
+    {
+     "type": "task",
+     "text": "Cave kraken or Kraken Slayer task"
+    }
+   ],
+   "drops": [
+    "Pet Kraken",
+    "Kraken tentacle",
+    "Trident of the Seas",
+    "Jar of Dirt"
+   ],
+   "wiki": "Kraken"
+  },
+  "Cerberus": {
+   "name": "Cerberus",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 91
+    },
+    {
+     "type": "combat",
+     "level": 75,
+     "soft": true
+    },
+    {
+     "type": "task",
+     "text": "Hellhound or Cerberus Slayer task"
+    }
+   ],
+   "drops": [
+    "Hellpuppy",
+    "Eternal crystal",
+    "Pegasian crystal",
+    "Primordial crystal",
+    "Jar of Souls",
+    "Smouldering stone",
+    "Key master teleport"
+   ],
+   "wiki": "Cerberus"
+  },
+  "Araxxor": {
+   "name": "Araxxor",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 92
+    },
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    },
+    {
+     "type": "task",
+     "text": "Araxyte or spider Slayer task"
+    }
+   ],
+   "drops": [
+    "Nid",
+    "Araxyte venom sac",
+    "Spider cave teleport",
+    "Araxyte fang",
+    "Noxious point",
+    "Noxious blade",
+    "Noxious pommel",
+    "Araxyte head",
+    "Jar of Venom",
+    "Coagulated venom"
+   ],
+   "wiki": "Araxxor"
+  },
+  "Thermonuclear smoke devil": {
+   "name": "Thermonuclear smoke devil",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 93
+    },
+    {
+     "type": "combat",
+     "level": 85,
+     "soft": true
+    },
+    {
+     "type": "task",
+     "text": "Smoke devil or Thermonuclear smoke devil Slayer task"
+    }
+   ],
+   "drops": [
+    "Pet Smoke Devil",
+    "Occult necklace",
+    "Smoke battlestaff",
+    "Dragon chainbody",
+    "Jar of Smoke"
+   ],
+   "wiki": "Thermonuclear_smoke_devil"
+  },
+  "Alchemical Hydra": {
+   "name": "Alchemical Hydra",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Slayer",
+     "level": 95
+    },
+    {
+     "type": "combat",
+     "level": 75,
+     "soft": true
+    },
+    {
+     "type": "task",
+     "text": "Hydra or Alchemical Hydra Slayer task"
+    }
+   ],
+   "drops": [
+    "Ikkle Hydra",
+    "Hydra's claw",
+    "Hydra tail",
+    "Hydra leather",
+    "Hydra's fang",
+    "Hydra's eye",
+    "Hydra's heart",
+    "Dragon knife",
+    "Dragon thrownaxe",
+    "Jar of Chemicals",
+    "Alchemical hydra heads"
+   ],
+   "wiki": "Alchemical_Hydra"
+  },
+  "Crystalline Hunllef": {
+   "name": "Crystalline Hunllef",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "SONG_OF_THE_ELVES"
+    }
+   ],
+   "drops": [
+    "Youngllef",
+    "Crystal armour seed",
+    "Crystal weapon seed",
+    "Enhanced crystal weapon seed"
+   ],
+   "wiki": "Crystalline_Hunllef"
+  },
+  "Corrupted Hunllef": {
+   "name": "Corrupted Hunllef",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "SONG_OF_THE_ELVES"
+    }
+   ],
+   "drops": [
+    "Youngllef",
+    "Crystal armour seed",
+    "Crystal weapon seed",
+    "Enhanced crystal weapon seed",
+    "Gauntlet cape"
+   ],
+   "wiki": "Corrupted_Hunllef"
+  },
+  "TzTok-Jad": {
+   "name": "TzTok-Jad",
+   "requires": [],
+   "drops": [
+    "TzRek-Jad",
+    "Fire cape"
+   ],
+   "wiki": "TzTok-Jad"
+  },
+  "TzKal-Zuk": {
+   "name": "TzKal-Zuk",
+   "requires": [
+    {
+     "type": "item",
+     "item": "Fire cape",
+     "text": "Fire cape (first time only)",
+     "firstTimeOnly": true
+    }
+   ],
+   "drops": [
+    "Jal-Nib-Rek",
+    "Infernal cape"
+   ],
+   "wiki": "TzKal-Zuk"
+  },
+  "Sol Heredit": {
+   "name": "Sol Heredit",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "CHILDREN_OF_THE_SUN"
+    }
+   ],
+   "drops": [
+    "Smol Heredit",
+    "Dizana's quiver (uncharged)",
+    "Sunfire fanatic cuirass",
+    "Sunfire fanatic chausses",
+    "Sunfire fanatic helm",
+    "Echo crystal",
+    "Tonalztics of Ralos (uncharged)",
+    "Sunfire splinters"
+   ],
+   "wiki": "Sol_Heredit"
+  },
+  "Tempoross": {
+   "name": "Tempoross",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Fishing",
+     "level": 35
+    }
+   ],
+   "drops": [
+    "Tiny tempor",
+    "Big harpoonfish",
+    "Spirit angler outfit",
+    "Tome of Water (empty)",
+    "Soaked page",
+    "Tackle box",
+    "Fish barrel",
+    "Dragon harpoon",
+    "Spirit flakes"
+   ],
+   "wiki": "Tempoross"
+  },
+  "Wintertodt": {
+   "name": "Wintertodt",
+   "requires": [
+    {
+     "type": "skill",
+     "skill": "Firemaking",
+     "level": 50
+    }
+   ],
+   "drops": [
+    "Phoenix",
+    "Tome of Fire (empty)",
+    "Burnt page",
+    "Pyromancer outfit",
+    "Warm gloves",
+    "Bruma torch",
+    "Dragon axe"
+   ],
+   "wiki": "Wintertodt"
+  },
+  "Zalcano": {
+   "name": "Zalcano",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "SONG_OF_THE_ELVES"
+    }
+   ],
+   "drops": [
+    "Smolcano",
+    "Crystal tool seed",
+    "Zalcano shard",
+    "Uncut onyx"
+   ],
+   "wiki": "Zalcano"
+  },
+  "Chambers of Xeric": {
+   "name": "Chambers of Xeric",
+   "requires": [],
+   "drops": [
+    "Olmlet",
+    "Metamorphic dust",
+    "Twisted bow",
+    "Elder maul",
+    "Kodai insignia",
+    "Dragon claws",
+    "Ancestral hat",
+    "Ancestral robe top",
+    "Ancestral robe bottom",
+    "Dinh's bulwark",
+    "Dexterous prayer scroll",
+    "Arcane prayer scroll",
+    "Dragon hunter crossbow",
+    "Twisted buckler",
+    "Torn prayer scroll",
+    "Dark relic",
+    "Onyx",
+    "Twisted ancestral colour kit",
+    "Xeric's guard",
+    "Xeric's warrior",
+    "Xeric's sentinel",
+    "Xeric's general",
+    "Xeric's champion"
+   ],
+   "wiki": "Chambers_of_Xeric"
+  },
+  "Theatre of Blood": {
+   "name": "Theatre of Blood",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "PRIEST_IN_PERIL"
+    }
+   ],
+   "drops": [
+    "Lil' Zik",
+    "Scythe of Vitur (uncharged)",
+    "Ghrazi rapier",
+    "Sanguinesti staff (uncharged)",
+    "Justiciar faceguard",
+    "Justiciar chestguard",
+    "Justiciar legguards",
+    "Avernic defender hilt",
+    "Vial of blood",
+    "Sinhaza shroud tier 1",
+    "Sinhaza shroud tier 2",
+    "Sinhaza shroud tier 3",
+    "Sinhaza shroud tier 4",
+    "Sinhaza shroud tier 5",
+    "Sanguine dust",
+    "Holy ornament kit",
+    "Sanguine ornament kit"
+   ],
+   "wiki": "Theatre_of_Blood"
+  },
+  "Tombs of Amascut": {
+   "name": "Tombs of Amascut",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "BENEATH_CURSED_SANDS"
+    }
+   ],
+   "drops": [
+    "Tumeken's guardian",
+    "Tumeken's shadow (uncharged)",
+    "Elidinis' ward",
+    "Masori mask",
+    "Masori body",
+    "Masori chaps",
+    "Lightbearer",
+    "Osmumten's fang",
+    "Thread of Elidinis",
+    "Breach of the Scarab",
+    "Eye of the Corruptor",
+    "Jewel of the Sun",
+    "Jewel of Amascut",
+    "Menaphite ornament kit",
+    "Cursed phalanx",
+    "Masori crafting kit",
+    "Cache of runes",
+    "Icthlarin's shroud (tier 1)",
+    "Icthlarin's shroud (tier 2)",
+    "Icthlarin's shroud (tier 3)",
+    "Icthlarin's shroud (tier 4)",
+    "Icthlarin's shroud (tier 5)",
+    "Remnant of Akkha",
+    "Remnant of Ba-Ba",
+    "Remnant of Kephri",
+    "Remnant of Zebak",
+    "Ancient remnant"
+   ],
+   "wiki": "Tombs_of_Amascut"
+  },
+  "The Fractured Archive": {
+   "name": "The Fractured Archive",
+   "requires": [
+    {
+     "type": "quest",
+     "quest": "WHILE_GUTHIX_SLEEPS"
+    }
+   ],
+   "drops": [
+    "Orion",
+    "Obligator (uncharged)",
+    "Ascension crossbows",
+    "Zorya's tome (uncharged)",
+    "Rondache",
+    "Horn of Bran",
+    "Fragment of whispering wind",
+    "Fragment of burning fire",
+    "Fragment of deep water",
+    "Fragment of living earth",
+    "Ascension shards",
+    "Archivist's folio (inert)",
+    "Living record (tier 1)",
+    "Living record (tier 2)",
+    "Living record (tier 3)",
+    "Living record (tier 4)",
+    "Living record (tier 5)"
+   ],
+   "wiki": "The_Fractured_Archive"
+  }
+ },
+ "problems": [
+  "Nex: unknown quest 'The Frozen Door'"
+ ]
+}
