@@ -31,6 +31,7 @@
      "amount": 16
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Mining": 1200.0
    }
@@ -49,6 +50,7 @@
      "amount": 12
     }
    ],
+   "length": "Very Short",
    "lamps": [
     {
      "count": 2,
@@ -76,6 +78,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/cooksassistant/CooksAssistant.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Cooking": 300.0
    }
@@ -89,6 +92,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/thecorsaircurse/TheCorsairCurse.java",
    "qpReward": 2,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Firemaking": 1200.0
    }
@@ -102,6 +106,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/demonslayer/DemonSlayer.java",
    "qpReward": 3,
    "requires": [],
+   "length": "Short",
    "lamps": [
     {
      "count": 2,
@@ -136,6 +141,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/doricsquest/DoricsQuest.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Mining": 1300.0
    }
@@ -154,6 +160,7 @@
      "amount": 32
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Strength": 18650.0,
     "Defence": 18650.0
@@ -168,6 +175,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/ernestthechicken/ErnestTheChicken.java",
    "qpReward": 4,
    "requires": [],
+   "length": "Very Short",
    "lamps": [
     {
      "count": 1,
@@ -189,6 +197,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/goblindiplomacy/GoblinDiplomacy.java",
    "qpReward": 5,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Crafting": 200.0
    }
@@ -202,6 +211,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/impcatcher/ImpCatcher.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Magic": 875.0
    }
@@ -215,6 +225,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/theidesofmilk/TheIdesOfMilk.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "lamps": [
     {
      "count": 1,
@@ -256,6 +267,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Smithing": 12725.0
    },
@@ -276,6 +288,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/misthalinmystery/MisthalinMystery.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Crafting": 600.0
    }
@@ -289,6 +302,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/piratestreasure/PiratesTreasure.java",
    "qpReward": 2,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Cooking": 800.0
    }
@@ -302,6 +316,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/princealirescue/PrinceAliRescue.java",
    "qpReward": 3,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Smithing": 500.0,
     "Crafting": 500.0
@@ -316,6 +331,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/therestlessghost/TheRestlessGhost.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Prayer": 1125.0
    },
@@ -336,6 +352,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/romeoandjuliet/RomeoAndJuliet.java",
    "qpReward": 5,
    "requires": [],
+   "length": "Short",
    "lamps": [
     {
      "count": 1,
@@ -357,6 +374,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/runemysteries/RuneMysteries.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Runecraft": 500.0
    }
@@ -370,6 +388,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/sheepshearer/SheepShearer.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Crafting": 150.0
    }
@@ -409,6 +428,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/vampyreslayer/VampyreSlayer.java",
    "qpReward": 3,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Attack": 4825.0
    }
@@ -422,6 +442,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/witchspotion/WitchsPotion.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Magic": 325.0
    }
@@ -435,6 +456,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/xmarksthespot/XMarksTheSpot.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "lamps": [
     {
      "count": 1,
@@ -456,6 +478,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/mudfootsbigadventure/MudfootsBigAdventure.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "lamps": [
     {
      "count": 4,
@@ -516,6 +539,7 @@
      "quest": "PRIEST_IN_PERIL"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Crafting": 1000.0,
     "Fletching": 1000.0,
@@ -567,6 +591,7 @@
      "level": 25
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Mining": 3000.0,
     "Prayer": 3000.0
@@ -601,6 +626,7 @@
      "level": 55
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Agility": 50000.0
    },
@@ -652,6 +678,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Defence": 5000.0,
     "Mining": 5000.0,
@@ -692,6 +719,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Fletching": 262.0,
     "Cooking": 1470.0,
@@ -719,6 +747,7 @@
      "quest": "PLAGUE_CITY"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Thieving": 1250.0
    }
@@ -765,6 +794,7 @@
      "level": 40
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 7000.0,
     "Smithing": 7000.0,
@@ -787,6 +817,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/clocktower/ClockTower.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Firemaking": 1000.0
    }
@@ -830,6 +861,7 @@
      "text": "Access to a Crafting Table 3"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Crafting": 2000.0,
     "Agility": 5000.0,
@@ -854,6 +886,7 @@
      "quest": "ICTHLARINS_LITTLE_HELPER"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Thieving": 7000.0
    },
@@ -908,6 +941,7 @@
      "blocking": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Sailing": 10000.0,
     "Fishing": 3000.0
@@ -950,6 +984,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 1000.0
    },
@@ -1010,6 +1045,7 @@
      "level": 40
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Agility": 7000.0,
     "Thieving": 6000.0,
@@ -1036,6 +1072,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/deathplateau/DeathPlateau.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Attack": 3000.0
    }
@@ -1065,6 +1102,7 @@
      "level": 23
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 2000.0,
     "Ranged": 2000.0
@@ -1094,6 +1132,7 @@
      "boostable": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Agility": 1500.0
    }
@@ -1165,6 +1204,7 @@
      "text": "10 Slayer for face mask, or started Plague City for Gas mask"
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Magic": 20006.9
    },
@@ -1249,6 +1289,7 @@
      "blocking": false
     }
    ],
+   "length": "Very Long",
    "lamps": [
     {
      "count": 3,
@@ -1322,6 +1363,7 @@
      "text": "Talked to the Zamorak Mage in Varrock after Enter the Abyss"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Fletching": 5000.0,
     "Runecraft": 5000.0,
@@ -1355,6 +1397,7 @@
      "level": 25
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Mining": 15300.0,
     "Herblore": 2000.0
@@ -1448,6 +1491,7 @@
      "text": "Unlocked the Ancient Caverns during Barbarian Training"
     }
    ],
+   "length": "Very Long",
    "xpReward": {
     "Smithing": 80000.0,
     "Mining": 60000.0,
@@ -1505,6 +1549,7 @@
      "quest": "EADGARS_RUSE"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Hitpoints": 15000.0,
     "Magic": 10000.0
@@ -1534,6 +1579,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/druidicritual/DruidicRitual.java",
    "qpReward": 4,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Herblore": 250.0
    }
@@ -1547,6 +1593,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/dwarfcannon/DwarfCannon.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Crafting": 750.0
    }
@@ -1575,6 +1622,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Herblore": 11000.0
    }
@@ -1595,6 +1643,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Hunter": 2500.0
    }
@@ -1624,6 +1673,7 @@
      "level": 20
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Crafting": 5000.0,
     "Smithing": 5000.0
@@ -1655,6 +1705,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Smithing": 7500.0,
     "Crafting": 7500.0
@@ -1691,6 +1742,7 @@
      "level": 39
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Crafting": 7000.0,
     "Mining": 7000.0,
@@ -1736,6 +1788,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 2000.0,
     "Farming": 3000.0,
@@ -1782,6 +1835,7 @@
      "level": 46
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Magic": 12000.0,
     "Woodcutting": 2500.0,
@@ -1843,6 +1897,7 @@
      "level": 45
     }
    ],
+   "length": "Medium",
    "xpChoices": [
     "Four magic lamps offering a total of 20,000 Slayer Slayer XP, 5,000 Thieving Thieving XP, 30,000 Strength Strength XP, and 5,000 Magic Magic XP"
    ]
@@ -1865,6 +1920,7 @@
      "quest": "NATURE_SPIRIT"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Farming": 3500.0,
     "Attack": 2000.0,
@@ -1909,6 +1965,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Herblore": 3500.0,
     "Thieving": 2500.0
@@ -1959,6 +2016,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "rewardItems": [
     {
      "name": "Steel gauntlets",
@@ -1982,6 +2040,7 @@
      "level": 30
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 15000.0
    },
@@ -2007,6 +2066,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/fightarena/FightArena.java",
    "qpReward": 2,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Attack": 12175.0,
     "Thieving": 2175.0
@@ -2027,6 +2087,7 @@
      "level": 10
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Fishing": 2437.0
    }
@@ -2061,6 +2122,7 @@
      "quest": "FISHING_CONTEST"
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Cooking": 5000.0,
     "Farming": 5000.0
@@ -2083,7 +2145,8 @@
      "type": "quest",
      "quest": "THE_DIG_SITE"
     }
-   ]
+   ],
+   "length": "Short"
   },
   "THE_FREMENNIK_ISLES": {
    "name": "The Fremennik Isles",
@@ -2143,6 +2206,7 @@
      "text": "46 Crafting if an Ironman"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Construction": 5000.0,
     "Crafting": 5000.0,
@@ -2177,6 +2241,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Agility": 2812.4,
     "Attack": 2812.4,
@@ -2209,6 +2274,7 @@
      "level": 25
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Farming": 5000.0
    }
@@ -2222,6 +2288,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/gertrudescat/GertrudesCat.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Cooking": 1525.0
    }
@@ -2256,6 +2323,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Prayer": 2400.0
    },
@@ -2304,6 +2372,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Mining": 2500.0,
     "Smithing": 2500.0,
@@ -2334,6 +2403,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Thieving": 1000.0,
     "Crafting": 1000.0
@@ -2355,6 +2425,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Attack": 18400.0,
     "Agility": 7900.0,
@@ -2407,6 +2478,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Prayer": 6000.0,
     "Crafting": 3000.0,
@@ -2480,6 +2552,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Woodcutting": 60000.0,
     "Agility": 25000.0,
@@ -2509,6 +2582,7 @@
      "level": 49
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Thieving": 1000.0,
     "Crafting": 9000.0
@@ -2533,6 +2607,7 @@
      "level": 35
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Strength": 22000.0
    }
@@ -2546,6 +2621,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/hazeelcult/HazeelCult.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "rewardItems": [
     {
      "name": "Hazeel's mark",
@@ -2614,6 +2690,7 @@
      "quest": "DRAGON_SLAYER_I"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Attack": 3075.0,
     "Defence": 3075.0,
@@ -2648,6 +2725,7 @@
      "level": 20
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Prayer": 11000.0,
     "Defence": 15300.0
@@ -2673,6 +2751,7 @@
      "quest": "ALFRED_GRIMHANDS_BARCRAWL"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Magic": 4662.5,
     "Strength": 4662.5,
@@ -2710,6 +2789,7 @@
      "quest": "GERTRUDES_CAT"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 4500.0,
     "Agility": 4000.0,
@@ -2752,6 +2832,7 @@
      "level": 7
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Attack": 2000.0,
     "Strength": 2000.0,
@@ -2779,6 +2860,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Attack": 600.0,
     "Defence": 600.0,
@@ -2807,6 +2889,7 @@
      "boostable": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Herblore": 775.0
    }
@@ -2847,6 +2930,7 @@
      "level": 65
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Defence": 33000.0,
     "Magic": 5000.0
@@ -2905,6 +2989,7 @@
      "boostable": false
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Agility": 8000.0,
     "Fishing": 8000.0,
@@ -3006,6 +3091,7 @@
      "boostable": true
     }
    ],
+   "length": "Long",
    "lamps": [
     {
      "count": 4,
@@ -3063,6 +3149,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Woodcutting": 1500.0,
     "Crafting": 1500.0
@@ -3104,6 +3191,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Mining": 3000.0
    }
@@ -3173,6 +3261,7 @@
      "text": "Access to the following altars: \nAir, Earth, Fire, Water"
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Magic": 5000.0,
     "Runecraft": 5000.0
@@ -3235,6 +3324,7 @@
      "text": "68 Agility (but higher is better)"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Construction": 10000.0,
     "Firemaking": 40000.0,
@@ -3261,6 +3351,7 @@
      "state": "started"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 1000.0,
     "Prayer": 1000.0
@@ -3286,6 +3377,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/merlinscrystal/MerlinsCrystal.java",
    "qpReward": 6,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Firemaking": 1000.0
    },
@@ -3326,6 +3418,7 @@
      "quest": "TREE_GNOME_VILLAGE"
     }
    ],
+   "length": "Long",
    "xpChoices": [
     "Speaking to Daero after the quest gives the choice of either, 35,000 experience in Attack and Defence and 20,000 experience in Strength and Hitpoints OR 35,000 experience in Strength and Hitpoints and 20,000 experience in Attack and Defence. The skills you tell Daero you want to focus on will receive 35,000 XP each, and the others 20,000 each."
    ]
@@ -3394,6 +3487,7 @@
      "level": 60
     }
    ],
+   "length": "Very Long",
    "xpReward": {
     "Slayer": 80000.0,
     "Agility": 60000.0,
@@ -3433,6 +3527,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/monksfriend/MonksFriend.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Woodcutting": 2000.0
    }
@@ -3453,6 +3548,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Prayer": 2000.0,
     "Attack": 1000.0
@@ -3497,6 +3593,7 @@
      "level": 50
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 40000.0,
     "Hitpoints": 25000.0
@@ -3523,6 +3620,7 @@
      "quest": "MOURNINGS_END_PART_I"
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Agility": 60000.0
    },
@@ -3543,6 +3641,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/murdermystery/MurderMystery.java",
    "qpReward": 3,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Crafting": 1406.0
    }
@@ -3584,6 +3683,7 @@
      "text": "At least 60% favor in the Tai Bwo Wannai Cleanup minigame"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Herblore": 10000.0,
     "Farming": 5000.0
@@ -3607,6 +3707,7 @@
      "quest": "PRIEST_IN_PERIL"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 3000.0,
     "Defence": 2000.0,
@@ -3622,6 +3723,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/observatoryquest/ObservatoryQuest.java",
    "qpReward": 2,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Crafting": 2250.0
    }
@@ -3652,6 +3754,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Defence": 12000.0
    }
@@ -3702,6 +3805,7 @@
      "boostable": true
     }
    ],
+   "length": "Long",
    "lamps": [
     {
      "count": 2,
@@ -3723,6 +3827,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/plaguecity/PlagueCity.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Mining": 2425.0
    },
@@ -3743,6 +3848,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/priestinperil/PriestInPeril.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Prayer": 1406.0
    }
@@ -3770,6 +3876,7 @@
      "quest": "X_MARKS_THE_SPOT"
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Thieving": 2000.0
    }
@@ -3783,6 +3890,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/ragandboneman/RagAndBoneManI.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Cooking": 500.0,
     "Prayer": 500.0
@@ -3834,6 +3942,7 @@
      "text": "Partial completion of Zogre Flesh Eaters"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Prayer": 5000.0
    },
@@ -3868,6 +3977,7 @@
      "text": "Started The Giant Dwarf"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 4500.0
    },
@@ -3898,7 +4008,8 @@
      "skill": "Cooking",
      "level": 10
     }
-   ]
+   ],
+   "length": "Short"
   },
   "RECIPE_FOR_DISASTER_DWARF": {
    "name": "RFD - Mountain Dwarf",
@@ -3924,6 +4035,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Slayer": 1000.0,
     "Cooking": 1000.0
@@ -3953,6 +4065,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Cooking": 1000.0,
     "Farming": 1000.0,
@@ -3997,6 +4110,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Cooking": 1000.0,
     "Crafting": 1000.0,
@@ -4050,6 +4164,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Cooking": 2500.0,
     "Magic": 2500.0
@@ -4083,6 +4198,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Cooking": 7000.0
    }
@@ -4122,6 +4238,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Cooking": 10000.0,
     "Agility": 10000.0
@@ -4171,6 +4288,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Cooking": 4000.0,
     "Hitpoints": 4000.0
@@ -4208,6 +4326,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Woodcutting": 1500.0,
     "Cooking": 1500.0,
@@ -4278,6 +4397,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Short",
    "lamps": [
     {
      "count": 1,
@@ -4315,6 +4435,7 @@
      "quest": "DRUIDIC_RITUAL"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Prayer": 1000.5,
     "Herblore": 1000.5,
@@ -4346,6 +4467,7 @@
      "boostable": true
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Agility": 13750.0
    }
@@ -4374,6 +4496,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Strength": 10000.0
    },
@@ -4416,6 +4539,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Agility": 5000.0,
     "Slayer": 5000.0,
@@ -4474,6 +4598,7 @@
      "blocking": false
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Fishing": 7000.0,
     "Prayer": 7000.0,
@@ -4506,6 +4631,7 @@
      "level": 31
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Strength": 6625.0
    }
@@ -4526,6 +4652,7 @@
      "boostable": true
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Fishing": 7175.0
    }
@@ -4560,6 +4687,7 @@
      "level": 5
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Herblore": 2000.0,
     "Crafting": 2000.0
@@ -4588,7 +4716,8 @@
      "level": 30,
      "boostable": true
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "SHEEP_HERDER": {
    "name": "Sheep Herder",
@@ -4599,6 +4728,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/sheepherder/SheepHerder.java",
    "qpReward": 4,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Hunter": 1000.0
    }
@@ -4627,6 +4757,7 @@
      "level": 32
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Crafting": 3875.0
    }
@@ -4646,6 +4777,7 @@
      "level": 15
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Smithing": 6000.0
    }
@@ -4688,6 +4820,7 @@
      "level": 30
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Crafting": 3500.0,
     "Runecraft": 3500.0,
@@ -4703,6 +4836,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/asoulsbane/ASoulsBane.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Defence": 500.0,
     "Hitpoints": 500.0
@@ -4746,7 +4880,8 @@
      "text": "On the Normal spellbook",
      "blocking": false
     }
-   ]
+   ],
+   "length": "Short"
   },
   "SWAN_SONG": {
    "name": "Swan Song",
@@ -4805,6 +4940,7 @@
      "level": 42
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Magic": 15000.0,
     "Prayer": 10000.0,
@@ -4860,6 +4996,7 @@
      "text": "65 Fishing for Raw Karambwan if any type of Ironman account, if you burn the one given to you."
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Cooking": 5000.0,
     "Fishing": 5000.0,
@@ -4881,6 +5018,7 @@
      "quest": "ICTHLARINS_LITTLE_HELPER"
     }
    ],
+   "length": "Medium",
    "lamps": [
     {
      "count": 2,
@@ -4938,6 +5076,7 @@
      "level": 10
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Mining": 1500.0
    }
@@ -4981,6 +5120,7 @@
      "level": 38
     }
    ],
+   "length": "Medium",
    "lamps": [
     {
      "count": 3,
@@ -5030,6 +5170,7 @@
      "level": 20
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Crafting": 1000.0
    }
@@ -5055,6 +5196,7 @@
      "level": 40
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Ranged": 10500.0,
     "Fletching": 8000.0
@@ -5096,6 +5238,7 @@
      "level": 10
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Runecraft": 5000.0
    }
@@ -5146,6 +5289,7 @@
      "text": "35 Smithing (or any of the other skill requirements)"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Woodcutting": 1000.0,
     "Mining": 1000.0,
@@ -5175,6 +5319,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "lamps": [
     {
      "count": 2,
@@ -5205,6 +5350,7 @@
      "level": 10
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Construction": 1000.0,
     "Crafting": 500.0,
@@ -5220,6 +5366,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/treegnomevillage/TreeGnomeVillage.java",
    "qpReward": 2,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Attack": 11450.0
    },
@@ -5247,6 +5394,7 @@
      "boostable": true
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Thieving": 1775.0
    }
@@ -5270,6 +5418,7 @@
      "level": 28
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Agility": 8000.0,
     "Strength": 4000.0
@@ -5303,6 +5452,7 @@
      "text": "15 Agility (47+ Agility is recommended)"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Agility": 2000.0
    }
@@ -5326,6 +5476,7 @@
      "level": 25
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Agility": 3000.0,
     "Attack": 3000.0
@@ -5357,6 +5508,7 @@
      "quest": "X_MARKS_THE_SPOT"
     }
    ],
+   "length": "Short",
    "lamps": [
     {
      "count": 2,
@@ -5406,6 +5558,7 @@
      "quest": "PRIEST_IN_PERIL"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Slayer": 5000.0
    }
@@ -5448,6 +5601,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Magic": 15250.0
    }
@@ -5461,6 +5615,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/waterfallquest/WaterfallQuest.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Strength": 13750.0,
     "Attack": 13750.0
@@ -5485,6 +5640,7 @@
      "level": 35
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Runecraft": 8000.0,
     "Defence": 2000.0
@@ -5506,6 +5662,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/witchshouse/WitchsHouse.java",
    "qpReward": 4,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Hitpoints": 6325.0
    }
@@ -5543,6 +5700,7 @@
      "level": 30
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Fletching": 2000.0,
     "Ranged": 2000.0,
@@ -5572,6 +5730,7 @@
      "level": 12
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Hunter": 1500.0,
     "Runecraft": 500.0
@@ -5595,6 +5754,7 @@
      "quest": "CLIENT_OF_KOUREND"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Mining": 500.0,
     "Smithing": 500.0
@@ -5663,6 +5823,7 @@
      "from": "wiki"
     }
    ],
+   "length": "Very Long",
    "xpReward": {
     "Agility": 40000.0,
     "Construction": 40000.0,
@@ -5730,6 +5891,7 @@
      "quest": "HEROES_QUEST"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Slayer": 50000.0,
     "Crafting": 50000.0,
@@ -5796,6 +5958,7 @@
      "level": 49
     }
    ],
+   "length": "Long",
    "lamps": [
     {
      "count": 6,
@@ -5835,6 +5998,7 @@
      "level": 26
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 4000.0,
     "Construction": 3200.0
@@ -5849,6 +6013,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/aporcineofinterest/APorcineOfInterest.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Very Short",
    "xpReward": {
     "Slayer": 1000.0
    }
@@ -5927,6 +6092,7 @@
      "blocking": false
     }
    ],
+   "length": "Long",
    "lamps": [
     {
      "count": 2,
@@ -5960,6 +6126,7 @@
      "quest": "A_TASTE_OF_HOPE"
     }
    ],
+   "length": "Medium",
    "lamps": [
     {
      "count": 4,
@@ -5996,6 +6163,7 @@
      "level": 15
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 1000.0
    }
@@ -6035,6 +6203,7 @@
      "blocking": false
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Herblore": 2500.0,
     "Construction": 2500.0
@@ -6055,6 +6224,7 @@
      "level": 20
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Farming": 10000.0
    }
@@ -6103,6 +6273,7 @@
      "boostable": false
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Agility": 60000.0,
     "Thieving": 50000.0,
@@ -6117,7 +6288,8 @@
    "gameId": 3450,
    "helperFile": "src/main/java/com/questhelper/helpers/quests/childrenofthesun/ChildrenOfTheSun.java",
    "qpReward": 1,
-   "requires": []
+   "requires": [],
+   "length": "Very Short"
   },
   "DEFENDER_OF_VARROCK": {
    "name": "Defender of Varrock",
@@ -6172,6 +6344,7 @@
      "quest": "DEMON_SLAYER"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Smithing": 15000.0,
     "Hunter": 15000.0
@@ -6221,6 +6394,7 @@
      "quest": "EAGLES_PEAK"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Hunter": 4500.0,
     "Construction": 800.0,
@@ -6266,6 +6440,7 @@
      "level": 10
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Slayer": 40000.0,
     "Runecraft": 5000.0,
@@ -6292,6 +6467,7 @@
      "quest": "CHILDREN_OF_THE_SUN"
     }
    ],
+   "length": "Very Short",
    "xpReward": {
     "Woodcutting": 2000.0
    }
@@ -6310,6 +6486,7 @@
      "quest": "CHILDREN_OF_THE_SUN"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Thieving": 3000.0
    }
@@ -6422,6 +6599,7 @@
      ]
     }
    ],
+   "length": "Very Long",
    "xpReward": {
     "Thieving": 80000.0,
     "Farming": 75000.0,
@@ -6454,6 +6632,7 @@
      "boostable": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Thieving": 6000.0
    }
@@ -6482,6 +6661,7 @@
      "level": 32
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Thieving": 10000.0,
     "Agility": 7500.0,
@@ -6514,6 +6694,7 @@
      "quest": "CHILDREN_OF_THE_SUN"
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Cooking": 8000.0
    }
@@ -6552,6 +6733,7 @@
      "quest": "TWILIGHTS_PROMISE"
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Mining": 8000.0,
     "Thieving": 8000.0,
@@ -6607,6 +6789,7 @@
      "level": 37
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Mining": 40000.0,
     "Thieving": 40000.0,
@@ -6646,6 +6829,7 @@
      "level": 52
     }
    ],
+   "length": "Long",
    "xpReward": {
     "Thieving": 55000.0,
     "Runecraft": 25000.0,
@@ -6685,6 +6869,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/thebirdsandthewasps/TheBirdsAndTheWasps.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Hunter": 1000.0,
     "Fletching": 250.0
@@ -6724,6 +6909,7 @@
      "level": 36
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Slayer": 10000.0,
     "Hunter": 4000.0,
@@ -6760,6 +6946,7 @@
      "level": 35
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Construction": 5000.0,
     "Cooking": 5000.0,
@@ -6782,6 +6969,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/pandemonium/Pandemonium.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Sailing": 400.0
    },
@@ -6826,6 +7014,7 @@
      "blocking": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Smithing": 1000.0,
     "Sailing": 800.0
@@ -6862,6 +7051,7 @@
      "blocking": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Sailing": 1400.0,
     "Fishing": 1000.0
@@ -6925,6 +7115,7 @@
      "boostable": true
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Sailing": 10000.0,
     "Slayer": 8000.0
@@ -6956,6 +7147,7 @@
      "boostable": false
     }
    ],
+   "length": "Medium",
    "xpReward": {
     "Sailing": 15000.0,
     "Smithing": 5000.0
@@ -7039,6 +7231,7 @@
      "boostable": false
     }
    ],
+   "length": "Very Long",
    "lamps": [
     {
      "count": 6,
@@ -7101,6 +7294,7 @@
      "boostable": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Crafting": 10000.0,
     "Sailing": 12500.0,
@@ -7130,6 +7324,7 @@
      "boostable": false
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Agility": 2500.0,
     "Thieving": 2500.0
@@ -7164,6 +7359,7 @@
      "level": 32
     }
    ],
+   "length": "Short",
    "xpReward": {
     "Farming": 10000.0,
     "Cooking": 2000.0,
@@ -7196,6 +7392,7 @@
    "helperFile": "src/main/java/com/questhelper/helpers/quests/daddyshome/DaddysHome.java",
    "qpReward": 1,
    "requires": [],
+   "length": "Short",
    "xpReward": {
     "Construction": 944.0
    },
@@ -7247,6 +7444,7 @@
      "boostable": false
     }
    ],
+   "length": "Medium",
    "xpChoices": [
     "Two magic lamps offering a total of 10,000 Prayer Prayer XP and 10,000 Slayer Slayer XP"
    ]
@@ -7263,7 +7461,8 @@
      "type": "quest",
      "quest": "RUNE_MYSTERIES"
     }
-   ]
+   ],
+   "length": "Very Short"
   },
   "BEAR_YOUR_SOUL": {
    "name": "Bear Your Soul",
@@ -7272,7 +7471,8 @@
    "difficulty": "Miniquest",
    "gameId": 5,
    "helperFile": "src/main/java/com/questhelper/helpers/quests/bearyoursoul/BearYourSoul.java",
-   "requires": []
+   "requires": [],
+   "length": "Short"
   },
   "ALFRED_GRIMHANDS_BARCRAWL": {
    "name": "Alfred Grimhand's Barcrawl",
@@ -7281,7 +7481,8 @@
    "difficulty": "Miniquest",
    "gameId": 4,
    "helperFile": "src/main/java/com/questhelper/helpers/miniquests/alfredgrimhandsbarcrawl/AlfredGrimhandsBarcrawl.java",
-   "requires": []
+   "requires": [],
+   "length": "Medium"
   },
   "CURSE_OF_THE_EMPTY_LORD": {
    "name": "Curse of the Empty Lord",
@@ -7301,7 +7502,8 @@
      "quest": "THE_RESTLESS_GHOST",
      "state": "started"
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "ENCHANTED_KEY": {
    "name": "The Enchanted Key",
@@ -7315,7 +7517,8 @@
      "type": "quest",
      "quest": "MAKING_HISTORY"
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "THE_GENERALS_SHADOW": {
    "name": "The General's Shadow",
@@ -7333,7 +7536,8 @@
      "type": "quest",
      "quest": "FIGHT_ARENA"
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "SKIPPY_AND_THE_MOGRES": {
    "name": "Skippy and the Mogres",
@@ -7348,7 +7552,8 @@
      "skill": "Cooking",
      "level": 20
     }
-   ]
+   ],
+   "length": "Very Short"
   },
   "THE_MAGE_ARENA": {
    "name": "Mage Arena I",
@@ -7363,7 +7568,8 @@
      "skill": "Magic",
      "level": 60
     }
-   ]
+   ],
+   "length": "Short"
   },
   "LAIR_OF_TARN_RAZORLOR": {
    "name": "Lair of Tarn Razorlor",
@@ -7382,7 +7588,8 @@
      "skill": "Slayer",
      "level": 40
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "FAMILY_PEST": {
    "name": "Family Pest",
@@ -7396,7 +7603,8 @@
      "type": "quest",
      "quest": "FAMILY_CREST"
     }
-   ]
+   ],
+   "length": "Short"
   },
   "THE_MAGE_ARENA_II": {
    "name": "Mage Arena II",
@@ -7427,7 +7635,8 @@
      "type": "other",
      "text": "Unlocked Flames of Zamorak"
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "IN_SEARCH_OF_KNOWLEDGE": {
    "name": "In Search of Knowledge",
@@ -7436,7 +7645,8 @@
    "difficulty": "Miniquest",
    "gameId": 78,
    "helperFile": "src/main/java/com/questhelper/helpers/quests/insearchofknowledge/InSearchOfKnowledge.java",
-   "requires": []
+   "requires": [],
+   "length": "Medium"
   },
   "HOPESPEARS_WILL": {
    "name": "Hopespear's Will",
@@ -7469,7 +7679,8 @@
      "level": 50,
      "boostable": false
     }
-   ]
+   ],
+   "length": "Short"
   },
   "HIS_FAITHFUL_SERVANTS": {
    "name": "His Faithful Servants",
@@ -7483,7 +7694,8 @@
      "type": "quest",
      "quest": "PRIEST_IN_PERIL"
     }
-   ]
+   ],
+   "length": "Very Short"
   },
   "BARBARIAN_TRAINING": {
    "name": "Barbarian Training",
@@ -7535,7 +7747,8 @@
      "level": 5,
      "boostable": true
     }
-   ]
+   ],
+   "length": "Medium"
   },
   "VALE_TOTEMS": {
    "name": "Vale Totems",
@@ -11209,6 +11422,7 @@
    ],
    "requires": [],
    "qpReward": 1,
+   "length": "Short",
    "lamps": [
     {
      "count": 1,

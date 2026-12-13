@@ -177,6 +177,8 @@ public class ShowcaseTest
 		WindowPreviewTest.save(v[0], new File(dir, "13-boss-tab.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectBlocks());
 		WindowPreviewTest.save(v[0], new File(dir, "14-block-and-skip.png"));
+		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("80 Agility"));
+		WindowPreviewTest.save(v[0], new File(dir, "16-skill-goal.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Ardougne Hard Diary"));
 		WindowPreviewTest.saveTall(v[0], new File(dir, "tall.png"));
 		BufferedImage diary = ImageIO.read(new File(dir, "tall.png"));

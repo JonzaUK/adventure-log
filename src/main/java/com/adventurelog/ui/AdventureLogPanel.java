@@ -304,6 +304,7 @@ public class AdventureLogPanel extends PluginPanel
 		data.bosses.keySet().forEach(b -> allGoals.add(new Goal("boss", b, b + " (boss)")));
 		Planner.CAPES.forEach((k, n) -> allGoals.add(new Goal("cape", k, n)));
 		planner.caTiers().forEach(t -> allGoals.add(new Goal("ca", t, "Combat Achievements: " + t)));
+		Planner.SKILLS.forEach(s -> allGoals.add(new Goal("skill", Planner.skillKey(s, 99), "99 " + s + " (skill)")));
 		data.items.forEach((k, it) -> {
 			if (!it.materialOnly && !it.recipes.isEmpty() || !it.drops.isEmpty() && !it.materialOnly)
 			{
@@ -337,8 +338,17 @@ public class AdventureLogPanel extends PluginPanel
 		{
 			goalModel.addElement(new Goal("multi", "", "★ " + Planner.MY_GOALS + " (" + mine + ")"));
 		}
+		String typed = Planner.parseSkillGoal(q);
+		if (typed != null)
+		{
+			goalModel.addElement(new Goal("skill", typed, Planner.skillGoalName(typed) + " (skill)"));
+		}
 		for (Goal g : allGoals)
 		{
+			if (typed != null && "skill".equals(g.kind) && g.key.equals(typed))
+			{
+				continue;
+			}
 			if (goalModel.size() >= MAX_RESULTS)
 			{
 				break;

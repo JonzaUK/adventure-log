@@ -270,6 +270,8 @@ public class AdventureLogView extends JPanel
 		data.bosses.keySet().forEach(b -> allGoals.add(new Goal("boss", b, b)));
 		Planner.CAPES.forEach((k, n) -> allGoals.add(new Goal("cape", k, n)));
 		planner.caTiers().forEach(t -> allGoals.add(new Goal("ca", t, "Combat Achievements: " + t)));
+		// 99 in each skill; any other level is found by typing it, e.g. "70 agility"
+		Planner.SKILLS.forEach(s -> allGoals.add(new Goal("skill", Planner.skillKey(s, 99), "99 " + s)));
 		data.items.forEach((k, it) -> {
 			if (!it.materialOnly && (!it.recipes.isEmpty() || !it.drops.isEmpty()))
 			{
@@ -293,7 +295,7 @@ public class AdventureLogView extends JPanel
 			}
 		});
 		allGoals.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
-		search.setToolTipText("Search quests, diaries, bosses and items");
+		search.setToolTipText("Search quests, diaries, bosses and items, or type a skill goal like \"70 agility\"");
 		Osrs.field(search);
 		search.getDocument().addDocumentListener(new DocumentListener()
 		{
@@ -340,10 +342,11 @@ public class AdventureLogView extends JPanel
 				{
 					boolean ok = !account.levels.isEmpty() && ready(g);
 					l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font>"
-						+ (account.levels.isEmpty() || "ca".equals(g.kind) || "cape".equals(g.kind) ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
+						+ (account.levels.isEmpty() || "ca".equals(g.kind) || "cape".equals(g.kind) || "skill".equals(g.kind) ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
 				}
 				l.setFont(Ui.body());
-				l.setIcon("item".equals(g.kind) ? itemIcon(g.key, goals::repaint) : null);
+				BufferedImage sk = "skill".equals(g.kind) ? actions.skillIcon(g.key.split(":")[0]) : null;
+				l.setIcon("item".equals(g.kind) ? itemIcon(g.key, goals::repaint) : sk != null ? new ImageIcon(sk.getScaledInstance(16, 16, java.awt.Image.SCALE_SMOOTH)) : null);
 				l.setIconTextGap(6);
 				l.setBorder(BorderFactory.createEmptyBorder(3, 4, 3, 4));
 				l.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
@@ -364,7 +367,7 @@ public class AdventureLogView extends JPanel
 		JPanel cats = new JPanel(new GridLayout(2, 0, 2, 2));
 		cats.setOpaque(false);
 		ButtonGroup cg = new ButtonGroup();
-		String[][] kinds = {{"all", "All"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}, {"big", "Capes/CAs"}};
+		String[][] kinds = {{"all", "All"}, {"closest", "Closest"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}, {"skill", "Skills"}, {"big", "Capes/CAs"}};
 		for (String[] k : kinds)
 		{
 			JToggleButton b = Osrs.toggle(k[1], null, k[0].equals(category));
@@ -426,6 +429,12 @@ public class AdventureLogView extends JPanel
 		{
 			goalModel.addElement(new Goal("multi", "", Planner.MY_GOALS));
 		}
+		// "70 agility" or "agility 70": a skill level goal
+		String typed = Planner.parseSkillGoal(q);
+		if (typed != null && ("all".equals(category) || "skill".equals(category)))
+		{
+			goalModel.addElement(new Goal("skill", typed, Planner.skillGoalName(typed)));
+		}
 		if ("closest".equals(category))
 		{
 			if (closest == null)
@@ -458,6 +467,10 @@ public class AdventureLogView extends JPanel
 			if (goalModel.size() >= 300)
 			{
 				break;
+			}
+			if (typed != null && "skill".equals(g.kind) && g.key.equals(typed))
+			{
+				continue;
 			}
 			if (("all".equals(category) || category.equals(g.kind) || "big".equals(category) && ("cape".equals(g.kind) || "ca".equals(g.kind))) && (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q)))
 			{
@@ -517,7 +530,7 @@ public class AdventureLogView extends JPanel
 		}
 		else
 		{
-			head.add(Ui.link("Wiki", Ui.wiki(r.goal), Ui.small()));
+			head.add(Ui.link("Wiki", Ui.wiki(r.skillGoal != null ? r.skillGoal : r.goal), Ui.small()));
 			boolean in = actions.myGoals().stream().anyMatch(m -> m[0].equals(g.kind) && m[1].equals(g.key));
 			Osrs.StoneButton add = Osrs.button(in ? "In my goals ✓" : "+ Add to my goals");
 			add.setFont(Ui.small());

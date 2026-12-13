@@ -290,6 +290,32 @@ public class PlannerTest
 		assertTrue(off.boosts == false && journey("DRAGON_SLAYER_II", off).steps.stream().allMatch(s -> s.boosts.isEmpty()));
 	}
 
+	/** "70 Agility" is a goal: quests that give Agility XP come first, then the training left. */
+	@Test
+	public void skillGoals()
+	{
+		assertEquals("Agility:70", Planner.parseSkillGoal("70 agility"));
+		assertEquals("Fishing:99", Planner.parseSkillGoal("Fishing 99"));
+		assertEquals(null, Planner.parseSkillGoal("120 fishing"));
+		Account a = fresh(true);
+		// Waterfall Quest's 13,750 Attack XP takes far less time than training it, so it comes first
+		Route at = planner.planGoal("skill", "Attack:40", a, price);
+		Route.Journey aj = planner.journey(at, a, price);
+		assertEquals("Waterfall Quest", aj.steps.stream().filter(s -> s.quest != null && s.levels.containsKey("Attack")).findFirst().get().quest.name);
+		Route r = planner.planGoal("skill", "Agility:70", a, price);
+		assertEquals("70 Agility", r.goal);
+		Route.Journey j = planner.journey(r, a, price);
+		j.steps.forEach(s -> System.out.println("skill goal step: " + s.text() + " " + s.levels.keySet() + (s.hours != null ? " " + Math.round(s.hours) + "h" : "")));
+		Route.Step last = j.steps.get(j.steps.size() - 1);
+		assertTrue(last.levels.containsKey("Agility") && last.levels.get("Agility")[1] == 70);
+		assertTrue(last.hours != null && last.hours > 0);
+		// Herblore can't be trained before Druidic Ritual
+		Route h = planner.planGoal("skill", "Herblore:50", a, price);
+		assertTrue(h.quests.stream().anyMatch(q -> q.key.equals("DRUIDIC_RITUAL")));
+		a.levels.put("Agility", 70);
+		assertEquals(null, planner.distance("skill", "Agility:70", "70 Agility", a, price));
+	}
+
 	private Route.Journey journey(String quest, Account a)
 	{
 		Route r = planner.planQuest(quest, a, price);

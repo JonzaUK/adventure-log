@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.ToLongFunction;
@@ -174,6 +175,45 @@ public class Planner
 				if (fresh > 4)
 				{
 					continue; // a long chain of quests is not a shortcut
+				}
+				if (route.skillGoal != null)
+				{
+					// a skill goal is a long grind, so compare time: the training the XP saves against the quests
+					// and any levels they need
+					double savedHours = 0;
+					double questTime = 0;
+					for (Route.QuestStep s : r.quests)
+					{
+						if (s.done || taken.contains(s.key))
+						{
+							continue;
+						}
+						GameData.Quest q = data.quests.get(s.key);
+						questTime += questHours(q);
+						Double x = q.xpReward.get(route.skillGoal);
+						Double l = left.get(route.skillGoal);
+						if (x != null && l != null && l > 0)
+						{
+							double from = xpForLevel(route.skills.get(0).train) - l;
+							Double h = trainingHours(route.skillGoal, from, from + Math.min(x, l), a.ironman);
+							savedHours += h != null ? h : 0;
+						}
+					}
+					for (Route.SkillNeed s : r.skills)
+					{
+						if (!s.met() && !s.skill.equals(route.skillGoal))
+						{
+							Double h = trainingHours(s.skill, startXp(a, s.skill), xpForLevel(s.train), a.ironman);
+							questTime += h != null ? h : 1;
+						}
+					}
+					double score = savedHours / Math.max(questTime, 0.25);
+					if (savedHours > 0 && score >= 1 && score > bestScore)
+					{
+						best = e.getKey();
+						bestScore = score;
+					}
+					continue;
 				}
 				for (Route.SkillNeed s : r.skills)
 				{
@@ -1201,8 +1241,91 @@ public class Planner
 				return planCape(key, a, price);
 			case "ca":
 				return planCa(key, a, price);
+			case "skill":
+				return planSkill(key, a, price);
 			default:
 				return planQuest(key, a, price);
+		}
+	}
+
+	/** A skill goal's key: "Fishing:99". */
+	public static String skillKey(String skill, int level)
+	{
+		return skill + ":" + level;
+	}
+
+	/** "99 Fishing" for the key "Fishing:99". */
+	public static String skillGoalName(String key)
+	{
+		String[] p = key.split(":");
+		return p[1] + " " + p[0];
+	}
+
+	/** Reads "70 agility", "agility 70" or "99 fishing" as a skill goal key, or null. */
+	public static String parseSkillGoal(String text)
+	{
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("^\\s*(?:(\\d{1,2})\\s+([a-z]+)|([a-z]+)\\s+(\\d{1,2}))\\s*$", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text);
+		if (!m.matches())
+		{
+			return null;
+		}
+		int level = Integer.parseInt(m.group(1) != null ? m.group(1) : m.group(4));
+		String word = (m.group(2) != null ? m.group(2) : m.group(3)).toLowerCase(Locale.ROOT);
+		if (level < 2 || level > 99)
+		{
+			return null;
+		}
+		for (String s : SKILLS)
+		{
+			if (s.toLowerCase(Locale.ROOT).equals(word) || "runecrafting".equals(word) && "Runecraft".equals(s))
+			{
+				return skillKey(s, level);
+			}
+		}
+		return null;
+	}
+
+	private static List<Req> skillReqs(String key)
+	{
+		String[] p = key.split(":");
+		Req r = new Req();
+		r.type = "skill";
+		r.skill = p[0];
+		r.level = Integer.parseInt(p[1]);
+		return Collections.singletonList(r);
+	}
+
+	/**
+	 * A skill level goal: quests whose XP gets you part of the way first (and any quest the skill needs to
+	 * be trained at all, like Druidic Ritual for Herblore), then the training left, with an hours estimate.
+	 */
+	public Route planSkill(String key, Account a, ToLongFunction<String> price)
+	{
+		Route r = plan(skillGoalName(key), skillReqs(key), null, a, price);
+		r.skillGoal = key.split(":")[0];
+		return r;
+	}
+
+	/**
+	 * Rough hours a quest takes, from the Wiki's length. A planning estimate (the Wiki gives no times), used
+	 * only to compare a quest with the training its XP saves.
+	 */
+	static double questHours(GameData.Quest q)
+	{
+		switch (q.length == null ? "" : q.length)
+		{
+			case "Very Short":
+				return 0.25;
+			case "Short":
+				return 0.5;
+			case "Medium":
+				return 1;
+			case "Long":
+				return 2;
+			case "Very Long":
+				return 4;
+			default:
+				return effort(q) / 2;
 		}
 	}
 
@@ -1504,6 +1627,14 @@ public class Planner
 		else if ("item".equals(kind) && a.owns(key))
 		{
 			return null;
+		}
+		else if ("skill".equals(kind))
+		{
+			String[] p = key.split(":");
+			if (a.level(p[0]) >= Integer.parseInt(p[1]))
+			{
+				return null;
+			}
 		}
 		Route r = planGoal(kind, key, a, price);
 		if (forList && "boss".equals(kind) && r.quests.isEmpty() && r.skills.isEmpty() && r.others.isEmpty() && r.qp == null && r.combat == null)
@@ -2018,6 +2149,11 @@ public class Planner
 				{
 					addReqs(itemReqs(g[1]), g[1]);
 					out.goals.add(g[1]);
+				}
+				else if ("skill".equals(g[0]))
+				{
+					addReqs(skillReqs(g[1]), skillGoalName(g[1]));
+					out.goals.add(skillGoalName(g[1]));
 				}
 				else if ("cape".equals(g[0]))
 				{

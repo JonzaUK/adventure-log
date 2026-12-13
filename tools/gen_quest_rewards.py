@@ -220,6 +220,10 @@ def main():
             found_items[key] = reward_links(text)
             xp, choices = rewards(text)
             q = qs[key]
+            q.pop("length", None)
+            ln = re.search(r"\|\s*length\s*=\s*([^\n|}]+)", text)
+            if ln and plain(ln.group(1)).strip():
+                q["length"] = plain(ln.group(1)).strip()
             q.pop("xpReward", None)
             q.pop("xpChoices", None)
             q.pop("lamps", None)

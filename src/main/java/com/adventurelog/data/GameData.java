@@ -144,6 +144,8 @@ public class GameData
 		/** For entries not in RuneLite's Quest enum (diaries, some miniquests): the variable that marks them done. */
 		public DoneVar doneVar;
 		public int qpReward;
+		/** The Wiki's length: "Very Short", "Short", "Medium", "Long", "Very Long" (null when not given). */
+		public String length;
 		/** Fixed experience the quest gives on completion, by skill. */
 		public Map<String, Double> xpReward = Collections.emptyMap();
 		/** Rewards the planner can't spend (Monkey Madness I's packages and the like), as the Wiki words them. */

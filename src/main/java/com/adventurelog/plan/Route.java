@@ -21,6 +21,8 @@ public class Route
 	public Journey journey;
 	/** For a cape goal: its name, and how many of its quests or diaries are done out of how many. */
 	public String cape;
+	/** For a skill level goal: the skill. */
+	public String skillGoal;
 	public int capeDone;
 	public int capeTotal;
 	/** For a Combat Achievements tier goal. */
