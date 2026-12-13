@@ -260,6 +260,7 @@ public class AdventureLogPanel extends PluginPanel
 		StringBuilder h = new StringBuilder();
 		h.append("<h2>").append(esc(r.goal)).append("</h2>");
 		List<Route.QuestStep> todo = r.todo();
+		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
 		boolean nothing = todo.isEmpty() && r.skills.stream().allMatch(Route.SkillNeed::met)
 			&& (r.qp == null || r.qp.met()) && (r.combat == null || r.combat.met()) && r.others.stream().allMatch(o -> o.met || !o.blocking);
 		if (nothing)
@@ -271,7 +272,12 @@ public class AdventureLogPanel extends PluginPanel
 			h.append("<div class=next>Next: <a href='").append(wiki(r.next.name)).append("'>").append(esc(r.next.name)).append("</a>")
 				.append(r.next.startOnly ? " (start it)" : "").append("</div>");
 		}
-		else if (!todo.isEmpty())
+		else if (qpPlan != null && qpPlan.quests.stream().anyMatch(q -> q.ready))
+		{
+			Route.QuestStep n = qpPlan.quests.stream().filter(q -> q.ready).findFirst().get();
+			h.append("<div class=next>Next, for quest points: <a href='").append(wiki(n.name)).append("'>").append(esc(n.name)).append("</a></div>");
+		}
+		else if (r.skills.stream().anyMatch(s -> !s.met()))
 		{
 			h.append("<div class=next>Train the skills below before the next quest.</div>");
 		}
@@ -294,6 +300,19 @@ public class AdventureLogPanel extends PluginPanel
 		if (r.combat != null && !r.combat.met())
 		{
 			h.append("<p>Combat level: ").append(r.combat.have).append(" / ").append(r.combat.need).append("</p>");
+		}
+		if (qpPlan != null && !qpPlan.quests.isEmpty())
+		{
+			h.append("<h3>First, for quest points (").append(qpPlan.quests.size()).append(")</h3>");
+			h.append("<p class=dim>").append(qpPlan.enough() ? "These bring you to " + (qpPlan.base + qpPlan.gain) + " of " + qpPlan.need + "."
+				: "Only " + (qpPlan.base + qpPlan.gain) + " of " + qpPlan.need + " from quests you can do"
+				+ (Boolean.FALSE.equals(account.members) ? "; the rest need membership." : ".")).append("</p><ol>");
+			for (Route.QuestStep q : qpPlan.quests)
+			{
+				h.append("<li>").append(q.ready ? "" : "<span class=dim>").append("<a href='").append(wiki(q.name)).append("'>")
+					.append(esc(q.name)).append("</a> +").append(data.quests.get(q.key).qpReward).append(q.ready ? "" : "</span>").append("</li>");
+			}
+			h.append("</ol>");
 		}
 		if (!todo.isEmpty())
 		{

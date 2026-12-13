@@ -42,6 +42,7 @@ import net.runelite.api.ItemContainer;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
+import net.runelite.api.WorldType;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
@@ -414,6 +415,8 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 	private Account readAccount(boolean quests)
 	{
 		Account a = new Account();
+		// a free-to-play account can't log into a members world, and has no membership days left
+		a.members = client.getWorldType().contains(WorldType.MEMBERS) || client.getVarpValue(VarPlayerID.ACCOUNT_CREDIT) > 0;
 		for (Skill s : Skill.values())
 		{
 			if ("Overall".equals(s.getName()))

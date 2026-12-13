@@ -15,6 +15,8 @@ public class Account
 	public Integer qp;
 	public Integer kudos;
 	public boolean ironman;
+	/** Members account, or null if not known (then members quests are suggested too). */
+	public Boolean members;
 	/** Item name -> quantity across bank, equipment and inventory. Empty until the bank has been opened. */
 	public final Map<String, Integer> owned = new HashMap<>();
 	public boolean bankSeen;

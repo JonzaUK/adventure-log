@@ -161,6 +161,20 @@ public class WindowPreviewTest
 		save(v[0], new File(dir, "window-slayer.png"));
 		SwingUtilities.invokeAndWait(() -> click(v[0], "Yours"));
 		save(v[0], new File(dir, "window-slayer-yours.png"));
+		Account fresh = new Account();
+		for (String s : Planner.SKILLS)
+		{
+			fresh.levels.put(s, 1);
+		}
+		fresh.levels.put("Hitpoints", 10);
+		fresh.qp = 0;
+		fresh.members = false;
+		SwingUtilities.invokeAndWait(() -> {
+			v[0].update(fresh, null, null);
+			v[0].showTab(0);
+			v[0].selectGoal("Dragon Slayer I");
+		});
+		save(v[0], new File(dir, "window-fresh-ds1.png"));
 		assertTrue(new File(dir, "window-slayer.png").length() > 0);
 	}
 

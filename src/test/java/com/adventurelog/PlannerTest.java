@@ -101,6 +101,52 @@ public class PlannerTest
 		assertTrue(planner.planItem("Dragon scimitar", done, price).todo().isEmpty());
 	}
 
+	private static Account fresh(Boolean members)
+	{
+		Account a = new Account();
+		for (String s : Planner.SKILLS)
+		{
+			a.levels.put(s, 1);
+		}
+		a.levels.put("Hitpoints", 10);
+		a.qp = 0;
+		a.members = members;
+		return a;
+	}
+
+	@Test
+	public void questPointsPlanForAFreshAccount()
+	{
+		Account a = fresh(false);
+		Route r = planner.planQuest("DRAGON_SLAYER_I", a, price);
+		Route.QpPlan p = planner.planQuestPoints(r, a, price);
+		assertTrue(p.enough());
+		assertTrue(p.base + p.gain >= 32);
+		assertTrue(p.quests.get(0).ready);
+		// free-to-play: no members quests, and never the goal itself
+		assertTrue(p.quests.stream().noneMatch(q -> data.quests.get(q.key).members || q.key.equals("DRAGON_SLAYER_I")));
+		// prerequisites come before the quests that need them
+		List<String> keys = p.quests.stream().map(q -> q.key).collect(Collectors.toList());
+		for (Route.QuestStep q : p.quests)
+		{
+			for (com.adventurelog.data.Req req : data.quests.get(q.key).requires)
+			{
+				if ("quest".equals(req.type) && keys.contains(req.quest))
+				{
+					assertTrue(keys.indexOf(req.quest) < keys.indexOf(q.key));
+				}
+			}
+		}
+		// a free account can't reach 107 quest points
+		Route legends = planner.planQuest("LEGENDS_QUEST", fresh(false), price);
+		assertTrue(!planner.planQuestPoints(legends, fresh(false), price).enough());
+		assertTrue(planner.planQuestPoints(legends, fresh(true), price).enough());
+		// nothing to plan once the quest points are there
+		Account rich = fresh(true);
+		rich.qp = 40;
+		assertTrue(planner.planQuestPoints(planner.planQuest("DRAGON_SLAYER_I", rich, price), rich, price) == null);
+	}
+
 	@Test
 	public void ultorRingNeedsBothBosses()
 	{

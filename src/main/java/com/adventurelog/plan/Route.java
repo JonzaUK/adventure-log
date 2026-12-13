@@ -17,6 +17,24 @@ public class Route
 	public final List<String> kills = new ArrayList<>();
 	public final List<ItemStep> steps = new ArrayList<>();
 
+	/** Quests picked to earn the quest points a route needs (see Planner.planQuestPoints). */
+	public static class QpPlan
+	{
+		/** In order, prerequisites first. */
+		public final List<QuestStep> quests = new ArrayList<>();
+		/** Levels those quests need that you don't have yet. */
+		public final List<SkillNeed> skills = new ArrayList<>();
+		/** Quest points you'll have after the route's own quests, before these. */
+		public int base;
+		public int gain;
+		public int need;
+
+		public boolean enough()
+		{
+			return base + gain >= need;
+		}
+	}
+
 	public List<QuestStep> todo()
 	{
 		List<QuestStep> out = new ArrayList<>();

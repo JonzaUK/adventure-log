@@ -28,6 +28,9 @@ RuneLite's guide: https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
 The **Adventure Log** button in the sidebar opens two tabs:
 
 - **Goals**: search a quest, diary, boss or item; the route updates as you level and finish quests.
+  When a route needs more quest points than you'll have, it adds a "First, quests for quest points"
+  list: quests picked for the most quest points for the least effort (difficulty, levels to train,
+  prerequisite quests), with their prerequisites, and only free quests on a free-to-play account.
 - **Slayer**: follows your current task (or pick any task). Open your bank once so your own gear can
   be included; the plugin remembers it between sessions. Set the gear budget in the plugin's settings.
   The task's locations are marked on the world map (green: you can get there, red: locked, grey:

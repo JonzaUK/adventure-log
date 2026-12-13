@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -60,6 +61,169 @@ public class Planner
 			}
 		}
 		return v;
+	}
+
+	private static double effort(GameData.Quest q)
+	{
+		switch (q.difficulty == null ? "" : q.difficulty)
+		{
+			case "Novice":
+				return 1;
+			case "Intermediate":
+				return 2;
+			case "Experienced":
+				return 4;
+			case "Master":
+				return 8;
+			case "Grandmaster":
+				return 16;
+			default:
+				return 2;
+		}
+	}
+
+	/**
+	 * When a route needs more quest points than you have, pick quests to earn them: the ones that give the
+	 * most quest points for the least effort (difficulty, levels to train, prerequisite quests), together
+	 * with their prerequisites. Members quests are left out for a free-to-play account. Null when the
+	 * route's quest points are already met.
+	 */
+	public Route.QpPlan planQuestPoints(Route route, Account a, ToLongFunction<String> price)
+	{
+		if (route.qp == null || route.qp.met())
+		{
+			return null;
+		}
+		Set<String> done = impliedDone(a);
+		Set<String> onRoute = new HashSet<>();
+		Set<String> blocked = new HashSet<>(); // quests that need the quest points themselves, and what follows them
+		for (Route.QuestStep q : route.quests)
+		{
+			onRoute.add(q.key);
+		}
+		for (Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+		{
+			if (e.getValue().name.equals(route.qp.why))
+			{
+				blocked.add(e.getKey());
+			}
+		}
+		Route.QpPlan plan = new Route.QpPlan();
+		plan.need = route.qp.need;
+		plan.base = route.qp.have;
+		boolean after = false;
+		for (Route.QuestStep q : route.quests)
+		{
+			after |= blocked.contains(q.key);
+			if (after)
+			{
+				blocked.add(q.key);
+			}
+			else if (!q.done)
+			{
+				plan.base += data.quests.get(q.key).qpReward;
+			}
+		}
+		if (plan.enough())
+		{
+			return plan;
+		}
+
+		// each candidate's own route, worked out once
+		Map<String, Route> routes = new LinkedHashMap<>();
+		for (Map.Entry<String, GameData.Quest> e : data.quests.entrySet())
+		{
+			GameData.Quest q = e.getValue();
+			if (q.hidden || q.qpReward <= 0 || "diary".equals(q.kind) || done.contains(e.getKey()) || onRoute.contains(e.getKey())
+				|| (Boolean.FALSE.equals(a.members) && q.members))
+			{
+				continue;
+			}
+			Route r = planQuest(e.getKey(), a, price);
+			if (r.quests.stream().anyMatch(s -> blocked.contains(s.key))
+				|| (Boolean.FALSE.equals(a.members) && r.quests.stream().anyMatch(s -> data.quests.get(s.key).members)))
+			{
+				continue;
+			}
+			routes.put(e.getKey(), r);
+		}
+
+		Set<String> picked = new LinkedHashSet<>();
+		Map<String, Route.SkillNeed> skills = new LinkedHashMap<>();
+		while (!plan.enough())
+		{
+			String best = null;
+			double bestScore = 0;
+			for (Map.Entry<String, Route> e : routes.entrySet())
+			{
+				if (picked.contains(e.getKey()))
+				{
+					continue;
+				}
+				Route r = e.getValue();
+				// its own quest-point need must be reachable with what is planned so far
+				if (r.qp != null && r.qp.need > plan.base + plan.gain)
+				{
+					continue;
+				}
+				int gain = 0;
+				double cost = 0;
+				for (Route.QuestStep s : r.quests)
+				{
+					if (!s.done && !picked.contains(s.key) && !onRoute.contains(s.key))
+					{
+						GameData.Quest q = data.quests.get(s.key);
+						gain += q.qpReward;
+						cost += effort(q);
+					}
+				}
+				for (Route.SkillNeed s : r.skills)
+				{
+					Route.SkillNeed have = skills.get(s.skill);
+					int from = Math.max(s.have, have != null ? have.level : 0);
+					cost += Math.max(0, s.level - from) / 2.0;
+				}
+				if (r.combat != null && !r.combat.met())
+				{
+					cost += (r.combat.need - r.combat.have) / 2.0;
+				}
+				if (gain <= 0)
+				{
+					continue;
+				}
+				// quest points per unit of effort; a small push towards just enough rather than overshooting
+				double score = gain / cost - (plan.base + plan.gain + gain > plan.need + 5 ? 0.05 : 0);
+				if (best == null || score > bestScore)
+				{
+					best = e.getKey();
+					bestScore = score;
+				}
+			}
+			if (best == null)
+			{
+				break; // nothing reachable left
+			}
+			Route r = routes.get(best);
+			for (Route.QuestStep s : r.quests)
+			{
+				if (!s.done && !onRoute.contains(s.key) && picked.add(s.key))
+				{
+					plan.quests.add(s);
+					plan.gain += data.quests.get(s.key).qpReward;
+				}
+			}
+			for (Route.SkillNeed s : r.skills)
+			{
+				Route.SkillNeed cur = skills.get(s.skill);
+				if (!s.met() && (cur == null || s.level > cur.level))
+				{
+					skills.put(s.skill, s);
+				}
+			}
+		}
+		plan.skills.addAll(skills.values());
+		plan.skills.sort(Comparator.comparingInt(s -> SKILLS.indexOf(s.skill)));
+		return plan;
 	}
 
 	/** Everything a done quest needed must also be done. */
