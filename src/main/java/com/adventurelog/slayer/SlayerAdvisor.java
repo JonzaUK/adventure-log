@@ -318,10 +318,29 @@ public class SlayerAdvisor
 		return h >= 0 ? item.substring(0, h) : item;
 	}
 
-	/** What the account still lacks to wear an item ("75 Attack"), from the game's item data. Empty if it can. */
+	/**
+	 * What the account still lacks to use an item: levels from the game's item data ("75 Attack") and
+	 * quests the item's Wiki page names ("Recipe for Disaster"). Empty if it can.
+	 */
 	public List<String> wearNeeds(String item, Account a)
 	{
+		return wearNeeds(item, a, planner.impliedDone(a));
+	}
+
+	public List<String> wearNeeds(String item, Account a, Set<String> done)
+	{
 		List<String> out = new ArrayList<>();
+		GameData.Bonuses g = data.gear.get(item);
+		if (g != null)
+		{
+			for (String q : g.quests)
+			{
+				if (!done.contains(q) && data.quests.containsKey(q))
+				{
+					out.add(questName(q));
+				}
+			}
+		}
 		Map<String, Integer> req = data.wearReqs.get(item);
 		if (req != null)
 		{
@@ -331,6 +350,29 @@ public class SlayerAdvisor
 					out.add(level + " " + skill);
 				}
 			});
+		}
+		return out;
+	}
+
+	private String questName(String key)
+	{
+		String n = data.quests.get(key).name;
+		return n.startsWith("RFD - ") ? "Recipe for Disaster" : n;
+	}
+
+	/** For an untradeable item you don't own: the quests on its route (boss drops, recipes), if any. */
+	private List<String> routeNeeds(String item, Account a, ToLongFunction<String> price)
+	{
+		List<String> out = new ArrayList<>();
+		if (a.owns(item) || price.applyAsLong(item) >= 0 || !data.items.containsKey(item))
+		{
+			return out;
+		}
+		List<com.adventurelog.plan.Route.QuestStep> todo = planner.planItem(item, a, price).todo();
+		if (!todo.isEmpty())
+		{
+			com.adventurelog.plan.Route.QuestStep last = todo.get(todo.size() - 1);
+			out.add(questName(last.key) + (todo.size() > 1 ? " (+" + (todo.size() - 1) + " more quests)" : ""));
 		}
 		return out;
 	}
@@ -348,6 +390,7 @@ public class SlayerAdvisor
 
 	private void gear(Advice ad, Account a, long budget, ToLongFunction<String> price)
 	{
+		Set<String> done = planner.impliedDone(a);
 		long left = Math.max(0, budget);
 		List<String> order = new ArrayList<>(SLOTS);
 		for (String s : ad.gear.slots.keySet())
@@ -367,13 +410,21 @@ public class SlayerAdvisor
 			Slot s = new Slot();
 			s.slot = slotName;
 			s.bis = clean(picks.get(0).item);
-			s.bisNeeds = wearNeeds(s.bis, a);
+			s.bisNeeds = wearNeeds(s.bis, a, done);
+			for (String r : routeNeeds(s.bis, a, price))
+			{
+				if (!s.bisNeeds.contains(r))
+				{
+					s.bisNeeds.add(r);
+				}
+			}
 			int ownedRank = Integer.MAX_VALUE;
 			for (int i = 0; i < picks.size() && s.yours == null; i++)
 			{
 				for (String n : names(picks.get(i)))
 				{
-					if (a.owns(n) && wearNeeds(n, a).isEmpty())
+					// you own it, so you got past any quest needed to obtain it: only levels matter
+					if (a.owns(n) && wearNeeds(n, a, data.quests.keySet()).isEmpty())
 					{
 						s.yours = n;
 						ownedRank = i;
@@ -391,7 +442,7 @@ public class SlayerAdvisor
 				for (String n : names(picks.get(i)))
 				{
 					long p = price.applyAsLong(n);
-					if (p >= 0 && p < cost && wearNeeds(n, a).isEmpty())
+					if (p >= 0 && p < cost && wearNeeds(n, a, done).isEmpty())
 					{
 						cost = p;
 						cheapest = n;

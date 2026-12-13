@@ -7,6 +7,7 @@ suggests (yours / budget / best), so a set's strengths can be compared at a glan
 import datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wiki
+from gen_bosses import quest_index
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = {"stab_attack_bonus": "stab", "slash_attack_bonus": "slash", "crush_attack_bonus": "crush", "range_attack_bonus": "ranged",
@@ -39,6 +40,40 @@ def main():
             out[n] = e
     missing = [n for n in names if n not in out]
 
+    # Quests an item needs before you can get or use it. The Wiki has no field for this; its item pages
+    # say it in the opening paragraph ("... after completing the entire [[Recipe for Disaster]] quest").
+    # Only quest links within a few words after a completion phrase count.
+    qs = json.load(open(os.path.join(ROOT, "data", "quests.json")))["quests"]
+    qidx = quest_index(qs)
+    for k, v in qs.items():  # a quest split into parts (Recipe for Disaster) is done when its last part is
+        g = v.get("gameName") or ""
+        if " - " in g and k.endswith("_FINALE"): qidx.setdefault(g.split(" - ")[0].lower(), k)
+    # the sentence must be about getting or using the item, and not say it isn't needed
+    about = re.compile(r"\b(wield|wear|worn|equip|purchas|bought|buy|obtain|creat|made|make|unlock|receiv|reward|access)", re.I)
+    other = re.compile(r"\b(not|no longer|recharg|charge|teleport|toggle|discount|cheaper|only req|reduc)", re.I)
+    phrase = re.compile(r"(?:after|upon|requires?|requiring|following)\s+(?:the\s+)?(?:completion of|completing|having completed)\s+"
+                        r"(?:(?:the|entire|full|partial|both|either)\s+)*\[\[([^\]|#]+)", re.I)
+    for i in range(0, len(names), 50):
+        batch = [n for n in names[i:i + 50] if n in out]
+        if not batch: continue
+        d = wiki.api(action="query", prop="revisions", rvprop="content", rvslots="main", redirects=1, titles="|".join(batch))
+        back = {r["to"]: r["from"] for r in d["query"].get("redirects", [])}
+        for page in d["query"]["pages"].values():
+            if "revisions" not in page: continue
+            text = page["revisions"][0]["slots"]["main"]["*"]
+            lead = re.sub(r"\{\{(?:[^{}]|\{\{[^{}]*\}\})*\}\}", "", text.split("\n==")[0])  # opening paragraphs, templates removed
+            found = []
+            lead = re.sub(r"\([^()]*\)", "", lead)  # asides, e.g. "(or less after the Elite diary)"
+            for sentence in re.split(r"(?<=[.!?])\s+", lead):
+                if not about.search(sentence) or other.search(sentence): continue
+                for m in phrase.finditer(sentence):
+                    if re.search(r"\]\]s?\s+(?:obtained|received|bought|purchased|unlocked|given|made)\s*$", sentence[:m.start()], re.I):
+                        continue  # about another linked item ("[[Ava's device]]s obtained upon completion of ...")
+                    k = qidx.get(m.group(1).strip().lower())
+                    if k and k not in found: found.append(k)
+            name = back.get(page["title"], page["title"])
+            if found and name in out: out[name]["quests"] = found
+
     # Elemental combat spells (standard spellbook), for monsters with an elemental weakness
     spells = []
     for r in wiki.bucket("bucket('infobox_spell').select('page_name','spellbook','json').limit(1000).run()"):
@@ -66,7 +101,7 @@ def main():
                        "licence": "CC BY-NC-SA 3.0"},
             "items": out, "missing": missing, "spells": spells}
     json.dump(data, open(os.path.join(ROOT, "data", "gear.json"), "w"), indent=0, ensure_ascii=False)
-    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells, {sum(1 for e in out.values() if 'id' in e)} item ids")
+    print(f"wrote data/gear.json: {len(out)} of {len(names)} recommended items ({len(missing)} without a bonuses table), {len(spells)} elemental spells, {sum(1 for e in out.values() if 'id' in e)} item ids, {sum(1 for e in out.values() if 'quests' in e)} with quest requirements")
 
 if __name__ == "__main__":
     main()

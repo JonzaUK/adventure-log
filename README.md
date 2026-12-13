@@ -82,13 +82,19 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 - **Gear**: the Wiki's recommended-equipment rankings for that style. *Yours* is the best-ranked item
   you own; *Budget* spends your budget slot by slot, weapon first, on the best-ranked item you can
   afford; *Best* is the top of the ranking. Gear you lack the levels to wear is left out of *Yours*
-  and *Budget*, and *Best* says what it needs. Wear requirements are read in the client from the
-  game's own item data (its `statreq` item params), so they need no separate source.
+  and *Budget*, and *Best* says what it needs. Level requirements are read in the client from the
+  game's own item data (its `statreq` item params). Quest requirements come from the item's Wiki page:
+  `gen_gear.py` reads its opening paragraph for "after completing [[Quest]]"-style sentences about
+  getting or wielding it (14 items so far, each checked by hand). For an untradeable item you don't
+  own, its route (boss drop, recipe) adds the quests that lead to it. Items you already own are only
+  checked for levels.
 - **DPS**: each set gets a rough damage-per-second against the task's monster, using the standard
   accuracy and max-hit formulas the Wiki documents, your levels, no potions or prayers, the best
   melee attack type, and the strongest standard spell you can cast for Magic. The Slayer helmet /
   black mask and salve amulet are counted; other set effects and special weapons (powered staves,
-  demonbane, dragonbane) are not, so the panel also links to the Wiki DPS calculator.
+  demonbane, dragonbane) are not, so the panel also links to the Wiki DPS calculator, opened on the
+  task's monster. Gear can't be preloaded into it without sending your set to the calculator's own
+  server, which Plugin Hub rules would make an opt-in feature; that's left for later.
 - **Elemental weakness**: the strongest standard spell of that element your Magic level allows, and the next one up.
 - **Diaries and miniquests** not in RuneLite's quest list are read from the game variable Quest Helper
   uses for each, resolved to ids from RuneLite's gameval tables.
@@ -110,7 +116,7 @@ bought. "Next step" is the first quest on the route whose requirements are all m
   spot the route data reaches and marked as such. Shortest Path's tables miss a few quest gates;
   the ones found so far are in `tools/access_fixes.tsv`.
 - Slayer gear: the Wiki has recommended-equipment tables for 40 of the 91 tasks. Quest requirements
-  for gear (e.g. Barrows gloves) are not checked, only levels. 72 of the 593 recommended items (mostly
+  for gear are found only where the item's page states them in a recognisable sentence, so some are missed. 72 of the 593 recommended items (mostly
   generic names such as "Barrows equipment") have no bonuses table and count as zero in the DPS.
 - Quest points: Hiscores don't include them, so the page counts QP from quests known to be done
   (a minimum) unless you type your total in.
@@ -123,7 +129,8 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 4. ~~Slayer: task locations, access, style and gear~~ (first version).
 5. ~~Diary completion in the plugin; world map markers; Shortest Path hand-off; gear set comparison~~.
 6. ~~Equipment level requirements; DPS per set~~.
-7. Next: quest requirements for gear; special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+7. ~~Quest requirements for gear; DPS calculator opens on the monster~~.
+8. Next: special weapon effects in the DPS; an opt-in gear hand-off to the DPS calculator; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

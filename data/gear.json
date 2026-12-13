@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T02:06:03+00:00",
+"generated": "2026-12-13T02:10:07+00:00",
 "source": {
 "name": "Old School RuneScape Wiki: Bucket:Infobox_bonuses",
 "url": "https://oldschool.runescape.wiki/w/Bucket:Infobox_bonuses",
@@ -311,6 +311,9 @@
 "crush": -5,
 "ranged": 6,
 "magic": -5,
+"quests": [
+"THE_FREMENNIK_TRIALS"
+],
 "id": 3749
 },
 "Ava's accumulator": {
@@ -619,6 +622,9 @@
 "ranged": 12,
 "magic": 6,
 "str": 12,
+"quests": [
+"RECIPE_FOR_DISASTER_FINALE"
+],
 "id": 7462
 },
 "Black d'hide vambraces": {
@@ -774,6 +780,9 @@
 },
 "Cape of Legends": {
 "slot": "cape",
+"quests": [
+"LEGENDS_QUEST"
+],
 "id": 1052
 },
 "Chaos gauntlets": {
@@ -802,6 +811,9 @@
 "Climbing boots": {
 "slot": "feet",
 "str": 2,
+"quests": [
+"DEATH_PLATEAU"
+],
 "id": 3105
 },
 "Blue wizard hat": {
@@ -829,12 +841,18 @@
 "slot": "shield",
 "magic": 10,
 "prayer": 5,
+"quests": [
+"HORROR_FROM_THE_DEEP"
+],
 "id": 12612
 },
 "Book of Law": {
 "slot": "shield",
 "ranged": 10,
 "prayer": 5,
+"quests": [
+"HORROR_FROM_THE_DEEP"
+],
 "id": 12610
 },
 "Book of War": {
@@ -1034,6 +1052,9 @@
 "magic": 1,
 "str": 40,
 "speed": 4,
+"quests": [
+"LOST_CITY"
+],
 "id": 1215
 },
 "Dragon dart": {
@@ -1082,6 +1103,9 @@
 "magic": -4,
 "str": 118,
 "speed": 7,
+"quests": [
+"WESTERN_HARD"
+],
 "id": 24125
 },
 "Dharok's helm": {
@@ -1247,6 +1271,9 @@
 },
 "Elemental shield": {
 "slot": "shield",
+"quests": [
+"ELEMENTAL_WORKSHOP_II"
+],
 "id": 2890
 },
 "Dragonfire shield": {
@@ -1727,6 +1754,9 @@
 "slot": "head",
 "str": 3,
 "prayer": 3,
+"quests": [
+"THE_FREMENNIK_ISLES"
+],
 "id": 10828
 },
 "Hitpoints cape": {
@@ -2081,6 +2111,9 @@
 },
 "Mind shield": {
 "slot": "shield",
+"quests": [
+"ELEMENTAL_WORKSHOP_II"
+],
 "id": 9731
 },
 "Master wand": {
@@ -2223,6 +2256,9 @@
 "slot": "shield",
 "ranged": -10,
 "magic": -10,
+"quests": [
+"THE_FREMENNIK_ISLES"
+],
 "id": 10826
 },
 "Moonclan boots": {
@@ -2669,6 +2705,9 @@
 "magic": 5,
 "str": 2,
 "prayer": 2,
+"quests": [
+"DESERT_TREASURE_II"
+],
 "id": 28327
 },
 "Rosewood blowpipe": {
@@ -3195,6 +3234,9 @@
 "str": 70,
 "prayer": 7,
 "speed": 5,
+"quests": [
+"THE_BLOOD_MOON_RISES"
+],
 "id": 33722
 },
 "Void knight robe": {

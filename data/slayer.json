@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T01:57:54Z",
+"generated": "2026-12-13T02:12:12Z",
 "source": {
 "name": "Old School RuneScape Wiki: Slayer task pages, Buckets infobox_monster and recommended_equipment",
 "url": "https://oldschool.runescape.wiki/w/Slayer_task",
@@ -84,7 +84,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2
 },
 {
 "name": "Deviant spectre",
@@ -118,7 +119,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7279
 },
 {
 "name": "Abhorrent spectre",
@@ -151,7 +153,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7402
 },
 {
 "name": "Bloodthirsty spectre",
@@ -182,7 +185,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12573
 },
 {
 "name": "Repugnant spectre",
@@ -215,7 +219,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7403
 },
 {
 "name": "Bloodthirsty Repugnant spectre",
@@ -246,7 +251,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12574
 }
 ],
 "locations": [
@@ -619,7 +625,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Catacombs of Kourend"
+"version": "Catacombs of Kourend",
+"npcId": 7241
 },
 {
 "name": "Greater abyssal demon",
@@ -651,7 +658,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7410
 },
 {
 "name": "Abyssal Sire",
@@ -685,7 +693,8 @@
 "cannonImmune": "Not immune",
 "size": 6,
 "aggressive": "No",
-"version": "Phase 3 (stage 2)"
+"version": "Phase 3 (stage 2)",
+"npcId": 5908
 },
 {
 "name": "Greater abyssal demon",
@@ -718,7 +727,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12451
 },
 {
 "name": "Greater abyssal demon",
@@ -751,7 +761,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12451
 },
 {
 "name": "Bloodthirsty abyssal demon",
@@ -783,7 +794,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12581
 },
 {
 "name": "Greater abyssal demon",
@@ -816,7 +828,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12451
 },
 {
 "name": "Respiratory system",
@@ -848,7 +861,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 5914
 },
 {
 "name": "Reanimated abyssal",
@@ -880,7 +894,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7038
 }
 ],
 "locations": [
@@ -1188,6 +1203,7 @@
 "safespot": true,
 "notes": "Task only. Safespot requires Teleport anchoring scroll permanent unlock.",
 "taskOnly": true,
+"accessApprox": true,
 "access": [
 [
 {
@@ -1219,8 +1235,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness Slayer Cave",
@@ -1942,7 +1957,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 75"
+"version": "Level 75",
+"npcId": 2514
 },
 {
 "name": "Ankou",
@@ -1976,7 +1992,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 82"
+"version": "Level 82",
+"npcId": 2515
 },
 {
 "name": "Ankou",
@@ -2010,7 +2027,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 86"
+"version": "Level 86",
+"npcId": 2516
 },
 {
 "name": "Ankou",
@@ -2044,7 +2062,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 95"
+"version": "Level 95",
+"npcId": 7257
 },
 {
 "name": "Dark Ankou",
@@ -2077,7 +2096,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7296
 },
 {
 "name": "Ankou",
@@ -2111,7 +2131,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 98"
+"version": "Level 98",
+"npcId": 7864
 }
 ],
 "locations": [
@@ -2253,10 +2274,10 @@
 "Ankou (75)"
 ],
 "amount": 32,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "The Forgotten Cemetery",
@@ -3118,7 +3139,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 96"
+"version": "Level 96",
+"npcId": 11175
 },
 {
 "name": "Acidic Araxyte",
@@ -3148,7 +3170,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13675
 },
 {
 "name": "Mirrorback Araxyte",
@@ -3178,7 +3201,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13671
 },
 {
 "name": "Ruptura Araxyte",
@@ -3208,7 +3232,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13673
 },
 {
 "name": "Araxyte",
@@ -3239,7 +3264,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 146"
+"version": "Level 146",
+"npcId": 11176
 },
 {
 "name": "Dreadborn Araxyte",
@@ -3270,7 +3296,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13680
 },
 {
 "name": "Araxxor",
@@ -3303,7 +3330,8 @@
 "cannonImmune": "Immune",
 "size": 7,
 "aggressive": "Yes",
-"version": "In combat"
+"version": "In combat",
+"npcId": 13668
 }
 ],
 "locations": [
@@ -4051,7 +4079,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 69"
+"version": "Level 69",
+"npcId": 3169
 },
 {
 "name": "Aviansie",
@@ -4084,7 +4113,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 71"
+"version": "Level 71",
+"npcId": 3177
 },
 {
 "name": "Aviansie",
@@ -4117,7 +4147,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 73"
+"version": "Level 73",
+"npcId": 3178
 },
 {
 "name": "Aviansie",
@@ -4150,7 +4181,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 79 (1)"
+"version": "Level 79 (1)",
+"npcId": 3170
 },
 {
 "name": "Aviansie",
@@ -4183,7 +4215,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 79 (2)"
+"version": "Level 79 (2)",
+"npcId": 3179
 },
 {
 "name": "Aviansie",
@@ -4216,7 +4249,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 83"
+"version": "Level 83",
+"npcId": 3172
 },
 {
 "name": "Aviansie",
@@ -4249,7 +4283,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 84"
+"version": "Level 84",
+"npcId": 3171
 },
 {
 "name": "Aviansie",
@@ -4282,7 +4317,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 89"
+"version": "Level 89",
+"npcId": 3180
 },
 {
 "name": "Aviansie",
@@ -4315,7 +4351,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 92"
+"version": "Level 92",
+"npcId": 3173
 },
 {
 "name": "Aviansie",
@@ -4348,7 +4385,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 94"
+"version": "Level 94",
+"npcId": 3181
 },
 {
 "name": "Aviansie",
@@ -4381,7 +4419,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 97 (2)"
+"version": "Level 97 (2)",
+"npcId": 3182
 },
 {
 "name": "Aviansie",
@@ -4414,7 +4453,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 97 (1)"
+"version": "Level 97 (1)",
+"npcId": 3174
 },
 {
 "name": "Aviansie",
@@ -4447,7 +4487,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 131"
+"version": "Level 131",
+"npcId": 3183
 },
 {
 "name": "Aviansie",
@@ -4480,7 +4521,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 137"
+"version": "Level 137",
+"npcId": 3175
 },
 {
 "name": "Wingman Skree",
@@ -4512,7 +4554,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3163
 },
 {
 "name": "Aviansie",
@@ -4545,7 +4588,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Level 148"
+"version": "Level 148",
+"npcId": 3176
 },
 {
 "name": "Flockleader Geerin",
@@ -4577,7 +4621,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3164
 },
 {
 "name": "Flight Kilisa",
@@ -4609,7 +4654,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3165
 },
 {
 "name": "Kree'arra",
@@ -4646,7 +4692,8 @@
 "cannonImmune": "Not immune",
 "size": 5,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 3162
 },
 {
 "name": "Kree'arra",
@@ -4680,7 +4727,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6492
 },
 {
 "name": "Kree'arra",
@@ -4711,7 +4759,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Armageddon"
+"version": "Armageddon",
+"npcId": 12443
 },
 {
 "name": "Reanimated aviansie",
@@ -4743,7 +4792,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7037
 }
 ],
 "locations": [
@@ -4900,6 +4950,7 @@
 "Aviansie (69, 71, 73, 79, 83, 84, 89, 92, 94, 97, 131, 137, 148)"
 ],
 "amount": 36,
+"accessApprox": true,
 "access": [
 [
 {
@@ -4919,8 +4970,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness God Wars Dungeon",
@@ -4989,6 +5039,7 @@
 "Kree'arra (580)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -5008,8 +5059,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Godwars Dungeon, Armadyl bossroom",
@@ -5024,6 +5074,7 @@
 "Wingman Skree (143)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -5043,8 +5094,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -5547,7 +5597,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 22"
+"version": "Level 22",
+"npcId": 1026
 },
 {
 "name": "Guard Bandit",
@@ -5577,7 +5628,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1027
 },
 {
 "name": "Donny the lad",
@@ -5607,7 +5659,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 302
 },
 {
 "name": "Speedy Keith",
@@ -5637,7 +5690,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 303
 },
 {
 "name": "Black Heather",
@@ -5667,7 +5721,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 301
 },
 {
 "name": "Bandit",
@@ -5698,7 +5753,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 130"
+"version": "Level 130",
+"npcId": 6605
 }
 ],
 "locations": [
@@ -5912,7 +5968,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 414
 },
 {
 "name": "Screaming banshee",
@@ -5945,7 +6002,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7390
 },
 {
 "name": "Bloodthirsty banshee",
@@ -5976,7 +6034,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12540
 },
 {
 "name": "Twisted Banshee",
@@ -6009,7 +6068,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7272
 },
 {
 "name": "Ancient Banshee",
@@ -6039,7 +6099,8 @@
 "weaknessPct": 25,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 16919
 },
 {
 "name": "Screaming twisted banshee",
@@ -6072,7 +6133,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7391
 },
 {
 "name": "Bloodthirsty twisted banshee",
@@ -6103,7 +6165,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12542
 }
 ],
 "locations": [
@@ -6290,7 +6353,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9282
 },
 {
 "name": "Basilisk",
@@ -6320,7 +6384,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 417
 },
 {
 "name": "Basilisk",
@@ -6351,7 +6416,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "No",
-"version": "Adult"
+"version": "Adult",
+"npcId": 9283
 },
 {
 "name": "Basilisk",
@@ -6381,7 +6447,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 418
 },
 {
 "name": "Monstrous basilisk",
@@ -6411,7 +6478,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7395
 },
 {
 "name": "Monstrous Basilisk",
@@ -6441,7 +6509,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9287
 },
 {
 "name": "Bloodthirsty basilisk",
@@ -6471,7 +6540,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12565
 },
 {
 "name": "Basilisk Knight",
@@ -6502,7 +6572,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9293
 },
 {
 "name": "Typhor",
@@ -6533,7 +6604,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9295
 },
 {
 "name": "Basilisk Sentinel",
@@ -6565,7 +6637,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9258
 },
 {
 "name": "The Jormungand",
@@ -6598,7 +6671,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9290
 },
 {
 "name": "Bloodthirsty Basilisk Sentinel",
@@ -6629,7 +6703,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12566
 }
 ],
 "locations": [
@@ -7422,7 +7497,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2827
 },
 {
 "name": "Giant bat",
@@ -7453,7 +7529,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 2834
 },
 {
 "name": "Giant bat",
@@ -7483,7 +7560,8 @@
 "weaknessPct": 10,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 4504
 },
 {
 "name": "Albino bat",
@@ -7513,7 +7591,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1039
 },
 {
 "name": "Death wing",
@@ -7545,7 +7624,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 509
 }
 ],
 "locations": [
@@ -8455,6 +8535,7 @@
 "Death wing (83)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -8479,8 +8560,7 @@
 "level": 96
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Slayer Tower Entrance",
@@ -9263,6 +9343,7 @@
 "Giant bat (27)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -9289,8 +9370,7 @@
 "level": 10
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Outside Keep Le Faye",
@@ -9646,7 +9726,8 @@
 "weaknessPct": 25,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 3908
 },
 {
 "name": "Black bear",
@@ -9676,7 +9757,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2839
 },
 {
 "name": "Grizzly bear",
@@ -9707,7 +9789,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 21"
+"version": "Level 21",
+"npcId": 2838
 },
 {
 "name": "Grizzly bear cub",
@@ -9738,7 +9821,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 33"
+"version": "Level 33",
+"npcId": 3424
 },
 {
 "name": "Grizzly bear cub",
@@ -9769,7 +9853,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 36"
+"version": "Level 36",
+"npcId": 3425
 },
 {
 "name": "Grizzly bear",
@@ -9800,7 +9885,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 42"
+"version": "Level 42",
+"npcId": 3423
 },
 {
 "name": "Grizzly bear",
@@ -9830,7 +9916,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": null,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11989
 },
 {
 "name": "Artio",
@@ -9864,7 +9951,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11992
 },
 {
 "name": "Callisto",
@@ -9898,7 +9986,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6609
 },
 {
 "name": "Callisto",
@@ -9929,7 +10018,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6503
 },
 {
 "name": "Reanimated bear",
@@ -9959,7 +10049,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7023
 }
 ],
 "locations": [
@@ -10524,10 +10615,10 @@
 "Grizzly bear (21)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North-west of Dark Warriors' Fortress",
@@ -10682,10 +10773,10 @@
 "Grizzly bear (21)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North of Gloomthorn Trail",
@@ -11200,7 +11291,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Normal"
+"version": "Normal",
+"npcId": 1173
 },
 {
 "name": "Duck",
@@ -11231,7 +11323,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Male"
+"version": "Male",
+"npcId": 1838
 },
 {
 "name": "Undead chicken",
@@ -11263,7 +11356,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2993
 },
 {
 "name": "Duckling",
@@ -11293,7 +11387,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2001
 },
 {
 "name": "Seagull",
@@ -11324,7 +11419,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 2"
+"version": "Level 2",
+"npcId": 1338
 },
 {
 "name": "Entrana firebird",
@@ -11354,7 +11450,8 @@
 "weaknessPct": 100,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4927
 },
 {
 "name": "Rooster",
@@ -11385,7 +11482,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 2"
+"version": "Level 2",
+"npcId": 3663
 },
 {
 "name": "Penguin",
@@ -11415,7 +11513,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2063
 },
 {
 "name": "Seagull",
@@ -11446,7 +11545,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 3"
+"version": "Level 3",
+"npcId": 1339
 },
 {
 "name": "Rooster",
@@ -11477,7 +11577,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 3"
+"version": "Level 3",
+"npcId": 1175
 },
 {
 "name": "Seagull",
@@ -11507,7 +11608,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 9609
 },
 {
 "name": "Bird",
@@ -11538,7 +11640,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 5"
+"version": "Level 5",
+"npcId": 5241
 },
 {
 "name": "Chompy bird",
@@ -11568,7 +11671,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 1475
 },
 {
 "name": "Bird",
@@ -11599,7 +11703,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 11"
+"version": "Level 11",
+"npcId": 5240
 },
 {
 "name": "Large chicken",
@@ -11629,7 +11734,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14510
 },
 {
 "name": "Terrorbird",
@@ -11660,7 +11766,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 2064
 },
 {
 "name": "Vulture",
@@ -11691,7 +11798,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Flying"
+"version": "Flying",
+"npcId": 1268
 },
 {
 "name": "Mounted terrorbird gnome",
@@ -11722,7 +11830,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 31"
+"version": "Level 31",
+"npcId": 2067
 },
 {
 "name": "Oomlie bird",
@@ -11752,7 +11861,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2062
 },
 {
 "name": "Mounted terrorbird gnome",
@@ -11783,7 +11893,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 49"
+"version": "Level 49",
+"npcId": 2068
 },
 {
 "name": "Baby Roc",
@@ -11813,7 +11924,8 @@
 "weaknessPct": 30,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 762
 },
 {
 "name": "Evil Chicken",
@@ -11843,7 +11955,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 6739
 },
 {
 "name": "Evil Chicken",
@@ -11873,7 +11986,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 1870
 },
 {
 "name": "Evil Chicken",
@@ -11904,7 +12018,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6367
 },
 {
 "name": "Giant Roc",
@@ -11936,7 +12051,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 763
 },
 {
 "name": "Giant Roc",
@@ -11969,7 +12085,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6384
 },
 {
 "name": "Giant Roc (hard)",
@@ -12002,7 +12119,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6323
 },
 {
 "name": "Evil Chicken (hard)",
@@ -12033,7 +12151,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6306
 }
 ],
 "locations": [
@@ -13361,10 +13480,10 @@
 "Penguin (monster) (2)"
 ],
 "amount": 26,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Fisher Realm",
@@ -14055,10 +14174,10 @@
 "Chicken (1)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North-west of Miscellania (fairy ring AJS)",
@@ -14542,6 +14661,7 @@
 "Bird (11)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -14549,8 +14669,7 @@
 "quest": "ENTER_THE_ABYSS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Northern Conch mine",
@@ -14944,10 +15063,10 @@
 "Duck (1)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North-west of Cape Conch",
@@ -15156,10 +15275,10 @@
 "Seagull (3)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Falador Park",
@@ -15336,10 +15455,10 @@
 "Duck (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Woodcutting Guild",
@@ -15400,10 +15519,10 @@
 "Seagull (2)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "East of The Summer Shore",
@@ -15534,10 +15653,10 @@
 "Duckling (1)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Northern Entrana",
@@ -15831,7 +15950,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Demon"
+"version": "Demon",
+"npcId": 1609
 },
 {
 "name": "Balfrug Kreeyath",
@@ -15863,7 +15983,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3132
 },
 {
 "name": "Black demon",
@@ -15896,7 +16017,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 172"
+"version": "Level 172",
+"npcId": 240
 },
 {
 "name": "Black demon",
@@ -15928,7 +16050,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1432
 },
 {
 "name": "Black demon",
@@ -15960,7 +16083,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12385
 },
 {
 "name": "Black demon",
@@ -15993,7 +16117,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6357
 },
 {
 "name": "Black demon",
@@ -16026,7 +16151,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 178"
+"version": "Level 178",
+"npcId": 7243
 },
 {
 "name": "Black demon",
@@ -16059,7 +16185,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 184"
+"version": "Level 184",
+"npcId": 7242
 },
 {
 "name": "Black demon",
@@ -16092,7 +16219,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 188"
+"version": "Level 188",
+"npcId": 7874
 },
 {
 "name": "Demon of Light",
@@ -16216,7 +16344,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7515
 },
 {
 "name": "Porazdir",
@@ -16251,7 +16380,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12448
 },
 {
 "name": "Demonic gorilla",
@@ -16287,7 +16417,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "Yes, unless the player has completed [[Monkey Madness II]]",
-"version": "1"
+"version": "1",
+"npcId": 7144
 },
 {
 "name": "Porazdir",
@@ -16322,7 +16453,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12448
 },
 {
 "name": "Black demon (hard)",
@@ -16355,7 +16487,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6295
 },
 {
 "name": "Skotizo",
@@ -16388,7 +16521,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7286
 },
 {
 "name": "Porazdir",
@@ -16423,7 +16557,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12448
 }
 ],
 "locations": [
@@ -16930,6 +17065,7 @@
 "Balfrug Kreeyath (151)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -16959,8 +17095,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -17462,7 +17597,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes (except in Myths' Guild and Charred Dungeon)",
-"version": "Normal"
+"version": "Normal",
+"npcId": 1871
 },
 {
 "name": "Black dragon",
@@ -17498,7 +17634,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Level 227"
+"version": "Level 227",
+"npcId": 252
 },
 {
 "name": "Black dragon",
@@ -17534,7 +17671,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Level 247"
+"version": "Level 247",
+"npcId": 7861
 },
 {
 "name": "King Black Dragon",
@@ -17569,7 +17707,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Armageddon"
+"version": "Armageddon",
+"npcId": 12440
 },
 {
 "name": "King Black Dragon",
@@ -17604,7 +17743,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 239
 },
 {
 "name": "King Black Dragon",
@@ -17639,7 +17779,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6502
 },
 {
 "name": "King Black Dragon",
@@ -17674,7 +17815,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12440
 },
 {
 "name": "King Black Dragon",
@@ -17709,7 +17851,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12440
 },
 {
 "name": "Brutal black dragon",
@@ -17745,7 +17888,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7275
 },
 {
 "name": "King Black Dragon",
@@ -17780,7 +17924,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12440
 },
 {
 "name": "King Black Dragon (Echo)",
@@ -17964,6 +18109,7 @@
 "Black dragon (227)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -17989,8 +18135,7 @@
 "quest": "LOST_CITY"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -18064,6 +18209,7 @@
 "Black dragon (227)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -18071,8 +18217,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Lava Maze Dungeon",
@@ -19139,7 +19284,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Normal"
+"version": "Normal",
+"npcId": 484
 },
 {
 "name": "Bloodveld",
@@ -19172,7 +19318,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "GWD"
+"version": "GWD",
+"npcId": 3138
 },
 {
 "name": "Mutated Bloodveld",
@@ -19204,7 +19351,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7276
 },
 {
 "name": "Insatiable Bloodveld",
@@ -19236,7 +19384,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7397
 },
 {
 "name": "Insatiable mutated Bloodveld",
@@ -19268,7 +19417,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7398
 },
 {
 "name": "Bloodthirsty Bloodveld",
@@ -19300,7 +19450,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12568
 },
 {
 "name": "Bloodthirsty mutated Bloodveld",
@@ -19332,7 +19483,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12569
 },
 {
 "name": "Reanimated bloodveld",
@@ -19364,7 +19516,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7034
 }
 ],
 "locations": [
@@ -19453,6 +19606,7 @@
 "Bloodveld (81)"
 ],
 "amount": 19,
+"accessApprox": true,
 "access": [
 [
 {
@@ -19472,8 +19626,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -19719,6 +19872,7 @@
 "Bloodveld (76)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -19750,8 +19904,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Stronghold Slayer Cave",
@@ -20140,7 +20293,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 241
 },
 {
 "name": "Blue dragon",
@@ -20176,7 +20330,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 265
 },
 {
 "name": "Brutal blue dragon",
@@ -20213,7 +20368,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Catacombs of Kourend"
+"version": "Catacombs of Kourend",
+"npcId": 7273
 },
 {
 "name": "Vorkath",
@@ -20255,7 +20411,8 @@
 "cannonImmune": "Immune",
 "size": 7,
 "aggressive": "No",
-"version": "Dragon Slayer II"
+"version": "Dragon Slayer II",
+"npcId": 8058
 },
 {
 "name": "Vorkath",
@@ -20298,7 +20455,8 @@
 "cannonImmune": "Immune",
 "size": 7,
 "aggressive": "No",
-"version": "Post-quest"
+"version": "Post-quest",
+"npcId": 8059
 }
 ],
 "locations": [
@@ -20698,10 +20856,10 @@
 "Blue dragon (111)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend (north-west)",
@@ -20754,6 +20912,7 @@
 "Vorkath (392, 732)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -20761,8 +20920,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Dragon Nest",
@@ -21322,7 +21480,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4501
 }
 ],
 "locations": [
@@ -21439,7 +21598,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Standard (3)"
+"version": "Standard (3)",
+"npcId": 408
 },
 {
 "name": "Chasm Crawler",
@@ -21470,7 +21630,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "No",
-"version": "Standard"
+"version": "Standard",
+"npcId": 7389
 },
 {
 "name": "Bloodthirsty Crawler",
@@ -21498,7 +21659,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12539
 }
 ],
 "locations": [
@@ -21584,6 +21746,7 @@
 "Cave crawler (23)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 [
 {
@@ -21591,8 +21754,7 @@
 "quest": "THE_HEART_OF_DARKNESS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Dorgesh-Kaan South Dungeon (fairy ring AJQ)",
@@ -21722,7 +21884,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Small guard"
+"version": "Small guard",
+"npcId": 1050
 },
 {
 "name": "Cave abomination",
@@ -21752,7 +21915,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7401
 },
 {
 "name": "Bloodthirsty abomination",
@@ -21780,7 +21944,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12572
 }
 ],
 "locations": [
@@ -22070,7 +22235,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 480
 }
 ],
 "locations": [
@@ -22260,7 +22426,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 2790
 },
 {
 "name": "Undead cow",
@@ -22292,7 +22459,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2992
 },
 {
 "name": "Cow calf",
@@ -22323,7 +22491,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 2792
 },
 {
 "name": "Buffalo",
@@ -22353,7 +22522,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 13004
 },
 {
 "name": "Bull",
@@ -22385,7 +22555,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Quest"
+"version": "Quest",
+"npcId": 15625
 },
 {
 "name": "Brutus",
@@ -22417,7 +22588,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Charging"
+"version": "Charging",
+"npcId": 15627
 }
 ],
 "locations": [
@@ -24066,7 +24238,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Hidden"
+"version": "Hidden",
+"npcId": 101
 },
 {
 "name": "Sandy rocks",
@@ -24097,7 +24270,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Hidden"
+"version": "Hidden",
+"npcId": 5936
 },
 {
 "name": "Ice block",
@@ -24128,7 +24302,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Hidden"
+"version": "Hidden",
+"npcId": 13790
 },
 {
 "name": "Crab",
@@ -24159,7 +24334,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 21"
+"version": "Level 21",
+"npcId": 4822
 },
 {
 "name": "Crab",
@@ -24190,7 +24366,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 23"
+"version": "Level 23",
+"npcId": 4819
 },
 {
 "name": "Ammonite Crab",
@@ -24220,7 +24397,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7799
 },
 {
 "name": "Swamp Crab",
@@ -24251,7 +24429,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Bloomed"
+"version": "Bloomed",
+"npcId": 8298
 },
 {
 "name": "Sandy Boulder",
@@ -24282,7 +24461,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Hidden"
+"version": "Hidden",
+"npcId": 7267
 },
 {
 "name": "Giant Rock Crab",
@@ -24313,7 +24493,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 2261
 }
 ],
 "locations": [
@@ -25876,6 +26057,7 @@
 "Rock Crab (13)"
 ],
 "amount": 18,
+"accessApprox": true,
 "access": [
 [
 {
@@ -25883,8 +26065,7 @@
 "quest": "THE_FREMENNIK_TRIALS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Isle of Souls",
@@ -26044,6 +26225,7 @@
 "Frost Crab (15)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -26051,8 +26233,7 @@
 "quest": "THE_HEART_OF_DARKNESS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -26213,6 +26394,7 @@
 "Crab (21, 23)"
 ],
 "amount": 10,
+"accessApprox": true,
 "access": [
 [
 {
@@ -26220,8 +26402,7 @@
 "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tonali Cavern",
@@ -26326,10 +26507,10 @@
 "Giant Rock Crab (137)"
 ],
 "amount": 9,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tear of the Soul",
@@ -26788,7 +26969,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 7"
+"version": "Level 7",
+"npcId": 450
 },
 {
 "name": "Crawling Hand",
@@ -26821,7 +27003,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 8 (3)"
+"version": "Level 8 (3)",
+"npcId": 451
 },
 {
 "name": "Crawling Hand",
@@ -26854,7 +27037,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 11 (unused)"
+"version": "Level 11 (unused)",
+"npcId": 455
 },
 {
 "name": "Crawling Hand",
@@ -26887,7 +27071,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 12 (unused 2)"
+"version": "Level 12 (unused 2)",
+"npcId": 457
 },
 {
 "name": "Crushing hand",
@@ -26919,7 +27104,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7388
 },
 {
 "name": "Bloodthirsty hand",
@@ -26949,7 +27135,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12538
 },
 {
 "name": "Skeletal Hand",
@@ -26979,7 +27166,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 16923
 }
 ],
 "locations": [
@@ -27280,7 +27468,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Water"
+"version": "Water",
+"npcId": 11581
 }
 ],
 "locations": [
@@ -27602,7 +27791,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14702
 },
 {
 "name": "Strange creature",
@@ -27633,7 +27823,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14706
 },
 {
 "name": "Mature custodian stalker",
@@ -27664,7 +27855,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14703
 },
 {
 "name": "Elder custodian stalker",
@@ -27696,7 +27888,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14704
 },
 {
 "name": "Ancient Custodian",
@@ -27726,7 +27919,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14520
 }
 ],
 "locations": [
@@ -28547,7 +28741,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3184
 },
 {
 "name": "Dagannoth fledgeling",
@@ -28577,7 +28772,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2264
 },
 {
 "name": "Dagannoth",
@@ -28608,7 +28804,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 74 (2)"
+"version": "Level 74 (2)",
+"npcId": 7259
 },
 {
 "name": "Dagannoth",
@@ -28639,7 +28836,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 88"
+"version": "Level 88",
+"npcId": 2259
 },
 {
 "name": "Dagannoth",
@@ -28670,7 +28868,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 90"
+"version": "Level 90",
+"npcId": 3185
 },
 {
 "name": "Dagannoth",
@@ -28701,7 +28900,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 92 (2)"
+"version": "Level 92 (2)",
+"npcId": 7260
 },
 {
 "name": "Dagannoth mother",
@@ -28733,7 +28933,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 980
 },
 {
 "name": "Dagannoth mother",
@@ -28766,7 +28967,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6361
 },
 {
 "name": "Blue dagannoth",
@@ -28796,7 +28998,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15166
 },
 {
 "name": "Dagannoth mother (hard)",
@@ -28829,7 +29032,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6300
 },
 {
 "name": "Dagannoth Rex",
@@ -28859,7 +29063,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2267
 },
 {
 "name": "Dagannoth Supreme",
@@ -28889,7 +29094,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2265
 },
 {
 "name": "Dagannoth Prime",
@@ -28919,7 +29125,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2266
 },
 {
 "name": "Dagannoth Supreme",
@@ -28949,7 +29156,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6496
 },
 {
 "name": "Dagannoth Prime",
@@ -28979,7 +29187,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6497
 },
 {
 "name": "Dagannoth Rex",
@@ -29009,7 +29218,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6498
 },
 {
 "name": "Dagannoth Supreme",
@@ -29038,7 +29248,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12441
 },
 {
 "name": "Dagannoth Rex",
@@ -29069,7 +29280,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12439
 },
 {
 "name": "Dagannoth Prime",
@@ -29100,7 +29312,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12442
 },
 {
 "name": "Dagannoth Supreme",
@@ -29129,7 +29342,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12441
 },
 {
 "name": "Dagannoth Prime",
@@ -29160,7 +29374,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12442
 },
 {
 "name": "Dagannoth Rex (Echo)",
@@ -29251,7 +29466,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12439
 },
 {
 "name": "Dagannoth Supreme (Echo)",
@@ -29310,7 +29526,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12441
 },
 {
 "name": "Dagannoth Prime",
@@ -29341,7 +29558,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12442
 },
 {
 "name": "Dagannoth Rex",
@@ -29372,7 +29590,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12439
 },
 {
 "name": "Reanimated dagannoth",
@@ -29402,7 +29621,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7033
 }
 ],
 "locations": [
@@ -30349,6 +30569,7 @@
 "Dagannoth Prime (303)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -30367,8 +30588,7 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Waterbirth Island Dungeon (Slayer lair)",
@@ -30393,10 +30613,10 @@
 "Dagannoth Prime (303)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -30902,7 +31122,8 @@
 "weaknessPct": 10,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 4185
 },
 {
 "name": "Temple Guardian",
@@ -30932,7 +31153,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7620
 },
 {
 "name": "Guard dog",
@@ -30963,7 +31185,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Varies",
-"version": "Normal"
+"version": "Normal",
+"npcId": 114
 },
 {
 "name": "Wild dog",
@@ -30994,7 +31217,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Normal"
+"version": "Normal",
+"npcId": 112
 },
 {
 "name": "Shadow Hound",
@@ -31024,7 +31248,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3449
 },
 {
 "name": "Reanimated dog",
@@ -31054,7 +31279,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7025
 }
 ],
 "locations": [
@@ -31807,7 +32033,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8612
 },
 {
 "name": "Guardian Drake",
@@ -31841,7 +32068,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 10400
 },
 {
 "name": "Bloodthirsty Drake",
@@ -31874,7 +32102,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12586
 }
 ],
 "locations": [
@@ -32637,7 +32866,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Smoke Dungeon"
+"version": "Smoke Dungeon",
+"npcId": 423
 },
 {
 "name": "Dust devil",
@@ -32669,7 +32899,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Catacombs of Kourend"
+"version": "Catacombs of Kourend",
+"npcId": 7249
 },
 {
 "name": "Choke devil",
@@ -32699,7 +32930,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7404
 },
 {
 "name": "Bloodthirsty choke devil",
@@ -32727,7 +32959,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12575
 }
 ],
 "locations": [
@@ -33690,7 +33923,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Worker (8)"
+"version": "Worker (8)",
+"npcId": 1408
 },
 {
 "name": "Dwarf",
@@ -33721,7 +33955,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Mining Guild (3)"
+"version": "Mining Guild (3)",
+"npcId": 296
 },
 {
 "name": "Dwarf",
@@ -33752,7 +33987,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Standard (Level 10)"
+"version": "Standard (Level 10)",
+"npcId": 290
 },
 {
 "name": "Guard",
@@ -33783,7 +34019,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 5185
 },
 {
 "name": "Dwarf",
@@ -33814,7 +34051,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Worker (4)"
+"version": "Worker (4)",
+"npcId": 1404
 },
 {
 "name": "Dwarf",
@@ -33845,7 +34083,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Worker (6)"
+"version": "Worker (6)",
+"npcId": 1406
 },
 {
 "name": "Dwarf",
@@ -33876,7 +34115,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Worker (7)"
+"version": "Worker (7)",
+"npcId": 1407
 },
 {
 "name": "Dwarf",
@@ -33907,7 +34147,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Standard (Level 20)"
+"version": "Standard (Level 20)",
+"npcId": 292
 },
 {
 "name": "Black Guard",
@@ -33938,7 +34179,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 25, 4"
+"version": "Level 25, 4",
+"npcId": 1412
 },
 {
 "name": "Dwarf gang member",
@@ -33969,7 +34211,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 44"
+"version": "Level 44",
+"npcId": 1354
 },
 {
 "name": "Black Guard",
@@ -34000,7 +34243,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 48, 2"
+"version": "Level 48, 2",
+"npcId": 6047
 },
 {
 "name": "Chaos dwarf",
@@ -34030,7 +34274,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 291
 },
 {
 "name": "Dwarf gang member",
@@ -34061,7 +34306,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 48"
+"version": "Level 48",
+"npcId": 1355
 },
 {
 "name": "Dwarf gang member",
@@ -34092,7 +34338,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 49"
+"version": "Level 49",
+"npcId": 1356
 },
 {
 "name": "Black Guard Berserker",
@@ -34123,7 +34370,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Green"
+"version": "Green",
+"npcId": 6052
 }
 ],
 "locations": [
@@ -34579,10 +34827,10 @@
 "Dwarf (10, 11)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "White Wolf Mountain Tunnels",
@@ -35017,7 +35265,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2840
 }
 ],
 "locations": [
@@ -35154,7 +35403,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No (Yes, during specific quest(s))",
-"version": "Female"
+"version": "Female",
+"npcId": 8760
 },
 {
 "name": "Elf Archer",
@@ -35185,7 +35435,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 5295
 },
 {
 "name": "Elf Warrior",
@@ -35216,7 +35467,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 5293
 },
 {
 "name": "Mourner",
@@ -35247,7 +35499,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes unless wearing full [[mourner gear]]",
-"version": "level 108"
+"version": "level 108",
+"npcId": 9017
 },
 {
 "name": "Guard",
@@ -35278,7 +35531,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 9182
 },
 {
 "name": "Iorwerth Warrior",
@@ -35309,7 +35563,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Iorwerth Camp"
+"version": "Iorwerth Camp",
+"npcId": 3429
 },
 {
 "name": "Reanimated elf",
@@ -35339,7 +35594,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7029
 }
 ],
 "locations": [
@@ -35632,6 +35888,7 @@
 "Iorwerth Warrior (108)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -35639,8 +35896,7 @@
 "quest": "SONG_OF_THE_ELVES"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Prifddinas upper level",
@@ -35950,7 +36206,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 86"
+"version": "Level 86",
+"npcId": 2075
 },
 {
 "name": "Fire giant",
@@ -35983,7 +36240,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 104"
+"version": "Level 104",
+"npcId": 7252
 },
 {
 "name": "Fire giant",
@@ -36016,7 +36274,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 109"
+"version": "Level 109",
+"npcId": 7251
 },
 {
 "name": "Branda the Fire Queen",
@@ -36049,7 +36308,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12596
 }
 ],
 "locations": [
@@ -36126,6 +36386,7 @@
 "Fire giant (86)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -36140,8 +36401,7 @@
 "text": "Climb Rope 30200"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Karuulm Slayer Dungeon",
@@ -36661,10 +36921,10 @@
 "Fire giant (86)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -36741,7 +37001,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7794
 },
 {
 "name": "Taloned Wyvern",
@@ -36777,7 +37038,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7793
 },
 {
 "name": "Long-tailed Wyvern",
@@ -36813,7 +37075,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7792
 },
 {
 "name": "Ancient Wyvern",
@@ -36850,7 +37113,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7795
 }
 ],
 "locations": [
@@ -38029,7 +38293,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Basement"
+"version": "Basement",
+"npcId": 1543
 },
 {
 "name": "Dawn",
@@ -38064,7 +38329,8 @@
 "weaknessPct": 70,
 "cannonImmune": null,
 "size": 4,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7852
 },
 {
 "name": "Dawn",
@@ -38127,7 +38393,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "No",
-"version": "First form"
+"version": "First form",
+"npcId": 7851
 },
 {
 "name": "Definitely Not Dusk",
@@ -38191,7 +38458,8 @@
 "cannonImmune": null,
 "size": 6,
 "aggressive": "No",
-"version": "Second form"
+"version": "Second form",
+"npcId": 7887
 },
 {
 "name": "Marble gargoyle",
@@ -38225,7 +38493,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7407
 },
 {
 "name": "Bloodthirsty gargoyle",
@@ -38255,7 +38524,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12578
 },
 {
 "name": "Dusk (Echo)",
@@ -38349,6 +38619,7 @@
 "Gargoyle (111)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -38380,8 +38651,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Slayer Tower top floor",
@@ -38997,7 +39267,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7881
 },
 {
 "name": "Revenant goblin",
@@ -39032,7 +39303,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7931
 },
 {
 "name": "Ghost",
@@ -39066,7 +39338,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 19"
+"version": "Level 19",
+"npcId": 85
 },
 {
 "name": "Ghost",
@@ -39100,7 +39373,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "yes",
-"version": "1"
+"version": "1",
+"npcId": 3975
 },
 {
 "name": "Forgotten Soul",
@@ -39134,7 +39408,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 10544
 },
 {
 "name": "Ghost",
@@ -39167,7 +39442,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No (except when spoken to)"
+"aggressive": "No (except when spoken to)",
+"npcId": 5370
 },
 {
 "name": "Ghost",
@@ -39201,7 +39477,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Ghost"
+"version": "Ghost",
+"npcId": 3625
 },
 {
 "name": "Revenant pyrefiend",
@@ -39236,7 +39513,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7932
 },
 {
 "name": "Tortured soul",
@@ -39269,7 +39547,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2999
 },
 {
 "name": "Revenant hobgoblin",
@@ -39304,7 +39583,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7933
 },
 {
 "name": "Ghost",
@@ -39338,7 +39618,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 76"
+"version": "Level 76",
+"npcId": 2531
 },
 {
 "name": "Ghost",
@@ -39372,7 +39653,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 77"
+"version": "Level 77",
+"npcId": 2527
 },
 {
 "name": "Revenant cyclops",
@@ -39407,7 +39689,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7934
 },
 {
 "name": "Death wing",
@@ -39439,7 +39722,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 509
 },
 {
 "name": "Revenant hellhound",
@@ -39474,7 +39758,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7935
 },
 {
 "name": "Nazastarool",
@@ -39508,7 +39793,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Ghost"
+"version": "Ghost",
+"npcId": 5355
 },
 {
 "name": "Treus Dayth",
@@ -39543,7 +39829,8 @@
 "weaknessPct": 25,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3616
 },
 {
 "name": "Revenant demon",
@@ -39578,7 +39865,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7936
 },
 {
 "name": "Tree spirit",
@@ -39611,7 +39899,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1163
 },
 {
 "name": "Revenant ork",
@@ -39646,7 +39935,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7937
 },
 {
 "name": "Revenant dark beast",
@@ -39681,7 +39971,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7938
 },
 {
 "name": "Revenant knight",
@@ -39716,7 +40007,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7939
 },
 {
 "name": "Revenant dragon",
@@ -39751,7 +40043,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7940
 },
 {
 "name": "Revenant maledictus",
@@ -39785,7 +40078,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11246
 }
 ],
 "locations": [
@@ -40362,6 +40656,7 @@
 "Death wing (83)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -40386,8 +40681,7 @@
 "level": 96
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "The Forgotten Cemetery",
@@ -40795,10 +41089,10 @@
 "Forgotten Soul (20)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Crumbling Tower (floor 2)",
@@ -40825,10 +41119,10 @@
 "Forgotten Soul (20)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Varrock Sewers",
@@ -41007,7 +41301,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 289
 }
 ],
 "locations": [
@@ -41248,7 +41543,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 2"
+"version": "Level 2",
+"npcId": 3028
 },
 {
 "name": "Wormbrain",
@@ -41278,7 +41574,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 820
 },
 {
 "name": "Cave goblin",
@@ -41309,7 +41606,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Brown"
+"version": "Brown",
+"npcId": 6436
 },
 {
 "name": "Goblin",
@@ -41340,7 +41638,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 5"
+"version": "Level 5",
+"npcId": 3045
 },
 {
 "name": "Goblin",
@@ -41371,7 +41670,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Red"
+"version": "Red",
+"npcId": 678
 },
 {
 "name": "Goblin",
@@ -41402,7 +41702,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Green"
+"version": "Green",
+"npcId": 662
 },
 {
 "name": "Goblin",
@@ -41433,7 +41734,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 5"
+"version": "Level 5",
+"npcId": 2484
 },
 {
 "name": "Goblin",
@@ -41464,7 +41766,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Green"
+"version": "Green",
+"npcId": 3048
 },
 {
 "name": "Cave goblin miner",
@@ -41495,7 +41798,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 5330
 },
 {
 "name": "Goblin",
@@ -41526,7 +41830,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 11"
+"version": "Level 11",
+"npcId": 2486
 },
 {
 "name": "Goblin",
@@ -41557,7 +41862,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Level 12"
+"version": "Level 12",
+"npcId": 2246
 },
 {
 "name": "Goblin",
@@ -41588,7 +41894,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No (flees from players)",
-"version": "Level 12 (banner)"
+"version": "Level 12 (banner)",
+"npcId": 2247
 },
 {
 "name": "Goblin",
@@ -41619,7 +41926,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 13"
+"version": "Level 13",
+"npcId": 3046
 },
 {
 "name": "Goblin",
@@ -41650,7 +41958,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 13"
+"version": "Level 13",
+"npcId": 2485
 },
 {
 "name": "Goblin",
@@ -41681,7 +41990,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Level 13"
+"version": "Level 13",
+"npcId": 2249
 },
 {
 "name": "Goblin",
@@ -41712,7 +42022,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Level 15"
+"version": "Level 15",
+"npcId": 2248
 },
 {
 "name": "Goblin",
@@ -41743,7 +42054,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 16"
+"version": "Level 16",
+"npcId": 2487
 },
 {
 "name": "Goblin",
@@ -41774,7 +42086,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Level 17"
+"version": "Level 17",
+"npcId": 2245
 },
 {
 "name": "Cave goblin guard",
@@ -41805,7 +42118,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 24"
+"version": "Level 24",
+"npcId": 5335
 },
 {
 "name": "Guard",
@@ -41836,7 +42150,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Bone spear"
+"version": "Bone spear",
+"npcId": 2317
 },
 {
 "name": "Goblin",
@@ -41867,7 +42182,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 25"
+"version": "Level 25",
+"npcId": 2488
 },
 {
 "name": "Cave goblin guard",
@@ -41898,7 +42214,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 26"
+"version": "Level 26",
+"npcId": 5334
 },
 {
 "name": "Guard",
@@ -41929,7 +42246,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Bone club"
+"version": "Bone club",
+"npcId": 2316
 },
 {
 "name": "Skoblin",
@@ -41959,7 +42277,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11268
 },
 {
 "name": "Snothead",
@@ -41989,7 +42308,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11269
 },
 {
 "name": "Goblin guard",
@@ -42019,7 +42339,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 5369
 },
 {
 "name": "Goblin meat tenderiser",
@@ -42049,7 +42370,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 16891
 },
 {
 "name": "Snailfeet",
@@ -42080,7 +42402,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11270
 },
 {
 "name": "Mosschin",
@@ -42111,7 +42434,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11271
 },
 {
 "name": "Redeyes",
@@ -42142,7 +42466,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11272
 },
 {
 "name": "Sergeant Strongstack",
@@ -42172,7 +42497,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2216
 },
 {
 "name": "Sergeant Steelwill",
@@ -42202,7 +42528,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2217
 },
 {
 "name": "Sergeant Grimspike",
@@ -42232,7 +42559,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2218
 },
 {
 "name": "Strongbones",
@@ -42264,7 +42592,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11273
 },
 {
 "name": "Giant goblin",
@@ -42295,7 +42624,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12452
 },
 {
 "name": "Giant goblin",
@@ -42326,7 +42656,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12452
 },
 {
 "name": "Giant goblin",
@@ -42357,7 +42688,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12452
 },
 {
 "name": "Reanimated goblin",
@@ -42387,7 +42719,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7018
 }
 ],
 "locations": [
@@ -43094,6 +43427,7 @@
 "Goblin (God Wars Dungeon) (12, 13, 15, 17)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -43113,8 +43447,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Clock Tower Dungeon",
@@ -43958,6 +44291,7 @@
 "Sergeant Grimspike (142)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -43977,8 +44311,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tower in Goblin Village",
@@ -43997,10 +44330,10 @@
 "Goblin (Goblin Village) (5)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness God Wars Dungeon",
@@ -44086,10 +44419,10 @@
 "Wormbrain (2)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Mill Lane Mill",
@@ -44196,7 +44529,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 92"
+"version": "Level 92",
+"npcId": 2025
 },
 {
 "name": "Greater demon",
@@ -44228,7 +44562,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12387
 },
 {
 "name": "Greater demon",
@@ -44261,7 +44596,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 100"
+"version": "Level 100",
+"npcId": 7245
 },
 {
 "name": "Greater demon",
@@ -44294,7 +44630,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 101"
+"version": "Level 101",
+"npcId": 7244
 },
 {
 "name": "Greater demon",
@@ -44327,7 +44664,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 104 (Wilderness Slayer Cave)"
+"version": "Level 104 (Wilderness Slayer Cave)",
+"npcId": 7871
 },
 {
 "name": "Greater demon",
@@ -44360,7 +44698,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Level 113"
+"version": "Level 113",
+"npcId": 7246
 },
 {
 "name": "Tstanon Karlak",
@@ -44392,7 +44731,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3130
 },
 {
 "name": "Judge of Yama",
@@ -44425,7 +44765,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 10936
 },
 {
 "name": "Skotizo",
@@ -44458,7 +44799,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7286
 },
 {
 "name": "Tormented Demon",
@@ -44491,7 +44833,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 13599
 },
 {
 "name": "K'ril Tsutsaroth",
@@ -44526,7 +44869,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3129
 },
 {
 "name": "K'ril Tsutsaroth",
@@ -44561,7 +44905,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6495
 },
 {
 "name": "K'ril Tsutsaroth",
@@ -44592,7 +44937,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12446
 },
 {
 "name": "K'ril Tsutsaroth",
@@ -44623,7 +44969,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12446
 },
 {
 "name": "K'ril Tsutsaroth",
@@ -44654,7 +45001,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Armageddon"
+"version": "Armageddon",
+"npcId": 12446
 }
 ],
 "locations": [
@@ -44882,10 +45230,10 @@
 "Greater demon (92)"
 ],
 "amount": 17,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -45083,6 +45431,7 @@
 "Greater demon (92)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 [
 {
@@ -45097,8 +45446,7 @@
 "text": "Climb Rope 30200"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Isle of Souls Dungeon",
@@ -45168,10 +45516,10 @@
 "Greater demon (92)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness near Demonic Ruins",
@@ -45228,6 +45576,7 @@
 "Greater demon (92)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -45259,8 +45608,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Lava Maze Dungeon",
@@ -45326,6 +45674,7 @@
 "K'ril Tsutsaroth (650)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -45355,8 +45704,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -45932,7 +46280,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Level 79"
+"version": "Level 79",
+"npcId": 260
 },
 {
 "name": "Elvarg",
@@ -45966,7 +46315,8 @@
 "weaknessPct": 30,
 "cannonImmune": null,
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 817
 },
 {
 "name": "Elvarg",
@@ -46001,7 +46351,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6349
 },
 {
 "name": "Green dragon",
@@ -46037,7 +46388,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Level 88"
+"version": "Level 88",
+"npcId": 7868
 },
 {
 "name": "Elvarg (hard)",
@@ -46072,7 +46424,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6118
 }
 ],
 "locations": [
@@ -46279,6 +46632,7 @@
 "Green dragon (79)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -46286,8 +46640,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Crandor and Karamja Dungeon",
@@ -46302,6 +46655,7 @@
 "Elvarg (83)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -46309,8 +46663,7 @@
 "text": "Open Wall 2606"
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -46991,7 +47344,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 14857
 },
 {
 "name": "Dire gryphon",
@@ -47022,7 +47376,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 14859
 },
 {
 "name": "Shellbane gryphon",
@@ -47054,7 +47409,8 @@
 "cannonImmune": "Immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Post-quest"
+"version": "Post-quest",
+"npcId": 14860
 }
 ],
 "locations": [
@@ -47763,7 +48119,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5054
 },
 {
 "name": "Skeleton Hellhound",
@@ -47795,7 +48152,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12107
 },
 {
 "name": "Hellhound",
@@ -47828,7 +48186,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 122"
+"version": "Level 122",
+"npcId": 104
 },
 {
 "name": "Hellhound",
@@ -47861,7 +48220,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Level 127"
+"version": "Level 127",
+"npcId": 3133
 },
 {
 "name": "Hellhound",
@@ -47894,7 +48254,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 136"
+"version": "Level 136",
+"npcId": 7877
 },
 {
 "name": "Bouncer",
@@ -47926,7 +48287,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1224
 },
 {
 "name": "Greater Skeleton Hellhound",
@@ -47958,7 +48320,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12108
 },
 {
 "name": "Skeleton Hellhound",
@@ -47990,7 +48353,8 @@
 "weaknessPct": 30,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6613
 },
 {
 "name": "Greater Skeleton Hellhound",
@@ -48022,7 +48386,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6614
 },
 {
 "name": "Cerberus",
@@ -48056,7 +48421,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5862
 },
 {
 "name": "Cerberus",
@@ -48089,7 +48455,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 13657
 },
 {
 "name": "Cerberus",
@@ -48122,7 +48489,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Apocalypse, Armageddon"
+"version": "Apocalypse, Armageddon",
+"npcId": 13657
 },
 {
 "name": "Cerberus (Echo)",
@@ -48156,7 +48524,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15612
 },
 {
 "name": "Cerberus",
@@ -48189,7 +48558,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 13657
 },
 {
 "name": "Reanimated hellhound",
@@ -48221,7 +48591,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11463
 }
 ],
 "locations": [
@@ -48687,6 +49058,7 @@
 "Hellhound (127)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -48706,8 +49078,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Cerberus' Lair",
@@ -49216,7 +49587,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 2098
 },
 {
 "name": "Cyclops",
@@ -49247,7 +49619,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 56"
+"version": "Level 56",
+"npcId": 2463
 },
 {
 "name": "Cyclops",
@@ -49278,7 +49651,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 56"
+"version": "Level 56",
+"npcId": 7271
 },
 {
 "name": "Cyclops",
@@ -49308,7 +49682,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2097
 },
 {
 "name": "Cyclops",
@@ -49339,7 +49714,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 76"
+"version": "Level 76",
+"npcId": 2464
 },
 {
 "name": "Cyclops",
@@ -49370,7 +49746,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 76"
+"version": "Level 76",
+"npcId": 7270
 },
 {
 "name": "Cyclops",
@@ -49401,7 +49778,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Grey"
+"version": "Grey",
+"npcId": 2236
 },
 {
 "name": "Cyclops",
@@ -49432,7 +49810,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 106"
+"version": "Level 106",
+"npcId": 2137
 },
 {
 "name": "Obor",
@@ -49464,7 +49843,8 @@
 "weaknessPct": 20,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7416
 },
 {
 "name": "Reanimated giant",
@@ -49494,7 +49874,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7027
 }
 ],
 "locations": [
@@ -49599,6 +49980,7 @@
 "Cyclops (106)"
 ],
 "amount": 23,
+"accessApprox": true,
 "access": [
 [
 {
@@ -49607,8 +49989,7 @@
 "level": 50
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -49826,6 +50207,7 @@
 "Cyclops (God Wars Dungeon) (81)"
 ],
 "amount": 13,
+"accessApprox": true,
 "access": [
 [
 {
@@ -49845,8 +50227,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Edgeville Dungeon",
@@ -50326,10 +50707,10 @@
 "Cyclops (Ardougne Zoo) (56)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Obor's Lair (Edgeville Dungeon)",
@@ -50397,7 +50778,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Hobgoblin (khaki)"
+"version": "Hobgoblin (khaki)",
+"npcId": 3288
 },
 {
 "name": "Hobgoblin",
@@ -50427,7 +50809,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 4805
 },
 {
 "name": "Hobgoblin",
@@ -50458,7 +50841,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Hobgoblin (armed)"
+"version": "Hobgoblin (armed)",
+"npcId": 3050
 },
 {
 "name": "Hobgoblin",
@@ -50489,7 +50873,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Hobgoblin (GWD)"
+"version": "Hobgoblin (GWD)",
+"npcId": 2241
 }
 ],
 "locations": [
@@ -50765,6 +51150,7 @@
 "Hobgoblin (47)"
 ],
 "amount": 11,
+"accessApprox": true,
 "access": [
 [
 {
@@ -50784,8 +51170,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Hobgoblin Peninsula west of the Crafting Guild",
@@ -51354,7 +51739,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8609
 },
 {
 "name": "Colossal Hydra",
@@ -51387,7 +51773,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 10402
 },
 {
 "name": "Alchemical Hydra",
@@ -51422,7 +51809,8 @@
 "cannonImmune": null,
 "size": 6,
 "aggressive": "Yes",
-"version": "Serpentine"
+"version": "Serpentine",
+"npcId": 8615
 },
 {
 "name": "Bloodthirsty Hydra",
@@ -51455,7 +51843,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12588
 }
 ],
 "locations": [
@@ -52088,7 +52477,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 2085
 },
 {
 "name": "Ice giant",
@@ -52119,7 +52509,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Wilderness Slayer Cave 2"
+"version": "Wilderness Slayer Cave 2",
+"npcId": 7879
 },
 {
 "name": "Eldric the Ice King",
@@ -52150,7 +52541,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14147
 }
 ],
 "locations": [
@@ -52571,7 +52963,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 13"
+"version": "Level 13",
+"npcId": 4813
 },
 {
 "name": "Icefiend",
@@ -52604,7 +52997,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Level 18"
+"version": "Level 18",
+"npcId": 3140
 }
 ],
 "locations": [
@@ -52768,6 +53162,7 @@
 "Icefiend (18)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -52787,8 +53182,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ralos' Rise",
@@ -52936,7 +53330,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 443
 },
 {
 "name": "Malevolent Mage",
@@ -52966,7 +53361,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7396
 },
 {
 "name": "Bloodthirsty Mage",
@@ -52994,7 +53390,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12567
 }
 ],
 "locations": [
@@ -53170,7 +53567,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Olive"
+"version": "Olive",
+"npcId": 440
 },
 {
 "name": "Warped Jelly",
@@ -53200,7 +53598,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7277
 },
 {
 "name": "Chilled jelly",
@@ -53230,7 +53629,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 13799
 },
 {
 "name": "Vitreous Jelly",
@@ -53260,7 +53660,8 @@
 "weaknessPct": 30,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7399
 },
 {
 "name": "Vitreous Warped Jelly",
@@ -53290,7 +53691,8 @@
 "weaknessPct": 30,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7400
 },
 {
 "name": "Vitreous Chilled Jelly",
@@ -53320,7 +53722,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 15501
 },
 {
 "name": "Bloodthirsty Jelly",
@@ -53350,7 +53753,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12570
 },
 {
 "name": "Bloodthirsty Warped Jelly",
@@ -53380,7 +53784,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12571
 }
 ],
 "locations": [
@@ -54475,7 +54880,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 410
 },
 {
 "name": "King kurask",
@@ -54507,7 +54913,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7405
 },
 {
 "name": "Bloodthirsty kurask",
@@ -54539,7 +54946,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12576
 }
 ],
 "locations": [
@@ -55422,7 +55830,8 @@
 "weaknessPct": 15,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13033
 },
 {
 "name": "Sulphur Nagua",
@@ -55453,7 +55862,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12879
 },
 {
 "name": "Frost Nagua",
@@ -55485,7 +55895,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13728
 },
 {
 "name": "Earthen Nagua",
@@ -55519,7 +55930,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Reinforced"
+"version": "Reinforced",
+"npcId": 14421
 },
 {
 "name": "Amoxliatl",
@@ -55552,7 +55964,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Quest"
+"version": "Quest",
+"npcId": 13686
 },
 {
 "name": "Amoxliatl",
@@ -55585,7 +55998,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Post-quest"
+"version": "Post-quest",
+"npcId": 13685
 },
 {
 "name": "Amoxliatl (Echo)",
@@ -55924,6 +56338,7 @@
 "Earthen Nagua (128)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -55935,8 +56350,7 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -56339,7 +56753,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8000
 },
 {
 "name": "Corrupt Lizardman",
@@ -56371,7 +56786,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 7997
 },
 {
 "name": "Lizardman",
@@ -56403,7 +56819,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 53"
+"version": "Level 53",
+"npcId": 6914
 },
 {
 "name": "Lizardman",
@@ -56435,7 +56852,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 62"
+"version": "Level 62",
+"npcId": 6916
 },
 {
 "name": "Lizardman brute",
@@ -56467,7 +56885,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 6918
 },
 {
 "name": "Lizardman shaman",
@@ -56500,7 +56919,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 6766
 },
 {
 "name": "Corrupt Lizardman (hard)",
@@ -56532,7 +56952,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 7996
 },
 {
 "name": "Lizardman shaman",
@@ -56566,7 +56987,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 7573
 },
 {
 "name": "Lizardman shaman",
@@ -56600,7 +57022,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Challenge Mode"
+"version": "Challenge Mode",
+"npcId": 7573
 }
 ],
 "locations": [
@@ -57970,7 +58393,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Orange"
+"version": "Orange",
+"npcId": 463
 },
 {
 "name": "Desert Lizard",
@@ -58001,7 +58425,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Yellow"
+"version": "Yellow",
+"npcId": 460
 },
 {
 "name": "Lizard",
@@ -58031,7 +58456,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 458
 },
 {
 "name": "Sulphur Lizard",
@@ -58061,7 +58487,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8614
 },
 {
 "name": "Grimy Lizard",
@@ -58091,7 +58518,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13029
 },
 {
 "name": "Sulphur Lizard",
@@ -58122,7 +58550,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Apocalypse, Armageddon"
+"version": "Apocalypse, Armageddon",
+"npcId": 12458
 },
 {
 "name": "Sulphur Lizard",
@@ -58153,7 +58582,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12458
 }
 ],
 "locations": [
@@ -58414,6 +58844,7 @@
 "Grimy Lizard (50)"
 ],
 "amount": 10,
+"accessApprox": true,
 "access": [
 [
 {
@@ -58425,8 +58856,7 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Ruins of Ullek",
@@ -58647,6 +59077,7 @@
 "Grimy Lizard (50)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -58659,8 +59090,7 @@
 "level": 46
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -58731,7 +59161,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 270
 },
 {
 "name": "Bronze dragon",
@@ -58767,7 +59198,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Catacombs of Kourend"
+"version": "Catacombs of Kourend",
+"npcId": 7253
 },
 {
 "name": "Iron dragon",
@@ -58803,7 +59235,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 272
 },
 {
 "name": "Iron dragon",
@@ -58839,7 +59272,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Catacombs of Kourend"
+"version": "Catacombs of Kourend",
+"npcId": 7254
 },
 {
 "name": "Steel dragon",
@@ -58875,7 +59309,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Level 246"
+"version": "Level 246",
+"npcId": 274
 },
 {
 "name": "Steel dragon",
@@ -58911,7 +59346,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "Level 274"
+"version": "Level 274",
+"npcId": 7255
 },
 {
 "name": "Mithril dragon",
@@ -58950,7 +59386,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2919
 },
 {
 "name": "Adamant dragon",
@@ -58990,7 +59427,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8030
 },
 {
 "name": "Rune dragon",
@@ -59030,7 +59468,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8031
 }
 ],
 "locations": [
@@ -60328,7 +60767,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 12"
+"version": "Level 12",
+"npcId": 2481
 },
 {
 "name": "Minotaur",
@@ -60357,7 +60797,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Unused"
+"version": "Unused",
+"npcId": 2482
 },
 {
 "name": "Minotaur",
@@ -60388,7 +60829,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 27"
+"version": "Level 27",
+"npcId": 2483
 },
 {
 "name": "Reanimated minotaur",
@@ -60418,7 +60860,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7021
 }
 ],
 "locations": [
@@ -60653,7 +61096,8 @@
 "weaknessPct": 60,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1
 }
 ],
 "locations": [
@@ -60766,7 +61210,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Mos Le'Harmless"
+"version": "Mos Le'Harmless",
+"npcId": 1038
 },
 {
 "name": "Monkey Zombie",
@@ -60799,7 +61244,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 82"
+"version": "Level 82",
+"npcId": 5283
 },
 {
 "name": "Monkey Archer",
@@ -60830,7 +61276,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes (unless the player is holding a [[monkey greegree]])",
-"version": "Marim"
+"version": "Marim",
+"npcId": 5272
 },
 {
 "name": "Monkey Zombie",
@@ -60863,7 +61310,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 98"
+"version": "Level 98",
+"npcId": 5281
 },
 {
 "name": "Monkey Zombie",
@@ -60896,7 +61344,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 129"
+"version": "Level 129",
+"npcId": 5282
 },
 {
 "name": "Maniacal Monkey Archer",
@@ -60926,7 +61375,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7119
 },
 {
 "name": "Maniacal monkey",
@@ -60956,7 +61406,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7118
 },
 {
 "name": "Tortured gorilla",
@@ -60989,7 +61440,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless the player has completed [[Monkey Madness II]]",
-"version": "Level 141"
+"version": "Level 141",
+"npcId": 7150
 },
 {
 "name": "Tortured gorilla",
@@ -61020,7 +61472,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "Yes, unless the player has completed [[Monkey Madness II]]",
-"version": "Level 142"
+"version": "Level 142",
+"npcId": 7095
 },
 {
 "name": "Monkey Guard",
@@ -61050,7 +61503,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5271
 },
 {
 "name": "Duke",
@@ -61080,7 +61534,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5258
 },
 {
 "name": "Uyoro",
@@ -61110,7 +61565,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5260
 },
 {
 "name": "Oipuis",
@@ -61140,7 +61596,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5259
 },
 {
 "name": "Ouhai",
@@ -61170,7 +61627,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5261
 },
 {
 "name": "Uodai",
@@ -61200,7 +61658,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5262
 },
 {
 "name": "Monkey Guard",
@@ -61231,7 +61690,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless you are wielding a [[Greegree]] of any kind or after completing [[Monkey Madness II]]",
-"version": "Unbearded"
+"version": "Unbearded",
+"npcId": 5275
 },
 {
 "name": "Demonic gorilla",
@@ -61267,7 +61727,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "Yes, unless the player has completed [[Monkey Madness II]]",
-"version": "1"
+"version": "1",
+"npcId": 7144
 },
 {
 "name": "Reanimated monkey",
@@ -61297,7 +61758,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7019
 }
 ],
 "locations": [
@@ -63336,6 +63798,7 @@
 "Monkey Archer (86)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -63376,8 +63839,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Temple of Marimbo (floor 1)",
@@ -63400,6 +63862,7 @@
 "Monkey Guard (167)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -63440,8 +63903,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Marim (floor 1)",
@@ -63460,6 +63922,7 @@
 "Monkey Archer (86)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -63500,8 +63963,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -64498,7 +64960,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 42 (Varlamore)"
+"version": "Level 42 (Varlamore)",
+"npcId": 12844
 },
 {
 "name": "Moss giant",
@@ -64529,7 +64992,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 48"
+"version": "Level 48",
+"npcId": 3851
 },
 {
 "name": "Moss Giant",
@@ -64560,7 +65024,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8736
 },
 {
 "name": "Bryophyta",
@@ -64592,7 +65057,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8195
 }
 ],
 "locations": [
@@ -65275,6 +65741,7 @@
 "Moss giant (42)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -65286,8 +65753,7 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "North east of Prifddinas",
@@ -65324,10 +65790,10 @@
 "Bryophyta (128)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Laguna Aurorae",
@@ -65419,7 +65885,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Normal"
+"version": "Normal",
+"npcId": 8
 },
 {
 "name": "Greater Nechryael",
@@ -65452,7 +65919,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Wilderness Slayer Cave"
+"version": "Wilderness Slayer Cave",
+"npcId": 11240
 },
 {
 "name": "Nechryarch",
@@ -65484,7 +65952,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7411
 },
 {
 "name": "Bloodthirsty Nechryarch",
@@ -65516,7 +65985,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12582
 }
 ],
 "locations": [
@@ -65728,6 +66198,7 @@
 "Nechryael (115)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -65759,8 +66230,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Slayer Tower Top Floor",
@@ -66436,7 +66906,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 866
 },
 {
 "name": "Skogre",
@@ -66469,7 +66940,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 872
 },
 {
 "name": "Ogre",
@@ -66500,7 +66972,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes (depends on location)",
-"version": "Level 53"
+"version": "Level 53",
+"npcId": 136
 },
 {
 "name": "Mogre",
@@ -66530,7 +67003,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 15230
 },
 {
 "name": "Ogre",
@@ -66561,7 +67035,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "GWD"
+"version": "GWD",
+"npcId": 2233
 },
 {
 "name": "Mogre",
@@ -66591,7 +67066,8 @@
 "weaknessPct": 20,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2592
 },
 {
 "name": "Ogre",
@@ -66622,7 +67098,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 63"
+"version": "Level 63",
+"npcId": 1153
 },
 {
 "name": "Gorad",
@@ -66652,7 +67129,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4367
 },
 {
 "name": "Ogre chieftain",
@@ -66682,7 +67160,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4362
 },
 {
 "name": "Ogress Shaman",
@@ -66712,7 +67191,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7991
 },
 {
 "name": "Ogress Warrior",
@@ -66743,7 +67223,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 7989
 },
 {
 "name": "City guard",
@@ -66773,7 +67254,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4373
 },
 {
 "name": "Enclave guard",
@@ -66803,7 +67285,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4381
 },
 {
 "name": "Reanimated ogre",
@@ -66833,7 +67316,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7028
 }
 ],
 "locations": [
@@ -67138,10 +67622,10 @@
 "Ogress Warrior (82)"
 ],
 "amount": 32,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Feldip Hills",
@@ -67679,6 +68163,7 @@
 "Zogre (44)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -67702,8 +68187,7 @@
 "state": "started"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Clock Tower Dungeon",
@@ -67751,6 +68235,7 @@
 "Ogre (58)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -67770,8 +68255,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Mudskipper Point (fairy ring AIQ)",
@@ -68014,7 +68498,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 43"
+"version": "Level 43",
+"npcId": 433
 },
 {
 "name": "Pyrefiend",
@@ -68048,7 +68533,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Level 48"
+"version": "Level 48",
+"npcId": 3139
 },
 {
 "name": "Pyrelord",
@@ -68081,7 +68567,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 6762
 },
 {
 "name": "Flaming pyrelord",
@@ -68113,7 +68600,8 @@
 "weaknessPct": 100,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7394
 },
 {
 "name": "Infernal pyrelord",
@@ -68145,7 +68633,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 9465
 },
 {
 "name": "Bloodthirsty pyrelord",
@@ -68175,7 +68664,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12563
 },
 {
 "name": "Bloodthirsty Infernal pyrelord",
@@ -68205,7 +68695,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12564
 }
 ],
 "locations": [
@@ -68327,6 +68818,7 @@
 "Pyrelord (60)"
 ],
 "amount": 27,
+"accessApprox": true,
 "access": [
 [
 {
@@ -68358,8 +68850,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Smoke Dungeon",
@@ -68609,6 +69100,7 @@
 "Pyrefiend (48)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -68628,8 +69120,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Isle of Souls",
@@ -68734,7 +69225,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Stronghold of Security"
+"version": "Stronghold of Security",
+"npcId": 2492
 },
 {
 "name": "Giant rat",
@@ -68767,7 +69259,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 3"
+"version": "Level 3",
+"npcId": 2856
 },
 {
 "name": "Zombie rat",
@@ -68801,7 +69294,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 3969
 },
 {
 "name": "Giant rat",
@@ -68834,7 +69328,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 6"
+"version": "Level 6",
+"npcId": 2862
 },
 {
 "name": "Blessed giant rat",
@@ -68867,7 +69362,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 4534
 },
 {
 "name": "Dungeon rat",
@@ -68899,7 +69395,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 3607
 },
 {
 "name": "Giant rat",
@@ -68932,7 +69429,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 26"
+"version": "Level 26",
+"npcId": 2510
 },
 {
 "name": "Crypt rat",
@@ -68964,7 +69462,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1679
 },
 {
 "name": "Giant rat",
@@ -68996,7 +69495,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7223
 },
 {
 "name": "Brine rat",
@@ -69028,7 +69528,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4501
 },
 {
 "name": "Giant crypt rat",
@@ -69060,7 +69561,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1680
 },
 {
 "name": "Scurrius",
@@ -69098,7 +69600,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Solo"
+"version": "Solo",
+"npcId": 7222
 },
 {
 "name": "Scurrius",
@@ -69136,7 +69639,8 @@
 "cannonImmune": "Immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Group"
+"version": "Group",
+"npcId": 7221
 }
 ],
 "locations": [
@@ -72633,10 +73137,10 @@
 "Rat (1)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Dwarven Mines",
@@ -72912,10 +73416,10 @@
 "Rat (1)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "House west of McGrubor's Wood",
@@ -73067,10 +73571,10 @@
 "Rat (1)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Cabin Fever Boats, floor 1",
@@ -73478,10 +73982,10 @@
 "Rat (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Melzar's Maze (2nd Floor)",
@@ -73521,6 +74025,7 @@
 "Rat (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -73528,8 +74033,7 @@
 "text": "Open Wall 2606"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Meiyerditch Hideout (Myreque Hideout)",
@@ -73548,6 +74052,7 @@
 "Rat (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -73619,8 +74124,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness Bandit Camp",
@@ -73935,6 +74439,7 @@
 "Rat (1)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -73953,8 +74458,7 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Vatrachos Island",
@@ -75336,7 +75840,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 244
 },
 {
 "name": "Red dragon",
@@ -75372,7 +75877,8 @@
 "cannonImmune": "Not immune",
 "size": 4,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 247
 },
 {
 "name": "Brutal red dragon",
@@ -75408,7 +75914,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7274
 }
 ],
 "locations": [
@@ -75811,7 +76318,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 14126
 },
 {
 "name": "Scarab Mage",
@@ -75844,7 +76352,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 66 (Contact!)"
+"version": "Level 66 (Contact!)",
+"npcId": 799
 },
 {
 "name": "Locust rider",
@@ -75877,7 +76386,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Ranger (Quest)"
+"version": "Ranger (Quest)",
+"npcId": 801
 },
 {
 "name": "Scarabs",
@@ -75909,7 +76419,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 729
 },
 {
 "name": "Scarab Mage",
@@ -75942,7 +76453,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 93"
+"version": "Level 93",
+"npcId": 794
 },
 {
 "name": "Scarab Swarm",
@@ -75975,7 +76487,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 4192
 },
 {
 "name": "Locust rider",
@@ -76008,7 +76521,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Ranger"
+"version": "Ranger",
+"npcId": 796
 },
 {
 "name": "Locust rider",
@@ -76041,7 +76555,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Lancer"
+"version": "Lancer",
+"npcId": 795
 },
 {
 "name": "Scarab Mage",
@@ -76074,7 +76589,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 119 (Beneath Cursed Sands)"
+"version": "Level 119 (Beneath Cursed Sands)",
+"npcId": 11508
 },
 {
 "name": "Giant Scarab",
@@ -76107,7 +76623,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 797
 },
 {
 "name": "Giant Scarab",
@@ -76141,7 +76658,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6343
 },
 {
 "name": "Giant Scarab (hard)",
@@ -76175,7 +76693,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 1127
 }
 ],
 "locations": [
@@ -76629,7 +77148,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 1"
+"version": "Level 1",
+"npcId": 14940
 },
 {
 "name": "Grave scorpion",
@@ -76659,7 +77179,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Varies"
+"aggressive": "Varies",
+"npcId": 5372
 },
 {
 "name": "Scorpion",
@@ -76690,7 +77211,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 14"
+"version": "Level 14",
+"npcId": 3024
 },
 {
 "name": "Scorpia's offspring",
@@ -76720,7 +77242,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6616
 },
 {
 "name": "Poison Scorpion",
@@ -76750,7 +77273,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3025
 },
 {
 "name": "Pit Scorpion",
@@ -76780,7 +77304,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3026
 },
 {
 "name": "King Scorpion",
@@ -76810,7 +77335,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3027
 },
 {
 "name": "Giant lobster",
@@ -76840,7 +77366,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2994
 },
 {
 "name": "Scorpion",
@@ -76871,7 +77398,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 37"
+"version": "Level 37",
+"npcId": 2480
 },
 {
 "name": "Scorpion",
@@ -76902,7 +77430,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 38"
+"version": "Level 38",
+"npcId": 5242
 },
 {
 "name": "Giant Lobster",
@@ -76932,7 +77461,8 @@
 "weaknessPct": 25,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 4799
 },
 {
 "name": "Scorpia's guardian",
@@ -76962,7 +77492,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 6617
 },
 {
 "name": "Scorpion",
@@ -76993,7 +77524,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 59"
+"version": "Level 59",
+"npcId": 2479
 },
 {
 "name": "Lobstrosity",
@@ -77023,7 +77555,8 @@
 "weaknessPct": 25,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7796
 },
 {
 "name": "Scorpia",
@@ -77053,7 +77586,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6615
 },
 {
 "name": "Reanimated scorpion",
@@ -77083,7 +77617,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7022
 }
 ],
 "locations": [
@@ -77869,10 +78404,10 @@
 "Pit Scorpion (28)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Karamja Volcano",
@@ -78144,10 +78679,10 @@
 "Scorpion (14)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Near the Grave of Scorpius",
@@ -78476,6 +79011,7 @@
 "Giant lobster (45)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -78497,8 +79033,7 @@
 "quest": "SEA_SLUG"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Al Kharid (South of bank)",
@@ -78832,7 +79367,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 1098
 },
 {
 "name": "Sea Snake Young",
@@ -78862,7 +79398,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 1097
 },
 {
 "name": "Giant Sea Snake",
@@ -78893,7 +79430,8 @@
 "weaknessPct": 20,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1101
 }
 ],
 "locations": [
@@ -79051,7 +79589,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Shade"
+"version": "Shade",
+"npcId": 1277
 },
 {
 "name": "Phrin Shade",
@@ -79086,7 +79625,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Shade"
+"version": "Shade",
+"npcId": 1280
 },
 {
 "name": "Riyl Shade",
@@ -79121,7 +79661,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Shade"
+"version": "Shade",
+"npcId": 1282
 },
 {
 "name": "Riyl shadow",
@@ -79154,7 +79695,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5631
 },
 {
 "name": "Asyn Shade",
@@ -79189,7 +79731,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Shade"
+"version": "Shade",
+"npcId": 1284
 },
 {
 "name": "Shade",
@@ -79223,7 +79766,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Ancient asylum"
+"version": "Ancient asylum",
+"npcId": 16917
 },
 {
 "name": "Asyn shadow",
@@ -79256,7 +79800,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5632
 },
 {
 "name": "Fiyr Shade",
@@ -79291,7 +79836,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Shade"
+"version": "Shade",
+"npcId": 1286
 },
 {
 "name": "Shade",
@@ -79325,7 +79871,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Catacombs of Kourend"
+"version": "Catacombs of Kourend",
+"npcId": 7258
 },
 {
 "name": "Shade",
@@ -79358,7 +79905,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5633
 },
 {
 "name": "Urium Shade",
@@ -79393,7 +79941,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Shade"
+"version": "Shade",
+"npcId": 10589
 },
 {
 "name": "Shade",
@@ -79427,7 +79976,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Stronghold of Security"
+"version": "Stronghold of Security",
+"npcId": 6740
 }
 ],
 "locations": [
@@ -79604,6 +80154,7 @@
 "Urium Shade (140)"
 ],
 "amount": 76,
+"accessApprox": true,
 "access": [
 [
 {
@@ -79635,8 +80186,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Mort'ton",
@@ -79981,7 +80531,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 924
 },
 {
 "name": "Skeleton Mage",
@@ -80015,7 +80566,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 16"
+"version": "Level 16",
+"npcId": 84
 },
 {
 "name": "Skeleton",
@@ -80048,7 +80600,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 13495
 },
 {
 "name": "Skeleton",
@@ -80081,7 +80634,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "2 (Plain)"
+"version": "2 (Plain)",
+"npcId": 75
 },
 {
 "name": "Skeleton",
@@ -80114,7 +80668,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "2 (Plain)"
+"version": "2 (Plain)",
+"npcId": 71
 },
 {
 "name": "Skeleton",
@@ -80146,7 +80701,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3565
 },
 {
 "name": "Skeleton",
@@ -80179,7 +80735,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 3972
 },
 {
 "name": "Skeleton",
@@ -80211,7 +80768,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7265
 },
 {
 "name": "Skeleton",
@@ -80244,7 +80802,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "4 (Plain)"
+"version": "4 (Plain)",
+"npcId": 80
 },
 {
 "name": "Skeleton",
@@ -80275,7 +80834,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 10717
 },
 {
 "name": "Skeleton",
@@ -80308,7 +80868,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "3 (Plain)"
+"version": "3 (Plain)",
+"npcId": 14428
 },
 {
 "name": "Skoblin",
@@ -80338,7 +80899,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11268
 },
 {
 "name": "Snothead",
@@ -80368,7 +80930,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11269
 },
 {
 "name": "Skeleton fremennik",
@@ -80401,7 +80964,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 40"
+"version": "Level 40",
+"npcId": 4491
 },
 {
 "name": "Skeleton",
@@ -80434,7 +80998,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 40"
+"version": "Level 40",
+"npcId": 6448
 },
 {
 "name": "Skeletal miner",
@@ -80464,7 +81029,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3615
 },
 {
 "name": "Skeleton",
@@ -80497,7 +81063,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 42 (Hammer)"
+"version": "Level 42 (Hammer)",
+"npcId": 6446
 },
 {
 "name": "Skeleton",
@@ -80530,7 +81097,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 42 (Sword)"
+"version": "Level 42 (Sword)",
+"npcId": 6444
 },
 {
 "name": "Skogre",
@@ -80563,7 +81131,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 872
 },
 {
 "name": "Skeleton",
@@ -80596,7 +81165,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1 (Armed)"
+"version": "1 (Armed)",
+"npcId": 82
 },
 {
 "name": "Skeleton fremennik",
@@ -80629,7 +81199,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 50"
+"version": "Level 50",
+"npcId": 4494
 },
 {
 "name": "Snailfeet",
@@ -80660,7 +81231,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11270
 },
 {
 "name": "Skeleton",
@@ -80693,7 +81265,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 59"
+"version": "Level 59",
+"npcId": 6445
 },
 {
 "name": "Skeleton fremennik",
@@ -80726,7 +81299,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 60"
+"version": "Level 60",
+"npcId": 4497
 },
 {
 "name": "Skeleton",
@@ -80757,7 +81331,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 2521
 },
 {
 "name": "Undead one",
@@ -80790,7 +81365,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 61"
+"version": "Level 61",
+"npcId": 5344
 },
 {
 "name": "Skeleton",
@@ -80823,7 +81399,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 63"
+"version": "Level 63",
+"npcId": 6447
 },
 {
 "name": "Skeleton Fremennik",
@@ -80856,7 +81433,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 65"
+"version": "Level 65",
+"npcId": 16974
 },
 {
 "name": "Nazastarool",
@@ -80889,7 +81467,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Skeleton"
+"version": "Skeleton",
+"npcId": 5354
 },
 {
 "name": "Undead one",
@@ -80922,7 +81501,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 68 (Skeletal)"
+"version": "Level 68 (Skeletal)",
+"npcId": 5342
 },
 {
 "name": "Skeleton",
@@ -80953,7 +81533,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "4"
+"version": "4",
+"npcId": 2520
 },
 {
 "name": "Skeleton",
@@ -80986,7 +81567,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 72"
+"version": "Level 72",
+"npcId": 6467
 },
 {
 "name": "Skeleton Fremennik",
@@ -81019,7 +81601,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 76"
+"version": "Level 76",
+"npcId": 16971
 },
 {
 "name": "Skeleton",
@@ -81052,7 +81635,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 77"
+"version": "Level 77",
+"npcId": 6442
 },
 {
 "name": "Skeleton",
@@ -81085,7 +81669,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Unarmed round shield"
+"version": "Unarmed round shield",
+"npcId": 1686
 },
 {
 "name": "Giant skeleton",
@@ -81118,7 +81703,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 680
 },
 {
 "name": "Skeleton",
@@ -81151,7 +81737,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 81"
+"version": "Level 81",
+"npcId": 6443
 },
 {
 "name": "Skeleton Mage",
@@ -81184,7 +81771,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 83"
+"version": "Level 83",
+"npcId": 4319
 },
 {
 "name": "Skeleton",
@@ -81215,7 +81803,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "5"
+"version": "5",
+"npcId": 2524
 },
 {
 "name": "Skeleton",
@@ -81248,7 +81837,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 87"
+"version": "Level 87",
+"npcId": 6468
 },
 {
 "name": "Mosschin",
@@ -81279,7 +81869,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11271
 },
 {
 "name": "Skeleton",
@@ -81313,7 +81904,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 6441
 },
 {
 "name": "Ulfric",
@@ -81345,7 +81937,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 4500
 },
 {
 "name": "Giant skeleton",
@@ -81377,7 +81970,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6440
 },
 {
 "name": "Skeleton captain",
@@ -81408,7 +82002,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Ranged"
+"version": "Ranged",
+"npcId": 16935
 },
 {
 "name": "Skeleton Hellhound",
@@ -81440,7 +82035,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12107
 },
 {
 "name": "Redeyes",
@@ -81471,7 +82067,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11272
 },
 {
 "name": "Skeleton captain",
@@ -81502,7 +82099,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Melee"
+"version": "Melee",
+"npcId": 16933
 },
 {
 "name": "Skeleton heavy",
@@ -81534,7 +82132,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Only to the person who rummaged the bones."
+"aggressive": "Only to the person who rummaged the bones.",
+"npcId": 1540
 },
 {
 "name": "Skeleton thug",
@@ -81566,7 +82165,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1541
 },
 {
 "name": "Skeleton brute",
@@ -81598,7 +82198,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1538
 },
 {
 "name": "Skeleton warlord",
@@ -81630,7 +82231,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1539
 },
 {
 "name": "Skeleton",
@@ -81663,7 +82265,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Magic"
+"version": "Magic",
+"npcId": 8072
 },
 {
 "name": "Skeleton",
@@ -81696,7 +82299,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 13476
 },
 {
 "name": "Greater Skeleton Hellhound",
@@ -81728,7 +82332,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 12108
 },
 {
 "name": "Skeleton",
@@ -81760,7 +82365,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5237
 },
 {
 "name": "Skeleton hero",
@@ -81792,7 +82398,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1537
 },
 {
 "name": "Strongbones",
@@ -81824,7 +82431,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11273
 },
 {
 "name": "Skeleton Hellhound",
@@ -81856,7 +82464,8 @@
 "weaknessPct": 30,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6613
 },
 {
 "name": "Greater Skeleton Hellhound",
@@ -81888,7 +82497,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6614
 },
 {
 "name": "Calvar'ion",
@@ -81922,7 +82532,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 11993
 },
 {
 "name": "Vet'ion",
@@ -81956,7 +82567,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 6611
 },
 {
 "name": "Skeletal Mystic",
@@ -81991,7 +82603,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "No",
-"version": "Normal"
+"version": "Normal",
+"npcId": 7604
 },
 {
 "name": "Skeletal Mystic",
@@ -82026,7 +82639,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "No",
-"version": "Challenge Mode"
+"version": "Challenge Mode",
+"npcId": 7604
 }
 ],
 "locations": [
@@ -82739,6 +83353,7 @@
 "Skeleton (Lucien's camp) (132)"
 ],
 "amount": 24,
+"accessApprox": true,
 "access": [
 [
 {
@@ -82758,8 +83373,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Brine Rat Cavern",
@@ -82949,10 +83563,10 @@
 "Skeleton (Shayzien Crypts) (132)"
 ],
 "amount": 20,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Crandor and Karamja Dungeon",
@@ -83222,10 +83836,10 @@
 "Undead one (61, 68, 73)"
 ],
 "amount": 19,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ape Atoll Dungeon",
@@ -83570,6 +84184,7 @@
 "Skeleton (25, 45)"
 ],
 "amount": 15,
+"accessApprox": true,
 "access": [
 [
 {
@@ -83588,8 +84203,7 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness, north of Edgeville",
@@ -84782,10 +85396,10 @@
 "Skeleton (45)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Melzar's Maze (floor 2)",
@@ -84894,6 +85508,7 @@
 "Skeleton (Barrows) (77)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 [
 {
@@ -84948,8 +85563,7 @@
 "level": 78
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Shayzien's Wall",
@@ -85874,7 +86488,8 @@
 "weaknessPct": 30,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 498
 },
 {
 "name": "Nuclear smoke devil",
@@ -85904,7 +86519,8 @@
 "weaknessPct": 20,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7406
 },
 {
 "name": "Thermonuclear smoke devil",
@@ -85934,7 +86550,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 499
 },
 {
 "name": "Thermonuclear smoke devil",
@@ -85965,7 +86582,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Armageddon"
+"version": "Armageddon",
+"npcId": 13659
 },
 {
 "name": "Bloodthirsty smoke devil",
@@ -85995,7 +86613,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12577
 },
 {
 "name": "Thermonuclear smoke devil",
@@ -86026,7 +86645,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 13659
 },
 {
 "name": "Thermonuclear smoke devil (Echo)",
@@ -86516,7 +87136,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Underground Pass"
+"version": "Underground Pass",
+"npcId": 4561
 },
 {
 "name": "Spider",
@@ -86546,7 +87167,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes (without a [[greegree]]), before completing [[Monkey Madness II]]"
+"aggressive": "Yes (without a [[greegree]]), before completing [[Monkey Madness II]]",
+"npcId": 5238
 },
 {
 "name": "Giant spider",
@@ -86577,7 +87199,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 2"
+"version": "Level 2",
+"npcId": 3017
 },
 {
 "name": "Spider",
@@ -86608,7 +87231,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Stronghold of Security"
+"version": "Stronghold of Security",
+"npcId": 2478
 },
 {
 "name": "Giant spider",
@@ -86639,7 +87263,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 27"
+"version": "Level 27",
+"npcId": 3018
 },
 {
 "name": "Poison spider",
@@ -86670,7 +87295,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 31"
+"version": "Level 31",
+"npcId": 5373
 },
 {
 "name": "Deadly red spider",
@@ -86700,7 +87326,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3021
 },
 {
 "name": "Spider",
@@ -86730,7 +87357,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8137
 },
 {
 "name": "Jungle spider",
@@ -86760,7 +87388,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes (without a [[greegree]]), before completing [[Monkey Madness II]]"
+"aggressive": "Yes (without a [[greegree]]), before completing [[Monkey Madness II]]",
+"npcId": 5243
 },
 {
 "name": "Blessed spider",
@@ -86791,7 +87420,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 4533
 },
 {
 "name": "Jungle spider",
@@ -86821,7 +87451,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3020
 },
 {
 "name": "Poison spider",
@@ -86851,7 +87482,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": null,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11990
 },
 {
 "name": "Giant spider",
@@ -86882,7 +87514,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 50"
+"version": "Level 50",
+"npcId": 2477
 },
 {
 "name": "Shadow spider",
@@ -86912,7 +87545,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3016
 },
 {
 "name": "Crypt spider",
@@ -86942,7 +87576,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1683
 },
 {
 "name": "Ice spider",
@@ -86973,7 +87608,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 3022
 },
 {
 "name": "Poison spider",
@@ -87004,7 +87640,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 64"
+"version": "Level 64",
+"npcId": 3023
 },
 {
 "name": "Spawn of Sarachnis",
@@ -87035,7 +87672,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 68"
+"version": "Level 68",
+"npcId": 8715
 },
 {
 "name": "Temple Spider",
@@ -87065,7 +87703,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8703
 },
 {
 "name": "Giant crypt spider",
@@ -87095,7 +87734,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1684
 },
 {
 "name": "Araxyte",
@@ -87126,7 +87766,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 96"
+"version": "Level 96",
+"npcId": 11175
 },
 {
 "name": "Spawn of Sarachnis",
@@ -87157,7 +87798,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 107"
+"version": "Level 107",
+"npcId": 8714
 },
 {
 "name": "Acidic Araxyte",
@@ -87187,7 +87829,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13675
 },
 {
 "name": "Mirrorback Araxyte",
@@ -87217,7 +87860,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13671
 },
 {
 "name": "Ruptura Araxyte",
@@ -87247,7 +87891,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13673
 },
 {
 "name": "Araxyte",
@@ -87278,7 +87923,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 146"
+"version": "Level 146",
+"npcId": 11176
 },
 {
 "name": "Dreadborn Araxyte",
@@ -87309,7 +87955,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13680
 },
 {
 "name": "Spindel",
@@ -87343,7 +87990,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 11998
 },
 {
 "name": "Sarachnis",
@@ -87374,7 +88022,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8713
 },
 {
 "name": "Venenatis",
@@ -87408,7 +88057,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6610
 },
 {
 "name": "Venenatis",
@@ -87439,7 +88089,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6504
 },
 {
 "name": "Araxxor",
@@ -87472,7 +88123,8 @@
 "cannonImmune": "Immune",
 "size": 7,
 "aggressive": "Yes",
-"version": "In combat"
+"version": "In combat",
+"npcId": 13668
 }
 ],
 "locations": [
@@ -89649,6 +90301,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 22,
+"accessApprox": true,
 "access": [
 [
 {
@@ -89689,8 +90342,7 @@
 "level": 64
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Yanille Chain",
@@ -90207,6 +90859,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -90247,8 +90900,7 @@
 "level": 64
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Clock Tower dungeon",
@@ -90655,6 +91307,7 @@
 "Spider (1)"
 ],
 "amount": 11,
+"accessApprox": true,
 "access": [
 [
 {
@@ -90686,8 +91339,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Taverley Dungeon",
@@ -91389,10 +92041,10 @@
 "Ice spider (61)"
 ],
 "amount": 9,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Arceuus, outside the Tower of Magic",
@@ -91607,6 +92259,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 [
 {
@@ -91647,8 +92300,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ungael laboratory",
@@ -91924,6 +92576,7 @@
 "Giant crypt spider (79)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 [
 {
@@ -91969,8 +92622,7 @@
 "quest": "SHADES_OF_MORTTON"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Near the trapdoor to the H.A.M. Hideout",
@@ -92216,6 +92868,7 @@
 "Crypt spider (56)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92261,8 +92914,7 @@
 "quest": "SHADES_OF_MORTTON"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Southern Wyvern Cave",
@@ -92293,6 +92945,7 @@
 "Ice spider (61)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92300,8 +92953,7 @@
 "quest": "BONE_VOYAGE"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Lumbridge Castle, Cellar",
@@ -92563,10 +93215,10 @@
 "Giant spider (2)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Kharazi Jungle",
@@ -92693,6 +93345,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92733,8 +93386,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "South of Gu'Tanoth",
@@ -92948,6 +93600,7 @@
 "Spider (1)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92955,8 +93608,7 @@
 "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Between Falador and Draynor Manor",
@@ -93587,7 +94239,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Bandos"
+"version": "Bandos",
+"npcId": 2242
 },
 {
 "name": "Spiritual warrior",
@@ -93620,7 +94273,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Zamorak"
+"version": "Zamorak",
+"npcId": 3159
 },
 {
 "name": "Spiritual ranger",
@@ -93653,7 +94307,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Zamorak"
+"version": "Zamorak",
+"npcId": 3160
 },
 {
 "name": "Spiritual mage",
@@ -93686,7 +94341,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Saradomin-affiliated item",
-"version": "Saradomin"
+"version": "Saradomin",
+"npcId": 2212
 },
 {
 "name": "Spiritual mage",
@@ -93719,7 +94375,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Zamorak"
+"version": "Zamorak",
+"npcId": 3161
 },
 {
 "name": "Spiritual mage",
@@ -93752,7 +94409,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Bandos"
+"version": "Bandos",
+"npcId": 2244
 },
 {
 "name": "Spiritual ranger",
@@ -93785,7 +94443,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Saradomin-affiliated item",
-"version": "Saradomin"
+"version": "Saradomin",
+"npcId": 2211
 },
 {
 "name": "Spiritual mage",
@@ -93818,7 +94477,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Armadyl"
+"version": "Armadyl",
+"npcId": 3168
 },
 {
 "name": "Spiritual warrior",
@@ -93851,7 +94511,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Armadyl"
+"version": "Armadyl",
+"npcId": 3166
 },
 {
 "name": "Spiritual warrior",
@@ -93884,7 +94545,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Saradomin-affiliated item",
-"version": "Saradomin"
+"version": "Saradomin",
+"npcId": 2210
 },
 {
 "name": "Spiritual ranger",
@@ -93917,7 +94579,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "Yes, unless wearing an Armadyl-affiliated item",
-"version": "Armadyl"
+"version": "Armadyl",
+"npcId": 3167
 },
 {
 "name": "Spiritual warrior",
@@ -93950,7 +94613,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Bandos-affiliated item",
-"version": "Bandos"
+"version": "Bandos",
+"npcId": 2243
 },
 {
 "name": "Spiritual Ranger",
@@ -93984,7 +94648,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zaros-affiliated item",
-"version": "Zaros"
+"version": "Zaros",
+"npcId": 11291
 },
 {
 "name": "Spiritual Warrior",
@@ -94018,7 +94683,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zaros-affiliated item",
-"version": "Zaros"
+"version": "Zaros",
+"npcId": 11290
 },
 {
 "name": "Spiritual Mage",
@@ -94051,7 +94717,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zaros-affiliated item",
-"version": "Zaros"
+"version": "Zaros",
+"npcId": 11292
 }
 ],
 "locations": [
@@ -94965,7 +95632,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 14"
+"version": "Level 14",
+"npcId": 6732
 },
 {
 "name": "Drink troll",
@@ -94995,7 +95663,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15164
 },
 {
 "name": "River troll",
@@ -95057,7 +95726,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 29"
+"version": "Level 29",
+"npcId": 6733
 },
 {
 "name": "River troll",
@@ -95119,7 +95789,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 49"
+"version": "Level 49",
+"npcId": 6734
 },
 {
 "name": "River troll",
@@ -95180,7 +95851,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 931
 },
 {
 "name": "Thrower troll",
@@ -95210,7 +95882,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 4135
 },
 {
 "name": "Mountain troll",
@@ -95241,7 +95914,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 69"
+"version": "Level 69",
+"npcId": 936
 },
 {
 "name": "Mountain troll",
@@ -95272,7 +95946,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 71"
+"version": "Level 71",
+"npcId": 4143
 },
 {
 "name": "Twig",
@@ -95303,7 +95978,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Sleeping"
+"version": "Sleeping",
+"npcId": 4133
 },
 {
 "name": "Berry",
@@ -95334,7 +96010,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Sleeping"
+"version": "Sleeping",
+"npcId": 4134
 },
 {
 "name": "Troll spectator",
@@ -95364,7 +96041,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4123
 },
 {
 "name": "Ice troll runt",
@@ -95395,7 +96073,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Variant 2"
+"version": "Variant 2",
+"npcId": 1874
 },
 {
 "name": "Frenzied ice troll runt",
@@ -95425,7 +96104,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5823
 },
 {
 "name": "River troll",
@@ -95456,7 +96136,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 79"
+"version": "Level 79",
+"npcId": 6735
 },
 {
 "name": "River troll",
@@ -95518,7 +96199,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, except one troll north of [[Neitiznot]]",
-"version": "Variant 2"
+"version": "Variant 2",
+"npcId": 1876
 },
 {
 "name": "Ice troll male",
@@ -95549,7 +96231,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Variant 2"
+"version": "Variant 2",
+"npcId": 1875
 },
 {
 "name": "Frenzied ice troll female",
@@ -95579,7 +96262,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5825
 },
 {
 "name": "Frenzied ice troll male",
@@ -95609,7 +96293,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5824
 },
 {
 "name": "Kraka",
@@ -95639,7 +96324,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 928
 },
 {
 "name": "Pee Hat",
@@ -95669,7 +96355,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 927
 },
 {
 "name": "Chuck up",
@@ -95699,7 +96386,8 @@
 "weaknessPct": 20,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15169
 },
 {
 "name": "Ice troll grunt",
@@ -95729,7 +96417,8 @@
 "weaknessPct": 35,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 1877
 },
 {
 "name": "Dad",
@@ -95759,7 +96448,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 4130
 },
 {
 "name": "Dad",
@@ -95790,7 +96480,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "No",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6391
 },
 {
 "name": "Frenzied ice troll grunt",
@@ -95820,7 +96511,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5826
 },
 {
 "name": "Stick",
@@ -95850,7 +96542,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 926
 },
 {
 "name": "Rock",
@@ -95880,7 +96573,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 925
 },
 {
 "name": "Troll general",
@@ -95911,7 +96605,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Hammer (brown)"
+"version": "Hammer (brown)",
+"npcId": 4122
 },
 {
 "name": "Arrg",
@@ -95943,7 +96638,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 643
 },
 {
 "name": "Arrg",
@@ -95975,7 +96671,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6392
 },
 {
 "name": "Ice troll",
@@ -96006,7 +96703,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 120"
+"version": "Level 120",
+"npcId": 650
 },
 {
 "name": "River troll",
@@ -96037,7 +96735,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 120"
+"version": "Level 120",
+"npcId": 6736
 },
 {
 "name": "River troll",
@@ -96099,7 +96798,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 121"
+"version": "Level 121",
+"npcId": 651
 },
 {
 "name": "Ice Troll King",
@@ -96134,7 +96834,8 @@
 "weaknessPct": 35,
 "cannonImmune": null,
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 5822
 },
 {
 "name": "Ice Troll King",
@@ -96168,7 +96869,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6356
 },
 {
 "name": "Ice troll",
@@ -96199,7 +96901,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 123"
+"version": "Level 123",
+"npcId": 649
 },
 {
 "name": "Ice troll",
@@ -96230,7 +96933,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 124"
+"version": "Level 124",
+"npcId": 648
 },
 {
 "name": "Daddy's special water",
@@ -96260,7 +96964,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15167
 },
 {
 "name": "The rocks",
@@ -96291,7 +96996,8 @@
 "weaknessPct": 100,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15168
 },
 {
 "name": "River troll",
@@ -96322,7 +97028,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 159"
+"version": "Level 159",
+"npcId": 6737
 },
 {
 "name": "River troll",
@@ -96384,7 +97091,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "No",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6330
 },
 {
 "name": "Arrg (hard)",
@@ -96416,7 +97124,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6331
 },
 {
 "name": "Ice Troll King (hard)",
@@ -96447,7 +97156,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6294
 },
 {
 "name": "Reanimated troll",
@@ -96477,7 +97187,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7030
 },
 {
 "name": "Dinky the drink troll",
@@ -96507,7 +97218,8 @@
 "weaknessPct": 0,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15171
 }
 ],
 "locations": [
@@ -96816,6 +97528,7 @@
 "Frenzied ice troll grunt (102)"
 ],
 "amount": 27,
+"accessApprox": true,
 "access": [
 [
 {
@@ -96823,8 +97536,7 @@
 "quest": "THE_FREMENNIK_TRIALS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Death Plateau",
@@ -97225,10 +97937,10 @@
 "Mountain troll (69, 71)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "South of Mount Quidamortem",
@@ -97771,10 +98483,10 @@
 "Troll general (113)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Troll Stronghold (Lower level)",
@@ -98849,7 +99561,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "No",
-"version": "Baby"
+"version": "Baby",
+"npcId": 430
 },
 {
 "name": "Turoth",
@@ -98882,7 +99595,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "No",
-"version": "Child"
+"version": "Child",
+"npcId": 429
 },
 {
 "name": "Turoth",
@@ -98915,7 +99629,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "No",
-"version": "Mum"
+"version": "Mum",
+"npcId": 428
 },
 {
 "name": "Turoth",
@@ -98948,7 +99663,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "No",
-"version": "Dad"
+"version": "Dad",
+"npcId": 427
 },
 {
 "name": "Spiked Turoth",
@@ -98980,7 +99696,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 10397
 },
 {
 "name": "Bloodthirsty Turoth",
@@ -99012,7 +99729,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12583
 }
 ],
 "locations": [
@@ -99176,7 +99894,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2189
 },
 {
 "name": "Tz-Kek",
@@ -99207,7 +99926,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 22"
+"version": "Level 22",
+"npcId": 3120
 },
 {
 "name": "Jal-Nib",
@@ -99237,7 +99957,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7691
 },
 {
 "name": "Tz-Kek",
@@ -99268,7 +99989,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 45"
+"version": "Level 45",
+"npcId": 2191
 },
 {
 "name": "Jal-AkRek-Xil",
@@ -99298,7 +100020,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7695
 },
 {
 "name": "Jal-AkRek-Mej",
@@ -99328,7 +100051,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7694
 },
 {
 "name": "Jal-AkRek-Ket",
@@ -99358,7 +100082,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7696
 },
 {
 "name": "TzHaar-Hur",
@@ -99388,7 +100113,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2161
 },
 {
 "name": "Jal-MejRah",
@@ -99418,7 +100144,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7692
 },
 {
 "name": "Tok-Xil",
@@ -99451,7 +100178,8 @@
 "cannonImmune": null,
 "size": 3,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 2193
 },
 {
 "name": "TzHaar-Mej",
@@ -99483,7 +100211,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2154
 },
 {
 "name": "Yt-HurKot",
@@ -99514,7 +100243,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "No",
-"version": "Level 108"
+"version": "Level 108",
+"npcId": 3128
 },
 {
 "name": "TzHaar-Xil",
@@ -99545,7 +100275,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Knife"
+"version": "Knife",
+"npcId": 2167
 },
 {
 "name": "Yt-HurKot",
@@ -99576,7 +100307,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "No",
-"version": "Level 141"
+"version": "Level 141",
+"npcId": 7701
 },
 {
 "name": "TzHaar-Ket",
@@ -99607,7 +100339,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 149"
+"version": "Level 149",
+"npcId": 2173
 },
 {
 "name": "Jal-Ak",
@@ -99639,7 +100372,8 @@
 "weaknessPct": 40,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7693
 },
 {
 "name": "Yt-MejKot",
@@ -99670,7 +100404,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 3123
 },
 {
 "name": "TzTok-Jad-Rek",
@@ -99703,7 +100438,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15557
 },
 {
 "name": "TzHaar-Ket",
@@ -99734,7 +100470,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 221"
+"version": "Level 221",
+"npcId": 7679
 },
 {
 "name": "Jal-ImKot",
@@ -99764,7 +100501,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7697
 },
 {
 "name": "Jal-ImKot",
@@ -99795,7 +100533,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 12455
 },
 {
 "name": "Jal-ImKot",
@@ -99826,7 +100565,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 12455
 },
 {
 "name": "Jal-ImKot",
@@ -99857,7 +100597,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Armageddon"
+"version": "Armageddon",
+"npcId": 12455
 },
 {
 "name": "Jal-ImKot",
@@ -99888,7 +100629,8 @@
 "cannonImmune": null,
 "size": 4,
 "aggressive": "Yes",
-"version": "Apocalypse"
+"version": "Apocalypse",
+"npcId": 12455
 },
 {
 "name": "Jal-MejJak",
@@ -99918,7 +100660,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 7708
 },
 {
 "name": "Ket-Zek",
@@ -99951,7 +100694,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Standard"
+"version": "Standard",
+"npcId": 3125
 },
 {
 "name": "Jal-Xil",
@@ -99983,7 +100727,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7698
 },
 {
 "name": "Jal-Zek",
@@ -100015,7 +100760,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 4,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7699
 },
 {
 "name": "TzTok-Jad",
@@ -100049,7 +100795,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3127
 },
 {
 "name": "TzTok-Jad",
@@ -100083,7 +100830,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 6506
 },
 {
 "name": "JalTok-Jad",
@@ -100115,7 +100863,8 @@
 "weaknessPct": 40,
 "cannonImmune": null,
 "size": 5,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7700
 },
 {
 "name": "TzTok-Jad",
@@ -100149,7 +100898,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Permanent"
+"version": "Permanent",
+"npcId": 13661
 },
 {
 "name": "TzKal-Zuk",
@@ -100181,7 +100931,8 @@
 "cannonImmune": null,
 "size": 7,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 7706
 },
 {
 "name": "TzTok-Jad",
@@ -100215,7 +100966,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Armageddon"
+"version": "Armageddon",
+"npcId": 13661
 },
 {
 "name": "TzTok-Jad",
@@ -100249,7 +101001,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "Yes",
-"version": "Annihilation"
+"version": "Annihilation",
+"npcId": 13661
 },
 {
 "name": "Reanimated TzHaar",
@@ -100279,7 +101032,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 7035
 }
 ],
 "locations": [
@@ -100791,7 +101545,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3481
 },
 {
 "name": "Count Draynor",
@@ -100824,7 +101579,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6393
 },
 {
 "name": "Vampyre Juvenile",
@@ -100857,7 +101613,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Burgh de Rott and Crombwick Manor"
+"version": "Burgh de Rott and Crombwick Manor",
+"npcId": 4436
 },
 {
 "name": "Vampyre Juvinate",
@@ -100890,7 +101647,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 50 (In Aid of the Myreque)"
+"version": "Level 50 (In Aid of the Myreque)",
+"npcId": 4443
 },
 {
 "name": "Vampyre Juvinate",
@@ -100923,7 +101681,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 54 (Darkmeyer)"
+"version": "Level 54 (Darkmeyer)",
+"npcId": 9727
 },
 {
 "name": "Vampyre Juvinate",
@@ -100956,7 +101715,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 59 (Temple Trekking)"
+"version": "Level 59 (Temple Trekking)",
+"npcId": 5634
 },
 {
 "name": "Feral Vampyre",
@@ -100989,7 +101749,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 61"
+"version": "Level 61",
+"npcId": 3237
 },
 {
 "name": "Feral Vampyre",
@@ -101022,7 +101783,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 64 (Burgh de Rott/Crombwick Manor)"
+"version": "Level 64 (Burgh de Rott/Crombwick Manor)",
+"npcId": 4431
 },
 {
 "name": "Feral Vampyre",
@@ -101055,7 +101817,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 70 (Temple Trekking)"
+"version": "Level 70 (Temple Trekking)",
+"npcId": 5640
 },
 {
 "name": "Feral Vampyre",
@@ -101088,7 +101851,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 72 (Spider)"
+"version": "Level 72 (Spider)",
+"npcId": 3234
 },
 {
 "name": "Vampyre Juvinate",
@@ -101121,7 +101885,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 75 (In Aid of the Myreque)"
+"version": "Level 75 (In Aid of the Myreque)",
+"npcId": 4442
 },
 {
 "name": "Feral Vampyre",
@@ -101154,7 +101919,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes, unless wearing a Zamorak-affiliated item",
-"version": "Level 77 (God Wars Dungeon)"
+"version": "Level 77 (God Wars Dungeon)",
+"npcId": 3137
 },
 {
 "name": "Vyrewatch",
@@ -101187,7 +101953,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing [[Vyre noble clothing]]",
-"version": "Level 87"
+"version": "Level 87",
+"npcId": 8252
 },
 {
 "name": "Vampyre Juvinate",
@@ -101220,7 +101987,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 90 (Temple Trekking)"
+"version": "Level 90 (Temple Trekking)",
+"npcId": 5635
 },
 {
 "name": "Feral Vampyre",
@@ -101253,7 +102021,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 100 (Temple Trekking)"
+"version": "Level 100 (Temple Trekking)",
+"npcId": 5641
 },
 {
 "name": "Vyrewatch",
@@ -101286,7 +102055,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing [[Vyre noble clothing]]",
-"version": "Level 105"
+"version": "Level 105",
+"npcId": 3709
 },
 {
 "name": "Vyrewatch",
@@ -101319,7 +102089,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing [[Vyre noble clothing]]",
-"version": "Level 110"
+"version": "Level 110",
+"npcId": 3710
 },
 {
 "name": "Ancient feral vyre",
@@ -101352,7 +102123,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 15760
 },
 {
 "name": "Vampyre Juvinate",
@@ -101385,7 +102157,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 119 (Temple Trekking)"
+"version": "Level 119 (Temple Trekking)",
+"npcId": 5636
 },
 {
 "name": "Vyrewatch",
@@ -101418,7 +102191,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing [[Vyre noble clothing]]",
-"version": "Level 120"
+"version": "Level 120",
+"npcId": 3711
 },
 {
 "name": "Vyrewatch",
@@ -101451,7 +102225,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes, unless wearing [[Vyre noble clothing]]",
-"version": "Level 125"
+"version": "Level 125",
+"npcId": 3712
 },
 {
 "name": "Feral Vampyre",
@@ -101484,7 +102259,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 130 (Temple Trekking)"
+"version": "Level 130 (Temple Trekking)",
+"npcId": 5642
 },
 {
 "name": "Kroy",
@@ -101517,7 +102293,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9560
 },
 {
 "name": "Dessous",
@@ -101553,7 +102330,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3459
 },
 {
 "name": "Dessous",
@@ -101590,7 +102368,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal Mode"
+"version": "Normal Mode",
+"npcId": 6344
 },
 {
 "name": "Vyrewatch Sentinel",
@@ -101623,7 +102402,8 @@
 "cannonImmune": "Immune",
 "size": 1,
 "aggressive": "Yes (without [[Vyre_noble_clothing|vyre noble robes]])",
-"version": "1"
+"version": "1",
+"npcId": 9756
 },
 {
 "name": "Count Draynor (hard)",
@@ -101656,7 +102436,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 6332
 },
 {
 "name": "Damien Leucurte",
@@ -101689,7 +102470,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 9561
 },
 {
 "name": "Dessous (hard)",
@@ -101726,7 +102508,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "Yes",
-"version": "Hard Mode"
+"version": "Hard Mode",
+"npcId": 1128
 },
 {
 "name": "Ranis Drakan",
@@ -101759,7 +102542,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 8242
 },
 {
 "name": "Venator",
@@ -101793,7 +102577,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 15765
 },
 {
 "name": "Blood-starved venator",
@@ -101826,7 +102611,8 @@
 "weaknessPct": null,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 15770
 }
 ],
 "locations": [
@@ -102752,6 +103538,7 @@
 "Feral Vampyre (77)"
 ],
 "amount": 13,
+"accessApprox": true,
 "access": [
 [
 {
@@ -102771,8 +103558,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Virer Hunting Ground",
@@ -103259,6 +104045,7 @@
 "Vyrewatch (110)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -103305,8 +104092,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ruined Village",
@@ -104157,7 +104943,8 @@
 "cannonImmune": "Immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 15765
 }
 ],
 "locations": [
@@ -104682,7 +105469,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 96"
+"version": "Level 96",
+"npcId": 12491
 },
 {
 "name": "Warped Tortoise",
@@ -104712,7 +105500,8 @@
 "weaknessPct": 20,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12490
 },
 {
 "name": "Warped Terrorbird",
@@ -104744,7 +105533,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 138"
+"version": "Level 138",
+"npcId": 12499
 },
 {
 "name": "Mutated Terrorbird",
@@ -104775,7 +105565,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12464
 },
 {
 "name": "Mutated Tortoise",
@@ -104805,7 +105596,8 @@
 "weaknessPct": 25,
 "cannonImmune": "Not immune",
 "size": 4,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 12465
 }
 ],
 "locations": [
@@ -104895,7 +105687,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Normal"
+"version": "Normal",
+"npcId": 2916
 }
 ],
 "locations": [
@@ -105593,7 +106386,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 11"
+"version": "Level 11",
+"npcId": 2491
 },
 {
 "name": "Wolf",
@@ -105624,7 +106418,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "Level 14"
+"version": "Level 14",
+"npcId": 2490
 },
 {
 "name": "Wolf",
@@ -105655,7 +106450,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 25"
+"version": "Level 25",
+"npcId": 110
 },
 {
 "name": "White wolf",
@@ -105686,7 +106482,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 25"
+"version": "Level 25",
+"npcId": 107
 },
 {
 "name": "Desert Wolf",
@@ -105717,7 +106514,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 4649
 },
 {
 "name": "White wolf",
@@ -105748,7 +106546,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 38"
+"version": "Level 38",
+"npcId": 108
 },
 {
 "name": "Wolf",
@@ -105779,7 +106578,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 64"
+"version": "Level 64",
+"npcId": 106
 },
 {
 "name": "Jungle Wolf",
@@ -105809,7 +106609,8 @@
 "weaknessPct": 15,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 232
 },
 {
 "name": "Dire Wolf",
@@ -105840,7 +106641,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Meat and Greet"
+"version": "Meat and Greet",
+"npcId": 13813
 },
 {
 "name": "Dire Wolf",
@@ -105871,7 +106673,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 72"
+"version": "Level 72",
+"npcId": 9181
 },
 {
 "name": "Big Wolf",
@@ -105902,7 +106705,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Feldip Hills"
+"version": "Feldip Hills",
+"npcId": 115
 },
 {
 "name": "Dire Wolf",
@@ -105933,7 +106737,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 88"
+"version": "Level 88",
+"npcId": 3426
 },
 {
 "name": "Ice wolf",
@@ -105964,7 +106769,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 96"
+"version": "Level 96",
+"npcId": 645
 },
 {
 "name": "Dire Wolf Alpha",
@@ -105994,7 +106800,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 13812
 },
 {
 "name": "Ice wolf",
@@ -106025,7 +106832,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "Level 132"
+"version": "Level 132",
+"npcId": 647
 }
 ],
 "locations": [
@@ -107051,6 +107859,7 @@
 "Dire Wolf (88)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -107058,8 +107867,7 @@
 "quest": "PERILOUS_MOON"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Weiss",
@@ -107090,6 +107898,7 @@
 "Ice wolf (132)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -107097,8 +107906,7 @@
 "quest": "MAKING_FRIENDS_WITH_MY_ARM"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Arandar entrance",
@@ -107125,10 +107933,10 @@
 "Wolf (64)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Sinclair Mansion",
@@ -107445,10 +108253,10 @@
 "Wolf (64)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Gnome maze",
@@ -107578,6 +108386,7 @@
 "Dire Wolf Alpha (88)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -107585,8 +108394,7 @@
 "quest": "PERILOUS_MOON"
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -107659,7 +108467,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "No",
-"version": "Idle (Neypotzli)"
+"version": "Idle (Neypotzli)",
+"npcId": 13031
 },
 {
 "name": "Wyrm",
@@ -107694,7 +108503,8 @@
 "cannonImmune": "Not immune",
 "size": 3,
 "aggressive": "No",
-"version": "Idle"
+"version": "Idle",
+"npcId": 8610
 },
 {
 "name": "Lava Strykewyrm",
@@ -107728,7 +108538,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15500
 },
 {
 "name": "Magma strykewyrm",
@@ -107761,7 +108572,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Immune",
 "size": 3,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 15504
 },
 {
 "name": "Shadow Wyrm",
@@ -107795,7 +108607,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "No",
-"version": "Idle"
+"version": "Idle",
+"npcId": 10398
 },
 {
 "name": "Bloodthirsty Shadow Wyrm",
@@ -107829,7 +108642,8 @@
 "cannonImmune": null,
 "size": 5,
 "aggressive": "No",
-"version": "Idle"
+"version": "Idle",
+"npcId": 12584
 }
 ],
 "locations": [
@@ -108061,10 +108875,10 @@
 "Wyrmling (55)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wyrmscraig Cavern",
@@ -108768,7 +109582,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2993
 },
 {
 "name": "Undead cow",
@@ -108800,7 +109615,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 2992
 },
 {
 "name": "Zombie rat",
@@ -108834,7 +109650,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 3969
 },
 {
 "name": "Summoned Zombie",
@@ -108866,7 +109683,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 69
 },
 {
 "name": "Zombie",
@@ -108899,7 +109717,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 13, 5"
+"version": "Level 13, 5",
+"npcId": 30
 },
 {
 "name": "Zombie",
@@ -108932,7 +109751,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 18, 3"
+"version": "Level 18, 3",
+"npcId": 44
 },
 {
 "name": "Zombie",
@@ -108965,7 +109785,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 18, 4"
+"version": "Level 18, 4",
+"npcId": 48
 },
 {
 "name": "Zombie pirate",
@@ -108998,7 +109819,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 22"
+"version": "Level 22",
+"npcId": 13489
 },
 {
 "name": "Zombie",
@@ -109030,7 +109852,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 5647
 },
 {
 "name": "Zombie",
@@ -109063,7 +109886,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 24, 5"
+"version": "Level 24, 5",
+"npcId": 54
 },
 {
 "name": "Zombie",
@@ -109095,7 +109919,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 3980
 },
 {
 "name": "Zombie",
@@ -109128,7 +109953,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 24, 2"
+"version": "Level 24, 2",
+"npcId": 60
 },
 {
 "name": "Zombie",
@@ -109161,7 +109987,8 @@
 "cannonImmune": null,
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 64
 },
 {
 "name": "Zombie pirate",
@@ -109194,7 +110021,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 28"
+"version": "Level 28",
+"npcId": 13490
 },
 {
 "name": "Undead Lumberjack",
@@ -109227,7 +110055,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 30"
+"version": "Level 30",
+"npcId": 5648
 },
 {
 "name": "Zombie",
@@ -109260,7 +110089,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 30, 1"
+"version": "Level 30, 1",
+"npcId": 2501
 },
 {
 "name": "Zombie pirate",
@@ -109293,7 +110123,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 34"
+"version": "Level 34",
+"npcId": 13492
 },
 {
 "name": "Undead Lumberjack",
@@ -109326,7 +110157,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 35"
+"version": "Level 35",
+"npcId": 5656
 },
 {
 "name": "Zombie",
@@ -109358,7 +110190,8 @@
 "weaknessPct": 50,
 "cannonImmune": null,
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 880
 },
 {
 "name": "Undead Lumberjack",
@@ -109391,7 +110224,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 40"
+"version": "Level 40",
+"npcId": 5665
 },
 {
 "name": "Zombie",
@@ -109424,7 +110258,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 40"
+"version": "Level 40",
+"npcId": 6449
 },
 {
 "name": "Zombie",
@@ -109457,7 +110292,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 42"
+"version": "Level 42",
+"npcId": 6450
 },
 {
 "name": "Zogre",
@@ -109489,7 +110325,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 2,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 866
 },
 {
 "name": "Skogre",
@@ -109522,7 +110359,8 @@
 "cannonImmune": "Not immune",
 "size": 2,
 "aggressive": "Yes",
-"version": "2"
+"version": "2",
+"npcId": 878
 },
 {
 "name": "Zombie",
@@ -109555,7 +110393,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 44, 3"
+"version": "Level 44, 3",
+"npcId": 2506
 },
 {
 "name": "Undead Lumberjack",
@@ -109588,7 +110427,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 45"
+"version": "Level 45",
+"npcId": 5673
 },
 {
 "name": "Zombie",
@@ -109621,7 +110461,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 47"
+"version": "Level 47",
+"npcId": 6451
 },
 {
 "name": "Undead Lumberjack",
@@ -109654,7 +110495,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 50"
+"version": "Level 50",
+"npcId": 5681
 },
 {
 "name": "Zombie",
@@ -109687,7 +110529,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 50"
+"version": "Level 50",
+"npcId": 6452
 },
 {
 "name": "Zombie",
@@ -109720,7 +110563,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 53, 1"
+"version": "Level 53, 1",
+"npcId": 2507
 },
 {
 "name": "Zombie swab",
@@ -109753,7 +110597,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "1"
+"version": "1",
+"npcId": 619
 },
 {
 "name": "Undead Lumberjack",
@@ -109786,7 +110631,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 55"
+"version": "Level 55",
+"npcId": 5689
 },
 {
 "name": "Zombie",
@@ -109819,7 +110665,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 56"
+"version": "Level 56",
+"npcId": 6453
 },
 {
 "name": "Zombie",
@@ -109852,7 +110699,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 56"
+"version": "Level 56",
+"npcId": 7486
 },
 {
 "name": "Zombie pirate",
@@ -109885,7 +110733,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "26"
+"version": "26",
+"npcId": 599
 },
 {
 "name": "Sorebones",
@@ -109918,7 +110767,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Jacket"
+"version": "Jacket",
+"npcId": 561
 },
 {
 "name": "Zombie pirate",
@@ -109951,7 +110801,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "1"
+"version": "1",
+"npcId": 613
 },
 {
 "name": "Undead Lumberjack",
@@ -109984,7 +110835,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 60"
+"version": "Level 60",
+"npcId": 5697
 },
 {
 "name": "Zombie",
@@ -110017,7 +110869,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 61"
+"version": "Level 61",
+"npcId": 6454
 },
 {
 "name": "Undead Lumberjack",
@@ -110050,7 +110903,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 64"
+"version": "Level 64",
+"npcId": 5705
 },
 {
 "name": "Zombie",
@@ -110083,7 +110937,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 67"
+"version": "Level 67",
+"npcId": 6455
 },
 {
 "name": "Undead one",
@@ -110116,7 +110971,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "No",
-"version": "Level 68 (Zombie)"
+"version": "Level 68 (Zombie)",
+"npcId": 5346
 },
 {
 "name": "Undead Lumberjack",
@@ -110149,7 +111005,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 70"
+"version": "Level 70",
+"npcId": 5713
 },
 {
 "name": "Zombie",
@@ -110182,7 +111039,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 70"
+"version": "Level 70",
+"npcId": 6456
 },
 {
 "name": "Zombie",
@@ -110215,7 +111073,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 70"
+"version": "Level 70",
+"npcId": 7485
 },
 {
 "name": "Zombie",
@@ -110248,7 +111107,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 72"
+"version": "Level 72",
+"npcId": 6457
 },
 {
 "name": "Zombie",
@@ -110281,7 +111141,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 72"
+"version": "Level 72",
+"npcId": 7488
 },
 {
 "name": "Undead one",
@@ -110314,7 +111175,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 73"
+"version": "Level 73",
+"npcId": 5349
 },
 {
 "name": "Zombie",
@@ -110347,7 +111209,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 76"
+"version": "Level 76",
+"npcId": 6458
 },
 {
 "name": "Zombie",
@@ -110380,7 +111243,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 76"
+"version": "Level 76",
+"npcId": 7487
 },
 {
 "name": "Zombie",
@@ -110413,7 +111277,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 80"
+"version": "Level 80",
+"npcId": 6459
 },
 {
 "name": "Zombie",
@@ -110446,7 +111311,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 81"
+"version": "Level 81",
+"npcId": 6466
 },
 {
 "name": "Monkey Zombie",
@@ -110479,7 +111345,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 82"
+"version": "Level 82",
+"npcId": 5283
 },
 {
 "name": "Armoured zombie",
@@ -110512,7 +111379,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Melee"
+"version": "Melee",
+"npcId": 12720
 },
 {
 "name": "Armoured zombie",
@@ -110545,7 +111413,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Melee (invasion)"
+"version": "Melee (invasion)",
+"npcId": 12730
 },
 {
 "name": "Zombie",
@@ -110578,7 +111447,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 85"
+"version": "Level 85",
+"npcId": 6460
 },
 {
 "name": "Zombie",
@@ -110611,7 +111481,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 86"
+"version": "Level 86",
+"npcId": 6461
 },
 {
 "name": "Zombie",
@@ -110644,7 +111515,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 90"
+"version": "Level 90",
+"npcId": 6462
 },
 {
 "name": "Nazastarool",
@@ -110677,7 +111549,8 @@
 "cannonImmune": null,
 "size": 2,
 "aggressive": "Yes",
-"version": "Zombie"
+"version": "Zombie",
+"npcId": 5353
 },
 {
 "name": "Zombie",
@@ -110710,7 +111583,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 95"
+"version": "Level 95",
+"npcId": 6463
 },
 {
 "name": "Monkey Zombie",
@@ -110743,7 +111617,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 98"
+"version": "Level 98",
+"npcId": 5281
 },
 {
 "name": "Zombie",
@@ -110776,7 +111651,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 98"
+"version": "Level 98",
+"npcId": 6464
 },
 {
 "name": "Zombie",
@@ -110809,7 +111685,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 100"
+"version": "Level 100",
+"npcId": 6465
 },
 {
 "name": "A corpse",
@@ -110839,7 +111716,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 15165
 },
 {
 "name": "Undead Druid",
@@ -110873,7 +111751,8 @@
 "weaknessPct": 50,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 2145
 },
 {
 "name": "Armoured zombie",
@@ -110906,7 +111785,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Melee, 3"
+"version": "Melee, 3",
+"npcId": 14115
 },
 {
 "name": "Slash Bash",
@@ -110939,7 +111819,8 @@
 "weaknessPct": null,
 "cannonImmune": null,
 "size": 3,
-"aggressive": "Yes"
+"aggressive": "Yes",
+"npcId": 882
 },
 {
 "name": "Monkey Zombie",
@@ -110972,7 +111853,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Level 129"
+"version": "Level 129",
+"npcId": 5282
 },
 {
 "name": "Zombie",
@@ -111005,7 +111887,8 @@
 "cannonImmune": "Not immune",
 "size": 1,
 "aggressive": "Yes",
-"version": "Magic"
+"version": "Magic",
+"npcId": 8069
 },
 {
 "name": "Zombie",
@@ -111037,7 +111920,8 @@
 "weaknessPct": null,
 "cannonImmune": "Not immune",
 "size": 1,
-"aggressive": "No"
+"aggressive": "No",
+"npcId": 6741
 },
 {
 "name": "Vorkath",
@@ -111079,7 +111963,8 @@
 "cannonImmune": "Immune",
 "size": 7,
 "aggressive": "No",
-"version": "Dragon Slayer II"
+"version": "Dragon Slayer II",
+"npcId": 8058
 },
 {
 "name": "Vorkath",
@@ -111122,7 +112007,8 @@
 "cannonImmune": "Immune",
 "size": 7,
 "aggressive": "No",
-"version": "Post-quest"
+"version": "Post-quest",
+"npcId": 8059
 }
 ],
 "locations": [
@@ -112838,10 +113724,10 @@
 "Undead one (61, 68, 73)"
 ],
 "amount": 19,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Braindeath Island",
@@ -112925,6 +113811,7 @@
 "Zombie pirate (Braindeath Island) (57)"
 ],
 "amount": 18,
+"accessApprox": true,
 "access": [
 [
 {
@@ -112972,8 +113859,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Forthos Dungeon",
@@ -113141,10 +114027,10 @@
 "Zombie (Shayzien Crypts) (132)"
 ],
 "amount": 18,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Harmony Island",
@@ -113793,6 +114679,7 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 11,
+"accessApprox": true,
 "access": [
 [
 {
@@ -113811,8 +114698,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Alice's farm, west of the Ectofuntus",
@@ -114321,10 +115207,10 @@
 "Zombie (13, 24)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Entrana Dungeon",
@@ -114480,6 +115366,7 @@
 "Zogre (44)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114503,8 +115390,7 @@
 "state": "started"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "South of Shayzien",
@@ -114585,10 +115471,10 @@
 "Zombie (24)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tree Gnome Village dungeon",
@@ -114711,6 +115597,7 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114729,8 +115616,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Temple Trekking bridge encounter",
@@ -114760,6 +115646,7 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114778,8 +115665,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Stronghold of Security, fourth level",
@@ -114809,6 +115695,7 @@
 "Vorkath (392, 732)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114816,8 +115703,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Zemouregal's Fort",

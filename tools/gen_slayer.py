@@ -125,7 +125,7 @@ def monsters(task):
                        f"'stab_defence_bonus','slash_defence_bonus','crush_defence_bonus','magic_defence_bonus','range_defence_bonus',"
                        f"'light_range_defence_bonus','standard_range_defence_bonus','heavy_range_defence_bonus','defence_level','magic_level',"
                        f"'elemental_weakness','elemental_weakness_percent','cannon_immune','thrall_immune','poison_resistance','venom_resistance',"
-                       f"'slayer_level','size','is_aggressive','default_version','version_anchor').where('slayer_category','{q(task)}').limit(200).run()")
+                       f"'slayer_level','size','is_aggressive','default_version','version_anchor','id').where('slayer_category','{q(task)}').limit(200).run()")
     out, seen = [], set()
     for r in rows:
         key = (r.get("page_name"), r.get("combat_level"), r.get("hitpoints"))
@@ -138,6 +138,9 @@ def monsters(task):
              "weakness": r.get("elemental_weakness"), "weaknessPct": r.get("elemental_weakness_percent"),
              "cannonImmune": r.get("cannon_immune"), "size": r.get("size"), "aggressive": r.get("is_aggressive")}
         if r.get("version_anchor"): m["version"] = r["version_anchor"]
+        ids = r.get("id") if isinstance(r.get("id"), list) else [r.get("id")]
+        ids = [int(x) for x in ids if str(x).strip().isdigit()]
+        if ids: m["npcId"] = ids[0]  # for opening the Wiki DPS calculator on this monster
         out.append(m)
     return sorted(out, key=lambda m: (m["combat"] is None, m["combat"] or 0))
 

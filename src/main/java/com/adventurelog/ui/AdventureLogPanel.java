@@ -519,7 +519,7 @@ public class AdventureLogPanel extends PluginPanel
 			}
 			ad.builds.stream().filter(b -> b.dps != null).findFirst().ifPresent(b -> h.append("<tr><td colspan=4 class=dim>").append(esc(b.dps.how)).append("</td></tr>"));
 			h.append("</table><p class=dim>Rough DPS on task with your levels, no potions or prayers. Counts the Slayer helmet and salve amulet,"
-				+ " not other set effects or special weapons. Gear you lack the levels to wear is left out of Yours and Budget.");
+				+ " not other set effects or special weapons. Gear you lack the levels or quests for is left out of Yours and Budget.");
 			ad.builds.stream().filter(b -> b.known < b.items).findFirst()
 				.ifPresent(b -> h.append(" Some items have no bonuses table and count as zero."));
 			h.append("</p>");
@@ -530,7 +530,10 @@ public class AdventureLogPanel extends PluginPanel
 		{
 			h.append("<p class=dim>The Wiki has no recommended gear table for this task.</p>");
 		}
-		h.append("<p><a href='https://tools.runescape.wiki/osrs-dps/'>Wiki DPS calculator</a> &middot; <a href='")
+		String calc = "https://tools.runescape.wiki/osrs-dps/" + (ad.monster != null && ad.monster.npcId != null ? "?monster=" + ad.monster.npcId : "");
+		h.append("<p><a href='").append(calc).append("'>Wiki DPS calculator</a>")
+			.append(ad.monster != null && ad.monster.npcId != null ? " <span class=dim>(opens on " + esc(ad.monster.name) + ")</span>" : "")
+			.append(" &middot; <a href='")
 			.append(wiki(t.page)).append("'>Task page</a></p>");
 		slayer.setText(page(h.toString()));
 		slayer.setCaretPosition(0);

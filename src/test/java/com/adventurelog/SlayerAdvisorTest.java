@@ -182,4 +182,14 @@ public class SlayerAdvisorTest
 			data.wearReqs.clear();
 		}
 	}
+
+	@Test
+	public void gearQuestRequirementsComeFromTheWiki()
+	{
+		assertTrue(data.gear.get("Barrows gloves").quests.contains("RECIPE_FOR_DISASTER_FINALE"));
+		Account a = new Account();
+		assertTrue(advisor.wearNeeds("Barrows gloves", a).contains("Recipe for Disaster"));
+		a.done.add("RECIPE_FOR_DISASTER_FINALE");
+		assertTrue(advisor.wearNeeds("Barrows gloves", a).isEmpty());
+	}
 }

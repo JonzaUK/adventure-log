@@ -37,6 +37,8 @@ public class GameData
 	{
 		public Integer id;
 		public String slot;
+		/** Quests needed to get or wield it, as the item's Wiki page states them. */
+		public List<String> quests = Collections.emptyList();
 		public int stab;
 		public int slash;
 		public int crush;
@@ -122,6 +124,7 @@ public class GameData
 		public String name;
 		public String page;
 		public String version;
+		public Integer npcId;
 		public Integer combat;
 		public Integer hp;
 		public Map<String, Integer> defence = Collections.emptyMap();
