@@ -199,9 +199,10 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 12. ~~Gear upgrades~~ (per slot, by DPS on the task, split by your budget).
 13. ~~Closest goals~~ (the "Closest" filter in the window; the sidebar lists them when no goal is picked).
 14. ~~Bosses and items as steps~~ (after the quests and training they need; the on-screen box shows them too).
-15. Next, in order:
-   "closest goals"; bosses and items as steps; ironman routes; Plugin Hub check.
-16. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
+15. ~~Ironman routes~~ (nothing from the Grand Exchange: materials are made, dropped or gathered; gear
+   upgrades only from drops, recipes and quests).
+16. Next: Plugin Hub check, and testing in the game.
+17. Later: special weapon effects in the DPS; a Slayer tab on the web page; send the missing dungeon
    entrances and quest gates upstream to Shortest Path.
 
 ## Credits and licences

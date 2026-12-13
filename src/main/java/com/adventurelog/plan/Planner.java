@@ -1454,7 +1454,8 @@ public class Planner
 				return;
 			}
 			GameData.Item it = data.items.get(name);
-			boolean tradeable = price.applyAsLong(name) >= 0;
+			// an ironman can't use the Grand Exchange: for them nothing is bought there
+			boolean tradeable = !acc.ironman && price.applyAsLong(name) >= 0;
 			boolean dropsFromBoss = it != null && !it.drops.isEmpty();
 			Route.ItemStep step = new Route.ItemStep();
 			step.item = name;
@@ -1496,7 +1497,7 @@ public class Planner
 			}
 			else
 			{
-				step.how = tradeable ? "buy" : "obtain";
+				step.how = tradeable ? "buy" : acc.ironman && price.applyAsLong(name) >= 0 ? "gather" : "obtain";
 			}
 			out.steps.add(step);
 		}

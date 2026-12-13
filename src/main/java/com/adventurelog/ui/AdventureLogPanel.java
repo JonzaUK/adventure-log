@@ -677,7 +677,7 @@ public class AdventureLogPanel extends PluginPanel
 				long budget = config.gearBudget() * 1000L;
 				ad.upgrades.stream().sorted(java.util.Comparator.comparing((SlayerAdvisor.Upgrade u) -> !(u.owned || u.price < 0 || u.price <= budget)))
 					.limit(6).forEach(u -> h.append("<tr><td>").append(esc(u.item)).append("<br><span class=dim>").append(esc(u.slot))
-					.append(u.owned ? ", you own it" : u.price >= 0 ? ", ~" + gp(u.price) : ", from " + esc(u.fromQuest)).append("</span>")
+					.append(u.owned ? ", you own it" : u.price >= 0 ? ", ~" + gp(u.price) : u.source != null ? ", " + esc(u.source) : ", from " + esc(u.fromQuest)).append("</span>")
 					.append(u.needs.isEmpty() ? "" : "<br><span class=bad>needs " + esc(String.join(", ", u.needs)) + "</span>")
 					.append(String.format(Locale.ENGLISH, "</td><td class=ok>+%.2f</td></tr>", u.gain)));
 				h.append("</table><p class=dim>");

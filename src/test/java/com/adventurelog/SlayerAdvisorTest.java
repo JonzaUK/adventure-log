@@ -238,4 +238,26 @@ public class SlayerAdvisorTest
 			assertTrue("one wearable pick per slot", !u.needs.isEmpty() || slots.add(u.slot));
 		}
 	}
+
+	/** For an ironman nothing is bought: the budget set is their own, and upgrades come from drops, recipes or quests. */
+	@Test
+	public void ironmanGearIsSelfMade()
+	{
+		GameData.SlayerTask t = advisor.find("Abyssal demons");
+		GameData.GearStyle melee = t.styles.stream().filter(s -> s.style.startsWith("Melee")).findFirst().orElse(t.styles.get(0));
+		Account a = new Account();
+		for (String s : new String[]{"Attack", "Strength", "Defence", "Hitpoints", "Prayer"})
+		{
+			a.levels.put(s, 80);
+		}
+		a.owned.put("Abyssal whip", 1);
+		a.bankSeen = true;
+		a.ironman = true;
+		SlayerAdvisor.Advice ad = advisor.advise(t, a, melee.style, 100_000_000, price);
+		assertEquals(0, ad.budgetSpent);
+		for (SlayerAdvisor.Upgrade u : ad.upgrades)
+		{
+			assertTrue(u.item, u.owned || u.price < 0 && (u.source != null || u.fromQuest != null));
+		}
+	}
 }

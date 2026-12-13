@@ -1147,7 +1147,7 @@ public class AdventureLogView extends JPanel
 			c.add(Ui.label("+" + b.attack + " " + (b.attackType == null ? "" : b.attackType.toLowerCase(Locale.ROOT)) + " · " + str, Ui.small(), Ui.DIM));
 			if (i == 1)
 			{
-				c.add(Ui.label(ad.budgetNoBetter ? "Nothing within " + Ui.gp(config.gearBudget() * 1000L) + " beats your gear"
+				c.add(Ui.label(account.ironman ? "Ironman: nothing is bought" : ad.budgetNoBetter ? "Nothing within " + Ui.gp(config.gearBudget() * 1000L) + " beats your gear"
 					: "Upgrades: " + Ui.gp(ad.budgetSpent) + " of " + Ui.gp(config.gearBudget() * 1000L), Ui.small(), ad.budgetNoBetter ? Ui.OK : Ui.DIM));
 			}
 			final int ti = i;
@@ -1173,7 +1173,7 @@ public class AdventureLogView extends JPanel
 			List<SlayerAdvisor.Upgrade> big = new ArrayList<>();
 			ad.upgrades.forEach(u -> (u.owned || u.price < 0 || u.price <= budget ? cheap : big).add(u));
 			List<Object> rows = new ArrayList<>();
-			rows.add("Within your " + Ui.gp(budget) + " budget, or yours already");
+			rows.add(account.ironman ? "Ironman: what you can get yourself" : "Within your " + Ui.gp(budget) + " budget, or yours already");
 			if (cheap.isEmpty())
 			{
 				rows.add("Nothing in your budget adds DPS here.");
@@ -1197,7 +1197,7 @@ public class AdventureLogView extends JPanel
 				line.add(itemLabel(u.item));
 				line.add(Ui.label(u.item, Ui.body(), Ui.TEXT));
 				line.add(Ui.chip(String.format(Locale.ENGLISH, "+%.2f DPS (+%.0f%%)", u.gain, 100 * u.gain / Math.max(0.01, u.dps - u.gain)), Ui.OK, Ui.CARD_HI));
-				line.add(Ui.chip(u.owned ? "you own it" : u.price >= 0 ? "~" + Ui.gp(u.price) : "from " + u.fromQuest,
+				line.add(Ui.chip(u.owned ? "you own it" : u.price >= 0 ? "~" + Ui.gp(u.price) : u.source != null ? u.source : "from " + u.fromQuest,
 					u.owned ? Ui.OK : Ui.PARCHMENT, Ui.CARD_HI));
 				line.add(Ui.label(u.slot + (u.replaces != null ? ", replaces " + u.replaces : ""), Ui.small(), Ui.DIM));
 				row.add(line);

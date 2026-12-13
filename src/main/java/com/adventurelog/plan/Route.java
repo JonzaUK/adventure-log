@@ -104,6 +104,8 @@ public class Route
 					return "Get " + n + " (a reward from " + it.from + ")";
 				case "claim":
 					return "Claim " + n + " (after " + it.from + ")";
+				case "gather":
+					return "Gather or get " + n + " yourself";
 				default:
 					return "Get " + n;
 			}
@@ -247,7 +249,7 @@ public class Route
 	public static class ItemStep
 	{
 		public String item;
-		public String how; // make, drop, buy, obtain, reward (given by a quest), claim (bought or taken after a quest)
+		public String how; // make, drop, buy, obtain, reward (given by a quest), claim (bought or taken after a quest), gather (ironman: no GE)
 		public String from;
 		/** For quest rewards: how the Wiki words it. */
 		public String note;

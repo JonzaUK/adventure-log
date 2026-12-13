@@ -401,4 +401,18 @@ public class PlannerTest
 		Route.Step k = planner.journey(vork, a, price).steps.stream().filter(s -> "kill".equals(s.kind)).findFirst().get();
 		assertEquals("Kill Vorkath", k.text());
 	}
+
+	/** An ironman's route never buys from the Grand Exchange: materials are made, dropped or gathered. */
+	@Test
+	public void ironmanRoutesDontBuy()
+	{
+		Account a = fresh(true);
+		Route normal = planner.planItem("Ferocious gloves", a, price);
+		a.ironman = true;
+		Route iron = planner.planItem("Ferocious gloves", a, price);
+		assertTrue(iron.steps.stream().noneMatch(s -> "buy".equals(s.how)));
+		// every material a normal account buys is made, taken as a drop or gathered instead
+		normal.steps.stream().filter(s -> "buy".equals(s.how)).forEach(s -> assertTrue(s.item, iron.steps.stream()
+			.anyMatch(x -> x.item.equals(s.item) && ("gather".equals(x.how) || "make".equals(x.how) || "drop".equals(x.how)))));
+	}
 }

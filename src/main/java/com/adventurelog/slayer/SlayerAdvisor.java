@@ -121,6 +121,8 @@ public class SlayerAdvisor
 		public boolean owned;
 		/** Quest that gives it, for untradeable items you don't own. */
 		public String fromQuest;
+		/** For ironmen: where else it comes from ("drops from Vorkath", "make it"). */
+		public String source;
 		public double dps;
 		public double gain;
 		/** Levels and quests still needed to wear it; empty when you can wear it now. */
@@ -516,7 +518,7 @@ public class SlayerAdvisor
 			// weapon first. Untradeable items you do not own cannot be bought, and money is never spent
 			// on an item with less offence than the one you already have for the slot.
 			s.budget = s.yours;
-			for (int i = 0; i < Math.min(ownedRank, picks.size()); i++)
+			for (int i = 0; i < (a.ironman ? 0 : Math.min(ownedRank, picks.size())); i++)
 			{
 				String cheapest = null;
 				long cost = Long.MAX_VALUE;
@@ -565,7 +567,32 @@ public class SlayerAdvisor
 			boolean owned = a.owns(n);
 			String quest = null;
 			String questKey = null;
-			if (!owned && p < 0)
+			String source = null;
+			if (!owned && a.ironman)
+			{
+				// no Grand Exchange: only what a quest gives, a monster drops or you can make
+				GameData.Item it = data.items.get(n);
+				List<String> qs = planner.rewardQuests(n);
+				if (!qs.isEmpty())
+				{
+					questKey = qs.stream().filter(done::contains).findFirst().orElse(qs.get(0));
+					quest = data.quests.get(questKey).name;
+				}
+				else if (it != null && !it.drops.isEmpty())
+				{
+					source = "drops from " + it.drops.get(0);
+				}
+				else if (it != null && !it.recipes.isEmpty())
+				{
+					source = "make it";
+				}
+				else
+				{
+					continue;
+				}
+				p = -1;
+			}
+			else if (!owned && p < 0)
 			{
 				List<String> qs = planner.rewardQuests(n);
 				if (qs.isEmpty())
@@ -621,6 +648,7 @@ public class SlayerAdvisor
 			u.price = p;
 			u.owned = owned;
 			u.fromQuest = quest;
+			u.source = source;
 			u.dps = r.dps;
 			u.gain = r.dps - base;
 			u.needs = wearNeeds(n, a, owned ? data.quests.keySet() : done);
