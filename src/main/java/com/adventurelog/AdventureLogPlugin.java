@@ -150,7 +150,12 @@ public class AdventureLogPlugin extends Plugin
 	@Subscribe
 	public void onStatChanged(StatChanged e)
 	{
-		dirty = true;
+		// fires on every XP drop: only a new level changes a route
+		Integer had = account.levels.get(e.getSkill().getName());
+		if (had == null || had != e.getLevel())
+		{
+			dirty = true;
+		}
 	}
 
 	@Subscribe
@@ -176,7 +181,12 @@ public class AdventureLogPlugin extends Plugin
 		{
 			return;
 		}
-		containers.put(id, names(e.getItemContainer()));
+		Map<String, Integer> now = names(e.getItemContainer());
+		if (now.equals(containers.get(id)))
+		{
+			return;
+		}
+		containers.put(id, now);
 		if (id == InventoryID.BANK)
 		{
 			account.bankSeen = true;

@@ -90,7 +90,7 @@ bought. "Next step" is the first quest on the route whose requirements are all m
 - WikiSync: the parser follows the format the Wiki's own reader uses
   (`MediaWiki:Gadget-wikisync-core.js`), tested on a synthetic sample. The test account has no
   WikiSync data yet; replace `tests/fixtures/wikisync_format_sample.json` with a real response once it syncs.
-- Slayer access: about 1 in 10 locations can't be judged (shown as "access not known"), mostly
+- Slayer access: about 1 in 7 locations (155 of 1,079) can't be judged (shown as "access not known"), mostly
   dungeons Shortest Path has no entrance for (e.g. Karuulm Slayer Dungeon, Waterbirth Island
   Dungeon). Where a Wiki map pin has no floor or sits in a pen, access is judged from the nearest
   spot the route data reaches and marked as such. Shortest Path's tables miss a few quest gates;

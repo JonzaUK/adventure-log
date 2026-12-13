@@ -39,6 +39,19 @@ def item_name(cell):
 
 UNIQ = re.compile(r"\x7f'\"`UNIQ--[^`]*-QINU`\"'\x7f\s*>?\s*")
 
+def place_name(s):
+    """Location cell -> plain name: footnote templates dropped, floor and fairy ring templates spelled out."""
+    s = strip(s)
+    s = re.sub(r"\{\{(?:Refn|NamedRef|efn)\|(?:[^{}]|\{\{[^{}]*\}\})*\}\}", "", s, flags=re.I)
+    s = re.sub(r"\{\{FloorNumber\|(?:uk=)?(\d+)[^}]*\}\}", r"floor \1", s, flags=re.I)
+    s = re.sub(r"\{\{Fairycode\|([A-Za-z]{3})[^}]*\}\}", lambda m: "fairy ring " + m.group(1).upper(), s, flags=re.I)
+    open_at = []  # cut at a template the cell split left unclosed
+    for m in re.finditer(r"\{\{|\}\}", s):
+        if m.group() == "{{": open_at.append(m.start())
+        elif open_at: open_at.pop()
+    if open_at: s = s[:open_at[0]]
+    return plain(s)
+
 def flag(cell):
     c = cell.lower()
     return True if "{{yes" in c else False if "{{no" in c else None
@@ -65,7 +78,7 @@ def locations(src, qidx, problems, task):
             pins = [(int(x), int(y)) for x, y in re.findall(r"\|(\d{3,5}),(\d{3,5})", c.get("maplink", ""))]
             plane = re.search(r"\|\s*plane\s*=\s*(\d)", c.get("maplink", ""))
             notes = strip(c.get("notes", ""))
-            loc = {"name": plain(re.sub(r"\{\{FloorNumber\|(?:uk=)?(\d+)\}\}", r"floor \1", strip(c["location"]))), "pins": pins[:40], "plane": int(plane.group(1)) if plane else 0,
+            loc = {"name": place_name(c["location"]), "pins": pins[:40], "plane": int(plane.group(1)) if plane else 0,
                    "amount": int(re.sub(r"\D", "", c.get("amount", "")) or 0) or None,
                    "multi": flag(c.get("multicombat", "")), "cannon": flag(c.get("cannonable", "")),
                    "safespot": flag(c.get("safespottable", "")), "notes": plain(notes) or None}
@@ -85,7 +98,7 @@ def loclines(page):
         f = dict((k.strip().lower(), v.strip()) for k, v in re.findall(r"\|\s*([a-zA-Z]+)\s*=\s*((?:\[\[[^\]]*\]\]|\{\{[^}]*\}\}|[^|\n])*)", body))
         if not f.get("location"): continue
         pins = [(int(x), int(y)) for x, y in re.findall(r"x:(\d+),y:(\d+)", body)]
-        out.append({"name": plain(strip(f["location"])), "pins": pins, "plane": int(f.get("plane") or 0),
+        out.append({"name": place_name(f["location"]), "pins": pins, "plane": int(f.get("plane") or 0),
                     "levels": f.get("levels"), "members": f.get("members", "").lower().startswith("y")})
     return out
 

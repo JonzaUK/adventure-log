@@ -4,7 +4,7 @@ The Wiki asks automated clients to send a descriptive User-Agent; set PLANNER_UA
 add your own contact details (e.g. "... - contact: you@example.com"). Responses are
 cached in tools/.cache/wiki so reruns during development don't hammer the Wiki.
 """
-import hashlib, json, os, time, urllib.parse, urllib.request
+import hashlib, json, os, time, urllib.error, urllib.parse, urllib.request
 
 UA = os.environ.get("PLANNER_UA", "osrs-adventure-planner/0.1 (open-source goal planner data generator)")
 API = "https://oldschool.runescape.wiki/api.php"
@@ -16,10 +16,17 @@ def _get(url, ttl=6 * 3600, use_cache=True):
     path = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest())
     if use_cache and os.path.exists(path) and time.time() - os.path.getmtime(path) < ttl:
         return open(path, encoding="utf-8").read()
+    if os.environ.get("WIKI_DEBUG"): print("GET", url[:200], flush=True)
     wait = 1.0 - (time.time() - _last[0])  # at most ~1 request a second
     if wait > 0: time.sleep(wait)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=60) as r: body = r.read().decode("utf-8")
+    for attempt in range(4):  # a stalled or dropped connection is retried, with backoff
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r: body = r.read().decode("utf-8")
+            break
+        except (OSError, urllib.error.URLError) as e:
+            if attempt == 3 or getattr(e, "code", 500) < 500: raise
+            time.sleep(2 ** attempt)
     _last[0] = time.time()
     open(path, "w", encoding="utf-8").write(body)
     return body

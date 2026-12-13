@@ -456,14 +456,21 @@ public class AdventureLogPanel extends PluginPanel
 			{
 				h.append("<p class=dim>Open your bank once so your own gear can be included.</p>");
 			}
-			h.append("<table><tr><th>Slot</th><th>Yours</th><th>Budget</th><th>Best</th></tr>");
 			for (SlayerAdvisor.Slot s : ad.slots)
 			{
-				h.append("<tr><td>").append(s.slot).append("</td><td>").append(s.yours != null ? esc(s.yours) : "&ndash;").append("</td><td>")
-					.append(s.budget == null ? "&ndash;" : s.budget.equals(s.yours) ? "<span class=dim>same</span>" : esc(s.budget) + "<br><span class=dim>" + gp(s.budgetPrice) + "</span>")
-					.append("</td><td>").append(esc(s.bis)).append("</td></tr>");
+				h.append("<p class=slot><b>").append(s.slot.substring(0, 1).toUpperCase(Locale.ROOT)).append(s.slot.substring(1)).append("</b><br>");
+				h.append("Yours: ").append(s.yours != null ? "<span class=ok>" + esc(s.yours) + "</span>" : "<span class=dim>none listed</span>").append("<br>");
+				if (s.budget != null && !s.budget.equals(s.yours))
+				{
+					h.append("Budget: ").append(esc(s.budget)).append(" <span class=dim>").append(gp(s.budgetPrice)).append("</span><br>");
+				}
+				if (!s.bis.equals(s.yours) && !s.bis.equals(s.budget))
+				{
+					h.append("Best: ").append(esc(s.bis));
+				}
+				h.append("</p>");
 			}
-			h.append("</table><p class=dim>Budget ").append(gp(config.gearBudget() * 1000L)).append(", upgrades cost ").append(gp(ad.budgetSpent))
+			h.append("<p class=dim>Budget ").append(gp(config.gearBudget() * 1000L)).append(", upgrades cost ").append(gp(ad.budgetSpent))
 				.append(". Rankings from the Wiki's recommended equipment.</p>");
 		}
 		else
@@ -495,6 +502,7 @@ public class AdventureLogPanel extends PluginPanel
 		css.addRule(".next { color: #ffffff; background: #3c3226; padding: 4px; }");
 		css.addRule("td, th { font-size: 9px; padding: 1px 2px; vertical-align: top; } th { color: #e8c66a; text-align: left; }");
 		css.addRule("ul, ol { margin-left: 14px; margin-top: 2px; }");
+		css.addRule(".slot { margin: 3px 0; }");
 		p.setEditorKit(kit);
 		p.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		p.addHyperlinkListener(e -> {

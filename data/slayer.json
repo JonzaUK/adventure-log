@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-13T01:39:10Z",
+"generated": "2026-12-13T01:57:54Z",
 "source": {
 "name": "Old School RuneScape Wiki: Slayer task pages, Buckets infobox_monster and recommended_equipment",
 "url": "https://oldschool.runescape.wiki/w/Slayer_task",
@@ -251,7 +251,7 @@
 ],
 "locations": [
 {
-"name": "Slayer Tower ({{FloorNumber",
+"name": "Slayer Tower (floor 1)",
 "pins": [
 [
 3413,
@@ -1188,6 +1188,7 @@
 "safespot": true,
 "notes": "Task only. Safespot requires Teleport anchoring scroll permanent unlock.",
 "taskOnly": true,
+"accessApprox": true,
 "access": [
 [
 {
@@ -1219,8 +1220,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness Slayer Cave",
@@ -1400,7 +1400,7 @@
 "or": [
 "Book of Darkness"
 ],
-"note": "'\"`UNIQ--ref-00000102-QINU`\"' > Book of Darkness"
+"note": "Book of Darkness"
 },
 {
 "item": "Tome of Fire",
@@ -1454,8 +1454,7 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000103-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
 "item": "Devout boots"
@@ -1486,7 +1485,7 @@
 "or": [
 "Magus ring"
 ],
-"note": "'\"`UNIQ--ref-00000104-QINU`\"' / Magus ring"
+"note": "Magus ring"
 },
 {
 "item": "Ring of the gods (i)"
@@ -1803,8 +1802,7 @@
 "note": "Eclipse Moon tassets / Blue Moon tassets"
 },
 {
-"item": "Mixed hide legs",
-"note": "'\"`UNIQ--ref-00000106-QINU`\"'"
+"item": "Mixed hide legs"
 }
 ],
 "hands": [
@@ -1859,7 +1857,7 @@
 "or": [
 "Crystal halberd"
 ],
-"note": "Crystal halberd'\"`UNIQ--ref-00000107-QINU`\"'"
+"note": "Crystal halberd"
 },
 {
 "item": "Dragon claws"
@@ -2255,10 +2253,10 @@
 "Ankou (75)"
 ],
 "amount": 32,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "The Forgotten Cemetery",
@@ -2717,14 +2715,14 @@
 "Osmumten's fang",
 "Ghrazi rapier"
 ],
-"note": "'\"`UNIQ--ref-00000004-QINU`\"' / Osmumten's fang / Ghrazi rapier"
+"note": "Osmumten's fang / Ghrazi rapier"
 },
 {
 "item": "Blade of Saeldor",
 "or": [
 "Voidwaker"
 ],
-"note": "'\"`UNIQ--ref-00000005-QINU`\"' / Voidwaker"
+"note": "Voidwaker"
 },
 {
 "item": "Zamorakian hasta",
@@ -2741,7 +2739,7 @@
 "or": [
 "Torva platebody"
 ],
-"note": "'\"`UNIQ--ref-00000002-QINU`\"' / Torva platebody"
+"note": "Torva platebody"
 },
 {
 "item": "Bandos chestplate",
@@ -2772,7 +2770,7 @@
 "or": [
 "Torva platelegs"
 ],
-"note": "'\"`UNIQ--ref-00000003-QINU`\"' / Torva platelegs"
+"note": "Torva platelegs"
 },
 {
 "item": "Bandos tassets",
@@ -2844,14 +2842,14 @@
 "or": [
 "Burning claws"
 ],
-"note": "Burning claws'\"`UNIQ--ref-00000006-QINU`\"''\"`UNIQ--ref-00000007-QINU`\"'"
+"note": "Burning claws"
 },
 {
 "item": "Arkan blade",
 "or": [
 "Dragon dagger"
 ],
-"note": "'\"`UNIQ--ref-00000008-QINU`\"' / Dragon dagger"
+"note": "Dragon dagger"
 }
 ]
 }
@@ -2865,11 +2863,10 @@
 "or": [
 "Masori mask (f)"
 ],
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"' / Masori mask (f"
+"note": "Masori mask (f"
 },
 {
-"item": "Crystal helm",
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"'"
+"item": "Crystal helm"
 },
 {
 "item": "Blessed coif"
@@ -2946,7 +2943,7 @@
 "or": [
 "Bow of Faerdhinen"
 ],
-"note": "> Bow of Faerdhinen'\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "> Bow of Faerdhinen"
 },
 {
 "item": "Hunters' sunlight crossbow"
@@ -2956,7 +2953,7 @@
 "or": [
 "Magic shortbow (i)"
 ],
-"note": "'\"`UNIQ--ref-0000000F-QINU`\"' / Magic shortbow (i"
+"note": "Magic shortbow (i"
 }
 ],
 "body": [
@@ -2964,8 +2961,7 @@
 "item": "Masori body (f)"
 },
 {
-"item": "Crystal body",
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Crystal body"
 },
 {
 "item": "Karil's leathertop",
@@ -2980,20 +2976,16 @@
 ],
 "shield": [
 {
-"item": "Twisted buckler",
-"note": "'\"`UNIQ--ref-00000010-QINU`\"'"
+"item": "Twisted buckler"
 },
 {
-"item": "Dragonfire ward",
-"note": "'\"`UNIQ--ref-00000011-QINU`\"'"
+"item": "Dragonfire ward"
 },
 {
-"item": "Odium ward",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"'"
+"item": "Odium ward"
 },
 {
-"item": "Book of Law",
-"note": "'\"`UNIQ--ref-00000013-QINU`\"'"
+"item": "Book of Law"
 }
 ],
 "legs": [
@@ -3001,8 +2993,7 @@
 "item": "Masori chaps (f)"
 },
 {
-"item": "Crystal legs",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Crystal legs"
 },
 {
 "item": "Karil's leatherskirt",
@@ -3652,11 +3643,10 @@
 "weapon": [
 {
 "item": "Ascension crossbows",
-"note": "with '\"`UNIQ--ref-00000060-QINU`\"'"
+"note": "with"
 },
 {
-"item": "Noxious halberd",
-"note": "'\"`UNIQ--ref-00000061-QINU`\"''\"`UNIQ--ref-00000062-QINU`\"'"
+"item": "Noxious halberd"
 },
 {
 "item": "Hunters' sunlight crossbow",
@@ -3664,11 +3654,11 @@
 "Karil's crossbow",
 "Heavy ballista"
 ],
-"note": "with '\"`UNIQ--ref-00000063-QINU`\"' Karil's crossbow with '\"`UNIQ--ref-00000064-QINU`\"' Heavy ballista with '\"`UNIQ--ref-00000065-QINU`\"'"
+"note": "with Karil's crossbow with Heavy ballista with"
 },
 {
 "item": "Rune crossbow",
-"note": "with '\"`UNIQ--ref-00000066-QINU`\"' Any melee weapon with Crush as your most accurate combat style'\"`UNIQ--ref-00000067-QINU`\"' '\"`UNIQ--ref-00000068-QINU`\"'"
+"note": "with Any melee weapon with Crush as your most accurate combat style"
 }
 ]
 }
@@ -3686,12 +3676,10 @@
 "item": "Infernal cape"
 },
 {
-"item": "Fire cape",
-"note": "'\"`UNIQ--ref-0000006C-QINU`\"'"
+"item": "Fire cape"
 },
 {
-"item": "Mythical cape",
-"note": "'\"`UNIQ--ref-0000006D-QINU`\"'"
+"item": "Mythical cape"
 }
 ],
 "neck": [
@@ -3726,19 +3714,17 @@
 ],
 "weapon": [
 {
-"item": "Obligator",
-"note": "'\"`UNIQ--ref-0000006E-QINU`\"'"
+"item": "Obligator"
 },
 {
-"item": "Scythe of Vitur",
-"note": "'\"`UNIQ--ref-0000006F-QINU`\"'"
+"item": "Scythe of Vitur"
 },
 {
 "item": "Inquisitor's mace",
 "or": [
 "Soulreaper axe"
 ],
-"note": "Soulreaper axe'\"`UNIQ--ref-00000070-QINU`\"'"
+"note": "Soulreaper axe"
 },
 {
 "item": "Abyssal bludgeon",
@@ -3746,7 +3732,7 @@
 "Ursine chainmace (u)",
 "Zamorakian hasta"
 ],
-"note": "> Ursine chainmace (u) >Zamorakian hasta'\"`UNIQ--ref-00000071-QINU`\"'"
+"note": "> Ursine chainmace (u) >Zamorakian hasta"
 },
 {
 "item": "Sarachnis cudgel",
@@ -3754,7 +3740,7 @@
 "Dual macuahuitl",
 "Zombie axe"
 ],
-"note": ">Dual macuahuitl >Zombie axe'\"`UNIQ--ref-00000072-QINU`\"'"
+"note": ">Dual macuahuitl >Zombie axe"
 }
 ],
 "body": [
@@ -3837,21 +3823,21 @@
 "or": [
 "Crimson kisten"
 ],
-"note": "'\"`UNIQ--ref-00000073-QINU`\"''\"`UNIQ--ref-00000074-QINU`\"' +Crimson kisten"
+"note": "+Crimson kisten"
 },
 {
 "item": "Dragon warhammer",
 "or": [
 "Dragon claws"
 ],
-"note": "'\"`UNIQ--ref-00000075-QINU`\"''\"`UNIQ--ref-00000076-QINU`\"' +Dragon claws"
+"note": "+Dragon claws"
 },
 {
 "item": "Burning claws",
 "or": [
 "Bandos godsword"
 ],
-"note": "'\"`UNIQ--ref-00000077-QINU`\"' >Bandos godsword'\"`UNIQ--ref-00000078-QINU`\"'"
+"note": "Bandos godsword"
 },
 {
 "item": "Voidwaker"
@@ -3942,8 +3928,7 @@
 "item": "Pegasian boots"
 },
 {
-"item": "Aranea boots",
-"note": "'\"`UNIQ--ref-0000007A-QINU`\"'"
+"item": "Aranea boots"
 },
 {
 "item": "Ranger boots",
@@ -3970,12 +3955,10 @@
 ],
 "special": [
 {
-"item": "Elder maul",
-"note": "'\"`UNIQ--ref-0000007B-QINU`\"'"
+"item": "Elder maul"
 },
 {
-"item": "Dragon warhammer",
-"note": "'\"`UNIQ--ref-0000007C-QINU`\"'"
+"item": "Dragon warhammer"
 },
 {
 "item": "Zaryte crossbow"
@@ -4917,6 +4900,7 @@
 "Aviansie (69, 71, 73, 79, 83, 84, 89, 92, 94, 97, 131, 137, 148)"
 ],
 "amount": 36,
+"accessApprox": true,
 "access": [
 [
 {
@@ -4936,8 +4920,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness God Wars Dungeon",
@@ -5006,6 +4989,7 @@
 "Kree'arra (580)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -5025,8 +5009,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Godwars Dungeon, Armadyl bossroom",
@@ -5041,6 +5024,7 @@
 "Wingman Skree (143)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -5060,8 +5044,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -5098,14 +5081,14 @@
 "or": [
 "Infernal cape"
 ],
-"note": "Infernal cape'\"`UNIQ--ref-00000151-QINU`\"'"
+"note": "Infernal cape"
 },
 {
 "item": "Ava's assembler",
 "or": [
 "Fire cape"
 ],
-"note": "Fire cape'\"`UNIQ--ref-00000152-QINU`\"'"
+"note": "Fire cape"
 },
 {
 "item": "Ava's accumulator"
@@ -5158,19 +5141,17 @@
 "item": "Toxic blowpipe"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-00000153-QINU`\"'"
+"item": "Bow of Faerdhinen"
 },
 {
-"item": "Eclipse atlatl",
-"note": "'\"`UNIQ--ref-00000154-QINU`\"'"
+"item": "Eclipse atlatl"
 },
 {
 "item": "Hunters' sunlight crossbow",
 "or": [
 "Rosewood blowpipe"
 ],
-"note": "Rosewood blowpipe'\"`UNIQ--ref-00000155-QINU`\"'"
+"note": "Rosewood blowpipe"
 },
 {
 "item": "Zaryte crossbow",
@@ -5273,7 +5254,7 @@
 "or": [
 "Ultor ring"
 ],
-"note": "Ultor ring'\"`UNIQ--ref-00000156-QINU`\"'"
+"note": "Ultor ring"
 },
 {
 "item": "Archers ring (i)",
@@ -5281,7 +5262,7 @@
 "Lightbearer",
 "Berserker ring (i)"
 ],
-"note": "Lightbearer'\"`UNIQ--ref-00000157-QINU`\"' / Berserker ring (i)'\"`UNIQ--ref-00000158-QINU`\"'"
+"note": "Lightbearer/ Berserker ring (i"
 },
 {
 "item": "Ring of the gods (i)",
@@ -5801,7 +5782,7 @@
 ]
 },
 {
-"name": "[[Bandit Camp (Wilderness)",
+"name": "Wilderness Bandit Camp",
 "pins": [
 [
 3032,
@@ -5818,21 +5799,7 @@
 [
 3037,
 3699
-]
 ],
-"plane": 0,
-"monsters": [
-"Guard Bandit (22)"
-],
-"wilderness": true,
-"amount": 4,
-"access": [
-[]
-]
-},
-{
-"name": "Wilderness Bandit Camp",
-"pins": [
 [
 3038,
 3695
@@ -5844,11 +5811,12 @@
 ],
 "plane": 0,
 "monsters": [
+"Guard Bandit (22)",
 "Donny the lad (34)",
 "Speedy Keith (34)"
 ],
 "wilderness": true,
-"amount": 2,
+"amount": 6,
 "access": [
 []
 ]
@@ -6140,7 +6108,7 @@
 ],
 "locations": [
 {
-"name": "Slayer Tower ({{FloorNumber",
+"name": "Slayer Tower (floor 0)",
 "pins": [
 [
 3429,
@@ -6813,7 +6781,7 @@
 ]
 },
 {
-"name": "Fremennik Slayer Dungeon ({{Fairycode",
+"name": "Fremennik Slayer Dungeon (fairy ring AJR)",
 "pins": [
 [
 2738,
@@ -7072,8 +7040,7 @@
 "item": "Dragon knife"
 },
 {
-"item": "Zaryte crossbow",
-"note": "'\"`UNIQ--ref-0000008F-QINU`\"'"
+"item": "Zaryte crossbow"
 }
 ]
 }
@@ -7165,7 +7132,7 @@
 "or": [
 "Ghrazi rapier"
 ],
-"note": "'\"`UNIQ--ref-00000091-QINU`\"'/ Ghrazi rapier'\"`UNIQ--ref-00000092-QINU`\"'"
+"note": "Ghrazi rapier"
 }
 ],
 "body": [
@@ -7262,8 +7229,7 @@
 "item": "Berserker ring (i)"
 },
 {
-"item": "Lightbearer",
-"note": "'\"`UNIQ--ref-00000093-QINU`\"'"
+"item": "Lightbearer"
 }
 ],
 "special": [
@@ -7328,8 +7294,7 @@
 ],
 "weapon": [
 {
-"item": "Eye of Ayak",
-"note": "'\"`UNIQ--ref-00000096-QINU`\"'"
+"item": "Eye of Ayak"
 }
 ],
 "body": [
@@ -7373,8 +7338,7 @@
 ],
 "hands": [
 {
-"item": "Confliction gauntlets",
-"note": "'\"`UNIQ--ref-00000097-QINU`\"'"
+"item": "Confliction gauntlets"
 }
 ],
 "feet": [
@@ -8194,73 +8158,6 @@
 ]
 },
 {
-"name": "[[Underground Pass (dungeon)",
-"pins": [
-[
-2485,
-9704
-],
-[
-2488,
-9703
-],
-[
-2490,
-9698
-],
-[
-2491,
-9705
-],
-[
-2468,
-9696
-],
-[
-2471,
-9693
-],
-[
-2419,
-9636
-],
-[
-2421,
-9634
-],
-[
-2422,
-9631
-],
-[
-2373,
-9630
-],
-[
-2374,
-9635
-]
-],
-"plane": 0,
-"monsters": [
-"Giant bat (27)",
-"Giant bat (27)"
-],
-"amount": 11,
-"access": [
-[
-{
-"type": "quest",
-"quest": "ENTER_THE_ABYSS"
-},
-{
-"type": "quest",
-"quest": "MOURNINGS_END_PART_II"
-}
-]
-]
-},
-{
 "name": "Shadow Dungeon",
 "pins": [
 [
@@ -8558,6 +8455,7 @@
 "Death wing (83)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -8582,8 +8480,7 @@
 "level": 96
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Slayer Tower Entrance",
@@ -8907,6 +8804,52 @@
 ]
 },
 {
+"name": "Underground Pass (Part 1)",
+"pins": [
+[
+2485,
+9704
+],
+[
+2488,
+9703
+],
+[
+2490,
+9698
+],
+[
+2491,
+9705
+],
+[
+2468,
+9696
+],
+[
+2471,
+9693
+]
+],
+"plane": 0,
+"monsters": [
+"Giant bat (27)"
+],
+"amount": 6,
+"access": [
+[
+{
+"type": "quest",
+"quest": "ENTER_THE_ABYSS"
+},
+{
+"type": "quest",
+"quest": "MOURNINGS_END_PART_II"
+}
+]
+]
+},
+{
 "name": "Lovakengj",
 "pins": [
 [
@@ -9034,6 +8977,48 @@
 "amount": 5,
 "access": [
 []
+]
+},
+{
+"name": "Underground Pass (Part 2)",
+"pins": [
+[
+2419,
+9636
+],
+[
+2421,
+9634
+],
+[
+2422,
+9631
+],
+[
+2373,
+9630
+],
+[
+2374,
+9635
+]
+],
+"plane": 0,
+"monsters": [
+"Giant bat (27)"
+],
+"amount": 5,
+"access": [
+[
+{
+"type": "quest",
+"quest": "ENTER_THE_ABYSS"
+},
+{
+"type": "quest",
+"quest": "MOURNINGS_END_PART_II"
+}
+]
 ]
 },
 {
@@ -9277,6 +9262,7 @@
 "Giant bat (27)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -9303,8 +9289,7 @@
 "level": 10
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Outside Keep Le Faye",
@@ -9382,7 +9367,7 @@
 ]
 },
 {
-"name": "[[Temple of Ikov (dungeon)",
+"name": "Temple of Ikov",
 "pins": [
 [
 2659,
@@ -10501,7 +10486,7 @@
 ]
 },
 {
-"name": "South-west of [[Tree Gnome Village (location)",
+"name": "South-west of Tree Gnome Village",
 "pins": [
 [
 2477,
@@ -10538,10 +10523,10 @@
 "Grizzly bear (21)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North-west of Dark Warriors' Fortress",
@@ -10696,10 +10681,10 @@
 "Grizzly bear (21)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North of Gloomthorn Trail",
@@ -10759,12 +10744,10 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-000000B4-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
-"item": "Crystal helm",
-"note": "'\"`UNIQ--ref-000000B5-QINU`\"'"
+"item": "Crystal helm"
 },
 {
 "item": "Karil's coif"
@@ -10856,19 +10839,17 @@
 "note": "> Craw's bow"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-000000B8-QINU`\"'"
+"item": "Bow of Faerdhinen"
 },
 {
 "item": "Eclipse atlatl",
 "or": [
 "Dragon crossbow"
 ],
-"note": "'\"`UNIQ--ref-000000B9-QINU`\"' / Dragon crossbow'\"`UNIQ--ref-000000BA-QINU`\"'"
+"note": "Dragon crossbow"
 },
 {
-"item": "Hunters' sunlight crossbow",
-"note": "'\"`UNIQ--ref-000000BB-QINU`\"'"
+"item": "Hunters' sunlight crossbow"
 },
 {
 "item": "Magic shortbow (i)"
@@ -10882,8 +10863,7 @@
 "item": "Masori body"
 },
 {
-"item": "Crystal body",
-"note": "'\"`UNIQ--ref-000000B6-QINU`\"'"
+"item": "Crystal body"
 },
 {
 "item": "Black d'hide body"
@@ -10915,8 +10895,7 @@
 "item": "Black d'hide chaps"
 },
 {
-"item": "Crystal legs",
-"note": "'\"`UNIQ--ref-000000B7-QINU`\"'"
+"item": "Crystal legs"
 },
 {
 "item": "Red d'hide chaps"
@@ -10983,8 +10962,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-000000BD-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Ahrim's hood"
@@ -13382,10 +13360,10 @@
 "Penguin (monster) (2)"
 ],
 "amount": 26,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Fisher Realm",
@@ -14046,7 +14024,7 @@
 ]
 },
 {
-"name": "Aldarin windmill {{FloorNumber",
+"name": "Aldarin windmill floor 3",
 "pins": [
 [
 1395,
@@ -14086,13 +14064,13 @@
 "Chicken (1)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
-"name": "North-west of Miscellania ({{Fairycode",
+"name": "North-west of Miscellania (fairy ring AJS)",
 "pins": [
 [
 2499,
@@ -14583,6 +14561,7 @@
 "Bird (11)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -14590,8 +14569,7 @@
 "quest": "ENTER_THE_ABYSS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Northern Conch mine",
@@ -14995,10 +14973,10 @@
 "Duck (1)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "North-west of Cape Conch",
@@ -15217,10 +15195,10 @@
 "Seagull (3)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Falador Park",
@@ -15407,10 +15385,10 @@
 "Duck (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Woodcutting Guild",
@@ -15471,10 +15449,10 @@
 "Seagull (2)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "East of The Summer Shore",
@@ -15514,7 +15492,7 @@
 ]
 },
 {
-"name": "[[Tree Gnome Village (location)",
+"name": "Tree Gnome Village maze",
 "pins": [
 [
 2498,
@@ -15615,10 +15593,10 @@
 "Duckling (1)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Northern Entrana",
@@ -17007,6 +16985,7 @@
 "Balfrug Kreeyath (151)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -17036,8 +17015,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -17063,8 +17041,7 @@
 "item": "Blood Moon helm"
 },
 {
-"item": "Eclipse Moon helm",
-"note": "'\"`UNIQ--ref-0000003A-QINU`\"'"
+"item": "Eclipse Moon helm"
 },
 {
 "item": "Helm of Neitiznot"
@@ -17123,7 +17100,7 @@
 "or": [
 "Soulreaper axe"
 ],
-"note": ">Soulreaper axe'\"`UNIQ--ref-0000003D-QINU`\"'"
+"note": ">Soulreaper axe"
 },
 {
 "item": "Arclight"
@@ -17133,7 +17110,7 @@
 "or": [
 "Noxious halberd"
 ],
-"note": "'\"`UNIQ--ref-0000003E-QINU`\"' >Noxious halberd'\"`UNIQ--ref-0000003F-QINU`\"'"
+"note": "Noxious halberd"
 },
 {
 "item": "Abyssal tentacle",
@@ -17167,7 +17144,7 @@
 "or": [
 "Fighter torso"
 ],
-"note": "'\"`UNIQ--ref-0000003B-QINU`\"' /Fighter torso"
+"note": "Fighter torso"
 },
 {
 "item": "See: Ranged equipment"
@@ -17201,7 +17178,7 @@
 "or": [
 "Barrows equipment"
 ],
-"note": "'\"`UNIQ--ref-0000003C-QINU`\"' /Barrows equipment"
+"note": "Barrows equipment"
 },
 {
 "item": "Dragon platelegs",
@@ -17230,8 +17207,7 @@
 "item": "Primordial boots"
 },
 {
-"item": "Aranea boots",
-"note": "'\"`UNIQ--ref-00000040-QINU`\"'"
+"item": "Aranea boots"
 },
 {
 "item": "Dragon boots"
@@ -17260,14 +17236,14 @@
 "or": [
 "Dragon claws"
 ],
-"note": "Dragon claws'\"`UNIQ--ref-00000041-QINU`\"'"
+"note": "Dragon claws"
 },
 {
 "item": "Ancient godsword",
 "or": [
 "Burning claws"
 ],
-"note": "Burning claws'\"`UNIQ--ref-00000042-QINU`\"'"
+"note": "Burning claws"
 },
 {
 "item": "Crimson kisten"
@@ -17294,12 +17270,10 @@
 "note": "on Slayer tasks) /Masori mask (f) /Masori mask"
 },
 {
-"item": "Crystal helm",
-"note": "'\"`UNIQ--ref-00000044-QINU`\"'"
+"item": "Crystal helm"
 },
 {
-"item": "Eclipse Moon helm",
-"note": "'\"`UNIQ--ref-00000045-QINU`\"'"
+"item": "Eclipse Moon helm"
 },
 {
 "item": "See: Melee equipment"
@@ -17355,22 +17329,21 @@
 "Scorching bow",
 "Toxic blowpipe"
 ],
-"note": ">Scorching bow /Toxic blowpipe'\"`UNIQ--ref-0000004A-QINU`\"'"
+"note": ">Scorching bow /Toxic blowpipe"
 },
 {
 "item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-0000004B-QINU`\"' (with full crystal"
+"note": "with full crystal"
 },
 {
-"item": "Eclipse atlatl",
-"note": "'\"`UNIQ--ref-0000004C-QINU`\"'"
+"item": "Eclipse atlatl"
 },
 {
 "item": "Hunters' sunlight crossbow",
 "or": [
 "Karil's crossbow"
 ],
-"note": "Karil's crossbow'\"`UNIQ--ref-0000004D-QINU`\"'"
+"note": "Karil's crossbow"
 }
 ],
 "body": [
@@ -17382,12 +17355,10 @@
 "note": "Masori body"
 },
 {
-"item": "Crystal body",
-"note": "'\"`UNIQ--ref-00000046-QINU`\"'"
+"item": "Crystal body"
 },
 {
-"item": "Eclipse Moon chestplate",
-"note": "'\"`UNIQ--ref-00000047-QINU`\"'"
+"item": "Eclipse Moon chestplate"
 },
 {
 "item": "Karil's leathertop",
@@ -17423,12 +17394,10 @@
 "note": "Masori chaps"
 },
 {
-"item": "Crystal legs",
-"note": "'\"`UNIQ--ref-00000048-QINU`\"'"
+"item": "Crystal legs"
 },
 {
-"item": "Eclipse Moon tassets",
-"note": "'\"`UNIQ--ref-00000049-QINU`\"'"
+"item": "Eclipse Moon tassets"
 },
 {
 "item": "Karil's leatherskirt",
@@ -18050,6 +18019,7 @@
 "Black dragon (227)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -18075,8 +18045,7 @@
 "quest": "LOST_CITY"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -18134,7 +18103,7 @@
 ]
 },
 {
-"name": "Corsair Cove Dungeon/[[Myths' Guild",
+"name": "Corsair Cove Dungeon/Myths' Guild (basement)",
 "pins": [
 [
 1942,
@@ -18150,6 +18119,7 @@
 "Black dragon (227)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -18157,8 +18127,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Lava Maze Dungeon",
@@ -18182,7 +18151,7 @@
 ]
 },
 {
-"name": "Taverley Dungeon Requires either a dusty key or {{SCP",
+"name": "Taverley Dungeon",
 "pins": [
 [
 2829,
@@ -18241,7 +18210,7 @@
 "access": null
 },
 {
-"name": "Corsair Cove Dungeon/[[Myths' Guild",
+"name": "Corsair Cove Dungeon/Myths' Guild (basement)",
 "pins": [],
 "plane": 1,
 "monsters": [
@@ -18271,7 +18240,7 @@
 "or": [
 "Helm of Neitiznot"
 ],
-"note": "'\"`UNIQ--ref-000000D7-QINU`\"' /Helm of Neitiznot"
+"note": "Helm of Neitiznot"
 },
 {
 "item": "Berserker helm"
@@ -18283,7 +18252,7 @@
 "or": [
 "Fire cape"
 ],
-"note": "'\"`UNIQ--ref-000000DB-QINU`\"' / Fire cape"
+"note": "Fire cape"
 },
 {
 "item": "Ardougne cloak"
@@ -18297,16 +18266,13 @@
 ],
 "neck": [
 {
-"item": "Amulet of rancour",
-"note": "'\"`UNIQ--ref-000000D8-QINU`\"'"
+"item": "Amulet of rancour"
 },
 {
-"item": "Amulet of torture",
-"note": "'\"`UNIQ--ref-000000D9-QINU`\"'"
+"item": "Amulet of torture"
 },
 {
-"item": "Amulet of fury",
-"note": "'\"`UNIQ--ref-000000DA-QINU`\"'"
+"item": "Amulet of fury"
 },
 {
 "item": "Amulet of glory"
@@ -18366,19 +18332,17 @@
 ],
 "shield": [
 {
-"item": "Avernic defender",
-"note": "'\"`UNIQ--ref-000000DC-QINU`\"'"
+"item": "Avernic defender"
 },
 {
-"item": "Dragon defender",
-"note": "'\"`UNIQ--ref-000000DD-QINU`\"'"
+"item": "Dragon defender"
 },
 {
 "item": "Dragonfire shield",
 "or": [
 "Antler guard"
 ],
-"note": "Antler guard'\"`UNIQ--ref-000000DE-QINU`\"'"
+"note": "Antler guard"
 },
 {
 "item": "Anti-dragon shield"
@@ -18456,11 +18420,10 @@
 "or": [
 "Burning claws"
 ],
-"note": "Burning claws'\"`UNIQ--ref-000000DF-QINU`\"''\"`UNIQ--ref-000000E0-QINU`\"'"
+"note": "Burning claws"
 },
 {
-"item": "Arkan blade",
-"note": "'\"`UNIQ--ref-000000E1-QINU`\"'"
+"item": "Arkan blade"
 }
 ]
 }
@@ -18474,7 +18437,7 @@
 "or": [
 "Torva full helm"
 ],
-"note": "'\"`UNIQ--ref-000000E3-QINU`\"' /Torva full helm"
+"note": "Torva full helm"
 },
 {
 "item": "Serpentine helm",
@@ -18500,7 +18463,7 @@
 "or": [
 "Fire cape"
 ],
-"note": "'\"`UNIQ--ref-000000E4-QINU`\"' / Fire cape"
+"note": "Fire cape"
 },
 {
 "item": "Ardougne cloak"
@@ -18569,7 +18532,7 @@
 "Fighter torso",
 "Blood Moon chestplate"
 ],
-"note": "Fighter torso'\"`UNIQ--ref-000000E5-QINU`\"' /Blood Moon chestplate"
+"note": "Fighter torso/Blood Moon chestplate"
 },
 {
 "item": "Mixed hide top"
@@ -18692,11 +18655,10 @@
 "or": [
 "Burning claws"
 ],
-"note": "Burning claws'\"`UNIQ--ref-000000E6-QINU`\"'"
+"note": "Burning claws"
 },
 {
-"item": "Arkan blade",
-"note": "'\"`UNIQ--ref-000000E7-QINU`\"'"
+"item": "Arkan blade"
 }
 ]
 }
@@ -18710,11 +18672,10 @@
 "or": [
 "Slayer helmet (i)"
 ],
-"note": "Slayer helmet (i)'\"`UNIQ--ref-000000EA-QINU`\"'"
+"note": "Slayer helmet (i"
 },
 {
-"item": "Crystal helm",
-"note": "'\"`UNIQ--ref-000000EB-QINU`\"'"
+"item": "Crystal helm"
 },
 {
 "item": "Karil's coif"
@@ -18725,12 +18686,10 @@
 ],
 "cape": [
 {
-"item": "Blessed Dizana's quiver (l)",
-"note": "'\"`UNIQ--ref-000000EF-QINU`\"''\"`UNIQ--ref-000000F0-QINU`\"'"
+"item": "Blessed Dizana's quiver (l)"
 },
 {
-"item": "Ava's assembler",
-"note": "'\"`UNIQ--ref-000000F1-QINU`\"'"
+"item": "Ava's assembler"
 },
 {
 "item": "Ava's accumulator"
@@ -18741,16 +18700,13 @@
 ],
 "neck": [
 {
-"item": "Necklace of rupture",
-"note": "'\"`UNIQ--ref-000000EC-QINU`\"'"
+"item": "Necklace of rupture"
 },
 {
-"item": "Necklace of anguish",
-"note": "'\"`UNIQ--ref-000000ED-QINU`\"'"
+"item": "Necklace of anguish"
 },
 {
-"item": "Amulet of fury",
-"note": "'\"`UNIQ--ref-000000EE-QINU`\"'"
+"item": "Amulet of fury"
 },
 {
 "item": "Bonecrusher necklace"
@@ -18761,8 +18717,7 @@
 "item": "Seeking dragon arrow"
 },
 {
-"item": "Rada's blessing",
-"note": "'\"`UNIQ--ref-000000F5-QINU`\"'"
+"item": "Rada's blessing"
 }
 ],
 "weapon": [
@@ -18770,8 +18725,7 @@
 "item": "Twisted bow"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-000000F4-QINU`\"'"
+"item": "Bow of Faerdhinen"
 }
 ],
 "body": [
@@ -18779,8 +18733,7 @@
 "item": "Masori body (f)"
 },
 {
-"item": "Crystal body",
-"note": "'\"`UNIQ--ref-000000F2-QINU`\"'"
+"item": "Crystal body"
 },
 {
 "item": "Black d'hide body"
@@ -18791,8 +18744,7 @@
 "item": "Masori chaps (f)"
 },
 {
-"item": "Crystal legs",
-"note": "'\"`UNIQ--ref-000000F3-QINU`\"'"
+"item": "Crystal legs"
 },
 {
 "item": "Black d'hide chaps"
@@ -18851,12 +18803,10 @@
 ],
 "cape": [
 {
-"item": "Dizana's quiver",
-"note": "'\"`UNIQ--ref-000000FA-QINU`\"'"
+"item": "Dizana's quiver"
 },
 {
-"item": "Ava's assembler",
-"note": "'\"`UNIQ--ref-000000FB-QINU`\"'"
+"item": "Ava's assembler"
 },
 {
 "item": "Ava's accumulator"
@@ -18867,16 +18817,13 @@
 ],
 "neck": [
 {
-"item": "Necklace of rupture",
-"note": "'\"`UNIQ--ref-000000F7-QINU`\"'"
+"item": "Necklace of rupture"
 },
 {
-"item": "Necklace of anguish",
-"note": "'\"`UNIQ--ref-000000F8-QINU`\"'"
+"item": "Necklace of anguish"
 },
 {
-"item": "Amulet of fury",
-"note": "'\"`UNIQ--ref-000000F9-QINU`\"'"
+"item": "Amulet of fury"
 },
 {
 "item": "Bonecrusher necklace"
@@ -18894,7 +18841,7 @@
 "or": [
 "Sunlight antler bolts"
 ],
-"note": "'\"`UNIQ--ref-000000FC-QINU`\"' > Sunlight antler bolts'\"`UNIQ--ref-000000FD-QINU`\"'"
+"note": "Sunlight antler bolts"
 },
 {
 "item": "Runite bolts"
@@ -19003,12 +18950,10 @@
 ],
 "cape": [
 {
-"item": "Dizana's quiver",
-"note": "'\"`UNIQ--ref-000000FF-QINU`\"'"
+"item": "Dizana's quiver"
 },
 {
-"item": "Ava's assembler",
-"note": "'\"`UNIQ--ref-00000100-QINU`\"'"
+"item": "Ava's assembler"
 },
 {
 "item": "Ava's accumulator"
@@ -19563,6 +19508,7 @@
 "Bloodveld (81)"
 ],
 "amount": 19,
+"accessApprox": true,
 "access": [
 [
 {
@@ -19582,8 +19528,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -19671,7 +19616,7 @@
 ]
 },
 {
-"name": "Slayer Tower ({{FloorNumber",
+"name": "Slayer Tower (floor 1)",
 "pins": [
 [
 3409,
@@ -19829,6 +19774,7 @@
 "Bloodveld (76)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -19860,8 +19806,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Stronghold Slayer Cave",
@@ -20412,7 +20357,7 @@
 ],
 "locations": [
 {
-"name": "Taverley DungeonRequires either a dusty key or {{SCP",
+"name": "Taverley Dungeon",
 "pins": [
 [
 2895,
@@ -20461,13 +20406,50 @@
 [
 2925,
 9788
+],
+[
+2897,
+9797
+],
+[
+2899,
+9802
+],
+[
+2904,
+9802
+],
+[
+2903,
+9780
+],
+[
+2903,
+9786
+],
+[
+2906,
+9774
+],
+[
+2911,
+9787
+],
+[
+2912,
+9779
+],
+[
+2920,
+9784
 ]
 ],
 "plane": 0,
 "monsters": [
-"Baby blue dragon (48)"
+"Baby blue dragon (48)",
+"Blue dragon (111)"
 ],
-"amount": 12,
+"amount": 21,
 "access": [
 []
 ]
@@ -20540,7 +20522,7 @@
 ]
 },
 {
-"name": "Taverley Dungeon (Upper Level){{Refn",
+"name": "Taverley Dungeon (Upper Level)",
 "pins": [
 [
 2889,
@@ -20601,56 +20583,7 @@
 ]
 },
 {
-"name": "Taverley Dungeon{{NamedRef",
-"pins": [
-[
-2897,
-9797
-],
-[
-2899,
-9802
-],
-[
-2904,
-9802
-],
-[
-2903,
-9780
-],
-[
-2903,
-9786
-],
-[
-2906,
-9774
-],
-[
-2911,
-9787
-],
-[
-2912,
-9779
-],
-[
-2920,
-9784
-]
-],
-"plane": 0,
-"monsters": [
-"Blue dragon (111)"
-],
-"amount": 9,
-"access": [
-[]
-]
-},
-{
-"name": "Corsair Cove Dungeon/[[Myths' Guild",
+"name": "Corsair Cove Dungeon/Myths' Guild (basement)",
 "pins": [
 [
 1897,
@@ -20741,7 +20674,7 @@
 "access": null
 },
 {
-"name": "Ruins of Tapoyauik (Bottom floor){{Refn",
+"name": "Ruins of Tapoyauik (Bottom floor)",
 "pins": [
 [
 1610,
@@ -20787,7 +20720,7 @@
 ]
 },
 {
-"name": "Ogre Enclave{{Refn",
+"name": "Ogre Enclave",
 "pins": [
 [
 2590,
@@ -20819,10 +20752,10 @@
 "Blue dragon (111)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend (north-west)",
@@ -20846,7 +20779,7 @@
 ]
 },
 {
-"name": "Heroes' Guild Basement{{Refn",
+"name": "Heroes' Guild Basement",
 "pins": [
 [
 2908,
@@ -20875,6 +20808,7 @@
 "Vorkath (392, 732)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -20882,8 +20816,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Dragon Nest",
@@ -20907,14 +20840,14 @@
 "or": [
 "Void ranger helm"
 ],
-"note": "Void ranger helm'\"`UNIQ--ref-0000000D-QINU`\"'"
+"note": "Void ranger helm"
 },
 {
 "item": "Masori mask",
 "or": [
 "Serpentine helm"
 ],
-"note": "Serpentine helm'\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "Serpentine helm"
 },
 {
 "item": "Crystal helm"
@@ -20960,14 +20893,14 @@
 "or": [
 "Diamond dragon bolts (e)"
 ],
-"note": "'\"`UNIQ--ref-00000019-QINU`\"' + Diamond dragon bolts (e"
+"note": "+ Diamond dragon bolts (e"
 },
 {
 "item": "Ruby bolts (e)",
 "or": [
 "Diamond bolts (e)"
 ],
-"note": "'\"`UNIQ--ref-0000001A-QINU`\"' + Diamond bolts (e"
+"note": "+ Diamond bolts (e"
 }
 ],
 "weapon": [
@@ -20979,18 +20912,17 @@
 "or": [
 "Toxic blowpipe"
 ],
-"note": "Toxic blowpipe'\"`UNIQ--ref-00000013-QINU`\"'"
+"note": "Toxic blowpipe"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"''\"`UNIQ--ref-00000015-QINU`\"''\"`UNIQ--ref-00000016-QINU`\"'"
+"item": "Bow of Faerdhinen"
 },
 {
 "item": "Armadyl crossbow",
 "or": [
 "Dragon crossbow"
 ],
-"note": "'\"`UNIQ--ref-00000017-QINU`\"' /Dragon crossbow"
+"note": "Dragon crossbow"
 },
 {
 "item": "Rune crossbow"
@@ -21002,14 +20934,14 @@
 "or": [
 "Elite void top"
 ],
-"note": "Elite void top'\"`UNIQ--ref-0000000F-QINU`\"'"
+"note": "Elite void top"
 },
 {
 "item": "Masori body",
 "or": [
 "Void knight top"
 ],
-"note": "Void knight top'\"`UNIQ--ref-00000010-QINU`\"'"
+"note": "Void knight top"
 },
 {
 "item": "Crystal body"
@@ -21032,7 +20964,7 @@
 "or": [
 "Dragonfire ward"
 ],
-"note": "'\"`UNIQ--ref-00000018-QINU`\"' /Dragonfire ward"
+"note": "Dragonfire ward"
 },
 {
 "item": "Anti-dragon shield"
@@ -21044,14 +20976,14 @@
 "or": [
 "Elite void robe"
 ],
-"note": "Elite void robe'\"`UNIQ--ref-00000011-QINU`\"'"
+"note": "Elite void robe"
 },
 {
 "item": "Masori chaps",
 "or": [
 "Void knight robe"
 ],
-"note": "Void knight robe'\"`UNIQ--ref-00000012-QINU`\"'"
+"note": "Void knight robe"
 },
 {
 "item": "Crystal legs"
@@ -21074,7 +21006,7 @@
 "or": [
 "Void knight gloves"
 ],
-"note": "Void knight gloves'\"`UNIQ--ref-0000001B-QINU`\"'"
+"note": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -21117,8 +21049,7 @@
 "note": "Ring of the gods (i"
 },
 {
-"item": "Ring of suffering (ri)",
-"note": "'\"`UNIQ--ref-0000001C-QINU`\"'"
+"item": "Ring of suffering (ri)"
 },
 {
 "item": "Ring of shadows"
@@ -21141,7 +21072,7 @@
 "Bandos godsword",
 "Tonalztics of Ralos"
 ],
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"' /Bandos godsword'\"`UNIQ--ref-0000001E-QINU`\"' /Tonalztics of Ralos'\"`UNIQ--ref-0000001F-QINU`\"'"
+"note": "Bandos godsword/Tonalztics of Ralos"
 },
 {
 "item": "Armadyl crossbow"
@@ -21158,7 +21089,7 @@
 "or": [
 "Slayer helmet (i)"
 ],
-"note": "Slayer helmet (i)'\"`UNIQ--ref-00000021-QINU`\"'"
+"note": "Slayer helmet (i"
 },
 {
 "item": "Neitiznot faceguard",
@@ -21166,14 +21097,14 @@
 "Serpentine helm",
 "Oathplate helm"
 ],
-"note": "Serpentine helm'\"`UNIQ--ref-00000022-QINU`\"' / Oathplate helm"
+"note": "Serpentine helm/ Oathplate helm"
 },
 {
 "item": "Justiciar faceguard",
 "or": [
 "Blood Moon helm"
 ],
-"note": "'\"`UNIQ--ref-00000023-QINU`\"' / Blood Moon helm"
+"note": "Blood Moon helm"
 },
 {
 "item": "Helm of Neitiznot",
@@ -21201,11 +21132,10 @@
 "or": [
 "Salve amulet (e)"
 ],
-"note": "Salve amulet (e)'\"`UNIQ--ref-00000024-QINU`\"'"
+"note": "Salve amulet (e"
 },
 {
-"item": "Amulet of torture",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Amulet of torture"
 }
 ],
 "ammo": [
@@ -21318,7 +21248,7 @@
 "or": [
 "Echo boots"
 ],
-"note": "Echo boots'\"`UNIQ--ref-00000026-QINU`\"'"
+"note": "Echo boots"
 },
 {
 "item": "Dragon boots",
@@ -21353,7 +21283,7 @@
 "or": [
 "Burning claws"
 ],
-"note": "Burning claws (on stab)'\"`UNIQ--ref-00000027-QINU`\"'"
+"note": "Burning claws (on stab"
 },
 {
 "item": "Dragon claws"
@@ -21451,7 +21381,7 @@
 ],
 "locations": [
 {
-"name": "Brine Rat Cavern ({{Fairycode",
+"name": "Brine Rat Cavern (fairy ring DKS)",
 "pins": [
 [
 2702,
@@ -21626,7 +21556,7 @@
 ],
 "locations": [
 {
-"name": "Fremennik Slayer Dungeon ({{Fairycode",
+"name": "Fremennik Slayer Dungeon (fairy ring AJR)",
 "pins": [
 [
 2784,
@@ -21707,6 +21637,7 @@
 "Cave crawler (23)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 [
 {
@@ -21714,11 +21645,10 @@
 "quest": "THE_HEART_OF_DARKNESS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
-"name": "Dorgesh-Kaan South Dungeon ({{Fairycode",
+"name": "Dorgesh-Kaan South Dungeon (fairy ring AJQ)",
 "pins": [
 [
 2712,
@@ -22279,7 +22209,7 @@
 ]
 },
 {
-"name": "Dorgesh-Kaan South Dungeon ({{Fairycode",
+"name": "Dorgesh-Kaan South Dungeon (fairy ring AJQ)",
 "pins": [
 [
 2696,
@@ -23911,7 +23841,7 @@
 "or": [
 "Dharok's helm"
 ],
-"note": "Dharok's helm'\"`UNIQ--ref-0000007D-QINU`\"'"
+"note": "Dharok's helm"
 },
 {
 "item": "Neitiznot faceguard",
@@ -23921,8 +23851,7 @@
 "note": "Oathplate helm"
 },
 {
-"item": "Void melee helm",
-"note": "'\"`UNIQ--ref-0000007E-QINU`\"'"
+"item": "Void melee helm"
 },
 {
 "item": "Blood Moon helm",
@@ -23981,14 +23910,14 @@
 "or": [
 "Dharok's greataxe"
 ],
-"note": ">Dharok's greataxe'\"`UNIQ--ref-00000083-QINU`\"'"
+"note": ">Dharok's greataxe"
 },
 {
 "item": "Soulreaper axe",
 "or": [
 "Inquisitor's mace"
 ],
-"note": ">Inquisitor's mace'\"`UNIQ--ref-00000084-QINU`\"'"
+"note": ">Inquisitor's mace"
 },
 {
 "item": "Blade of Saeldor",
@@ -23996,7 +23925,7 @@
 "Ghrazi rapier",
 "Dual macuahuitl"
 ],
-"note": "Ghrazi rapier /Dual macuahuitl'\"`UNIQ--ref-00000085-QINU`\"'"
+"note": "Ghrazi rapier /Dual macuahuitl"
 },
 {
 "item": "Noxious halberd",
@@ -24013,15 +23942,14 @@
 "or": [
 "Dharok's platebody"
 ],
-"note": "Dharok's platebody'\"`UNIQ--ref-0000007F-QINU`\"'"
+"note": "Dharok's platebody"
 },
 {
 "item": "Bandos chestplate",
 "note": "or:"
 },
 {
-"item": "Elite void top",
-"note": "'\"`UNIQ--ref-00000080-QINU`\"'"
+"item": "Elite void top"
 },
 {
 "item": "Obsidian platebody"
@@ -24053,15 +23981,14 @@
 "or": [
 "Dharok's platelegs"
 ],
-"note": "Dharok's platelegs'\"`UNIQ--ref-00000081-QINU`\"'"
+"note": "Dharok's platelegs"
 },
 {
 "item": "Bandos tassets",
 "note": "or:"
 },
 {
-"item": "Elite void robe",
-"note": "'\"`UNIQ--ref-00000082-QINU`\"'"
+"item": "Elite void robe"
 },
 {
 "item": "Obsidian platelegs"
@@ -24079,7 +24006,7 @@
 "or": [
 "Void knight gloves"
 ],
-"note": "Void knight gloves'\"`UNIQ--ref-00000086-QINU`\"'"
+"note": "Void knight gloves"
 },
 {
 "item": "Regen bracelet",
@@ -25367,7 +25294,7 @@
 ]
 },
 {
-"name": "Waterbirth Island Dungeon sublevel 1{{Refn",
+"name": "Waterbirth Island Dungeon sublevel 1",
 "pins": [
 [
 2497,
@@ -26001,6 +25928,7 @@
 "Rock Crab (13)"
 ],
 "amount": 18,
+"accessApprox": true,
 "access": [
 [
 {
@@ -26008,8 +25936,7 @@
 "quest": "THE_FREMENNIK_TRIALS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Isle of Souls",
@@ -26169,6 +26096,7 @@
 "Frost Crab (15)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -26176,8 +26104,7 @@
 "quest": "THE_HEART_OF_DARKNESS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -26338,6 +26265,7 @@
 "Crab (21, 23)"
 ],
 "amount": 10,
+"accessApprox": true,
 "access": [
 [
 {
@@ -26345,8 +26273,7 @@
 "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tonali Cavern",
@@ -26407,7 +26334,7 @@
 ]
 },
 {
-"name": "Isle of Serpents {{Refn",
+"name": "Isle of Serpents",
 "pins": [
 [
 1838,
@@ -26451,10 +26378,10 @@
 "Giant Rock Crab (137)"
 ],
 "amount": 9,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tear of the Soul",
@@ -26665,7 +26592,7 @@
 ]
 },
 {
-"name": "Waterbirth Island Dungeon sublevel 3{{NamedRef",
+"name": "Waterbirth Island Dungeon sublevel 3",
 "pins": [
 [
 1829,
@@ -26700,7 +26627,7 @@
 "access": null
 },
 {
-"name": "Waterbirth Island Dungeon sublevel 2{{NamedRef",
+"name": "Waterbirth Island Dungeon sublevel 2",
 "pins": [
 [
 1803,
@@ -26799,7 +26726,7 @@
 ]
 },
 {
-"name": "Waterbirth Island Dungeon sublevel 5{{NamedRef",
+"name": "Waterbirth Island Dungeon sublevel 5",
 "pins": [
 [
 2631,
@@ -27108,7 +27035,7 @@
 ],
 "locations": [
 {
-"name": "Slayer Tower ({{FloorNumber",
+"name": "Slayer Tower (floor 0)",
 "pins": [
 [
 3412,
@@ -27501,7 +27428,7 @@
 ]
 },
 {
-"name": "Near the Ruins of Ullek{{Efn",
+"name": "Near the Ruins of Ullek",
 "pins": [
 [
 3412,
@@ -27888,8 +27815,7 @@
 "note": "task only"
 },
 {
-"item": "Void ranger helm",
-"note": "'\"`UNIQ--ref-00000002-QINU`\"'"
+"item": "Void ranger helm"
 },
 {
 "item": "Masori mask"
@@ -27939,7 +27865,7 @@
 "or": [
 "Rada's blessing 4"
 ],
-"note": "Rada's blessing 4'\"`UNIQ--ref-00000006-QINU`\"'"
+"note": "Rada's blessing 4"
 },
 {
 "item": "Rune arrow",
@@ -27947,7 +27873,7 @@
 "God blessing",
 "Rada's blessing 3"
 ],
-"note": "God blessing'\"`UNIQ--ref-00000007-QINU`\"'/Rada's blessing 3/2'\"`UNIQ--ref-00000008-QINU`\"'"
+"note": "God blessing/Rada's blessing 3/2"
 },
 {
 "item": "Adamant arrow"
@@ -27973,8 +27899,7 @@
 "item": "Masori body"
 },
 {
-"item": "Elite void top",
-"note": "'\"`UNIQ--ref-00000003-QINU`\"'"
+"item": "Elite void top"
 },
 {
 "item": "Hueycoatl hide body",
@@ -27996,7 +27921,7 @@
 "or": [
 "Antler guard"
 ],
-"note": "Antler guard'\"`UNIQ--ref-00000005-QINU`\"'"
+"note": "Antler guard"
 },
 {
 "item": "Book of Law"
@@ -28010,8 +27935,7 @@
 "item": "Masori chaps"
 },
 {
-"item": "Elite void robe",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Elite void robe"
 },
 {
 "item": "Hueycoatl hide chaps",
@@ -28030,8 +27954,7 @@
 "item": "Zaryte vambraces"
 },
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-00000009-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -28066,8 +27989,7 @@
 "item": "Venator ring"
 },
 {
-"item": "Lightbearer",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Lightbearer"
 },
 {
 "item": "Ring of the gods (i)"
@@ -28084,17 +28006,15 @@
 "or": [
 "Ring of wealth"
 ],
-"note": "Ring of wealth '\"`UNIQ--ref-0000000B-QINU`\"'"
+"note": "Ring of wealth"
 }
 ],
 "special": [
 {
-"item": "Crystal halberd",
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Crystal halberd"
 },
 {
-"item": "Dragon halberd",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Dragon halberd"
 },
 {
 "item": "Saradomin godsword",
@@ -28252,7 +28172,7 @@
 "Antler guard",
 "Tome of Water"
 ],
-"note": "> Antler guard / Tome of Water'\"`UNIQ--ref-0000000F-QINU`\"'"
+"note": "> Antler guard / Tome of Water"
 }
 ],
 "legs": [
@@ -28317,7 +28237,7 @@
 "or": [
 "Seers ring (i)"
 ],
-"note": "'\"`UNIQ--ref-00000010-QINU`\"' / Seers ring (i"
+"note": "Seers ring (i"
 },
 {
 "item": "Ring of the gods (i)"
@@ -28335,17 +28255,15 @@
 "or": [
 "Ring of wealth"
 ],
-"note": "Ring of wealth '\"`UNIQ--ref-00000011-QINU`\"'"
+"note": "Ring of wealth"
 }
 ],
 "special": [
 {
-"item": "Crystal halberd",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"'"
+"item": "Crystal halberd"
 },
 {
-"item": "Dragon halberd",
-"note": "'\"`UNIQ--ref-00000013-QINU`\"'"
+"item": "Dragon halberd"
 },
 {
 "item": "Eldritch Nightmare staff"
@@ -28376,7 +28294,7 @@
 "or": [
 "Blood Moon helm"
 ],
-"note": "Blood Moon helm'\"`UNIQ--ref-00000015-QINU`\"'"
+"note": "Blood Moon helm"
 },
 {
 "item": "Helm of Neitiznot"
@@ -28444,7 +28362,7 @@
 "Blade of Saeldor",
 "Ghrazi rapier"
 ],
-"note": "> Hallowfell'\"`UNIQ--ref-00000016-QINU`\"' > Blade of Saeldor > Ghrazi rapier'\"`UNIQ--ref-00000017-QINU`\"'"
+"note": "> HallowfellBlade of Saeldor > Ghrazi rapier"
 },
 {
 "item": "Noxious halberd",
@@ -28455,8 +28373,7 @@
 "note": "> Abyssal tentacle > Abyssal whip"
 },
 {
-"item": "Dual macuahuitl",
-"note": "'\"`UNIQ--ref-00000018-QINU`\"'"
+"item": "Dual macuahuitl"
 },
 {
 "item": "Dragon scimitar",
@@ -28464,7 +28381,7 @@
 "Arkan blade",
 "Belle's folly"
 ],
-"note": "Arkan blade / Belle's folly'\"`UNIQ--ref-00000019-QINU`\"'"
+"note": "Arkan blade / Belle's folly"
 }
 ],
 "body": [
@@ -30482,6 +30399,7 @@
 "Dagannoth Prime (303)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -30500,8 +30418,7 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Waterbirth Island Dungeon (Slayer lair)",
@@ -30526,10 +30443,10 @@
 "Dagannoth Prime (303)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -32081,8 +31998,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Torva full helm"
@@ -32155,7 +32071,7 @@
 "or": [
 "Noxious halberd"
 ],
-"note": "'\"`UNIQ--ref-00000005-QINU`\"' / Noxious halberd'\"`UNIQ--ref-00000006-QINU`\"''\"`UNIQ--ref-00000007-QINU`\"'"
+"note": "Noxious halberd"
 },
 {
 "item": "Zamorakian hasta",
@@ -32163,7 +32079,7 @@
 "Abyssal tentacle",
 "Belle's folly"
 ],
-"note": "'\"`UNIQ--ref-00000008-QINU`\"' / Abyssal tentacle / Belle's folly"
+"note": "Abyssal tentacle / Belle's folly"
 }
 ],
 "body": [
@@ -32182,12 +32098,10 @@
 ],
 "shield": [
 {
-"item": "Avernic defender",
-"note": "'\"`UNIQ--ref-00000009-QINU`\"'"
+"item": "Avernic defender"
 },
 {
-"item": "Dragon defender",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Dragon defender"
 },
 {
 "item": "Dragonfire shield"
@@ -32232,20 +32146,16 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Primordial boots",
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Primordial boots"
 },
 {
-"item": "Dragon boots",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Dragon boots"
 },
 {
-"item": "Guardian boots",
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"'"
+"item": "Guardian boots"
 },
 {
 "item": "Granite boots"
@@ -32296,8 +32206,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000010-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Masori mask (f)"
@@ -32371,15 +32280,13 @@
 "item": "Dragon hunter crossbow"
 },
 {
-"item": "Toxic blowpipe",
-"note": "'\"`UNIQ--ref-00000011-QINU`\"'"
+"item": "Toxic blowpipe"
 },
 {
 "item": "Hunters' sunlight crossbow"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"''\"`UNIQ--ref-00000013-QINU`\"'"
+"item": "Bow of Faerdhinen"
 },
 {
 "item": "Zaryte crossbow",
@@ -32405,15 +32312,13 @@
 ],
 "shield": [
 {
-"item": "Twisted buckler",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"'"
+"item": "Twisted buckler"
 },
 {
 "item": "Dragonfire ward"
 },
 {
-"item": "Odium ward",
-"note": "'\"`UNIQ--ref-00000015-QINU`\"'"
+"item": "Odium ward"
 },
 {
 "item": "Anti-dragon shield"
@@ -32452,20 +32357,16 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000016-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Pegasian boots",
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Pegasian boots"
 },
 {
-"item": "Ranger boots",
-"note": "'\"`UNIQ--ref-00000018-QINU`\"'"
+"item": "Ranger boots"
 },
 {
-"item": "Blessed boots",
-"note": "'\"`UNIQ--ref-00000019-QINU`\"'"
+"item": "Blessed boots"
 },
 {
 "item": "Boots of Brimstone"
@@ -32507,8 +32408,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-0000001B-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Ancestral hat"
@@ -32548,7 +32448,7 @@
 "or": [
 "Elemental amulet"
 ],
-"note": "Elemental amulet'\"`UNIQ--ref-0000001C-QINU`\"'"
+"note": "Elemental amulet"
 },
 {
 "item": "Bonecrusher necklace"
@@ -32578,15 +32478,13 @@
 "or": [
 "Tumeken's shadow"
 ],
-"note": "Tumeken's shadow'\"`UNIQ--ref-0000001D-QINU`\"'"
+"note": "Tumeken's shadow"
 },
 {
-"item": "Dragon hunter wand",
-"note": "'\"`UNIQ--ref-0000001E-QINU`\"'"
+"item": "Dragon hunter wand"
 },
 {
-"item": "Harmonised Nightmare staff",
-"note": "'\"`UNIQ--ref-0000001F-QINU`\"'"
+"item": "Harmonised Nightmare staff"
 },
 {
 "item": "Sanguinesti staff"
@@ -32596,7 +32494,7 @@
 "or": [
 "Twinflame staff"
 ],
-"note": "> Twinflame staff'\"`UNIQ--ref-00000020-QINU`\"'"
+"note": "> Twinflame staff"
 }
 ],
 "body": [
@@ -32622,18 +32520,16 @@
 "or": [
 "Elidinis' ward (f)"
 ],
-"note": "'\"`UNIQ--ref-00000021-QINU`\"''\"`UNIQ--ref-00000022-QINU`\"'Elidinis' ward (f)'\"`UNIQ--ref-00000023-QINU`\"'"
+"note": "Elidinis' ward (f"
 },
 {
 "item": "Ancient wyvern shield"
 },
 {
-"item": "Mage's book",
-"note": "'\"`UNIQ--ref-00000024-QINU`\"'"
+"item": "Mage's book"
 },
 {
-"item": "Book of Darkness",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Book of Darkness"
 },
 {
 "item": "Anti-dragon shield"
@@ -32672,12 +32568,10 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000026-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Eternal boots",
-"note": "'\"`UNIQ--ref-00000027-QINU`\"'"
+"item": "Eternal boots"
 },
 {
 "item": "Boots of Brimstone"
@@ -33272,8 +33166,7 @@
 "note": "Dragon hunter wand / Master wand"
 },
 {
-"item": "Blue Moon spear",
-"note": "'\"`UNIQ--ref-000000BA-QINU`\"'"
+"item": "Blue Moon spear"
 },
 {
 "item": "Ancient staff"
@@ -34696,7 +34589,7 @@
 ]
 },
 {
-"name": "Lovakengj ({{FloorNumber",
+"name": "Lovakengj (floor 1 buildings)",
 "pins": [
 [
 1429,
@@ -34736,10 +34629,10 @@
 "Dwarf (10, 11)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "White Wolf Mountain Tunnels",
@@ -35062,7 +34955,7 @@
 ]
 },
 {
-"name": "Falador Mining Guild ({{FloorNumber",
+"name": "Falador Mining Guild (floor 1)",
 "pins": [
 [
 3010,
@@ -35788,6 +35681,7 @@
 "Iorwerth Warrior (108)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -35795,8 +35689,7 @@
 "quest": "SONG_OF_THE_ELVES"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Prifddinas upper level",
@@ -35947,49 +35840,6 @@
 "access": null
 },
 {
-"name": "Lletya, {{FloorNumber",
-"pins": [
-[
-2336,
-3167
-],
-[
-2784,
-6111
-]
-],
-"plane": 1,
-"monsters": [
-"Elf Archer (90)",
-"Elf Archer (90)"
-],
-"amount": 2,
-"access": [
-[
-{
-"type": "quest",
-"quest": "MOURNINGS_END_PART_I",
-"state": "started"
-},
-{
-"type": "quest",
-"quest": "REGICIDE"
-}
-],
-[
-{
-"type": "quest",
-"quest": "MOURNINGS_END_PART_I",
-"state": "started"
-},
-{
-"type": "quest",
-"quest": "SONG_OF_THE_ELVES"
-}
-]
-]
-},
-{
 "name": "Arandar",
 "pins": [
 [
@@ -36020,6 +35870,59 @@
 }
 ]
 ]
+},
+{
+"name": "Lletya, floor 1",
+"pins": [
+[
+2336,
+3167
+]
+],
+"plane": 1,
+"monsters": [
+"Elf Archer (90)"
+],
+"amount": 1,
+"access": [
+[
+{
+"type": "quest",
+"quest": "MOURNINGS_END_PART_I",
+"state": "started"
+},
+{
+"type": "quest",
+"quest": "REGICIDE"
+}
+],
+[
+{
+"type": "quest",
+"quest": "MOURNINGS_END_PART_I",
+"state": "started"
+},
+{
+"type": "quest",
+"quest": "SONG_OF_THE_ELVES"
+}
+]
+]
+},
+{
+"name": "Lletya, floor 1 (during Song of the Elves)",
+"pins": [
+[
+2784,
+6111
+]
+],
+"plane": 1,
+"monsters": [
+"Elf Archer (90)"
+],
+"amount": 1,
+"access": null
 }
 ],
 "styles": []
@@ -36200,7 +36103,7 @@
 ],
 "locations": [
 {
-"name": "Brimhaven Dungeon ({{FloorNumber",
+"name": "Brimhaven Dungeon (floor 1)",
 "pins": [
 [
 2628,
@@ -36272,6 +36175,7 @@
 "Fire giant (86)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -36286,8 +36190,7 @@
 "text": "Climb Rope 30200"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Karuulm Slayer Dungeon",
@@ -36807,10 +36710,10 @@
 "Fire giant (86)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -37169,14 +37072,14 @@
 "or": [
 "Torva full helm"
 ],
-"note": "'\"`UNIQ--ref-00000004-QINU`\"' / Torva full helm"
+"note": "Torva full helm"
 },
 {
 "item": "Black mask (i)",
 "or": [
 "Justiciar faceguard"
 ],
-"note": "'\"`UNIQ--ref-00000005-QINU`\"' / Justiciar faceguard'\"`UNIQ--ref-00000006-QINU`\"'"
+"note": "Justiciar faceguard"
 },
 {
 "item": "Neitiznot faceguard",
@@ -37215,8 +37118,7 @@
 ],
 "neck": [
 {
-"item": "Amulet of blood fury",
-"note": "'\"`UNIQ--ref-00000007-QINU`\"'"
+"item": "Amulet of blood fury"
 },
 {
 "item": "Amulet of rancour",
@@ -37277,7 +37179,7 @@
 "or": [
 "Justiciar chestguard"
 ],
-"note": "Justiciar chestguard'\"`UNIQ--ref-00000008-QINU`\"'"
+"note": "Justiciar chestguard"
 },
 {
 "item": "Fighter torso",
@@ -37318,7 +37220,7 @@
 "Bandos tassets",
 "Justiciar legguards"
 ],
-"note": "Barrows legs / Bandos tassets / Justiciar legguards'\"`UNIQ--ref-00000009-QINU`\"'"
+"note": "Barrows legs / Bandos tassets / Justiciar legguards"
 },
 {
 "item": "Obsidian platelegs"
@@ -37330,7 +37232,7 @@
 "or": [
 "Expeditious bracelet"
 ],
-"note": "Expeditious bracelet'\"`UNIQ--ref-0000000A-QINU`\"'"
+"note": "Expeditious bracelet"
 },
 {
 "item": "Barrows gloves"
@@ -37386,22 +37288,21 @@
 ],
 "special": [
 {
-"item": "Burning claws",
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"''\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Burning claws"
 },
 {
 "item": "Osmumten's fang",
 "or": [
 "Abyssal dagger (p++)"
 ],
-"note": "Abyssal dagger (p++)'\"`UNIQ--ref-0000000D-QINU`\"'"
+"note": "Abyssal dagger (p++"
 },
 {
 "item": "Arkan blade",
 "or": [
 "Dragon dagger(p++)"
 ],
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"' / Dragon dagger(p++)'\"`UNIQ--ref-0000000F-QINU`\"'"
+"note": "Dragon dagger(p++"
 },
 {
 "item": "Voidwaker"
@@ -37414,12 +37315,10 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000011-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
-"item": "Black mask (i)",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"'"
+"item": "Black mask (i)"
 },
 {
 "item": "Serpentine helm",
@@ -37438,7 +37337,7 @@
 "or": [
 "Blue cape (Soul Wars)"
 ],
-"note": "'\"`UNIQ--ref-00000014-QINU`\"' / Blue cape (Soul Wars"
+"note": "Blue cape (Soul Wars"
 },
 {
 "item": "Cape of Accomplishment (t)"
@@ -37459,7 +37358,7 @@
 "or": [
 "Bonecrusher necklace"
 ],
-"note": "Bonecrusher necklace'\"`UNIQ--ref-00000013-QINU`\"'"
+"note": "Bonecrusher necklace"
 },
 {
 "item": "Amulet of torture"
@@ -37565,7 +37464,7 @@
 "or": [
 "Expeditious bracelet"
 ],
-"note": "Expeditious bracelet'\"`UNIQ--ref-00000015-QINU`\"'"
+"note": "Expeditious bracelet"
 },
 {
 "item": "Barrows gloves"
@@ -37628,8 +37527,7 @@
 ],
 "special": [
 {
-"item": "Burning claws",
-"note": "'\"`UNIQ--ref-00000016-QINU`\"''\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Burning claws"
 },
 {
 "item": "Osmumten's fang"
@@ -37639,14 +37537,14 @@
 "or": [
 "Voidwaker"
 ],
-"note": "'\"`UNIQ--ref-00000018-QINU`\"' > Voidwaker"
+"note": "Voidwaker"
 },
 {
 "item": "Arkan blade",
 "or": [
 "Dragon dagger(p++)"
 ],
-"note": "'\"`UNIQ--ref-00000019-QINU`\"' / Dragon dagger(p++"
+"note": "Dragon dagger(p++"
 }
 ]
 }
@@ -37656,12 +37554,10 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-0000001B-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
-"item": "Black mask (i)",
-"note": "'\"`UNIQ--ref-0000001C-QINU`\"'"
+"item": "Black mask (i)"
 },
 {
 "item": "Ancestral hat"
@@ -37727,14 +37623,14 @@
 "or": [
 "Dragon hunter wand"
 ],
-"note": "> Dragon hunter wand'\"`UNIQ--ref-0000001D-QINU`\"'"
+"note": "> Dragon hunter wand"
 },
 {
 "item": "Sanguinesti staff",
 "or": [
 "Harmonised Nightmare staff"
 ],
-"note": "> Harmonised Nightmare staff'\"`UNIQ--ref-0000001E-QINU`\"'"
+"note": "> Harmonised Nightmare staff"
 },
 {
 "item": "Trident of the Swamp"
@@ -37785,7 +37681,7 @@
 "or": [
 "Expeditious bracelet"
 ],
-"note": "Expeditious bracelet'\"`UNIQ--ref-0000001F-QINU`\"'"
+"note": "Expeditious bracelet"
 },
 {
 "item": "Tormented bracelet"
@@ -37861,12 +37757,10 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000021-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
-"item": "Black mask (i)",
-"note": "'\"`UNIQ--ref-00000022-QINU`\"'"
+"item": "Black mask (i)"
 },
 {
 "item": "Masori mask (f)"
@@ -37925,8 +37819,7 @@
 "note": ">Diamond dragon bolts (e"
 },
 {
-"item": "Moonlight antler bolts",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Moonlight antler bolts"
 },
 {
 "item": "Dragonstone bolts (e)"
@@ -37943,15 +37836,14 @@
 "item": "Dragon hunter crossbow"
 },
 {
-"item": "Dragon knife",
-"note": "'\"`UNIQ--ref-00000023-QINU`\"'"
+"item": "Dragon knife"
 },
 {
 "item": "Hunters' sunlight crossbow",
 "or": [
 "Rune knife"
 ],
-"note": "Rune knife'\"`UNIQ--ref-00000024-QINU`\"'"
+"note": "Rune knife"
 },
 {
 "item": "Zaryte crossbow",
@@ -38037,7 +37929,7 @@
 "or": [
 "Expeditious bracelet"
 ],
-"note": "Expeditious bracelet'\"`UNIQ--ref-00000026-QINU`\"'"
+"note": "Expeditious bracelet"
 },
 {
 "item": "Barrows gloves"
@@ -38096,16 +37988,13 @@
 ],
 "special": [
 {
-"item": "Dragon knife(p++)",
-"note": "'\"`UNIQ--ref-00000027-QINU`\"'"
+"item": "Dragon knife(p++)"
 },
 {
-"item": "Zaryte crossbow",
-"note": "'\"`UNIQ--ref-00000028-QINU`\"'"
+"item": "Zaryte crossbow"
 },
 {
-"item": "Armadyl crossbow",
-"note": "'\"`UNIQ--ref-00000029-QINU`\"'"
+"item": "Armadyl crossbow"
 }
 ]
 }
@@ -38509,6 +38398,7 @@
 "Gargoyle (111)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -38540,8 +38430,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Slayer Tower top floor",
@@ -38633,7 +38522,7 @@
 "Inquisitor's great helm",
 "Blood Moon helm"
 ],
-"note": "Inquisitor's great helm'\"`UNIQ--ref-0000006D-QINU`\"'/Blood Moon helm'\"`UNIQ--ref-0000006E-QINU`\"'"
+"note": "Inquisitor's great helm/Blood Moon helm"
 },
 {
 "item": "Neitiznot faceguard",
@@ -38710,7 +38599,7 @@
 "Inquisitor's mace",
 "Dual macuahuitl"
 ],
-"note": "> Soulreaper axe (crush) >Inquisitor's mace >Dual macuahuitl'\"`UNIQ--ref-00000074-QINU`\"'"
+"note": "> Soulreaper axe (crush) >Inquisitor's mace >Dual macuahuitl"
 },
 {
 "item": "Abyssal bludgeon",
@@ -38744,11 +38633,11 @@
 "or": [
 "Inquisitor's hauberk"
 ],
-"note": "Inquisitor's hauberk'\"`UNIQ--ref-0000006F-QINU`\"'"
+"note": "Inquisitor's hauberk"
 },
 {
 "item": "Oathplate chest",
-"note": "or: '\"`UNIQ--ref-00000070-QINU`\"'"
+"note": "or:"
 },
 {
 "item": "Sunfire fanatic cuirass",
@@ -38770,14 +38659,14 @@
 "or": [
 "Rondache"
 ],
-"note": "Rondache'\"`UNIQ--ref-00000075-QINU`\"'"
+"note": "Rondache"
 },
 {
 "item": "Dragonfire shield",
 "or": [
 "Antler guard"
 ],
-"note": "Antler guard'\"`UNIQ--ref-00000076-QINU`\"'"
+"note": "Antler guard"
 },
 {
 "item": "Book of War",
@@ -38793,11 +38682,11 @@
 "or": [
 "Inquisitor's plateskirt"
 ],
-"note": "Inquisitor's plateskirt'\"`UNIQ--ref-00000071-QINU`\"'"
+"note": "Inquisitor's plateskirt"
 },
 {
 "item": "Oathplate legs",
-"note": "or: '\"`UNIQ--ref-00000072-QINU`\"'"
+"note": "or:"
 },
 {
 "item": "Obsidian platelegs",
@@ -38805,7 +38694,7 @@
 "Eclipse Moon tassets",
 "Blue Moon tassets"
 ],
-"note": "Eclipse Moon tassets /Blue Moon tassets '\"`UNIQ--ref-00000073-QINU`\"'"
+"note": "Eclipse Moon tassets /Blue Moon tassets"
 },
 {
 "item": "Sunfire fanatic chausses",
@@ -38872,8 +38761,7 @@
 "note": "Ring of shadows"
 },
 {
-"item": "Ring of wealth",
-"note": "'\"`UNIQ--ref-00000077-QINU`\"'"
+"item": "Ring of wealth"
 }
 ],
 "special": [
@@ -38916,7 +38804,7 @@
 "or": [
 "Crystal helm"
 ],
-"note": "Crystal helm'\"`UNIQ--ref-0000007A-QINU`\"'"
+"note": "Crystal helm"
 }
 ],
 "cape": [
@@ -38991,14 +38879,14 @@
 "or": [
 "Crystal body"
 ],
-"note": "Crystal body'\"`UNIQ--ref-0000007B-QINU`\"'"
+"note": "Crystal body"
 },
 {
 "item": "Hueycoatl hide body",
 "or": [
 "Eclipse Moon chestplate"
 ],
-"note": "Eclipse Moon chestplate'\"`UNIQ--ref-0000007C-QINU`\"'"
+"note": "Eclipse Moon chestplate"
 },
 {
 "item": "Black d'hide body"
@@ -39025,14 +38913,14 @@
 "or": [
 "Crystal legs"
 ],
-"note": "Crystal legs'\"`UNIQ--ref-0000007D-QINU`\"'"
+"note": "Crystal legs"
 },
 {
 "item": "Hueycoatl hide chaps",
 "or": [
 "Eclipse Moon tassets"
 ],
-"note": "Eclipse Moon tassets'\"`UNIQ--ref-0000007E-QINU`\"'"
+"note": "Eclipse Moon tassets"
 },
 {
 "item": "Black d'hide chaps"
@@ -39077,8 +38965,7 @@
 "note": "Ring of the gods (i"
 },
 {
-"item": "Ring of wealth",
-"note": "'\"`UNIQ--ref-0000007F-QINU`\"'"
+"item": "Ring of wealth"
 }
 ],
 "special": [
@@ -40524,6 +40411,7 @@
 "Death wing (83)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -40548,8 +40436,7 @@
 "level": 96
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "The Forgotten Cemetery",
@@ -40834,7 +40721,7 @@
 ]
 },
 {
-"name": "Draynor Manor ({{FloorNumber",
+"name": "Draynor Manor (floor 1)",
 "pins": [
 [
 3094,
@@ -40900,7 +40787,7 @@
 ]
 },
 {
-"name": "Melzar's Maze ({{FloorNumber",
+"name": "Melzar's Maze (floor 1)",
 "pins": [
 [
 2925,
@@ -40933,7 +40820,7 @@
 ]
 },
 {
-"name": "Crumbling Tower ({{FloorNumber",
+"name": "Crumbling Tower (floor 1)",
 "pins": [
 [
 2132,
@@ -40957,13 +40844,13 @@
 "Forgotten Soul (20)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
-"name": "Crumbling Tower ({{FloorNumber",
+"name": "Crumbling Tower (floor 2)",
 "pins": [
 [
 2132,
@@ -40987,10 +40874,10 @@
 "Forgotten Soul (20)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Varrock Sewers",
@@ -41039,7 +40926,7 @@
 ]
 },
 {
-"name": "Crumbling Tower ({{FloorNumber",
+"name": "Crumbling Tower (floor 0)",
 "pins": [
 [
 2132,
@@ -43256,6 +43143,7 @@
 "Goblin (God Wars Dungeon) (12, 13, 15, 17)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -43275,8 +43163,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Clock Tower Dungeon",
@@ -43471,7 +43358,7 @@
 ]
 },
 {
-"name": "[[Tree Gnome Village (location)",
+"name": "Tree Gnome Village maze",
 "pins": [
 [
 2505,
@@ -43524,7 +43411,7 @@
 ]
 },
 {
-"name": "[[Underground Pass (dungeon)",
+"name": "Underground Pass",
 "pins": [
 [
 2438,
@@ -44120,6 +44007,7 @@
 "Sergeant Grimspike (142)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -44139,8 +44027,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tower in Goblin Village",
@@ -44159,10 +44046,10 @@
 "Goblin (Goblin Village) (5)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness God Wars Dungeon",
@@ -44248,10 +44135,10 @@
 "Wormbrain (2)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Mill Lane Mill",
@@ -45023,10 +44910,10 @@
 "Greater demon (92)"
 ],
 "amount": 17,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -45224,6 +45111,7 @@
 "Greater demon (92)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 [
 {
@@ -45238,8 +45126,7 @@
 "text": "Climb Rope 30200"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Isle of Souls Dungeon",
@@ -45309,10 +45196,10 @@
 "Greater demon (92)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness near Demonic Ruins",
@@ -45369,6 +45256,7 @@
 "Greater demon (92)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -45400,8 +45288,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Lava Maze Dungeon",
@@ -45467,6 +45354,7 @@
 "K'ril Tsutsaroth (650)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -45496,8 +45384,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -45595,14 +45482,14 @@
 "or": [
 "Masori body (f)"
 ],
-"note": "Masori body (f)'\"`UNIQ--ref-00000090-QINU`\"'"
+"note": "Masori body (f"
 },
 {
 "item": "Torva platebody",
 "or": [
 "Karil's leathertop"
 ],
-"note": "Karil's leathertop'\"`UNIQ--ref-00000091-QINU`\"'"
+"note": "Karil's leathertop"
 },
 {
 "item": "Bandos chestplate",
@@ -45724,8 +45611,7 @@
 "item": "Ultor ring"
 },
 {
-"item": "Bellator ring",
-"note": "'\"`UNIQ--ref-00000092-QINU`\"'"
+"item": "Bellator ring"
 },
 {
 "item": "Berserker ring (i)"
@@ -45753,14 +45639,14 @@
 "or": [
 "Bandos godsword"
 ],
-"note": "'\"`UNIQ--ref-00000093-QINU`\"' > Bandos godsword"
+"note": "Bandos godsword"
 },
 {
 "item": "Emberlight",
 "or": [
 "Dragon warhammer"
 ],
-"note": "Dragon warhammer'\"`UNIQ--ref-00000094-QINU`\"'"
+"note": "Dragon warhammer"
 },
 {
 "item": "Arclight"
@@ -45831,14 +45717,14 @@
 "or": [
 "Rada's blessing"
 ],
-"note": "Rada's blessing'\"`UNIQ--ref-00000096-QINU`\"'"
+"note": "Rada's blessing"
 },
 {
 "item": "Seeking amethyst arrow",
 "or": [
 "God blessing"
 ],
-"note": "God blessing'\"`UNIQ--ref-00000097-QINU`\"'"
+"note": "God blessing"
 },
 {
 "item": "Dragon arrow"
@@ -45848,7 +45734,7 @@
 "or": [
 "Seeking rune arrow"
 ],
-"note": "Seeking rune arrow'\"`UNIQ--ref-00000098-QINU`\"'"
+"note": "Seeking rune arrow"
 },
 {
 "item": "Moonlight antler bolts",
@@ -46405,7 +46291,7 @@
 ]
 },
 {
-"name": "Corsair Cove Dungeon/[[Myths' Guild",
+"name": "Corsair Cove Dungeon/Myths' Guild (basement)",
 "pins": [
 [
 1939,
@@ -46421,6 +46307,7 @@
 "Green dragon (79)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -46428,8 +46315,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Crandor and Karamja Dungeon",
@@ -46444,6 +46330,7 @@
 "Elvarg (83)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -46451,8 +46338,7 @@
 "text": "Open Wall 2606"
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -46471,18 +46357,15 @@
 "item": "Rune full helm"
 },
 {
-"item": "Adamant full helm",
-"note": "'\"`UNIQ--ref-00000003-QINU`\"'"
+"item": "Adamant full helm"
 }
 ],
 "cape": [
 {
-"item": "Infernal cape",
-"note": "'\"`UNIQ--ref-00000006-QINU`\"'"
+"item": "Infernal cape"
 },
 {
-"item": "Fire cape",
-"note": "'\"`UNIQ--ref-00000007-QINU`\"'"
+"item": "Fire cape"
 },
 {
 "item": "Ardougne cloak 4",
@@ -46510,11 +46393,10 @@
 "or": [
 "Amulet of torture"
 ],
-"note": "'\"`UNIQ--ref-00000004-QINU`\"' / Amulet of torture"
+"note": "Amulet of torture"
 },
 {
-"item": "Amulet of glory",
-"note": "'\"`UNIQ--ref-00000005-QINU`\"'"
+"item": "Amulet of glory"
 },
 {
 "item": "Amulet of strength"
@@ -46555,14 +46437,14 @@
 "or": [
 "Earthbound tecpatl"
 ],
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"' / Earthbound tecpatl'\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "Earthbound tecpatl"
 },
 {
 "item": "Sarachnis cudgel",
 "or": [
 "Dragon scimitar"
 ],
-"note": "'\"`UNIQ--ref-0000000F-QINU`\"' / Dragon scimitar"
+"note": "Dragon scimitar"
 }
 ],
 "body": [
@@ -46570,15 +46452,14 @@
 "item": "Proselyte hauberk"
 },
 {
-"item": "Fighter torso",
-"note": "'\"`UNIQ--ref-00000008-QINU`\"'"
+"item": "Fighter torso"
 },
 {
 "item": "Black d'hide body",
 "or": [
 "Mixed hide top"
 ],
-"note": "'\"`UNIQ--ref-00000009-QINU`\"' / Mixed hide top"
+"note": "Mixed hide top"
 },
 {
 "item": "Rune platebody"
@@ -46593,17 +46474,15 @@
 "or": [
 "Rune defender"
 ],
-"note": "'\"`UNIQ--ref-00000010-QINU`\"''\"`UNIQ--ref-00000011-QINU`\"' / Rune defender'\"`UNIQ--ref-00000012-QINU`\"''\"`UNIQ--ref-00000013-QINU`\"'"
+"note": "Rune defender"
 },
 {
-"item": "Anti-dragon shield",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"'"
+"item": "Anti-dragon shield"
 }
 ],
 "legs": [
 {
-"item": "Verac's plateskirt",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Verac's plateskirt"
 },
 {
 "item": "Proselyte cuisse",
@@ -46617,14 +46496,13 @@
 "or": [
 "Mixed hide legs"
 ],
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"' / Mixed hide legs"
+"note": "Mixed hide legs"
 },
 {
 "item": "Rune platelegs"
 },
 {
-"item": "Adamant platelegs",
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Adamant platelegs"
 }
 ],
 "hands": [
@@ -46632,8 +46510,7 @@
 "item": "Barrows gloves"
 },
 {
-"item": "Rune gloves",
-"note": "'\"`UNIQ--ref-00000015-QINU`\"'"
+"item": "Rune gloves"
 },
 {
 "item": "Combat bracelet"
@@ -46648,11 +46525,10 @@
 "or": [
 "Mixed hide boots"
 ],
-"note": "'\"`UNIQ--ref-00000016-QINU`\"' / Mixed hide boots"
+"note": "Mixed hide boots"
 },
 {
-"item": "Climbing boots",
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Climbing boots"
 }
 ],
 "ring": [
@@ -46663,12 +46539,10 @@
 "item": "Berserker ring (i)"
 },
 {
-"item": "Ring of wealth (i)",
-"note": "'\"`UNIQ--ref-00000018-QINU`\"'"
+"item": "Ring of wealth (i)"
 },
 {
-"item": "Ring of dueling",
-"note": "'\"`UNIQ--ref-00000019-QINU`\"'"
+"item": "Ring of dueling"
 }
 ]
 }
@@ -46678,8 +46552,7 @@
 "slots": {
 "head": [
 {
-"item": "Void ranger helm",
-"note": "'\"`UNIQ--ref-0000001B-QINU`\"'"
+"item": "Void ranger helm"
 },
 {
 "item": "Helm of Neitiznot"
@@ -46690,8 +46563,7 @@
 ],
 "cape": [
 {
-"item": "Ava's assembler",
-"note": "'\"`UNIQ--ref-0000001C-QINU`\"'"
+"item": "Ava's assembler"
 },
 {
 "item": "Ranging cape"
@@ -46773,12 +46645,10 @@
 ],
 "body": [
 {
-"item": "Elite void top",
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"'"
+"item": "Elite void top"
 },
 {
-"item": "Void knight top",
-"note": "'\"`UNIQ--ref-0000001E-QINU`\"'"
+"item": "Void knight top"
 },
 {
 "item": "Black d'hide body"
@@ -46792,12 +46662,10 @@
 ],
 "legs": [
 {
-"item": "Elite void robe",
-"note": "'\"`UNIQ--ref-0000001F-QINU`\"'"
+"item": "Elite void robe"
 },
 {
-"item": "Void knight robe",
-"note": "'\"`UNIQ--ref-00000020-QINU`\"'"
+"item": "Void knight robe"
 },
 {
 "item": "Black d'hide chaps"
@@ -46805,8 +46673,7 @@
 ],
 "hands": [
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-00000021-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -46820,20 +46687,16 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000022-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Pegasian boots",
-"note": "'\"`UNIQ--ref-00000023-QINU`\"'"
+"item": "Pegasian boots"
 },
 {
-"item": "Ranger boots",
-"note": "'\"`UNIQ--ref-00000024-QINU`\"'"
+"item": "Ranger boots"
 },
 {
-"item": "Blessed boots",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Blessed boots"
 },
 {
 "item": "Shayzien boots (5)"
@@ -46848,8 +46711,7 @@
 "note": "Steel ring"
 },
 {
-"item": "Ring of wealth (i)",
-"note": "'\"`UNIQ--ref-00000026-QINU`\"'"
+"item": "Ring of wealth (i)"
 },
 {
 "item": "Ring of dueling"
@@ -46862,8 +46724,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000028-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Ancestral hat",
@@ -46903,8 +46764,7 @@
 ],
 "neck": [
 {
-"item": "Elemental amulet",
-"note": "'\"`UNIQ--ref-00000029-QINU`\"'"
+"item": "Elemental amulet"
 },
 {
 "item": "Occult necklace"
@@ -46937,21 +46797,21 @@
 "or": [
 "Harmonised Nightmare staff"
 ],
-"note": "'\"`UNIQ--ref-0000002A-QINU`\"' > Harmonised Nightmare staff'\"`UNIQ--ref-0000002B-QINU`\"'"
+"note": "Harmonised Nightmare staff"
 },
 {
 "item": "Accursed sceptre (a)",
 "or": [
 "Thammaron's sceptre (a)"
 ],
-"note": "'\"`UNIQ--ref-0000002C-QINU`\"' / Thammaron's sceptre (a)'\"`UNIQ--ref-0000002D-QINU`\"'"
+"note": "Thammaron's sceptre (a"
 },
 {
 "item": "Eye of Ayak",
 "or": [
 "Tumeken's shadow"
 ],
-"note": "Tumeken's shadow'\"`UNIQ--ref-0000002E-QINU`\"'"
+"note": "Tumeken's shadow"
 },
 {
 "item": "Sanguinesti staff",
@@ -46965,7 +46825,7 @@
 "or": [
 "Trident of the Seas"
 ],
-"note": "'\"`UNIQ--ref-0000002F-QINU`\"' > Trident of the Seas"
+"note": "Trident of the Seas"
 }
 ],
 "body": [
@@ -46987,8 +46847,7 @@
 ],
 "shield": [
 {
-"item": "Tome of Water",
-"note": "'\"`UNIQ--ref-00000030-QINU`\"'"
+"item": "Tome of Water"
 },
 {
 "item": "Elidinis' ward (f)"
@@ -47012,7 +46871,7 @@
 "or": [
 "God book"
 ],
-"note": "'\"`UNIQ--ref-00000031-QINU`\"' / God book"
+"note": "God book"
 }
 ],
 "legs": [
@@ -47046,8 +46905,7 @@
 "item": "Adamant gloves"
 },
 {
-"item": "Chaos gauntlets",
-"note": "'\"`UNIQ--ref-00000032-QINU`\"'"
+"item": "Chaos gauntlets"
 }
 ],
 "feet": [
@@ -47330,7 +47188,7 @@
 ]
 },
 {
-"name": "[[Gryphon Caves#Task-only",
+"name": "Gryphon Caves (task-only cave)",
 "pins": [
 [
 3210,
@@ -47437,15 +47295,13 @@
 "slots": {
 "head": [
 {
-"item": "Black mask",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Black mask"
 },
 {
 "item": "Slayer helmet (i)"
 },
 {
-"item": "Gold helmet",
-"note": "'\"`UNIQ--ref-00000005-QINU`\"'"
+"item": "Gold helmet"
 },
 {
 "item": "Granite helm",
@@ -47488,7 +47344,7 @@
 "or": [
 "Soulreaper axe"
 ],
-"note": "'\"`UNIQ--ref-00000008-QINU`\"' > Soulreaper axe'\"`UNIQ--ref-00000009-QINU`\"'"
+"note": "Soulreaper axe"
 },
 {
 "item": "Ghrazi rapier",
@@ -47513,7 +47369,7 @@
 "or": [
 "Belle's folly"
 ],
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"' / Belle's folly"
+"note": "Belle's folly"
 },
 {
 "item": "Dragon shortsword",
@@ -47522,7 +47378,7 @@
 "Colossal blade",
 "Dragon scimitar"
 ],
-"note": "> Arkan blade / Colossal blade'\"`UNIQ--ref-0000000B-QINU`\"''\"`UNIQ--ref-0000000C-QINU`\"' > Dragon scimitar'\"`UNIQ--ref-0000000D-QINU`\"'"
+"note": "> Arkan blade / Colossal bladeDragon scimitar"
 }
 ],
 "body": [
@@ -47541,7 +47397,7 @@
 "or": [
 "Obsidian platebody"
 ],
-"note": "'\"`UNIQ--ref-00000006-QINU`\"' > Obsidian platebody"
+"note": "Obsidian platebody"
 },
 {
 "item": "Adamant platebody"
@@ -47553,7 +47409,7 @@
 "or": [
 "Dragonfire shield"
 ],
-"note": "Dragonfire shield'\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "Dragonfire shield"
 },
 {
 "item": "Dragon defender"
@@ -47563,7 +47419,7 @@
 "or": [
 "Toktz-ket-xil"
 ],
-"note": "Toktz-ket-xil'\"`UNIQ--ref-0000000F-QINU`\"'"
+"note": "Toktz-ket-xil"
 },
 {
 "item": "Granite shield",
@@ -47573,8 +47429,7 @@
 "note": "> Adamant kiteshield"
 },
 {
-"item": "Green d'hide shield",
-"note": "'\"`UNIQ--ref-00000010-QINU`\"'"
+"item": "Green d'hide shield"
 }
 ],
 "legs": [
@@ -47593,7 +47448,7 @@
 "or": [
 "Obsidian platelegs"
 ],
-"note": "'\"`UNIQ--ref-00000007-QINU`\"' / Obsidian platelegs"
+"note": "Obsidian platelegs"
 },
 {
 "item": "Adamant platelegs"
@@ -47621,7 +47476,7 @@
 "or": [
 "Rock-shell gloves"
 ],
-"note": "'\"`UNIQ--ref-00000011-QINU`\"' / Rock-shell gloves'\"`UNIQ--ref-00000012-QINU`\"'"
+"note": "Rock-shell gloves"
 }
 ],
 "feet": [
@@ -47633,7 +47488,7 @@
 "or": [
 "Guardian boots"
 ],
-"note": "'\"`UNIQ--ref-00000013-QINU`\"' > Guardian boots'\"`UNIQ--ref-00000014-QINU`\"'"
+"note": "Guardian boots"
 },
 {
 "item": "Primordial boots",
@@ -47648,7 +47503,7 @@
 "or": [
 "Granite boots"
 ],
-"note": "'\"`UNIQ--ref-00000015-QINU`\"' / Granite boots"
+"note": "Granite boots"
 },
 {
 "item": "Mixed hide boots",
@@ -47714,16 +47569,13 @@
 ],
 "cape": [
 {
-"item": "Infernal cape",
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Infernal cape"
 },
 {
-"item": "Fire cape",
-"note": "'\"`UNIQ--ref-00000018-QINU`\"'"
+"item": "Fire cape"
 },
 {
-"item": "Mythical cape",
-"note": "'\"`UNIQ--ref-00000019-QINU`\"'"
+"item": "Mythical cape"
 },
 {
 "item": "Tortugan shield"
@@ -47872,8 +47724,7 @@
 ],
 "special": [
 {
-"item": "Burning claws",
-"note": "'\"`UNIQ--ref-0000001A-QINU`\"'"
+"item": "Burning claws"
 },
 {
 "item": "Dragon claws"
@@ -48884,6 +48735,7 @@
 "Hellhound (127)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -48903,8 +48755,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Cerberus' Lair",
@@ -48932,7 +48783,7 @@
 ]
 },
 {
-"name": "[[Fight Arena (location)",
+"name": "Fight Arena",
 "pins": [
 [
 2608,
@@ -49000,22 +48851,21 @@
 ],
 "weapon": [
 {
-"item": "Obligator",
-"note": "'\"`UNIQ--ref-0000004B-QINU`\"'"
+"item": "Obligator"
 },
 {
 "item": "Scythe of Vitur",
 "or": [
 "Emberlight"
 ],
-"note": "'\"`UNIQ--ref-0000004C-QINU`\"''\"`UNIQ--ref-0000004D-QINU`\"' > Emberlight'\"`UNIQ--ref-0000004E-QINU`\"''\"`UNIQ--ref-0000004F-QINU`\"'"
+"note": "Emberlight"
 },
 {
 "item": "Soulreaper axe",
 "or": [
 "Inquisitor's mace"
 ],
-"note": "'\"`UNIQ--ref-00000050-QINU`\"' / Inquisitor's mace"
+"note": "Inquisitor's mace"
 },
 {
 "item": "Arclight",
@@ -49023,7 +48873,7 @@
 "Ghrazi rapier",
 "Osmumten's fang"
 ],
-"note": "'\"`UNIQ--ref-00000051-QINU`\"''\"`UNIQ--ref-00000052-QINU`\"' / Ghrazi rapier / Osmumten's fang"
+"note": "Ghrazi rapier / Osmumten's fang"
 },
 {
 "item": "Abyssal bludgeon"
@@ -49031,8 +48881,7 @@
 ],
 "body": [
 {
-"item": "Inquisitor's hauberk",
-"note": "'\"`UNIQ--ref-00000049-QINU`\"'"
+"item": "Inquisitor's hauberk"
 },
 {
 "item": "Torva platebody"
@@ -49064,7 +48913,7 @@
 "Rondache",
 "Spectral spirit shield"
 ],
-"note": "Rondache / Spectral spirit shield'\"`UNIQ--ref-00000053-QINU`\"'"
+"note": "Rondache / Spectral spirit shield"
 },
 {
 "item": "Dragon defender"
@@ -49078,8 +48927,7 @@
 "item": "Torva platelegs"
 },
 {
-"item": "Inquisitor's plateskirt",
-"note": "'\"`UNIQ--ref-0000004A-QINU`\"'"
+"item": "Inquisitor's plateskirt"
 },
 {
 "item": "Oathplate legs",
@@ -49099,8 +48947,7 @@
 ],
 "hands": [
 {
-"item": "Ferocious gloves",
-"note": "'\"`UNIQ--ref-00000054-QINU`\"'"
+"item": "Ferocious gloves"
 },
 {
 "item": "Barrows gloves"
@@ -49154,11 +49001,10 @@
 "or": [
 "Voidwaker"
 ],
-"note": "'\"`UNIQ--ref-00000055-QINU`\"''\"`UNIQ--ref-00000056-QINU`\"' / Voidwaker"
+"note": "Voidwaker"
 },
 {
-"item": "Bandos godsword",
-"note": "'\"`UNIQ--ref-00000057-QINU`\"'"
+"item": "Bandos godsword"
 },
 {
 "item": "Dragon dagger",
@@ -49259,14 +49105,13 @@
 "or": [
 "Toxic blowpipe"
 ],
-"note": "Toxic blowpipe'\"`UNIQ--ref-00000059-QINU`\"'"
+"note": "Toxic blowpipe"
 },
 {
 "item": "Bow of Faerdhinen"
 },
 {
-"item": "Zaryte crossbow",
-"note": "'\"`UNIQ--ref-0000005A-QINU`\"'"
+"item": "Zaryte crossbow"
 }
 ],
 "body": [
@@ -49330,8 +49175,7 @@
 ],
 "ring": [
 {
-"item": "Lightbearer",
-"note": "'\"`UNIQ--ref-0000005B-QINU`\"'"
+"item": "Lightbearer"
 },
 {
 "item": "Venator ring"
@@ -49803,6 +49647,7 @@
 "Cyclops (106)"
 ],
 "amount": 23,
+"accessApprox": true,
 "access": [
 [
 {
@@ -49811,8 +49656,7 @@
 "level": 50
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Catacombs of Kourend",
@@ -50030,6 +49874,7 @@
 "Cyclops (God Wars Dungeon) (81)"
 ],
 "amount": 13,
+"accessApprox": true,
 "access": [
 [
 {
@@ -50049,8 +49894,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Edgeville Dungeon",
@@ -50114,7 +49958,7 @@
 ]
 },
 {
-"name": "Warriors' Guild ({{FloorNumber",
+"name": "Warriors' Guild (floor 2)",
 "pins": [
 [
 2842,
@@ -50530,10 +50374,10 @@
 "Cyclops (Ardougne Zoo) (56)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Obor's Lair (Edgeville Dungeon)",
@@ -50969,6 +50813,7 @@
 "Hobgoblin (47)"
 ],
 "amount": 11,
+"accessApprox": true,
 "access": [
 [
 {
@@ -50988,8 +50833,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Hobgoblin Peninsula west of the Crafting Guild",
@@ -51799,7 +51643,7 @@
 "Bonecrusher necklace",
 "Dragonbone necklace"
 ],
-"note": "Bonecrusher necklace'\"`UNIQ--ref-00000011-QINU`\"' / Dragonbone necklace'\"`UNIQ--ref-00000012-QINU`\"'"
+"note": "Bonecrusher necklace/ Dragonbone necklace"
 },
 {
 "item": "Necklace of anguish"
@@ -51822,7 +51666,7 @@
 "Ruby dragon bolts (e)",
 "Rada's blessing 4"
 ],
-"note": "'\"`UNIQ--ref-00000016-QINU`\"' / Diamond ascension bolts (e)'\"`UNIQ--ref-00000017-QINU`\"' /Ruby dragon bolts (e)'\"`UNIQ--ref-00000018-QINU`\"' /Rada's blessing 4'\"`UNIQ--ref-00000019-QINU`\"'"
+"note": "Diamond ascension bolts (e)/Ruby dragon bolts (e)/Rada's blessing 4"
 },
 {
 "item": "Dragon arrow",
@@ -51830,19 +51674,16 @@
 "Ruby bolts (e)",
 "Blessing"
 ],
-"note": "'\"`UNIQ--ref-0000001A-QINU`\"' / Ruby bolts (e)'\"`UNIQ--ref-0000001B-QINU`\"' /Any blessing'\"`UNIQ--ref-0000001C-QINU`\"'"
+"note": "Ruby bolts (e)/Any blessing"
 },
 {
-"item": "Seeking amethyst arrow",
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"'"
+"item": "Seeking amethyst arrow"
 },
 {
-"item": "Amethyst arrow",
-"note": "'\"`UNIQ--ref-0000001E-QINU`\"'"
+"item": "Amethyst arrow"
 },
 {
-"item": "Atlatl dart",
-"note": "'\"`UNIQ--ref-0000001F-QINU`\"'"
+"item": "Atlatl dart"
 }
 ],
 "weapon": [
@@ -51857,14 +51698,13 @@
 "or": [
 "Dragon hunter crossbow"
 ],
-"note": "'\"`UNIQ--ref-00000013-QINU`\"' / Dragon hunter crossbow'\"`UNIQ--ref-00000014-QINU`\"'"
+"note": "Dragon hunter crossbow"
 },
 {
 "item": "Bow of Faerdhinen"
 },
 {
-"item": "Eclipse atlatl",
-"note": "'\"`UNIQ--ref-00000015-QINU`\"'"
+"item": "Eclipse atlatl"
 }
 ],
 "body": [
@@ -51940,23 +51780,20 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000020-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Pegasian boots",
-"note": "'\"`UNIQ--ref-00000021-QINU`\"'"
+"item": "Pegasian boots"
 },
 {
-"item": "Devout boots",
-"note": "'\"`UNIQ--ref-00000022-QINU`\"'"
+"item": "Devout boots"
 },
 {
 "item": "Blessed boots",
 "or": [
 "Aranea boots"
 ],
-"note": "'\"`UNIQ--ref-00000023-QINU`\"' / Aranea boots'\"`UNIQ--ref-00000024-QINU`\"'"
+"note": "Aranea boots"
 },
 {
 "item": "Boots of Brimstone"
@@ -51992,15 +51829,13 @@
 "note": "Ruby bolts (e"
 },
 {
-"item": "Tonalztics of Ralos",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Tonalztics of Ralos"
 },
 {
 "item": "Toxic blowpipe"
 },
 {
-"item": "Dragon warhammer",
-"note": "'\"`UNIQ--ref-00000026-QINU`\"'"
+"item": "Dragon warhammer"
 }
 ]
 }
@@ -52070,7 +51905,7 @@
 "Ghrazi rapier",
 "Soulreaper axe"
 ],
-"note": "'\"`UNIQ--ref-0000002A-QINU`\"' / Ghrazi rapier / Soulreaper axe"
+"note": "Ghrazi rapier / Soulreaper axe"
 },
 {
 "item": "Blade of Saeldor",
@@ -52102,7 +51937,7 @@
 "or": [
 "Oathplate chest"
 ],
-"note": "Oathplate chest'\"`UNIQ--ref-00000028-QINU`\"'"
+"note": "Oathplate chest"
 },
 {
 "item": "Bandos chestplate",
@@ -52138,7 +51973,7 @@
 "or": [
 "Oathplate legs"
 ],
-"note": "Oathplate legs'\"`UNIQ--ref-00000029-QINU`\"'"
+"note": "Oathplate legs"
 },
 {
 "item": "Bandos tassets",
@@ -52167,12 +52002,10 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-0000002B-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Primordial boots",
-"note": "'\"`UNIQ--ref-0000002C-QINU`\"'"
+"item": "Primordial boots"
 },
 {
 "item": "Aranea boots",
@@ -52180,14 +52013,13 @@
 "Dragon boots",
 "Echo boots"
 ],
-"note": "'\"`UNIQ--ref-0000002D-QINU`\"' > Dragon boots'\"`UNIQ--ref-0000002E-QINU`\"' / Echo boots'\"`UNIQ--ref-0000002F-QINU`\"'"
+"note": "Dragon boots/ Echo boots"
 },
 {
 "item": "Granite boots"
 },
 {
-"item": "Devout boots",
-"note": "'\"`UNIQ--ref-00000030-QINU`\"'"
+"item": "Devout boots"
 }
 ],
 "ring": [
@@ -52214,8 +52046,7 @@
 ],
 "special": [
 {
-"item": "Bandos godsword",
-"note": "'\"`UNIQ--ref-00000031-QINU`\"'"
+"item": "Bandos godsword"
 },
 {
 "item": "Elder maul",
@@ -52229,7 +52060,7 @@
 "or": [
 "Burning claws"
 ],
-"note": "> Burning claws'\"`UNIQ--ref-00000032-QINU`\"' (on stab"
+"note": "> Burning claws(on stab"
 },
 {
 "item": "Crimson kisten",
@@ -52516,7 +52347,7 @@
 ]
 },
 {
-"name": "Frozen Waste Plateau (Wilderness){{Refn",
+"name": "Frozen Waste Plateau (Wilderness)",
 "pins": [
 [
 2947,
@@ -52615,7 +52446,7 @@
 ]
 },
 {
-"name": "Ice Queen's Lair{{NamedRef",
+"name": "Ice Queen's Lair",
 "pins": [
 [
 2880,
@@ -52695,7 +52526,7 @@
 ]
 },
 {
-"name": "White Wolf Mountain On top{{Refn",
+"name": "White Wolf Mountain On top",
 "pins": [
 [
 2817,
@@ -52826,7 +52657,7 @@
 ],
 "locations": [
 {
-"name": "Ruins of Tapoyauik {{FloorNumber",
+"name": "Ruins of Tapoyauik floor 0",
 "pins": [
 [
 1684,
@@ -52985,6 +52816,7 @@
 "Icefiend (18)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -53004,8 +52836,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ralos' Rise",
@@ -53216,7 +53047,7 @@
 ],
 "locations": [
 {
-"name": "Slayer Tower ({{FloorNumber",
+"name": "Slayer Tower (floor 1)",
 "pins": [
 [
 3433,
@@ -53757,7 +53588,7 @@
 ]
 },
 {
-"name": "Fremennik Slayer Dungeon ({{Fairycode",
+"name": "Fremennik Slayer Dungeon (fairy ring AJR)",
 "pins": [
 [
 2699,
@@ -54927,7 +54758,7 @@
 "access": null
 },
 {
-"name": "Fremennik Slayer Dungeon {{Fairycode",
+"name": "Fremennik Slayer Dungeon fairy ring AJR",
 "pins": [
 [
 2694,
@@ -54975,7 +54806,7 @@
 "Inquisitor's great helm",
 "Blood Moon helm"
 ],
-"note": "Inquisitor's great helm'\"`UNIQ--ref-00000002-QINU`\"'/Blood Moon helm"
+"note": "Inquisitor's great helm/Blood Moon helm"
 },
 {
 "item": "Neitiznot faceguard",
@@ -55055,7 +54886,7 @@
 "or": [
 "Inquisitor's hauberk"
 ],
-"note": "Inquisitor's hauberk'\"`UNIQ--ref-00000003-QINU`\"'"
+"note": "Inquisitor's hauberk"
 },
 {
 "item": "Oathplate chest",
@@ -55084,7 +54915,7 @@
 "or": [
 "Antler guard"
 ],
-"note": "Antler guard'\"`UNIQ--ref-00000006-QINU`\"'"
+"note": "Antler guard"
 },
 {
 "item": "Book of War",
@@ -55100,7 +54931,7 @@
 "or": [
 "Inquisitor's plateskirt"
 ],
-"note": "Inquisitor's plateskirt'\"`UNIQ--ref-00000004-QINU`\"'"
+"note": "Inquisitor's plateskirt"
 },
 {
 "item": "Oathplate legs",
@@ -55112,7 +54943,7 @@
 "Eclipse Moon tassets",
 "Blue Moon tassets"
 ],
-"note": "Eclipse Moon tassets /Blue Moon tassets '\"`UNIQ--ref-00000005-QINU`\"'"
+"note": "Eclipse Moon tassets /Blue Moon tassets"
 },
 {
 "item": "Sunfire fanatic chausses",
@@ -55179,8 +55010,7 @@
 "note": "Ring of shadows"
 },
 {
-"item": "Ring of wealth",
-"note": "'\"`UNIQ--ref-00000007-QINU`\"'"
+"item": "Ring of wealth"
 }
 ],
 "special": [
@@ -55334,8 +55164,7 @@
 "note": "Ring of the gods (i"
 },
 {
-"item": "Ring of wealth",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Ring of wealth"
 }
 ],
 "special": [
@@ -55423,8 +55252,7 @@
 ],
 "weapon": [
 {
-"item": "Slayer's staff (e)",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Slayer's staff (e)"
 },
 {
 "item": "Toxic Staff of the Dead"
@@ -55575,7 +55403,7 @@
 "Explorer's ring 4",
 "Ring of wealth"
 ],
-"note": "Explorer's ring 4 / Ring of wealth '\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "Explorer's ring 4 / Ring of wealth"
 }
 ]
 }
@@ -56144,6 +55972,7 @@
 "Earthen Nagua (128)"
 ],
 "amount": 8,
+"accessApprox": true,
 "access": [
 [
 {
@@ -56155,8 +55984,7 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -56170,11 +55998,10 @@
 "Inquisitor's great helm",
 "Torva full helm"
 ],
-"note": "'\"`UNIQ--ref-00000003-QINU`\"' /Inquisitor's great helm >Torva full helm"
+"note": "Inquisitor's great helm >Torva full helm"
 },
 {
-"item": "Blood Moon helm",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Blood Moon helm"
 },
 {
 "item": "Neitiznot faceguard"
@@ -56251,14 +56078,14 @@
 "or": [
 "Scythe of Vitur"
 ],
-"note": "> Scythe of Vitur'\"`UNIQ--ref-00000009-QINU`\"'"
+"note": "> Scythe of Vitur"
 },
 {
 "item": "Dual macuahuitl",
 "or": [
 "Inquisitor's mace"
 ],
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"' /Inquisitor's mace'\"`UNIQ--ref-0000000B-QINU`\"'"
+"note": "Inquisitor's mace"
 },
 {
 "item": "Soulreaper axe",
@@ -56268,7 +56095,7 @@
 "Ursine chainmace (u)",
 "Zamorakian hasta"
 ],
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"' >Abyssal bludgeon >Dual macuahuitl'\"`UNIQ--ref-0000000D-QINU`\"' >Ursine chainmace (u) >Zamorakian hasta'\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "Abyssal bludgeon >Dual macuahuitlUrsine chainmace (u) >Zamorakian hasta"
 },
 {
 "item": "Sarachnis cudgel",
@@ -56277,14 +56104,14 @@
 "Ghrazi rapier",
 "Saradomin sword"
 ],
-"note": ">Glacial temotli >Ghrazi rapier >Saradomin sword'\"`UNIQ--ref-0000000F-QINU`\"'"
+"note": ">Glacial temotli >Ghrazi rapier >Saradomin sword"
 },
 {
 "item": "Zombie axe",
 "or": [
 "Dragon mace"
 ],
-"note": "'\"`UNIQ--ref-00000010-QINU`\"' /Dragon mace"
+"note": "Dragon mace"
 }
 ],
 "body": [
@@ -56294,11 +56121,10 @@
 "Oathplate chest",
 "Torva platebody"
 ],
-"note": ">Oathplate chest'\"`UNIQ--ref-00000005-QINU`\"' >Torva platebody"
+"note": ">Oathplate chestTorva platebody"
 },
 {
-"item": "Blood Moon chestplate",
-"note": "'\"`UNIQ--ref-00000006-QINU`\"'"
+"item": "Blood Moon chestplate"
 },
 {
 "item": "Bandos chestplate",
@@ -56346,11 +56172,10 @@
 "Oathplate legs",
 "Torva platelegs"
 ],
-"note": ">Oathplate legs'\"`UNIQ--ref-00000007-QINU`\"' >Torva platelegs"
+"note": ">Oathplate legsTorva platelegs"
 },
 {
-"item": "Blood Moon tassets",
-"note": "'\"`UNIQ--ref-00000008-QINU`\"'"
+"item": "Blood Moon tassets"
 },
 {
 "item": "Bandos tassets"
@@ -56458,8 +56283,7 @@
 "note": "Arkan blade"
 },
 {
-"item": "Saradomin godsword",
-"note": "'\"`UNIQ--ref-00000011-QINU`\"'"
+"item": "Saradomin godsword"
 }
 ]
 }
@@ -57748,8 +57572,7 @@
 "note": "with hard diary completed, having spoken to Captain Cleive"
 },
 {
-"item": "Shayzien helm (5)",
-"note": "'\"`UNIQ--ref-00000065-QINU`\"'"
+"item": "Shayzien helm (5)"
 }
 ],
 "cape": [
@@ -57786,8 +57609,7 @@
 "item": "Bonecrusher necklace"
 },
 {
-"item": "Dragonbone necklace",
-"note": "'\"`UNIQ--ref-00000066-QINU`\"'"
+"item": "Dragonbone necklace"
 },
 {
 "item": "Necklace of Fangs",
@@ -57857,7 +57679,7 @@
 "or": [
 "Hunters' sunlight crossbow"
 ],
-"note": "Hunters' sunlight crossbow'\"`UNIQ--ref-00000069-QINU`\"'"
+"note": "Hunters' sunlight crossbow"
 },
 {
 "item": "Twisted bow"
@@ -57872,8 +57694,7 @@
 ],
 "body": [
 {
-"item": "Shayzien body (5)",
-"note": "'\"`UNIQ--ref-00000067-QINU`\"'"
+"item": "Shayzien body (5)"
 }
 ],
 "shield": [
@@ -57904,20 +57725,17 @@
 ],
 "legs": [
 {
-"item": "Shayzien greaves (5)",
-"note": "'\"`UNIQ--ref-00000068-QINU`\"'"
+"item": "Shayzien greaves (5)"
 }
 ],
 "hands": [
 {
-"item": "Shayzien gloves (5)",
-"note": "'\"`UNIQ--ref-0000006A-QINU`\"'"
+"item": "Shayzien gloves (5)"
 }
 ],
 "feet": [
 {
-"item": "Shayzien boots (5)",
-"note": "'\"`UNIQ--ref-0000006B-QINU`\"'"
+"item": "Shayzien boots (5)"
 }
 ],
 "ring": [
@@ -57951,8 +57769,7 @@
 ],
 "special": [
 {
-"item": "Rosewood blowpipe",
-"note": "'\"`UNIQ--ref-0000006C-QINU`\"'"
+"item": "Rosewood blowpipe"
 },
 {
 "item": "Toxic blowpipe"
@@ -57973,8 +57790,7 @@
 "note": "with hard diary completed, having spoken to Captain Cleive"
 },
 {
-"item": "Shayzien helm (5)",
-"note": "'\"`UNIQ--ref-0000006F-QINU`\"'"
+"item": "Shayzien helm (5)"
 }
 ],
 "cape": [
@@ -58056,8 +57872,7 @@
 ],
 "body": [
 {
-"item": "Shayzien body (5)",
-"note": "'\"`UNIQ--ref-00000070-QINU`\"'"
+"item": "Shayzien body (5)"
 }
 ],
 "shield": [
@@ -58081,20 +57896,17 @@
 ],
 "legs": [
 {
-"item": "Shayzien greaves (5)",
-"note": "'\"`UNIQ--ref-00000071-QINU`\"'"
+"item": "Shayzien greaves (5)"
 }
 ],
 "hands": [
 {
-"item": "Shayzien gloves (5)",
-"note": "'\"`UNIQ--ref-00000072-QINU`\"'"
+"item": "Shayzien gloves (5)"
 }
 ],
 "feet": [
 {
-"item": "Shayzien boots (5)",
-"note": "'\"`UNIQ--ref-00000073-QINU`\"'"
+"item": "Shayzien boots (5)"
 }
 ],
 "ring": [
@@ -58103,7 +57915,7 @@
 "or": [
 "Bellator ring"
 ],
-"note": "Bellator ring'\"`UNIQ--ref-00000074-QINU`\"'"
+"note": "Bellator ring"
 },
 {
 "item": "Berserker ring (i)"
@@ -58539,7 +58351,7 @@
 ]
 },
 {
-"name": "Karuulm Slayer Dungeon ({{FloorNumber",
+"name": "Karuulm Slayer Dungeon (floor 1)",
 "pins": [
 [
 1194,
@@ -58650,6 +58462,7 @@
 "Grimy Lizard (50)"
 ],
 "amount": 10,
+"accessApprox": true,
 "access": [
 [
 {
@@ -58661,8 +58474,7 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Ruins of Ullek",
@@ -58822,7 +58634,7 @@
 ]
 },
 {
-"name": "Kharidian Desert ({{Fairycode",
+"name": "Kharidian Desert (fairy ring DLQ)",
 "pins": [
 [
 3387,
@@ -58855,7 +58667,7 @@
 ]
 },
 {
-"name": "Tonali Cavern - Southern Chamber ({{FloorNumber",
+"name": "Tonali Cavern - Southern Chamber (floor 1)",
 "pins": [
 [
 1292,
@@ -58883,6 +58695,7 @@
 "Grimy Lizard (50)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -58895,8 +58708,7 @@
 "level": 46
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -59802,12 +59614,10 @@
 ],
 "shield": [
 {
-"item": "Avernic defender",
-"note": "'\"`UNIQ--ref-0000004C-QINU`\"'"
+"item": "Avernic defender"
 },
 {
-"item": "Dragon defender",
-"note": "'\"`UNIQ--ref-0000004D-QINU`\"'"
+"item": "Dragon defender"
 },
 {
 "item": "Dragonfire shield"
@@ -59892,8 +59702,7 @@
 ],
 "special": [
 {
-"item": "Burning claws",
-"note": "'\"`UNIQ--ref-0000004E-QINU`\"'"
+"item": "Burning claws"
 },
 {
 "item": "Voidwaker"
@@ -59955,7 +59764,7 @@
 "or": [
 "Elemental amulet"
 ],
-"note": "Elemental amulet'\"`UNIQ--ref-00000053-QINU`\"'"
+"note": "Elemental amulet"
 },
 {
 "item": "Amulet of fury"
@@ -59986,21 +59795,21 @@
 "Harmonised Nightmare staff",
 "Eye of Ayak"
 ],
-"note": "'\"`UNIQ--ref-00000054-QINU`\"' / Harmonised Nightmare staff / Eye of Ayak"
+"note": "Harmonised Nightmare staff / Eye of Ayak"
 },
 {
 "item": "Kodai wand",
 "or": [
 "Sanguinesti staff"
 ],
-"note": "'\"`UNIQ--ref-00000055-QINU`\"' / Sanguinesti staff"
+"note": "Sanguinesti staff"
 },
 {
 "item": "Trident of the Swamp",
 "or": [
 "Mystic smoke staff"
 ],
-"note": "Mystic smoke staff'\"`UNIQ--ref-00000056-QINU`\"'"
+"note": "Mystic smoke staff"
 },
 {
 "item": "Trident of the Seas",
@@ -60008,7 +59817,7 @@
 "Twinflame staff",
 "Ahrim's staff"
 ],
-"note": "> Twinflame staff'\"`UNIQ--ref-00000057-QINU`\"' > Ahrim's staff"
+"note": "> Twinflame staffAhrim's staff"
 }
 ],
 "body": [
@@ -60034,21 +59843,20 @@
 "or": [
 "Tome of Earth"
 ],
-"note": "'\"`UNIQ--ref-00000058-QINU`\"' / Tome of Earth'\"`UNIQ--ref-00000059-QINU`\"''\"`UNIQ--ref-0000005A-QINU`\"'"
+"note": "Tome of Earth"
 },
 {
 "item": "Arcane spirit shield",
 "or": [
 "Elidinis' ward"
 ],
-"note": "'\"`UNIQ--ref-0000005B-QINU`\"' /Elidinis' ward'\"`UNIQ--ref-0000005C-QINU`\"'"
+"note": "Elidinis' ward"
 },
 {
 "item": "Ancient wyvern shield"
 },
 {
-"item": "Book of Darkness",
-"note": "'\"`UNIQ--ref-0000005D-QINU`\"'"
+"item": "Book of Darkness"
 },
 {
 "item": "Anti-dragon shield"
@@ -60200,7 +60008,7 @@
 "or": [
 "Sunlight antler bolts"
 ],
-"note": "'\"`UNIQ--ref-00000061-QINU`\"' > Sunlight antler bolts'\"`UNIQ--ref-00000062-QINU`\"'"
+"note": "Sunlight antler bolts"
 },
 {
 "item": "Ruby dragon bolts (e)",
@@ -60425,8 +60233,7 @@
 ],
 "shield": [
 {
-"item": "Elysian spirit shield",
-"note": "'\"`UNIQ--ref-00000066-QINU`\"'"
+"item": "Elysian spirit shield"
 },
 {
 "item": "Dragonfire shield"
@@ -60899,7 +60706,7 @@
 ],
 "locations": [
 {
-"name": "Dorgesh-Kaan South Dungeon ({{Fairycode",
+"name": "Dorgesh-Kaan South Dungeon (fairy ring AJQ)",
 "pins": [
 [
 2703,
@@ -62953,7 +62760,7 @@
 ]
 },
 {
-"name": "North-east of [[Shilo Village (location)",
+"name": "North-east of Shilo Village",
 "pins": [
 [
 2868,
@@ -63210,7 +63017,7 @@
 ]
 },
 {
-"name": "North-west of [[Shilo Village (location)",
+"name": "North-west of Shilo Village",
 "pins": [
 [
 2829,
@@ -63553,7 +63360,7 @@
 ]
 },
 {
-"name": "Marim ({{FloorNumber",
+"name": "Marim (floor 2)",
 "pins": [
 [
 2774,
@@ -63577,6 +63384,7 @@
 "Monkey Archer (86)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -63617,11 +63425,10 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
-"name": "Temple of Marimbo ({{FloorNumber",
+"name": "Temple of Marimbo (floor 1)",
 "pins": [
 [
 2790,
@@ -63641,6 +63448,7 @@
 "Monkey Guard (167)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -63681,11 +63489,10 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
-"name": "Marim ({{FloorNumber",
+"name": "Marim (floor 1)",
 "pins": [
 [
 2768,
@@ -63701,6 +63508,7 @@
 "Monkey Archer (86)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -63741,8 +63549,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": [
@@ -63769,7 +63576,7 @@
 "or": [
 "Mitre"
 ],
-"note": "'\"`UNIQ--ref-00000008-QINU`\"' /Mitre"
+"note": "Mitre"
 },
 {
 "item": "Helm of Neitiznot",
@@ -63879,7 +63686,7 @@
 "Proselyte hauberk",
 "Vestment robe top"
 ],
-"note": "'\"`UNIQ--ref-00000009-QINU`\"' /Proselyte hauberk /Vestment robe top"
+"note": "Proselyte hauberk /Vestment robe top"
 },
 {
 "item": "Monk's robe top"
@@ -63936,7 +63743,7 @@
 "Proselyte cuisse",
 "Vestment robe legs"
 ],
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"' /Proselyte cuisse /Vestment robe legs"
+"note": "Proselyte cuisse /Vestment robe legs"
 },
 {
 "item": "Monk's robe"
@@ -63948,7 +63755,7 @@
 "or": [
 "Void knight gloves"
 ],
-"note": "Void knight gloves'\"`UNIQ--ref-0000000B-QINU`\"'"
+"note": "Void knight gloves"
 },
 {
 "item": "Tormented bracelet"
@@ -64035,7 +63842,7 @@
 "or": [
 "Mitre"
 ],
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"' /Mitre"
+"note": "Mitre"
 },
 {
 "item": "Helm of Neitiznot",
@@ -64145,7 +63952,7 @@
 "Proselyte hauberk",
 "Vestment robe top"
 ],
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"' /Proselyte hauberk /Vestment robe top"
+"note": "Proselyte hauberk /Vestment robe top"
 },
 {
 "item": "Monk's robe top"
@@ -64202,7 +64009,7 @@
 "Proselyte cuisse",
 "Vestment robe legs"
 ],
-"note": "'\"`UNIQ--ref-0000000F-QINU`\"' /Proselyte cuisse /Vestment robe legs"
+"note": "Proselyte cuisse /Vestment robe legs"
 },
 {
 "item": "Monk's robe"
@@ -64214,7 +64021,7 @@
 "or": [
 "Void knight gloves"
 ],
-"note": "Void knight gloves'\"`UNIQ--ref-00000010-QINU`\"'"
+"note": "Void knight gloves"
 },
 {
 "item": "Tormented bracelet"
@@ -64283,8 +64090,7 @@
 "slots": {
 "head": [
 {
-"item": "Void ranger helm",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"'"
+"item": "Void ranger helm"
 },
 {
 "item": "Masori mask (f)"
@@ -64371,15 +64177,13 @@
 ],
 "body": [
 {
-"item": "Elite void top",
-"note": "'\"`UNIQ--ref-00000013-QINU`\"'"
+"item": "Elite void top"
 },
 {
 "item": "Masori body (f)"
 },
 {
-"item": "Void knight top",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"'"
+"item": "Void knight top"
 },
 {
 "item": "Vestment robe top",
@@ -64404,8 +64208,7 @@
 "item": "Dragonfire ward"
 },
 {
-"item": "Antler guard",
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Antler guard"
 },
 {
 "item": "Odium ward"
@@ -64420,15 +64223,13 @@
 ],
 "legs": [
 {
-"item": "Elite void robe",
-"note": "'\"`UNIQ--ref-00000015-QINU`\"'"
+"item": "Elite void robe"
 },
 {
 "item": "Masori chaps (f)"
 },
 {
-"item": "Void knight robe",
-"note": "'\"`UNIQ--ref-00000016-QINU`\"'"
+"item": "Void knight robe"
 },
 {
 "item": "Vestment robe legs",
@@ -64447,8 +64248,7 @@
 ],
 "hands": [
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-00000018-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Zaryte vambraces"
@@ -64686,8 +64486,7 @@
 "item": "Dragon halberd"
 },
 {
-"item": "Dragon 2h sword",
-"note": "'\"`UNIQ--ref-0000001A-QINU`\"'"
+"item": "Dragon 2h sword"
 }
 ]
 }
@@ -65373,7 +65172,7 @@
 ]
 },
 {
-"name": "Tonali Cavern - Southern Chamber ({{FloorNumber",
+"name": "Tonali Cavern - Southern Chamber (floor 0)",
 "pins": [
 [
 1289,
@@ -65504,7 +65303,7 @@
 ]
 },
 {
-"name": "Tonali Cavern - Southern Chamber ({{FloorNumber",
+"name": "Tonali Cavern - Southern Chamber (floor 1)",
 "pins": [
 [
 1323,
@@ -65524,6 +65323,7 @@
 "Moss giant (42)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -65535,11 +65335,10 @@
 "quest": "THE_FINAL_DAWN"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
-"name": "North east of Prifddinas{{efn",
+"name": "North east of Prifddinas",
 "pins": [
 [
 2301,
@@ -65573,10 +65372,10 @@
 "Bryophyta (128)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Laguna Aurorae",
@@ -65977,6 +65776,7 @@
 "Nechryael (115)"
 ],
 "amount": 12,
+"accessApprox": true,
 "access": [
 [
 {
@@ -66008,8 +65808,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Slayer Tower Top Floor",
@@ -66386,7 +66185,7 @@
 "or": [
 "Seers ring (i)"
 ],
-"note": "'\"`UNIQ--ref-00000002-QINU`\"' /Seers ring (i"
+"note": "Seers ring (i"
 },
 {
 "item": "Ring of the gods (i)"
@@ -66404,21 +66203,18 @@
 "Explorer's ring 4",
 "Ring of wealth"
 ],
-"note": "Explorer's ring 4 / Ring of wealth '\"`UNIQ--ref-00000003-QINU`\"'"
+"note": "Explorer's ring 4 / Ring of wealth"
 }
 ],
 "special": [
 {
-"item": "Dinh's bulwark",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Dinh's bulwark"
 },
 {
-"item": "Crystal halberd",
-"note": "'\"`UNIQ--ref-00000005-QINU`\"'"
+"item": "Crystal halberd"
 },
 {
-"item": "Dragon halberd",
-"note": "'\"`UNIQ--ref-00000006-QINU`\"'"
+"item": "Dragon halberd"
 },
 {
 "item": "Eldritch Nightmare staff"
@@ -66561,8 +66357,7 @@
 "note": "Eclipse Moon tassets / Blue Moon tassets"
 },
 {
-"item": "Mixed hide legs",
-"note": "'\"`UNIQ--ref-00000008-QINU`\"'"
+"item": "Mixed hide legs"
 }
 ],
 "hands": [
@@ -67389,10 +67184,10 @@
 "Ogress Warrior (82)"
 ],
 "amount": 32,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Feldip Hills",
@@ -67930,6 +67725,7 @@
 "Zogre (44)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -67951,8 +67747,7 @@
 "text": "Climb-over Crushed barricade 6882"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Clock Tower Dungeon",
@@ -68000,6 +67795,7 @@
 "Ogre (58)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 [
 {
@@ -68019,11 +67815,10 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
-"name": "Mudskipper Point ({{Fairycode",
+"name": "Mudskipper Point (fairy ring AIQ)",
 "pins": [
 [
 2982,
@@ -68576,6 +68371,7 @@
 "Pyrelord (60)"
 ],
 "amount": 27,
+"accessApprox": true,
 "access": [
 [
 {
@@ -68607,8 +68403,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Smoke Dungeon",
@@ -68716,7 +68511,7 @@
 ]
 },
 {
-"name": "Fremennik Slayer Cave ({{Fairycode",
+"name": "Fremennik Slayer Cave (fairy ring AJR)",
 "pins": [
 [
 2757,
@@ -68781,7 +68576,7 @@
 ]
 },
 {
-"name": "Isle of Souls ({{Fairycode",
+"name": "Isle of Souls (fairy ring BJP)",
 "pins": [
 [
 2247,
@@ -68858,6 +68653,7 @@
 "Pyrefiend (48)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -68877,8 +68673,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Isle of Souls",
@@ -70038,7 +69833,7 @@
 ]
 },
 {
-"name": "[[Underground Pass (dungeon)",
+"name": "Underground Pass (Level 2)",
 "pins": [
 [
 2370,
@@ -70440,7 +70235,7 @@
 ]
 },
 {
-"name": "[[Clock Tower (building)",
+"name": "Clock Tower Basement",
 "pins": [
 [
 2568,
@@ -72322,7 +72117,7 @@
 ]
 },
 {
-"name": "Brine Rat Cavern ({{Fairycode",
+"name": "Brine Rat Cavern (fairy ring DKS)",
 "pins": [
 [
 2702,
@@ -72878,10 +72673,10 @@
 "Rat (1)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Dwarven Mines",
@@ -73157,10 +72952,10 @@
 "Rat (1)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "House west of McGrubor's Wood",
@@ -73312,13 +73107,13 @@
 "Rat (1)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
-"name": "Cabin Fever Boats, {{FloorNumber",
+"name": "Cabin Fever Boats, floor 1",
 "pins": [
 [
 1816,
@@ -73723,10 +73518,10 @@
 "Rat (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Melzar's Maze (2nd Floor)",
@@ -73766,6 +73561,7 @@
 "Rat (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -73773,8 +73569,7 @@
 "text": "Open Wall 2606"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Meiyerditch Hideout (Myreque Hideout)",
@@ -73793,6 +73588,7 @@
 "Rat (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -73856,8 +73652,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness Bandit Camp",
@@ -74172,6 +73967,7 @@
 "Rat (1)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -74190,8 +73986,7 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Vatrachos Island",
@@ -74344,7 +74139,7 @@
 "access": null
 },
 {
-"name": "Buccaneers' Haven ({{FloorNumber",
+"name": "Buccaneers' Haven (floor 0)",
 "pins": [],
 "plane": 0,
 "monsters": [
@@ -74354,7 +74149,7 @@
 "access": null
 },
 {
-"name": "Buccaneers' Haven ({{FloorNumber",
+"name": "Buccaneers' Haven (floor 1)",
 "pins": [],
 "plane": 1,
 "monsters": [
@@ -74364,7 +74159,7 @@
 "access": null
 },
 {
-"name": "Buccaneers' Haven ({{FloorNumber",
+"name": "Buccaneers' Haven (floor 2)",
 "pins": [],
 "plane": 2,
 "monsters": [
@@ -74400,8 +74195,7 @@
 "slots": {
 "head": [
 {
-"item": "Void melee helm",
-"note": "'\"`UNIQ--ref-00000003-QINU`\"'"
+"item": "Void melee helm"
 },
 {
 "item": "Helm of Neitiznot",
@@ -74476,8 +74270,7 @@
 ],
 "body": [
 {
-"item": "Void knight top",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Void knight top"
 },
 {
 "item": "Fighter torso"
@@ -74502,8 +74295,7 @@
 ],
 "legs": [
 {
-"item": "Void knight robe",
-"note": "'\"`UNIQ--ref-00000005-QINU`\"'"
+"item": "Void knight robe"
 },
 {
 "item": "Dragon platelegs"
@@ -74517,8 +74309,7 @@
 ],
 "hands": [
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-00000006-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -74581,8 +74372,7 @@
 "slots": {
 "head": [
 {
-"item": "Void ranger helm",
-"note": "'\"`UNIQ--ref-00000008-QINU`\"'"
+"item": "Void ranger helm"
 },
 {
 "item": "Blessed coif"
@@ -74608,7 +74398,7 @@
 "or": [
 "Necklace of Fangs"
 ],
-"note": "Necklace of Fangs'\"`UNIQ--ref-00000009-QINU`\"'"
+"note": "Necklace of Fangs"
 },
 {
 "item": "Amulet of glory"
@@ -74659,8 +74449,7 @@
 ],
 "body": [
 {
-"item": "Void knight top",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Void knight top"
 },
 {
 "item": "Blessed body"
@@ -74688,8 +74477,7 @@
 ],
 "legs": [
 {
-"item": "Void knight robe",
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"'"
+"item": "Void knight robe"
 },
 {
 "item": "Blessed chaps"
@@ -74706,8 +74494,7 @@
 ],
 "hands": [
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Blessed bracers"
@@ -74738,8 +74525,7 @@
 ],
 "ring": [
 {
-"item": "Lightbearer",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Lightbearer"
 },
 {
 "item": "Archers ring (i)",
@@ -74751,8 +74537,7 @@
 ],
 "special": [
 {
-"item": "Rosewood blowpipe",
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"'"
+"item": "Rosewood blowpipe"
 },
 {
 "item": "Magic shortbow (i)"
@@ -74799,7 +74584,7 @@
 "or": [
 "Elemental amulet"
 ],
-"note": "Elemental amulet'\"`UNIQ--ref-00000010-QINU`\"'"
+"note": "Elemental amulet"
 },
 {
 "item": "Amulet of glory"
@@ -74842,8 +74627,7 @@
 "item": "Bloodbark body"
 },
 {
-"item": "Elder chaos top",
-"note": "'\"`UNIQ--ref-00000011-QINU`\"'"
+"item": "Elder chaos top"
 },
 {
 "item": "Mystic robe top"
@@ -74868,8 +74652,7 @@
 "item": "Bloodbark legs"
 },
 {
-"item": "Elder chaos robe",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"'"
+"item": "Elder chaos robe"
 },
 {
 "item": "Mystic robe bottom"
@@ -74922,8 +74705,7 @@
 "item": "Serpentine helm"
 },
 {
-"item": "Void melee helm",
-"note": "'\"`UNIQ--ref-00000015-QINU`\"'"
+"item": "Void melee helm"
 }
 ],
 "cape": [
@@ -74979,7 +74761,7 @@
 "or": [
 "Bone mace"
 ],
-"note": "'\"`UNIQ--ref-00000018-QINU`\"' / Bone mace"
+"note": "Bone mace"
 },
 {
 "item": "Blade of Saeldor",
@@ -74987,7 +74769,7 @@
 "Ghrazi rapier",
 "Dual macuahuitl"
 ],
-"note": "Ghrazi rapier /Dual macuahuitl'\"`UNIQ--ref-00000019-QINU`\"'"
+"note": "Ghrazi rapier /Dual macuahuitl"
 },
 {
 "item": "Abyssal tentacle",
@@ -75012,8 +74794,7 @@
 "item": "Fighter torso"
 },
 {
-"item": "Elite void top",
-"note": "'\"`UNIQ--ref-00000016-QINU`\"'"
+"item": "Elite void top"
 }
 ],
 "shield": [
@@ -75049,8 +74830,7 @@
 "item": "Obsidian platelegs"
 },
 {
-"item": "Elite void robe",
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Elite void robe"
 }
 ],
 "hands": [
@@ -75065,11 +74845,10 @@
 "or": [
 "Regen bracelet"
 ],
-"note": "Regen bracelet'\"`UNIQ--ref-0000001A-QINU`\"'"
+"note": "Regen bracelet"
 },
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-0000001B-QINU`\"'"
+"item": "Void knight gloves"
 }
 ],
 "feet": [
@@ -75147,8 +74926,7 @@
 "item": "Masori mask (f)"
 },
 {
-"item": "Void ranger helm",
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"'"
+"item": "Void ranger helm"
 },
 {
 "item": "Armadyl helmet"
@@ -75204,12 +74982,10 @@
 ],
 "weapon": [
 {
-"item": "Ascension crossbows",
-"note": "'\"`UNIQ--ref-00000020-QINU`\"'"
+"item": "Ascension crossbows"
 },
 {
-"item": "Toxic blowpipe",
-"note": "'\"`UNIQ--ref-00000021-QINU`\"'"
+"item": "Toxic blowpipe"
 },
 {
 "item": "Bone shortbow"
@@ -75223,8 +74999,7 @@
 "item": "Masori body (f)"
 },
 {
-"item": "Elite void top",
-"note": "'\"`UNIQ--ref-0000001E-QINU`\"'"
+"item": "Elite void top"
 },
 {
 "item": "Armadyl chestplate"
@@ -75253,8 +75028,7 @@
 "item": "Masori chaps (f)"
 },
 {
-"item": "Elite void robe",
-"note": "'\"`UNIQ--ref-0000001F-QINU`\"'"
+"item": "Elite void robe"
 },
 {
 "item": "Armadyl chainskirt"
@@ -75268,8 +75042,7 @@
 "item": "Zaryte vambraces"
 },
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-00000022-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -75522,12 +75295,10 @@
 "item": "Zorya's tome"
 },
 {
-"item": "Zaryte crossbow",
-"note": "'\"`UNIQ--ref-00000024-QINU`\"'"
+"item": "Zaryte crossbow"
 },
 {
-"item": "Accursed sceptre",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Accursed sceptre"
 }
 ]
 }
@@ -75924,7 +75695,7 @@
 ]
 },
 {
-"name": "Corsair Cove Dungeon/[[Myths' Guild",
+"name": "Corsair Cove Dungeon/Myths' Guild (basement)",
 "pins": [
 [
 1889,
@@ -78150,10 +77921,10 @@
 "Pit Scorpion (28)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Karamja Volcano",
@@ -78397,7 +78168,7 @@
 ]
 },
 {
-"name": "[[Temple of Ikov (dungeon)",
+"name": "Temple of Ikov",
 "pins": [
 [
 2637,
@@ -78425,10 +78196,10 @@
 "Scorpion (14)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Near the Grave of Scorpius",
@@ -78751,7 +78522,7 @@
 ]
 },
 {
-"name": "Fishing Platform ({{FloorNumber",
+"name": "Fishing Platform (floor 1)",
 "pins": [
 [
 2768,
@@ -78767,6 +78538,7 @@
 "Giant lobster (45)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -78788,8 +78560,7 @@
 "quest": "SEA_SLUG"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Al Kharid (South of bank)",
@@ -78853,8 +78624,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000000-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Bloodbark helm"
@@ -79896,6 +79666,7 @@
 "Urium Shade (140)"
 ],
 "amount": 76,
+"accessApprox": true,
 "access": [
 [
 {
@@ -79927,8 +79698,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Mort'ton",
@@ -83031,6 +82801,7 @@
 "Skeleton (Lucien's camp) (132)"
 ],
 "amount": 24,
+"accessApprox": true,
 "access": [
 [
 {
@@ -83050,8 +82821,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Brine Rat Cavern",
@@ -83240,10 +83010,10 @@
 "Skeleton (Shayzien Crypts) (132)"
 ],
 "amount": 20,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Crandor and Karamja Dungeon",
@@ -83513,10 +83283,10 @@
 "Undead one (61, 68, 73)"
 ],
 "amount": 19,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ape Atoll Dungeon",
@@ -83861,6 +83631,7 @@
 "Skeleton (25, 45)"
 ],
 "amount": 15,
+"accessApprox": true,
 "access": [
 [
 {
@@ -83879,8 +83650,7 @@
 "quest": "WATERFALL_QUEST"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wilderness, north of Edgeville",
@@ -84539,7 +84309,7 @@
 ]
 },
 {
-"name": "[[Shilo Village (location)",
+"name": "Shilo Village Entrance",
 "pins": [
 [
 2870,
@@ -84833,7 +84603,7 @@
 ]
 },
 {
-"name": "Tonali Cavern - Southern Chamber ({{FloorNumber",
+"name": "Tonali Cavern - Southern Chamber (floor 0)",
 "pins": [
 [
 1308,
@@ -85071,13 +84841,13 @@
 "Skeleton (45)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
-"name": "Melzar's Maze ({{FloorNumber",
+"name": "Melzar's Maze (floor 2)",
 "pins": [
 [
 2923,
@@ -85183,6 +84953,7 @@
 "Skeleton (Barrows) (77)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 [
 {
@@ -85236,8 +85007,7 @@
 "level": 78
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Shayzien's Wall",
@@ -85720,8 +85490,7 @@
 "item": "Masori mask (f)"
 },
 {
-"item": "Void ranger helm",
-"note": "'\"`UNIQ--ref-00000006-QINU`\"'"
+"item": "Void ranger helm"
 },
 {
 "item": "Armadyl helmet"
@@ -85787,8 +85556,7 @@
 "item": "Masori body (f)"
 },
 {
-"item": "Void knight top",
-"note": "'\"`UNIQ--ref-00000007-QINU`\"'"
+"item": "Void knight top"
 },
 {
 "item": "Armadyl chestplate"
@@ -85826,8 +85594,7 @@
 "item": "Masori chaps (f)"
 },
 {
-"item": "Void knight robe",
-"note": "'\"`UNIQ--ref-00000008-QINU`\"'"
+"item": "Void knight robe"
 },
 {
 "item": "Armadyl chainskirt"
@@ -85848,8 +85615,7 @@
 "item": "Zaryte vambraces"
 },
 {
-"item": "Void knight gloves",
-"note": "'\"`UNIQ--ref-00000009-QINU`\"'"
+"item": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -87769,190 +87535,6 @@
 ],
 "locations": [
 {
-"name": "[[Underground Pass (dungeon)",
-"pins": [
-[
-2349,
-9894
-],
-[
-2349,
-9899
-],
-[
-2350,
-9896
-],
-[
-2351,
-9895
-],
-[
-2351,
-9896
-],
-[
-2352,
-9897
-],
-[
-2352,
-9899
-],
-[
-2353,
-9896
-],
-[
-2347,
-9916
-],
-[
-2348,
-9914
-],
-[
-2349,
-9918
-],
-[
-2350,
-9911
-],
-[
-2351,
-9910
-],
-[
-2352,
-9914
-],
-[
-2353,
-9916
-],
-[
-2354,
-9902
-],
-[
-2354,
-9903
-],
-[
-2355,
-9902
-],
-[
-2355,
-9910
-],
-[
-2355,
-9911
-],
-[
-2356,
-9909
-],
-[
-2357,
-9902
-],
-[
-2357,
-9916
-],
-[
-2358,
-9902
-],
-[
-2358,
-9916
-],
-[
-2359,
-9912
-],
-[
-2360,
-9911
-],
-[
-2360,
-9912
-],
-[
-2360,
-9914
-],
-[
-2361,
-9906
-],
-[
-2363,
-9908
-],
-[
-2364,
-9912
-],
-[
-2477,
-6182
-],
-[
-2477,
-6187
-],
-[
-2478,
-6184
-],
-[
-2479,
-6183
-],
-[
-2479,
-6184
-],
-[
-2480,
-6185
-],
-[
-2480,
-6187
-],
-[
-2481,
-6184
-]
-],
-"plane": 0,
-"monsters": [
-"Blessed spider (39)",
-"Blessed spider (39)",
-"Blessed spider (39)"
-],
-"amount": 78,
-"access": [
-[
-{
-"type": "quest",
-"quest": "ENTER_THE_ABYSS"
-},
-{
-"type": "quest",
-"quest": "MOURNINGS_END_PART_II"
-}
-]
-]
-},
-{
 "name": "Underground Pass (dungeon)",
 "pins": [
 [
@@ -89165,6 +88747,295 @@
 ]
 },
 {
+"name": "Underground Pass (Kalrag's Lair)",
+"pins": [
+[
+2349,
+9894
+],
+[
+2349,
+9899
+],
+[
+2350,
+9896
+],
+[
+2351,
+9895
+],
+[
+2351,
+9896
+],
+[
+2352,
+9897
+],
+[
+2352,
+9899
+],
+[
+2353,
+9896
+],
+[
+2347,
+9916
+],
+[
+2348,
+9914
+],
+[
+2349,
+9918
+],
+[
+2350,
+9911
+],
+[
+2351,
+9910
+],
+[
+2352,
+9914
+],
+[
+2353,
+9916
+],
+[
+2354,
+9902
+],
+[
+2354,
+9903
+],
+[
+2355,
+9902
+],
+[
+2355,
+9910
+],
+[
+2355,
+9911
+],
+[
+2356,
+9909
+],
+[
+2357,
+9902
+],
+[
+2357,
+9916
+],
+[
+2358,
+9902
+],
+[
+2358,
+9916
+],
+[
+2359,
+9912
+],
+[
+2360,
+9911
+],
+[
+2360,
+9912
+],
+[
+2360,
+9914
+],
+[
+2361,
+9906
+],
+[
+2363,
+9908
+],
+[
+2364,
+9912
+]
+],
+"plane": 0,
+"monsters": [
+"Blessed spider (39)"
+],
+"amount": 32,
+"access": [
+[
+{
+"type": "quest",
+"quest": "ENTER_THE_ABYSS"
+},
+{
+"type": "quest",
+"quest": "MOURNINGS_END_PART_II"
+}
+]
+]
+},
+{
+"name": "Underground Pass (Kalrag's Lair during Song of the Elves)",
+"pins": [
+[
+2477,
+6182
+],
+[
+2477,
+6187
+],
+[
+2478,
+6184
+],
+[
+2479,
+6183
+],
+[
+2479,
+6184
+],
+[
+2480,
+6185
+],
+[
+2480,
+6187
+],
+[
+2481,
+6184
+],
+[
+2475,
+6204
+],
+[
+2476,
+6202
+],
+[
+2477,
+6206
+],
+[
+2478,
+6199
+],
+[
+2479,
+6198
+],
+[
+2480,
+6202
+],
+[
+2481,
+6204
+],
+[
+2482,
+6190
+],
+[
+2482,
+6191
+],
+[
+2483,
+6190
+],
+[
+2483,
+6198
+],
+[
+2483,
+6199
+],
+[
+2484,
+6197
+],
+[
+2485,
+6190
+],
+[
+2485,
+6204
+],
+[
+2486,
+6190
+],
+[
+2486,
+6204
+],
+[
+2487,
+6200
+],
+[
+2488,
+6199
+],
+[
+2488,
+6200
+],
+[
+2488,
+6202
+],
+[
+2489,
+6194
+],
+[
+2491,
+6196
+],
+[
+2492,
+6200
+]
+],
+"plane": 0,
+"monsters": [
+"Blessed spider (39)"
+],
+"amount": 32,
+"access": null
+},
+{
 "name": "Ape Atoll Dungeon",
 "pins": [
 [
@@ -89836,6 +89707,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 22,
+"accessApprox": true,
 "access": [
 [
 {
@@ -89876,8 +89748,7 @@
 "level": 64
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Yanille Chain",
@@ -90394,6 +90265,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 16,
+"accessApprox": true,
 "access": [
 [
 {
@@ -90434,8 +90306,7 @@
 "level": 64
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Clock Tower dungeon",
@@ -90651,6 +90522,84 @@
 ]
 },
 {
+"name": "Underground Pass (Part 1)",
+"pins": [
+[
+2433,
+9687
+],
+[
+2434,
+9693
+],
+[
+2435,
+9690
+],
+[
+2437,
+9688
+],
+[
+2437,
+9692
+],
+[
+2440,
+9689
+],
+[
+2395,
+9683
+],
+[
+2397,
+9684
+],
+[
+2400,
+9682
+],
+[
+2402,
+9680
+],
+[
+2432,
+9724
+],
+[
+2434,
+9721
+],
+[
+2436,
+9725
+],
+[
+2437,
+9722
+]
+],
+"plane": 0,
+"monsters": [
+"Blessed spider (39)"
+],
+"amount": 14,
+"access": [
+[
+{
+"type": "quest",
+"quest": "ENTER_THE_ABYSS"
+},
+{
+"type": "quest",
+"quest": "MOURNINGS_END_PART_II"
+}
+]
+]
+},
+{
 "name": "North of the Lava Dragon Isle",
 "pins": [
 [
@@ -90764,6 +90713,7 @@
 "Spider (1)"
 ],
 "amount": 11,
+"accessApprox": true,
 "access": [
 [
 {
@@ -90795,8 +90745,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Taverley Dungeon",
@@ -90914,7 +90863,7 @@
 ]
 },
 {
-"name": "[[Ruins (east)",
+"name": "Eastern Ruins",
 "pins": [
 [
 3145,
@@ -91454,7 +91403,7 @@
 ]
 },
 {
-"name": "[[Temple of Ikov (dungeon)",
+"name": "Temple of Ikov",
 "pins": [
 [
 2690,
@@ -91498,10 +91447,10 @@
 "Ice spider (61)"
 ],
 "amount": 9,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Arceuus, outside the Tower of Magic",
@@ -91680,7 +91629,7 @@
 ]
 },
 {
-"name": "Ape Atoll ({{FloorNumber",
+"name": "Ape Atoll (floor 1 Buildings)",
 "pins": [
 [
 2734,
@@ -91716,6 +91665,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 7,
+"accessApprox": true,
 "access": [
 [
 {
@@ -91756,8 +91706,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ungael laboratory",
@@ -92033,6 +91982,7 @@
 "Giant crypt spider (79)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92076,8 +92026,7 @@
 "quest": "SHADES_OF_MORTTON"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Near the trapdoor to the H.A.M. Hideout",
@@ -92323,6 +92272,7 @@
 "Crypt spider (56)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92366,8 +92316,7 @@
 "quest": "SHADES_OF_MORTTON"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Southern Wyvern Cave",
@@ -92398,6 +92347,7 @@
 "Ice spider (61)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92405,8 +92355,7 @@
 "quest": "BONE_VOYAGE"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Lumbridge Castle, Cellar",
@@ -92668,10 +92617,10 @@
 "Giant spider (2)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Kharazi Jungle",
@@ -92782,7 +92731,7 @@
 "access": null
 },
 {
-"name": "Ape Atoll ({{FloorNumber",
+"name": "Ape Atoll (floor 2 Buildings)",
 "pins": [
 [
 2749,
@@ -92798,6 +92747,7 @@
 "Spider (Ape Atoll) (1)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -92838,8 +92788,7 @@
 "level": 90
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "South of Gu'Tanoth",
@@ -92884,7 +92833,7 @@
 ]
 },
 {
-"name": "Boots of Lightness area in [[Temple of Ikov (dungeon)",
+"name": "Boots of Lightness area in Temple of Ikov",
 "pins": [
 [
 2648,
@@ -93053,6 +93002,7 @@
 "Spider (1)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -93060,8 +93010,7 @@
 "quest": "RECIPE_FOR_DISASTER_PIRATE_PETE"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Between Falador and Draynor Manor",
@@ -93081,7 +93030,7 @@
 ]
 },
 {
-"name": "West of the [[Graveyard of Heroes",
+"name": "West of the Shayzien Cemetery",
 "pins": [
 [
 1469,
@@ -93197,8 +93146,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000001-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Helm of Neitiznot",
@@ -93215,7 +93163,7 @@
 "cape": [
 {
 "item": "Infernal cape",
-"note": "'\"`UNIQ--ref-00000002-QINU`\"'+'\"`UNIQ--ref-00000003-QINU`\"'"
+"note": "+"
 },
 {
 "item": "Fire cape",
@@ -93276,14 +93224,14 @@
 "or": [
 "Abyssal bludgeon"
 ],
-"note": "'\"`UNIQ--ref-00000006-QINU`\"' / Abyssal bludgeon"
+"note": "Abyssal bludgeon"
 },
 {
 "item": "Zombie axe",
 "or": [
 "Zamorakian hasta"
 ],
-"note": "'\"`UNIQ--ref-00000007-QINU`\"' / Zamorakian hasta'\"`UNIQ--ref-00000008-QINU`\"'"
+"note": "Zamorakian hasta"
 },
 {
 "item": "Sarachnis cudgel",
@@ -93296,7 +93244,7 @@
 "body": [
 {
 "item": "Fighter torso",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'+'\"`UNIQ--ref-00000005-QINU`\"'"
+"note": "+"
 },
 {
 "item": "Mixed hide top",
@@ -93318,11 +93266,10 @@
 "or": [
 "Rondache"
 ],
-"note": "'\"`UNIQ--ref-00000009-QINU`\"' / Rondache"
+"note": "Rondache"
 },
 {
-"item": "Dragon defender",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Dragon defender"
 },
 {
 "item": "Dragonfire shield"
@@ -93332,7 +93279,7 @@
 "or": [
 "Toktz-ket-xil"
 ],
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"' / Toktz-ket-xil"
+"note": "Toktz-ket-xil"
 },
 {
 "item": "Book of War",
@@ -93435,15 +93382,14 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Crystal helm",
 "or": [
 "Blessed coif"
 ],
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"' / Blessed coif"
+"note": "Blessed coif"
 },
 {
 "item": "Archer helm"
@@ -93452,7 +93398,7 @@
 "cape": [
 {
 "item": "Dizana's quiver",
-"note": "'\"`UNIQ--ref-0000000F-QINU`\"'+'\"`UNIQ--ref-00000010-QINU`\"'"
+"note": "+"
 },
 {
 "item": "Ava's assembler"
@@ -93480,23 +93426,20 @@
 ],
 "ammo": [
 {
-"item": "Rada's blessing 4",
-"note": "'\"`UNIQ--ref-0000001A-QINU`\"'"
+"item": "Rada's blessing 4"
 },
 {
 "item": "God blessing",
 "or": [
 "Rada's blessing 3"
 ],
-"note": "Rada's blessing 3/2'\"`UNIQ--ref-0000001B-QINU`\"'"
+"note": "Rada's blessing 3/2"
 },
 {
-"item": "Diamond dragon bolts (e)",
-"note": "'\"`UNIQ--ref-0000001C-QINU`\"'"
+"item": "Diamond dragon bolts (e)"
 },
 {
-"item": "Diamond bolts (e)",
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"'"
+"item": "Diamond bolts (e)"
 }
 ],
 "weapon": [
@@ -93508,8 +93451,7 @@
 "note": "Craw's bow"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-00000013-QINU`\"'"
+"item": "Bow of Faerdhinen"
 },
 {
 "item": "Zaryte crossbow"
@@ -93534,7 +93476,7 @@
 "or": [
 "Blessed body"
 ],
-"note": "'\"`UNIQ--ref-00000011-QINU`\"' / Blessed body"
+"note": "Blessed body"
 },
 {
 "item": "Black d'hide body"
@@ -93542,26 +93484,24 @@
 ],
 "shield": [
 {
-"item": "Twisted buckler",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"'"
+"item": "Twisted buckler"
 },
 {
 "item": "Dragonfire ward",
 "or": [
 "Odium ward"
 ],
-"note": "'\"`UNIQ--ref-00000015-QINU`\"' > Odium ward'\"`UNIQ--ref-00000016-QINU`\"'"
+"note": "Odium ward"
 },
 {
 "item": "Book of Law",
 "or": [
 "Unholy book"
 ],
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'> Unholy book'\"`UNIQ--ref-00000018-QINU`\"'"
+"note": "> Unholy book"
 },
 {
-"item": "Dragonhide shield",
-"note": "'\"`UNIQ--ref-00000019-QINU`\"'"
+"item": "Dragonhide shield"
 }
 ],
 "legs": [
@@ -93569,8 +93509,7 @@
 "item": "Blessed chaps"
 },
 {
-"item": "Crystal legs",
-"note": "'\"`UNIQ--ref-00000012-QINU`\"'"
+"item": "Crystal legs"
 },
 {
 "item": "Black d'hide chaps"
@@ -93615,8 +93554,7 @@
 ],
 "special": [
 {
-"item": "Zaryte crossbow",
-"note": "'\"`UNIQ--ref-0000001E-QINU`\"'"
+"item": "Zaryte crossbow"
 },
 {
 "item": "Webweaver bow"
@@ -94729,7 +94667,7 @@
 "or": [
 "Amethyst arrow"
 ],
-"note": "Amethyst arrow'\"`UNIQ--ref-00000003-QINU`\"'"
+"note": "Amethyst arrow"
 },
 {
 "item": "Sunlight antler bolts",
@@ -94744,8 +94682,7 @@
 "item": "Venator bow"
 },
 {
-"item": "Toxic blowpipe",
-"note": "'\"`UNIQ--ref-00000002-QINU`\"'"
+"item": "Toxic blowpipe"
 },
 {
 "item": "Hunters' sunlight crossbow"
@@ -96810,156 +96747,6 @@
 ]
 },
 {
-"name": "[[Troll Stronghold (location)",
-"pins": [
-[
-2843,
-3675
-],
-[
-2843,
-3682
-],
-[
-2845,
-3684
-],
-[
-2847,
-3676
-],
-[
-2850,
-3673
-],
-[
-2850,
-3682
-],
-[
-2852,
-3677
-],
-[
-2856,
-3683
-],
-[
-2964,
-10138
-],
-[
-2964,
-10146
-],
-[
-2964,
-10151
-],
-[
-2964,
-10159
-],
-[
-2966,
-10162
-],
-[
-2980,
-10171
-],
-[
-2889,
-10118
-],
-[
-2891,
-10113
-],
-[
-2893,
-10111
-],
-[
-2893,
-10115
-],
-[
-2894,
-10118
-],
-[
-2900,
-10109
-],
-[
-2900,
-10121
-],
-[
-2903,
-10133
-],
-[
-2979,
-10116
-],
-[
-2983,
-10118
-],
-[
-2832,
-10079
-],
-[
-2832,
-10083
-],
-[
-2957,
-10164
-],
-[
-2959,
-10150
-],
-[
-2950,
-10137
-]
-],
-"plane": 0,
-"monsters": [
-"Mountain troll (69)",
-"Mountain troll (69, 71)",
-"Twig (71)",
-"Berry (71)",
-"Troll general (113)"
-],
-"amount": 29,
-"access": [
-[
-{
-"type": "skill",
-"skill": "Agility",
-"level": 15
-}
-],
-[
-{
-"type": "quest",
-"quest": "EADGARS_RUSE"
-},
-{
-"type": "skill",
-"skill": "Magic",
-"level": 61
-}
-]
-]
-},
-{
 "name": "Ice Troll Caves",
 "pins": [
 [
@@ -97083,6 +96870,7 @@
 "Frenzied ice troll grunt (102)"
 ],
 "amount": 27,
+"accessApprox": true,
 "access": [
 [
 {
@@ -97090,11 +96878,10 @@
 "quest": "THE_FREMENNIK_TRIALS"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
-"name": "[[Death Plateau (location)",
+"name": "Death Plateau",
 "pins": [
 [
 2851,
@@ -97420,6 +97207,84 @@
 ]
 },
 {
+"name": "Troll Stronghold (Underground)",
+"pins": [
+[
+2964,
+10138
+],
+[
+2964,
+10146
+],
+[
+2964,
+10151
+],
+[
+2964,
+10159
+],
+[
+2966,
+10162
+],
+[
+2980,
+10171
+],
+[
+2889,
+10118
+],
+[
+2891,
+10113
+],
+[
+2893,
+10111
+],
+[
+2893,
+10115
+],
+[
+2894,
+10118
+],
+[
+2900,
+10109
+],
+[
+2900,
+10121
+],
+[
+2903,
+10133
+],
+[
+2979,
+10116
+],
+[
+2983,
+10118
+]
+],
+"plane": 0,
+"monsters": [
+"Mountain troll (69, 71)"
+],
+"amount": 16,
+"accessApprox": true,
+"access": [
+[]
+]
+},
+{
 "name": "South of Mount Quidamortem",
 "pins": [
 [
@@ -97544,6 +97409,68 @@
 {
 "type": "quest",
 "quest": "THE_FREMENNIK_TRIALS"
+}
+]
+]
+},
+{
+"name": "Troll Stronghold (Surface)",
+"pins": [
+[
+2843,
+3675
+],
+[
+2843,
+3682
+],
+[
+2845,
+3684
+],
+[
+2847,
+3676
+],
+[
+2850,
+3673
+],
+[
+2850,
+3682
+],
+[
+2852,
+3677
+],
+[
+2856,
+3683
+]
+],
+"plane": 0,
+"monsters": [
+"Mountain troll (69)"
+],
+"amount": 8,
+"access": [
+[
+{
+"type": "skill",
+"skill": "Agility",
+"level": 15
+}
+],
+[
+{
+"type": "quest",
+"quest": "EADGARS_RUSE"
+},
+{
+"type": "skill",
+"skill": "Magic",
+"level": 61
 }
 ]
 ]
@@ -97878,6 +97805,100 @@
 ]
 },
 {
+"name": "Troll Stronghold (floor 2)",
+"pins": [
+[
+2957,
+10164
+],
+[
+2959,
+10150
+],
+[
+2950,
+10137
+]
+],
+"plane": 0,
+"monsters": [
+"Troll general (113)"
+],
+"amount": 3,
+"accessApprox": true,
+"access": [
+[]
+]
+},
+{
+"name": "Troll Stronghold (Lower level)",
+"pins": [
+[
+2832,
+10079
+]
+],
+"plane": 0,
+"monsters": [
+"Twig (71)"
+],
+"amount": 1,
+"access": [
+[
+{
+"type": "skill",
+"skill": "Agility",
+"level": 15
+}
+],
+[
+{
+"type": "quest",
+"quest": "EADGARS_RUSE"
+},
+{
+"type": "skill",
+"skill": "Magic",
+"level": 61
+}
+]
+]
+},
+{
+"name": "Troll Stronghold (Bottom Level)",
+"pins": [
+[
+2832,
+10083
+]
+],
+"plane": 0,
+"monsters": [
+"Berry (71)"
+],
+"amount": 1,
+"access": [
+[
+{
+"type": "skill",
+"skill": "Agility",
+"level": 15
+}
+],
+[
+{
+"type": "quest",
+"quest": "EADGARS_RUSE"
+},
+{
+"type": "skill",
+"skill": "Magic",
+"level": 61
+}
+]
+]
+},
+{
 "name": "Troll Arena",
 "pins": [
 [
@@ -97912,7 +97933,7 @@
 ]
 },
 {
-"name": "[[Troll Stronghold (location)",
+"name": "Troll Stronghold (Middle Level)",
 "pins": [
 [
 2828,
@@ -98272,7 +98293,7 @@
 "or": [
 "Ghrazi rapier"
 ],
-"note": "'\"`UNIQ--ref-00000006-QINU`\"' / Ghrazi rapier"
+"note": "Ghrazi rapier"
 },
 {
 "item": "Osmumten's fang"
@@ -98298,8 +98319,7 @@
 "item": "Torva platebody"
 },
 {
-"item": "Inquisitor's hauberk",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Inquisitor's hauberk"
 },
 {
 "item": "Bandos chestplate",
@@ -98323,8 +98343,7 @@
 "item": "Torva platelegs"
 },
 {
-"item": "Inquisitor's plateskirt",
-"note": "'\"`UNIQ--ref-00000005-QINU`\"'"
+"item": "Inquisitor's plateskirt"
 },
 {
 "item": "Bandos tassets",
@@ -99052,7 +99071,7 @@
 ],
 "locations": [
 {
-"name": "Fremennik Slayer Dungeon ({{Fairycode",
+"name": "Fremennik Slayer Dungeon (fairy ring AJR)",
 "pins": [
 [
 2717,
@@ -102102,7 +102121,7 @@
 ]
 },
 {
-"name": "Meiyerditch {{FloorNumber",
+"name": "Meiyerditch floor 1",
 "pins": [
 [
 3596,
@@ -102599,7 +102618,7 @@
 ]
 },
 {
-"name": "Haunted Woods {{Fairycode",
+"name": "Haunted Woods fairy ring ALQ",
 "pins": [
 [
 3614,
@@ -102777,6 +102796,7 @@
 "Feral Vampyre (77)"
 ],
 "amount": 13,
+"accessApprox": true,
 "access": [
 [
 {
@@ -102796,8 +102816,7 @@
 "level": 61
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Virer Hunting Ground",
@@ -103288,7 +103307,7 @@
 ]
 },
 {
-"name": "Meiyerditch {{FloorNumber",
+"name": "Meiyerditch floor 2",
 "pins": [
 [
 3619,
@@ -103316,6 +103335,7 @@
 "Vyrewatch (110)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -103359,8 +103379,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Ruined Village",
@@ -103721,7 +103740,7 @@
 "access": null
 },
 {
-"name": "Meiyerditch {{FloorNumber",
+"name": "Meiyerditch floor 3",
 "pins": [
 [
 3610,
@@ -103835,8 +103854,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000002-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Torva full helm"
@@ -103846,7 +103864,7 @@
 "or": [
 "Oathplate helm"
 ],
-"note": "'\"`UNIQ--ref-00000003-QINU`\"' / Oathplate helm'\"`UNIQ--ref-00000004-QINU`\"'"
+"note": "Oathplate helm"
 },
 {
 "item": "Neitiznot faceguard"
@@ -103897,8 +103915,7 @@
 ],
 "weapon": [
 {
-"item": "Sunspear",
-"note": "'\"`UNIQ--ref-00000009-QINU`\"'"
+"item": "Sunspear"
 },
 {
 "item": "Hallowed flail"
@@ -103916,7 +103933,7 @@
 "or": [
 "Oathplate chest"
 ],
-"note": "'\"`UNIQ--ref-00000005-QINU`\"' / Oathplate chest'\"`UNIQ--ref-00000006-QINU`\"'"
+"note": "Oathplate chest"
 },
 {
 "item": "Bandos chestplate"
@@ -103948,7 +103965,7 @@
 "or": [
 "Oathplate legs"
 ],
-"note": "'\"`UNIQ--ref-00000007-QINU`\"' / Oathplate legs'\"`UNIQ--ref-00000008-QINU`\"'"
+"note": "Oathplate legs"
 },
 {
 "item": "Bandos tassets"
@@ -103965,8 +103982,7 @@
 "item": "Barrows gloves"
 },
 {
-"item": "Bracelet of slaughter",
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"'"
+"item": "Bracelet of slaughter"
 }
 ],
 "feet": [
@@ -103993,8 +104009,7 @@
 ],
 "ring": [
 {
-"item": "Efaritay's aid",
-"note": "'\"`UNIQ--ref-0000000B-QINU`\"'"
+"item": "Efaritay's aid"
 },
 {
 "item": "Ultor ring"
@@ -104036,7 +104051,7 @@
 "or": [
 "Mythical cape"
 ],
-"note": "Mythical cape'\"`UNIQ--ref-0000000D-QINU`\"'"
+"note": "Mythical cape"
 },
 {
 "item": "Soul cape"
@@ -104096,8 +104111,7 @@
 ],
 "shield": [
 {
-"item": "Antler guard",
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"'"
+"item": "Antler guard"
 },
 {
 "item": "Avernic defender"
@@ -104150,7 +104164,7 @@
 "or": [
 "Ultor ring"
 ],
-"note": "'\"`UNIQ--ref-0000000F-QINU`\"' / Ultor ring"
+"note": "Ultor ring"
 },
 {
 "item": "Berserker ring (i)"
@@ -104545,8 +104559,7 @@
 "item": "Mythical cape"
 },
 {
-"item": "Hitpoints cape",
-"note": "'\"`UNIQ--ref-00000000-QINU`\"''\"`UNIQ--ref-00000001-QINU`\"'"
+"item": "Hitpoints cape"
 }
 ],
 "neck": [
@@ -104655,8 +104668,7 @@
 "item": "Barrows gloves"
 },
 {
-"item": "Regen bracelet",
-"note": "'\"`UNIQ--ref-00000002-QINU`\"''\"`UNIQ--ref-00000003-QINU`\"'"
+"item": "Regen bracelet"
 }
 ],
 "feet": [
@@ -104683,8 +104695,7 @@
 ],
 "ring": [
 {
-"item": "Efaritay's aid",
-"note": "'\"`UNIQ--ref-00000004-QINU`\"'"
+"item": "Efaritay's aid"
 },
 {
 "item": "Ultor ring"
@@ -104695,15 +104706,14 @@
 ],
 "special": [
 {
-"item": "Sunspear",
-"note": "'\"`UNIQ--ref-00000005-QINU`\"'"
+"item": "Sunspear"
 },
 {
 "item": "Saradomin godsword",
 "or": [
 "Ancient godsword"
 ],
-"note": "'\"`UNIQ--ref-00000006-QINU`\"' /Ancient godsword'\"`UNIQ--ref-00000007-QINU`\"'"
+"note": "Ancient godsword"
 }
 ]
 }
@@ -105360,8 +105370,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-000001E6-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Neitiznot faceguard"
@@ -105418,14 +105427,14 @@
 "or": [
 "Inquisitor's mace"
 ],
-"note": "'\"`UNIQ--ref-000001E7-QINU`\"' / Inquisitor's mace"
+"note": "Inquisitor's mace"
 },
 {
 "item": "Emberlight",
 "or": [
 "Abyssal bludgeon"
 ],
-"note": "'\"`UNIQ--ref-000001E8-QINU`\"' / Abyssal bludgeon"
+"note": "Abyssal bludgeon"
 },
 {
 "item": "Zamorakian hasta",
@@ -105496,8 +105505,7 @@
 ],
 "hands": [
 {
-"item": "Expeditious bracelet",
-"note": "'\"`UNIQ--ref-000001E9-QINU`\"'"
+"item": "Expeditious bracelet"
 },
 {
 "item": "Ferocious gloves"
@@ -105561,8 +105569,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-000001EB-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Ancestral hat"
@@ -105579,7 +105586,7 @@
 "or": [
 "Occult necklace"
 ],
-"note": "'\"`UNIQ--ref-000001EC-QINU`\"' / Occult necklace"
+"note": "Occult necklace"
 }
 ],
 "ammo": [
@@ -105589,8 +105596,7 @@
 ],
 "weapon": [
 {
-"item": "Harmonised Nightmare staff",
-"note": "'\"`UNIQ--ref-000001ED-QINU`\"'"
+"item": "Harmonised Nightmare staff"
 },
 {
 "item": "Tumeken's shadow"
@@ -105599,8 +105605,7 @@
 "item": "Eye of Ayak"
 },
 {
-"item": "Twinflame staff",
-"note": "'\"`UNIQ--ref-000001EE-QINU`\"'"
+"item": "Twinflame staff"
 },
 {
 "item": "Trident of the Seas",
@@ -105624,7 +105629,7 @@
 "or": [
 "Elidinis' ward (f)"
 ],
-"note": "'\"`UNIQ--ref-000001EF-QINU`\"'/Elidinis' ward (f"
+"note": "Elidinis' ward (f"
 }
 ],
 "legs": [
@@ -105637,8 +105642,7 @@
 ],
 "hands": [
 {
-"item": "Expeditious bracelet",
-"note": "'\"`UNIQ--ref-000001F0-QINU`\"'"
+"item": "Expeditious bracelet"
 },
 {
 "item": "Confliction gauntlets"
@@ -107185,6 +107189,7 @@
 "Dire Wolf (88)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -107192,8 +107197,7 @@
 "quest": "PERILOUS_MOON"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Weiss",
@@ -107224,6 +107228,7 @@
 "Ice wolf (132)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 [
 {
@@ -107231,8 +107236,7 @@
 "quest": "MAKING_FRIENDS_WITH_MY_ARM"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Arandar entrance",
@@ -107259,10 +107263,10 @@
 "Wolf (64)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "West of Sinclair Mansion",
@@ -107579,10 +107583,10 @@
 "Wolf (64)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Gnome maze",
@@ -107705,6 +107709,7 @@
 "Dire Wolf Alpha (88)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -107712,8 +107717,7 @@
 "quest": "PERILOUS_MOON"
 }
 ]
-],
-"accessApprox": true
+]
 }
 ],
 "styles": []
@@ -108188,10 +108192,10 @@
 "Wyrmling (55)"
 ],
 "amount": 6,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Wyrmscraig Cavern",
@@ -108224,8 +108228,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000009-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Masori mask (f)"
@@ -108300,7 +108303,7 @@
 "or": [
 "God blessing"
 ],
-"note": "'\"`UNIQ--ref-00000011-QINU`\"' > God blessing'\"`UNIQ--ref-00000012-QINU`\"'"
+"note": "God blessing"
 }
 ],
 "weapon": [
@@ -108323,7 +108326,7 @@
 "Eclipse atlatl",
 "Hunters' sunlight crossbow"
 ],
-"note": "'\"`UNIQ--ref-0000000A-QINU`\"' > Eclipse atlatl'\"`UNIQ--ref-0000000B-QINU`\"' > Hunters' sunlight crossbow"
+"note": "Eclipse atlatlHunters' sunlight crossbow"
 },
 {
 "item": "Rune crossbow",
@@ -108350,24 +108353,19 @@
 ],
 "shield": [
 {
-"item": "Twisted buckler",
-"note": "'\"`UNIQ--ref-0000000C-QINU`\"'"
+"item": "Twisted buckler"
 },
 {
-"item": "Dragonfire ward",
-"note": "'\"`UNIQ--ref-0000000D-QINU`\"'"
+"item": "Dragonfire ward"
 },
 {
-"item": "Odium ward",
-"note": "'\"`UNIQ--ref-0000000E-QINU`\"'"
+"item": "Odium ward"
 },
 {
-"item": "Book of Law",
-"note": "'\"`UNIQ--ref-0000000F-QINU`\"'"
+"item": "Book of Law"
 },
 {
-"item": "Blessed d'hide shield",
-"note": "'\"`UNIQ--ref-00000010-QINU`\"'"
+"item": "Blessed d'hide shield"
 }
 ],
 "legs": [
@@ -108407,16 +108405,13 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000013-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Pegasian boots",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"'"
+"item": "Pegasian boots"
 },
 {
-"item": "Blessed boots",
-"note": "'\"`UNIQ--ref-00000015-QINU`\"'"
+"item": "Blessed boots"
 },
 {
 "item": "Boots of Brimstone"
@@ -108451,8 +108446,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000017-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Torva full helm"
@@ -108462,7 +108456,7 @@
 "or": [
 "Blood Moon helm"
 ],
-"note": "Blood Moon helm'\"`UNIQ--ref-00000018-QINU`\"'"
+"note": "Blood Moon helm"
 },
 {
 "item": "Helm of Neitiznot"
@@ -108517,7 +108511,7 @@
 "Dragon hunter lance",
 "Noxious halberd"
 ],
-"note": "Scythe of Vitur / Dragon hunter lance'\"`UNIQ--ref-00000019-QINU`\"' > Noxious halberd'\"`UNIQ--ref-0000001A-QINU`\"'"
+"note": "Scythe of Vitur / Dragon hunter lanceNoxious halberd"
 },
 {
 "item": "Ghrazi rapier",
@@ -108540,14 +108534,14 @@
 "Arkan blade",
 "Belle's folly"
 ],
-"note": "Arkan blade'\"`UNIQ--ref-0000001B-QINU`\"' / Belle's folly"
+"note": "Arkan blade/ Belle's folly"
 },
 {
 "item": "Dual macuahuitl",
 "or": [
 "Earthbound tecpatl"
 ],
-"note": "'\"`UNIQ--ref-0000001C-QINU`\"' > Earthbound tecpatl"
+"note": "Earthbound tecpatl"
 }
 ],
 "body": [
@@ -108613,23 +108607,20 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Primordial boots",
-"note": "'\"`UNIQ--ref-0000001E-QINU`\"'"
+"item": "Primordial boots"
 },
 {
-"item": "Dragon boots",
-"note": "'\"`UNIQ--ref-0000001F-QINU`\"'"
+"item": "Dragon boots"
 },
 {
 "item": "Boots of Brimstone",
 "or": [
 "Granite boots"
 ],
-"note": "Granite boots'\"`UNIQ--ref-00000020-QINU`\"'"
+"note": "Granite boots"
 },
 {
 "item": "Boots of stone"
@@ -108670,8 +108661,7 @@
 "slots": {
 "head": [
 {
-"item": "Slayer helmet (i)",
-"note": "'\"`UNIQ--ref-00000022-QINU`\"'"
+"item": "Slayer helmet (i)"
 },
 {
 "item": "Ancestral hat"
@@ -108725,12 +108715,10 @@
 ],
 "weapon": [
 {
-"item": "Dragon hunter wand",
-"note": "'\"`UNIQ--ref-00000023-QINU`\"'"
+"item": "Dragon hunter wand"
 },
 {
-"item": "Twinflame staff",
-"note": "'\"`UNIQ--ref-00000024-QINU`\"'"
+"item": "Twinflame staff"
 }
 ],
 "body": [
@@ -108760,7 +108748,7 @@
 "or": [
 "Tome of Water"
 ],
-"note": "'\"`UNIQ--ref-00000025-QINU`\"' / Tome of Water'\"`UNIQ--ref-00000026-QINU`\"'"
+"note": "Tome of Water"
 },
 {
 "item": "Elidinis' ward",
@@ -108807,20 +108795,16 @@
 ],
 "feet": [
 {
-"item": "Avernic treads (max)",
-"note": "'\"`UNIQ--ref-00000027-QINU`\"'"
+"item": "Avernic treads (max)"
 },
 {
-"item": "Eternal boots",
-"note": "'\"`UNIQ--ref-00000028-QINU`\"'"
+"item": "Eternal boots"
 },
 {
-"item": "Devout boots",
-"note": "'\"`UNIQ--ref-00000029-QINU`\"'"
+"item": "Devout boots"
 },
 {
-"item": "Holy sandals",
-"note": "'\"`UNIQ--ref-0000002A-QINU`\"'"
+"item": "Holy sandals"
 },
 {
 "item": "Boots of stone"
@@ -112983,10 +112967,10 @@
 "Undead one (61, 68, 73)"
 ],
 "amount": 19,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Braindeath Island",
@@ -113070,6 +113054,7 @@
 "Zombie pirate (Braindeath Island) (57)"
 ],
 "amount": 18,
+"accessApprox": true,
 "access": [
 [
 {
@@ -113117,8 +113102,7 @@
 "level": 66
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Forthos Dungeon",
@@ -113286,10 +113270,10 @@
 "Zombie (Shayzien Crypts) (132)"
 ],
 "amount": 18,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Harmony Island",
@@ -113463,7 +113447,7 @@
 ]
 },
 {
-"name": "Varrock Palace ({{FloorNumber",
+"name": "Varrock Palace (floor 1)",
 "pins": [
 [
 3908,
@@ -113758,7 +113742,7 @@
 ]
 },
 {
-"name": "Varrock Palace ({{FloorNumber",
+"name": "Varrock Palace (floor 2)",
 "pins": [
 [
 3915,
@@ -113938,6 +113922,7 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 11,
+"accessApprox": true,
 "access": [
 [
 {
@@ -113956,8 +113941,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Alice's farm, west of the Ectofuntus",
@@ -114096,7 +114080,7 @@
 ]
 },
 {
-"name": "[[Shilo Village (location)",
+"name": "Shilo Village Entrance",
 "pins": [
 [
 2870,
@@ -114158,7 +114142,7 @@
 ]
 },
 {
-"name": "[[Wizards' Guild",
+"name": "Magic Guild's dungeon (Magic or Ranged only)",
 "pins": [
 [
 2583,
@@ -114209,7 +114193,7 @@
 ]
 },
 {
-"name": "Harmony Island Church ({{FloorNumber",
+"name": "Harmony Island Church (floor 0)",
 "pins": [
 [
 3808,
@@ -114352,7 +114336,7 @@
 ]
 },
 {
-"name": "Harmony Island Church ({{FloorNumber",
+"name": "Harmony Island Church (floor 1)",
 "pins": [
 [
 3819,
@@ -114466,10 +114450,10 @@
 "Zombie (13, 24)"
 ],
 "amount": 5,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Entrana Dungeon",
@@ -114625,6 +114609,7 @@
 "Zogre (44)"
 ],
 "amount": 4,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114646,8 +114631,7 @@
 "text": "Climb-over Crushed barricade 6882"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "South of Shayzien",
@@ -114728,10 +114712,10 @@
 "Zombie (24)"
 ],
 "amount": 3,
+"accessApprox": true,
 "access": [
 []
-],
-"accessApprox": true
+]
 },
 {
 "name": "Tree Gnome Village dungeon",
@@ -114838,7 +114822,7 @@
 ]
 },
 {
-"name": "Harmony Island ship, {{FloorNumber",
+"name": "Harmony Island ship, floor 1",
 "pins": [
 [
 3803,
@@ -114854,6 +114838,7 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 2,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114872,8 +114857,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Temple Trekking bridge encounter",
@@ -114891,7 +114875,7 @@
 "access": null
 },
 {
-"name": "Harmony Island ship, {{FloorNumber",
+"name": "Harmony Island ship, floor 2",
 "pins": [
 [
 3794,
@@ -114903,6 +114887,7 @@
 "Zombie pirate (Harmony Island) (57)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114921,8 +114906,7 @@
 "level": 65
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Stronghold of Security, fourth level",
@@ -114952,6 +114936,7 @@
 "Vorkath (392, 732)"
 ],
 "amount": 1,
+"accessApprox": true,
 "access": [
 [
 {
@@ -114959,8 +114944,7 @@
 "quest": "DRAGON_SLAYER_II"
 }
 ]
-],
-"accessApprox": true
+]
 },
 {
 "name": "Zemouregal's Fort",
@@ -114983,14 +114967,14 @@
 "or": [
 "Void ranger helm"
 ],
-"note": "Void ranger helm'\"`UNIQ--ref-0000000D-QINU`\"'"
+"note": "Void ranger helm"
 },
 {
 "item": "Masori mask",
 "or": [
 "Serpentine helm"
 ],
-"note": "Serpentine helm'\"`UNIQ--ref-0000000E-QINU`\"'"
+"note": "Serpentine helm"
 },
 {
 "item": "Crystal helm"
@@ -115036,14 +115020,14 @@
 "or": [
 "Diamond dragon bolts (e)"
 ],
-"note": "'\"`UNIQ--ref-00000019-QINU`\"' + Diamond dragon bolts (e"
+"note": "+ Diamond dragon bolts (e"
 },
 {
 "item": "Ruby bolts (e)",
 "or": [
 "Diamond bolts (e)"
 ],
-"note": "'\"`UNIQ--ref-0000001A-QINU`\"' + Diamond bolts (e"
+"note": "+ Diamond bolts (e"
 }
 ],
 "weapon": [
@@ -115055,18 +115039,17 @@
 "or": [
 "Toxic blowpipe"
 ],
-"note": "Toxic blowpipe'\"`UNIQ--ref-00000013-QINU`\"'"
+"note": "Toxic blowpipe"
 },
 {
-"item": "Bow of Faerdhinen",
-"note": "'\"`UNIQ--ref-00000014-QINU`\"''\"`UNIQ--ref-00000015-QINU`\"''\"`UNIQ--ref-00000016-QINU`\"'"
+"item": "Bow of Faerdhinen"
 },
 {
 "item": "Armadyl crossbow",
 "or": [
 "Dragon crossbow"
 ],
-"note": "'\"`UNIQ--ref-00000017-QINU`\"' /Dragon crossbow"
+"note": "Dragon crossbow"
 },
 {
 "item": "Rune crossbow"
@@ -115078,14 +115061,14 @@
 "or": [
 "Elite void top"
 ],
-"note": "Elite void top'\"`UNIQ--ref-0000000F-QINU`\"'"
+"note": "Elite void top"
 },
 {
 "item": "Masori body",
 "or": [
 "Void knight top"
 ],
-"note": "Void knight top'\"`UNIQ--ref-00000010-QINU`\"'"
+"note": "Void knight top"
 },
 {
 "item": "Crystal body"
@@ -115108,7 +115091,7 @@
 "or": [
 "Dragonfire ward"
 ],
-"note": "'\"`UNIQ--ref-00000018-QINU`\"' /Dragonfire ward"
+"note": "Dragonfire ward"
 },
 {
 "item": "Anti-dragon shield"
@@ -115120,14 +115103,14 @@
 "or": [
 "Elite void robe"
 ],
-"note": "Elite void robe'\"`UNIQ--ref-00000011-QINU`\"'"
+"note": "Elite void robe"
 },
 {
 "item": "Masori chaps",
 "or": [
 "Void knight robe"
 ],
-"note": "Void knight robe'\"`UNIQ--ref-00000012-QINU`\"'"
+"note": "Void knight robe"
 },
 {
 "item": "Crystal legs"
@@ -115150,7 +115133,7 @@
 "or": [
 "Void knight gloves"
 ],
-"note": "Void knight gloves'\"`UNIQ--ref-0000001B-QINU`\"'"
+"note": "Void knight gloves"
 },
 {
 "item": "Barrows gloves"
@@ -115193,8 +115176,7 @@
 "note": "Ring of the gods (i"
 },
 {
-"item": "Ring of suffering (ri)",
-"note": "'\"`UNIQ--ref-0000001C-QINU`\"'"
+"item": "Ring of suffering (ri)"
 },
 {
 "item": "Ring of shadows"
@@ -115217,7 +115199,7 @@
 "Bandos godsword",
 "Tonalztics of Ralos"
 ],
-"note": "'\"`UNIQ--ref-0000001D-QINU`\"' /Bandos godsword'\"`UNIQ--ref-0000001E-QINU`\"' /Tonalztics of Ralos'\"`UNIQ--ref-0000001F-QINU`\"'"
+"note": "Bandos godsword/Tonalztics of Ralos"
 },
 {
 "item": "Armadyl crossbow"
@@ -115234,7 +115216,7 @@
 "or": [
 "Slayer helmet (i)"
 ],
-"note": "Slayer helmet (i)'\"`UNIQ--ref-00000021-QINU`\"'"
+"note": "Slayer helmet (i"
 },
 {
 "item": "Neitiznot faceguard",
@@ -115242,14 +115224,14 @@
 "Serpentine helm",
 "Oathplate helm"
 ],
-"note": "Serpentine helm'\"`UNIQ--ref-00000022-QINU`\"' / Oathplate helm"
+"note": "Serpentine helm/ Oathplate helm"
 },
 {
 "item": "Justiciar faceguard",
 "or": [
 "Blood Moon helm"
 ],
-"note": "'\"`UNIQ--ref-00000023-QINU`\"' / Blood Moon helm"
+"note": "Blood Moon helm"
 },
 {
 "item": "Helm of Neitiznot",
@@ -115277,11 +115259,10 @@
 "or": [
 "Salve amulet (e)"
 ],
-"note": "Salve amulet (e)'\"`UNIQ--ref-00000024-QINU`\"'"
+"note": "Salve amulet (e"
 },
 {
-"item": "Amulet of torture",
-"note": "'\"`UNIQ--ref-00000025-QINU`\"'"
+"item": "Amulet of torture"
 }
 ],
 "ammo": [
@@ -115394,7 +115375,7 @@
 "or": [
 "Echo boots"
 ],
-"note": "Echo boots'\"`UNIQ--ref-00000026-QINU`\"'"
+"note": "Echo boots"
 },
 {
 "item": "Dragon boots",
@@ -115429,7 +115410,7 @@
 "or": [
 "Burning claws"
 ],
-"note": "Burning claws (on stab)'\"`UNIQ--ref-00000027-QINU`\"'"
+"note": "Burning claws (on stab"
 },
 {
 "item": "Dragon claws"
