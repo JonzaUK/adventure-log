@@ -1,0 +1,6 @@
+{"_note":"SYNTHETIC sample in the shape MediaWiki:Gadget-wikisync-core.js reads. Replace with a real response once the test account syncs.",
+ "username":"Sample","timestamp":"2026-12-13T00:00:00Z",
+ "quests":{"Cook's Assistant":2,"Druidic Ritual":2,"Plague City":2,"Biohazard":2,"Underground Pass":1,"Shield of Arrav":2,"Recipe for Disaster - Mountain Dwarf":2,"Desert Treasure II - The Fallen Empire":0,"Some Future Quest":2},
+ "levels":{"Attack":70,"Strength":70,"Defence":60,"Ranged":65,"Herblore":40,"Agility":56,"Crafting":40},
+ "achievement_diaries":{"Ardougne":{"Easy":{"complete":true,"tasks":[true,true]},"Medium":{"complete":false,"tasks":[true,false]}}},
+ "music_tracks":{},"combat_achievements":[],"league_tasks":[],"collection_log":[]}

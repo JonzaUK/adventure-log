@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSRS adventure planner</title>
+<meta name="claude:search" content="An Old School RuneScape goal planner. Pick a quest, diary, boss or item and the page works out every quest, boss kill and skill level you still need, in order, checked against your own stats, with Grand Exchange prices. Paste your Hiscores or WikiSync data to fill in levels and completed quests. Works like an account progression route map or quest order planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#1c1610);--panel:light-dark(#fffaf0,#2a2119);--ink:light-dark(#221a12,#f1e7d6);--mute:light-dark(#6b5c4a,#b5a58f);--line:light-dark(#d6c7aa,#4a3b2c);--gold:light-dark(#9a6a00,#ffb000);--ok:light-dark(#2f7a2f,#5fd35f);--bad:light-dark(#b3261e,#ff6b5e);--warn:light-dark(#8a5a00,#ffcf5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:#120d08;color:#f1e7d6;border-bottom:4px solid #ffb000}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-block:22px 18px}
+header h1{font-size:clamp(32px,5vw,48px);color:#ffb000}
+header p{margin:6px 0 0;color:#cdbda4;max-width:60ch}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who input{width:170px;min-height:44px;padding:0 12px;border-radius:8px;border:2px solid #4a3b2c;background:#2a2119;color:#f1e7d6;font-size:16px}
+.who button{border:0;border-radius:8px;padding:0 16px;background:#ffb000;color:#120d08;font-weight:700}
+.who small{color:#cdbda4;flex-basis:100%;text-align:right}
+
+main.wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;padding-block:20px 40px}
+@media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px}
+.goals h2{font-size:24px;margin-bottom:10px}
+.search{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tabs button{flex:1 1 auto;border:2px solid var(--line);background:transparent;border-radius:8px;padding:0 10px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.list{display:grid;gap:6px;max-height:620px;overflow:auto;padding-right:2px}
+.list button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
+.list button[aria-current=true]{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.list small{color:var(--mute)}
+.more{color:var(--mute);font-size:14px;margin:6px 2px}
+.pill{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.pill.no{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+
+.route h2{font-size:clamp(28px,4vw,40px)}
+.kind{color:var(--gold);font-weight:700;margin:0 0 4px}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.sum div{flex:1 1 140px;background:var(--bg);border-radius:10px;padding:10px 14px}
+.sum b{display:block;font:700 30px/1 "Pixelify Sans",sans-serif}
+.sum span{color:var(--mute);font-size:14px}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--ok)}
+.next{margin:16px 0 0;padding:14px 16px;border-radius:10px;background:#120d08;color:#f1e7d6;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.next b{font:700 22px/1.1 "Pixelify Sans",sans-serif;color:#ffb000}
+.next span{color:#cdbda4}
+.route h3{font-size:22px;margin:22px 0 8px}
+.notes{margin:10px 0 0;padding:12px 14px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0}
+.notes p{margin:4px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.sk{display:flex;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:8px;background:var(--bg);border:2px solid transparent}
+.sk.no{border-color:var(--bad)}.sk.unk{border-color:var(--warn);border-style:dashed}
+.sk em{font-style:normal;color:var(--mute);font-size:14px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;background:var(--bg)}
+ol.steps li.done{opacity:.55}
+ol.steps li::before{counter-increment:s;content:counter(s);font:700 15px "Pixelify Sans",sans-serif;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--bg)}
+ol.steps li.done::before{content:"✓";background:var(--ok)}
+ol.steps li.ready{box-shadow:inset 4px 0 0 var(--ok)}
+ol.steps .req{display:block;font-size:14px;color:var(--mute)}
+ol.steps .req b{color:var(--bad);font-weight:600}
+ol.steps label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px;cursor:pointer}
+ol.steps input{width:20px;height:20px;accent-color:var(--ok)}
+ol.steps .price{font-weight:700;white-space:nowrap}
+.tag{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+footer{font-size:14px;color:var(--mute);padding-bottom:30px}
+
+dialog{border:2px solid var(--gold);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(760px,94vw)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.dlg{padding:18px;display:grid;gap:12px}
+.dlg h2{font-size:28px}
+.dlg ol{margin:0;padding-left:20px}
+.dlg a{font-weight:700;overflow-wrap:anywhere}
+.dlg textarea{width:100%;min-height:140px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px;font:14px/1.4 ui-monospace,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.row button{border-radius:8px;padding:0 16px;font-weight:700;border:2px solid var(--line);background:transparent}
+.row .go{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.msg{font-weight:600;margin:0}.msg.warn{color:var(--bad)}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.lv label{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--bg);border-radius:8px;padding:4px 4px 4px 10px;font-size:14px}
+.lv input{width:58px;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:center;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:8px}
+.opts input[type=number]{width:80px;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:center;font-size:16px}
+.opts input[type=checkbox]{width:20px;height:20px}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Adventure planner</h1><p>Pick something you want to do. The planner traces every quest, boss and level standing in the way, and checks them against your account.</p></div>
+  <div class="who"><input id="rsn" aria-label="RuneScape name" placeholder="Your RSN"><button id="dataBtn">Load my data</button><small id="acctLine"></small></div>
+</div></header>
+
+<main class="wrap">
+<section class="card goals" aria-label="Goals">
+  <h2>Choose a goal</h2>
+  <input class="search" id="q" type="search" placeholder="Search quests, bosses, items, diaries" aria-label="Search goals">
+  <div class="tabs" role="group" aria-label="Goal type">
+    <button data-cat="all" aria-pressed="true">All</button><button data-cat="Boss" aria-pressed="false">Bosses</button><button data-cat="Item" aria-pressed="false">Items</button><button data-cat="Quest" aria-pressed="false">Quests</button><button data-cat="Diary" aria-pressed="false">Diaries</button>
+  </div>
+  <div class="list" id="list"><p class="empty">Loading quest and boss data…</p></div>
+</section>
+<section class="card route" id="route" aria-live="polite"><p class="empty">Loading…</p></section>
+</main>
+<footer class="wrap" id="credits"></footer>
+
+<dialog id="dlg"><form class="dlg" method="dialog" id="dlgForm">
+  <h2>Load your account</h2>
+  <p style="margin:0">This page can't reach outside sites itself, so open your data in a new tab, copy it all and paste it here. Use either link, or both.</p>
+  <ol>
+    <li><b>Levels and boss kill counts.</b> Open <a id="hsLink" target="_blank" rel="noopener">your Hiscores data</a>, select all, copy. Boss kills also mark the quests they prove you've done.</li>
+    <li><b>Quests and diaries.</b> If you use the WikiSync RuneLite plugin, open <a id="wsLink" target="_blank" rel="noopener">your WikiSync data</a> and copy that too.</li>
+  </ol>
+  <textarea id="paste" aria-label="Paste data here" placeholder='Paste the copied text here, starting with {'></textarea>
+  <p class="msg" id="msg" role="status"></p>
+  <details><summary>Or edit levels by hand</summary><div class="lv" id="lv"></div>
+    <div class="opts"><label>Quest points <input id="qpIn" type="number" min="0" max="500"></label><label>Kudos <input id="kudosIn" type="number" min="0" max="300"></label><label><input id="ironIn" type="checkbox"> Ironman</label></div>
+  </details>
+  <div class="row"><button type="button" id="resetBtn">Forget my data</button><button value="cancel">Close</button><button type="button" class="go" id="parseBtn">Use this data</button></div>
+</form></dialog>
+
+<script src="planner.js"></script>
+<script src="account.js"></script>
+<script>
+{
+const KEY = "osrs-planner-v2", OLD_KEY = "osrs-planner-v1";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const gp = (n) => n == null ? "" : n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : n + " gp";
+const wikiUrl = (page) => "https://oldschool.runescape.wiki/w/" + encodeURIComponent(String(page).replace(/ /g, "_"));
+let data, meta = {}, goals = [], st = { account: Account.emptyAccount(), goal: "b:Vorkath", cat: "all" };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+function loadState() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.account) { st = Object.assign(st, s); return; } } catch (e) {}
+  try {  // carry over what the first prototype saved (levels, quest names ticked done, RSN)
+    const o = JSON.parse(localStorage.getItem(OLD_KEY)); if (!o) return;
+    const byName = {}; for (const k in data.quests) byName[data.quests[k].name] = k;
+    const alias = { "Desert Treasure II": "Desert Treasure II - The Fallen Empire" };
+    st.account.rsn = o.rsn || ""; st.account.levels = o.lv || {}; st.account.qp = o.qp ?? null;
+    for (const n in o.done || {}) { const k = byName[alias[n] || n]; if (k) st.account.done[k] = true; }
+    st.account.sources.push({ kind: "earlier version of this page", at: new Date().toISOString() });
+    save();
+  } catch (e) {}
+}
+
+function buildGoals() {
+  const out = [];
+  for (const k in data.quests) {
+    const q = data.quests[k]; if (q.hidden) continue;
+    out.push({ id: "q:" + k, name: q.name, cat: q.kind === "diary" ? "Diary" : "Quest", sub: q.kind === "miniquest" ? "Miniquest" : q.kind === "diary" ? "Achievement diary" : (q.difficulty || "Quest"), goal: { name: q.name, quest: k }, wiki: q.gameName && !q.name.startsWith("RFD") ? q.gameName : q.name });
+  }
+  for (const n in data.bosses) out.push({ id: "b:" + n, name: n, cat: "Boss", sub: "Boss", goal: { name: n, requires: [{ type: "boss", boss: n }] }, wiki: n });
+  for (const n in data.items) {
+    const it = data.items[n], p = data.prices[n];
+    if (it.materialOnly || n === "Coins" || (p && p.price != null && p.price < 50000)) continue;
+    out.push({ id: "i:" + n, name: n, cat: "Item", sub: p && p.price ? gp(p.price) + " on the GE" : "Untradeable", goal: { name: n, requires: [{ type: "obtain", item: n }] }, wiki: n, item: n });
+  }
+  const order = { Boss: 0, Item: 1, Quest: 2, Diary: 3 };
+  return out.sort((a, b) => order[a.cat] - order[b.cat] || a.name.localeCompare(b.name));
+}
+
+const planFor = (g) => Planner.plan(data, g.goal, st.account);
+function readiness(p) {
+  const open = p.todo.length + p.skills.filter((s) => !s.met).length + (p.qp && !p.qp.met ? 1 : 0) + (p.combat && !p.combat.met ? 1 : 0);
+  return open === 0;
+}
+
+function renderList() {
+  const term = $("q").value.trim().toLowerCase();
+  const items = goals.filter((g) => (st.cat === "all" || g.cat === st.cat) && g.name.toLowerCase().includes(term));
+  const shown = items.slice(0, 120);
+  $("list").innerHTML = shown.map((g) => `<button data-g="${esc(g.id)}" aria-current="${g.id === st.goal}"><span>${esc(g.name)}<br><small>${esc(g.sub)}</small></span>${readiness(planFor(g)) ? '<span class="pill ok">Ready</span>' : '<span class="pill no">Locked</span>'}</button>`).join("")
+    + (items.length > shown.length ? `<p class="more">${items.length - shown.length} more. Type to narrow the list.</p>` : "")
+    || '<p class="empty">Nothing matches that.</p>';
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === st.cat));
+}
+
+function renderRoute() {
+  const g = goals.find((x) => x.id === st.goal) || goals.find((x) => x.cat === "Boss");
+  const p = planFor(g), acc = st.account, lv = acc.levels;
+  const miss = p.skills.filter((s) => !s.met), unk = p.skills.filter((s) => s.unknown).length;
+  const total = p.quests.length + p.skills.length, doneN = (p.quests.length - p.todo.length) + (p.skills.length - miss.length);
+  const pct = total ? Math.round(doneN / total * 100) : 100;
+  let h = `<p class="kind">${esc(g.sub === g.cat ? g.cat : g.cat + " · " + g.sub)}</p><h2>${esc(g.name)}</h2>
+  <div class="sum"><div><b>${p.todo.length}</b><span>quests left</span></div><div><b>${miss.length - unk}</b><span>levels to train${unk ? ` (+${unk} unknown)` : ""}</span></div>${p.kills.length ? `<div><b>${p.kills.length}</b><span>boss${p.kills.length > 1 ? "es" : ""} to kill</span></div>` : ""}<div><b>${pct}%</b><span>of the way there</span></div></div>
+  <div class="bar" role="img" aria-label="${pct}% complete"><i style="width:${pct}%"></i></div>`;
+
+  // the single next thing to do
+  let next;
+  if (p.next) next = [`Do ${p.next.name} next`, p.next.mode === "start" ? "You only need to start it." : "You meet all of its requirements."];
+  else if (p.todo.length) { const s = miss.find((x) => !x.unknown) || miss[0]; next = s ? [`Train ${s.skill} to ${s.level}`, `It's needed for ${s.why[0]}, before any quest on this route.`] : ["Check the requirements below", ""]; }
+  else if (miss.length) { const s = miss[0]; next = [`Train ${s.skill} to ${s.level}`, `Needed for ${s.why.join(", ")}.`]; }
+  else if (p.kills.length) next = [`You can fight ${p.kills.map((k) => k.boss).join(" and ")}`, "Every quest and level is done."];
+  else next = ["You're ready", "Everything mapped for this goal is done."];
+  h += `<div class="next"><b>${esc(next[0])}</b><span>${esc(next[1])}</span></div>`;
+
+  const price = g.item && data.prices[g.item];
+  if (price && price.price && !acc.ironman) h += `<div class="notes"><p><b>Quickest route:</b> buy it for about ${gp(price.price)} on the Grand Exchange.</p><p>The steps below are for getting it yourself.</p></div>`;
+
+  if (p.steps.length) h += `<h3>Getting the item</h3><ol class="steps">${p.steps.map((s) => {
+    const how = s.how === "make" ? `Make ${s.qty > 1 ? s.qty + " × " : ""}${s.item}` : s.how === "drop" ? `Get ${s.item} from ${s.from}` : s.how === "buy" ? `Buy ${s.qty > 1 ? s.qty + " × " : ""}${s.item}` : `Get ${s.item}`;
+    const sub = s.how === "make" ? [s.tools && "with a " + s.tools, s.facility && "at a " + s.facility].filter(Boolean).join(", ") : s.how === "drop" ? (s.alsoFrom.length ? "Also drops from " + s.alsoFrom.join(", ") : "") + (s.price && !acc.ironman ? (s.alsoFrom.length ? ". " : "") + "Or buy one for about " + gp(s.price) : "") : "";
+    return `<li><span>${esc(how)}${sub ? `<span class="req">${esc(sub)}</span>` : ""}</span><span class="price">${s.how === "buy" && s.price ? esc(gp(s.price * s.qty)) : ""}</span></li>`;
+  }).join("")}</ol>${p.cost ? `<p class="tag">Materials to buy: about ${gp(p.cost)} in total.</p>` : ""}`;
+
+  if (p.kills.length && g.cat !== "Boss") h += `<h3>Bosses to unlock</h3><div class="notes">${p.kills.map((k) => `<p><a href="${wikiUrl(k.boss)}" target="_blank" rel="noopener">${esc(k.boss)}</a> for ${esc(k.why)}${acc.kc[k.boss] ? ` · you have ${acc.kc[k.boss]} kills` : ""}</p>`).join("")}</div>`;
+
+  if (p.skills.length) h += `<h3>Skill levels</h3><div class="skills">${p.skills.map((s) => {
+    const cls = s.met ? "ok" : s.unknown ? "unk" : "no";
+    return `<div class="sk ${cls}" title="Needed for ${esc(s.why.join(", "))}${s.boostable ? " (can be boosted)" : ""}"><span>${s.skill} <em>${s.have == null ? "?" : s.have}/${s.level}${s.boostable ? "+" : ""}</em></span>${s.met ? '<span class="pill ok">✓</span>' : s.unknown ? '<span class="pill no">?</span>' : `<span class="pill no">−${s.level - s.have}</span>`}</div>`;
+  }).join("")}</div><p class="tag">+ means the level can be boosted. Hover a level to see what needs it.</p>`;
+
+  if (p.quests.length) h += `<h3>Quests in order</h3><ol class="steps">${p.quests.map((e) => {
+    const rq = e.done ? "" : (e.missing || []).map((m) => `<b>${esc(m)}</b>`).join(", ");
+    const note = e.unlocks ? `Needed before you can train ${e.unlocks}` : e.mode === "start" ? "Only needs starting" : "";
+    return `<li class="${e.done ? "done" : e.ready ? "ready" : ""}"><span><a href="${wikiUrl(data.quests[e.key].gameName && !e.name.startsWith("RFD") ? data.quests[e.key].gameName : e.name)}" target="_blank" rel="noopener">${esc(e.name)}</a>${note || rq ? `<span class="req">${esc(note)}${note && rq ? " · " : ""}${rq ? "Still needs " + rq : ""}</span>` : ""}</span><label><input type="checkbox" data-q="${esc(e.key)}" ${e.done ? "checked" : ""}> Done</label></li>`;
+  }).join("")}</ol>`;
+
+  const extra = [];
+  if (p.qp) extra.push(`${p.qp.need} quest points for ${p.qp.why}. You have ${p.qp.estimated ? "at least " : ""}${p.qp.have}${p.qp.estimated ? " (counted from the quests known to be done; set your exact total under Load my data)" : ""}.`);
+  if (p.combat) extra.push(`Combat level ${p.combat.need} for ${p.combat.why}. You're level ${p.combat.have}.`);
+  for (const o of p.others) extra.push(`${o.text}${o.why !== g.name ? ` (${o.why})` : ""}${o.met ? " ✓" : ""}`);
+  for (const c of p.choices) extra.push(`${c.why}: ${c.text}. The route above takes the option closest to done.`);
+  if (extra.length) h += `<h3>Also needed</h3><div class="notes">${extra.map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
+  if (!p.quests.length && !p.skills.length && !p.steps.length && !extra.length) h += `<p class="empty">No requirements: you can do this now.</p>`;
+  h += `<p class="src"><a href="${wikiUrl(g.wiki)}" target="_blank" rel="noopener">${esc(g.name)} on the OSRS Wiki</a> · Red levels need training; dashed means the level isn't loaded. Use Quest Helper in RuneLite for how to do each quest.</p>`;
+  $("route").innerHTML = h;
+}
+const render = () => { renderList(); renderRoute(); renderAcct(); };
+
+function renderAcct() {
+  const a = st.account, src = a.sources[a.sources.length - 1];
+  const n = Object.keys(a.levels).length, d = Object.keys(a.done).length;
+  $("acctLine").textContent = n || d ? `${n} levels, ${d} quests done${src ? ` · from ${src.kind}, ${new Date(src.at).toLocaleDateString()}` : ""}` : "No account loaded: everything shows as locked.";
+}
+
+function openDlg() {
+  const n = $("rsn").value.trim() || st.account.rsn || "", u = encodeURIComponent(n);
+  $("hsLink").href = `https://secure.runescape.com/m=hiscore_oldschool/index_lite.json?player=${u}`;
+  $("wsLink").href = `https://sync.runescape.wiki/runelite/player/${u}/STANDARD`;
+  $("lv").innerHTML = Planner.SKILLS.map((k) => `<label>${k}<input type="number" min="1" max="99" id="lv-${k}" data-k="${k}" value="${st.account.levels[k] ?? ""}"></label>`).join("");
+  $("qpIn").value = st.account.qp ?? ""; $("kudosIn").value = st.account.kudos ?? ""; $("ironIn").checked = !!st.account.ironman;
+  $("msg").textContent = ""; $("msg").className = "msg"; $("paste").value = "";
+  try { $("dlg").showModal(); } catch (e) { $("dlg").setAttribute("open", ""); }
+}
+const closeDlg = () => { try { $("dlg").close(); } catch (e) { $("dlg").removeAttribute("open"); } };
+
+function boot() {
+  goals = buildGoals(); loadState();
+  $("rsn").value = st.account.rsn || "JonzaX";
+  const q = data.meta.quests, b = data.meta.bosses, pr = data.meta.prices;
+  $("credits").innerHTML = `<p>Quest requirements from <a href="https://github.com/Zoinkwiz/quest-helper" target="_blank" rel="noopener">Quest Helper</a> (BSD 2-Clause, © Zoinkwiz and contributors) at commit ${esc(q.source.commit.slice(0, 7))}, checked against the OSRS Wiki. Bosses, drops and recipes from the <a href="https://oldschool.runescape.wiki" target="_blank" rel="noopener">Old School RuneScape Wiki</a> (CC BY-NC-SA 3.0), ${esc(new Date(b.generated).toLocaleDateString())}. Prices from the Wiki's real-time prices API, ${esc(new Date(pr.generated).toLocaleString())}. Quest names from RuneLite. Not affiliated with Jagex.</p>`;
+  render();
+}
+
+$("dataBtn").addEventListener("click", () => { const n = $("rsn").value.trim(); if (n) st.account.rsn = n; openDlg(); });
+$("parseBtn").addEventListener("click", () => {
+  const t = $("paste").value.trim(); let res = null;
+  if (t) { res = Account.parse(t, data, st.account); st.account = res.account; }
+  document.querySelectorAll("#lv input").forEach((i) => { const v = parseInt(i.value, 10); if (v >= 1 && v <= 99) st.account.levels[i.dataset.k] = v; });
+  const qp = parseInt($("qpIn").value, 10); st.account.qp = qp >= 0 ? qp : null;
+  const ku = parseInt($("kudosIn").value, 10); st.account.kudos = ku >= 0 ? ku : null;
+  st.account.ironman = $("ironIn").checked;
+  if (!t) st.account.sources.push({ kind: "levels entered by hand", at: new Date().toISOString() });
+  save(); render();
+  const warn = res && res.warnings.length;
+  $("msg").className = warn && !res.summary.length ? "msg warn" : "msg";
+  $("msg").textContent = res ? (res.summary.length ? "Loaded " + res.summary.join(", ") + ". " : "") + res.warnings.join(" ") : "Saved your levels.";
+  if (!warn) setTimeout(closeDlg, 900);
+});
+$("resetBtn").addEventListener("click", () => { st.account = Account.emptyAccount(); save(); render(); closeDlg(); });
+$("list").addEventListener("click", (e) => { const b = e.target.closest("button[data-g]"); if (!b) return; st.goal = b.dataset.g; save(); render(); if (matchMedia("(max-width:820px)").matches) $("route").scrollIntoView({ behavior: "smooth" }); });
+document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.cat = b.dataset.cat; save(); renderList(); });
+$("q").addEventListener("input", renderList);
+$("route").addEventListener("change", (e) => { const c = e.target.closest("input[data-q]"); if (!c) return; if (c.checked) st.account.done[c.dataset.q] = true; else delete st.account.done[c.dataset.q]; save(); render(); });
+
+const files = ["quests", "bosses", "items", "prices"];
+Promise.all(files.map((f) => fetch(`data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f + ".json: " + r.status); return r.json(); })))
+  .then(([q, b, i, p]) => { data = { quests: q.quests, bosses: b.bosses, items: i.items, prices: p.prices, meta: { quests: q, bosses: b, prices: p } }; boot(); })
+  .catch((e) => { $("route").innerHTML = `<p class="empty">Couldn't load the planner's data (${esc(e.message)}).</p>`; });
+}
+</script>
+</body>
+</html>
