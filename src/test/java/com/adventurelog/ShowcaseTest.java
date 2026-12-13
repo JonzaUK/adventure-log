@@ -209,6 +209,20 @@ public class ShowcaseTest
 				throw new RuntimeException(e);
 			}
 		});
+		SwingUtilities.invokeAndWait(() -> {
+			WindowPreviewTest.click(p[0], "Slayer");
+			layout(p[0]);
+			BufferedImage img = new BufferedImage(242, 760, BufferedImage.TYPE_INT_RGB);
+			p[0].paint(img.getGraphics());
+			try
+			{
+				ImageIO.write(img, "png", new File(dir, "5-sidebar-slayer.png"));
+			}
+			catch (Exception e)
+			{
+				throw new RuntimeException(e);
+			}
+		});
 
 		// the on-screen box: the next quest, and a training step with live XP bars
 		Route r = planner.planQuest("DRAGON_SLAYER_II", a, PlannerTest.price);

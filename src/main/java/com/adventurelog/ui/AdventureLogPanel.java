@@ -19,12 +19,10 @@ import java.util.TreeMap;
 import java.util.function.ToLongFunction;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
-import javax.swing.JComboBox;
 import javax.swing.JEditorPane;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.DocumentEvent;
@@ -32,7 +30,6 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
-import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.util.LinkBrowser;
 
@@ -54,8 +51,12 @@ public class AdventureLogPanel extends PluginPanel
 	private final DefaultListModel<Goal> goalModel = new DefaultListModel<>();
 	private final JList<Goal> goals = new JList<>(goalModel);
 	private final JEditorPane route = html();
-	private final JComboBox<String> taskBox = new JComboBox<>();
-	private final JComboBox<String> styleBox = new JComboBox<>();
+	private final JTextField taskSearch = new JTextField();
+	private final DefaultListModel<String> taskModel = new DefaultListModel<>();
+	private final JList<String> taskList = new JList<>(taskModel);
+	private final JPanel styleRow = new JPanel(new GridLayout(0, 2, 3, 3));
+	/** The gear style picked on the Slayer tab, or null for the suggested one. */
+	private String style;
 	private final JEditorPane slayer = html();
 	private final List<Goal> allGoals = new ArrayList<>();
 
@@ -123,41 +124,57 @@ public class AdventureLogPanel extends PluginPanel
 		this.advisor = advisor;
 		this.config = config;
 		this.price = price;
-		setLayout(new BorderLayout());
-		setBackground(ColorScheme.DARK_GRAY_COLOR);
+		// the same look as the pop-out window: stone tabs and buttons, dark cards, the game's fonts
+		setLayout(new BorderLayout(0, 6));
+		setBackground(Ui.BG);
+		setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
 
 		buildGoals();
-		JPanel goalTab = new JPanel(new BorderLayout(0, 4));
-		goalTab.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+		JPanel goalTab = new JPanel(new BorderLayout(0, 6));
+		goalTab.setOpaque(false);
+		goalTab.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
 		search.setToolTipText("Search quests, bosses, items and diaries");
+		Osrs.field(search);
 		goals.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		goals.setVisibleRowCount(8);
-		JScrollPane goalScroll = new JScrollPane(goals);
-		goalScroll.setPreferredSize(new Dimension(0, 150));
+		goals.setVisibleRowCount(7);
+		listLook(goals);
+		JScrollPane goalScroll = Osrs.scroll(new JScrollPane(goals));
+		goalScroll.setPreferredSize(new Dimension(0, 140));
 		JPanel top = new JPanel(new BorderLayout(0, 4));
+		top.setOpaque(false);
 		top.add(search, BorderLayout.NORTH);
 		top.add(goalScroll, BorderLayout.CENTER);
 		goalTab.add(top, BorderLayout.NORTH);
-		goalTab.add(new JScrollPane(route), BorderLayout.CENTER);
+		goalTab.add(Osrs.scroll(new JScrollPane(route)), BorderLayout.CENTER);
 
-		JPanel slayerTab = new JPanel(new BorderLayout(0, 4));
-		slayerTab.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
-		JPanel boxes = new JPanel(new GridLayout(2, 1, 0, 4));
-		taskBox.addItem(AUTO);
-		new TreeMap<>(data.tasks).keySet().forEach(taskBox::addItem);
-		boxes.add(taskBox);
-		boxes.add(styleBox);
-		slayerTab.add(boxes, BorderLayout.NORTH);
-		slayerTab.add(new JScrollPane(slayer), BorderLayout.CENTER);
+		JPanel slayerTab = new JPanel(new BorderLayout(0, 6));
+		slayerTab.setOpaque(false);
+		slayerTab.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
+		taskSearch.setToolTipText("Search Slayer tasks");
+		Osrs.field(taskSearch);
+		fillTasks();
+		taskList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		taskList.setVisibleRowCount(5);
+		listLook(taskList);
+		taskList.setSelectedIndex(0);
+		JScrollPane taskScroll = Osrs.scroll(new JScrollPane(taskList));
+		taskScroll.setPreferredSize(new Dimension(0, 100));
+		styleRow.setOpaque(false);
+		JPanel picks = new JPanel(new BorderLayout(0, 4));
+		picks.setOpaque(false);
+		picks.add(taskSearch, BorderLayout.NORTH);
+		picks.add(taskScroll, BorderLayout.CENTER);
+		picks.add(styleRow, BorderLayout.SOUTH);
+		slayerTab.add(picks, BorderLayout.NORTH);
+		slayerTab.add(Osrs.scroll(new JScrollPane(slayer)), BorderLayout.CENTER);
 
-		JTabbedPane tabs = new JTabbedPane();
-		tabs.addTab("Goals", goalTab);
-		tabs.addTab("Slayer", slayerTab);
+		Osrs.Tabs tabs = new Osrs.Tabs();
+		tabs.addTab("Goals", null, goalTab);
+		tabs.addTab("Slayer", null, slayerTab);
 		add(tabs, BorderLayout.CENTER);
 
-		javax.swing.JButton pop = new javax.swing.JButton("Open in window");
-		pop.setToolTipText("A larger view with item icons and an equipment screen for each gear set");
-		pop.setFocusPainted(false);
+		Osrs.StoneButton pop = Osrs.button("Open in window");
+		pop.setToolTipText("A larger view with item icons, an equipment screen for each gear set, and the Bosses tab");
 		pop.addActionListener(e -> actions.openWindow());
 		add(pop, BorderLayout.NORTH);
 
@@ -189,17 +206,29 @@ public class AdventureLogPanel extends PluginPanel
 				}
 			}
 		});
-		taskBox.addActionListener(e -> {
-			if (!filling)
+		taskList.addListSelectionListener(e -> {
+			if (!e.getValueIsAdjusting() && !filling)
 			{
+				style = null;
 				fillStyles();
 				showSlayer();
 			}
 		});
-		styleBox.addActionListener(e -> {
-			if (!filling)
+		taskSearch.getDocument().addDocumentListener(new DocumentListener()
+		{
+			public void insertUpdate(DocumentEvent e)
 			{
-				showSlayer();
+				fillTasks();
+			}
+
+			public void removeUpdate(DocumentEvent e)
+			{
+				fillTasks();
+			}
+
+			public void changedUpdate(DocumentEvent e)
+			{
+				fillTasks();
 			}
 		});
 		filter();
@@ -215,10 +244,12 @@ public class AdventureLogPanel extends PluginPanel
 		taskArea = area;
 		if (jumpToTask)
 		{
-			taskBox.setSelectedItem(AUTO);
+			taskSearch.setText("");
+			taskList.setSelectedValue(AUTO, true);
 		}
+		taskList.repaint();
 		showRoute();
-		if (AUTO.equals(taskBox.getSelectedItem()))
+		if (AUTO.equals(taskList.getSelectedValue()))
 		{
 			fillStyles();
 		}
@@ -477,12 +508,14 @@ public class AdventureLogPanel extends PluginPanel
 			{
 				h.append("<p class=dim>About ").append(Ui.hours(jy.trainHours)).append(" of training at efficient rates (Wise Old Man); most players take longer.</p>");
 			}
-			h.append("<ol>");
+			int n = 1;
 			for (Route.Step st : jy.steps)
 			{
-				h.append("<li>").append(stepHtml(st)).append("</li>");
+				boolean train = st.quest == null && st.boss == null && st.item == null;
+				h.append("<div class=").append(train ? "trainstep" : "step").append("><span class=num>").append(n++).append(".</span> ")
+					.append(stepHtml(st)).append("</div>");
 			}
-			h.append("</ol>");
+
 		}
 		if (!jy.stuck.isEmpty())
 		{
@@ -542,26 +575,86 @@ public class AdventureLogPanel extends PluginPanel
 
 	private String selectedTask()
 	{
-		Object sel = taskBox.getSelectedItem();
-		return AUTO.equals(sel) ? currentTask : (String) sel;
+		String sel = taskList.getSelectedValue();
+		return sel == null || AUTO.equals(sel) ? currentTask : sel;
 	}
 
-	private void fillStyles()
+	/** The task list, filtered by the search box; "Current task" always stays first. */
+	private void fillTasks()
 	{
 		filling = true;
-		Object keep = styleBox.getSelectedItem();
-		styleBox.removeAllItems();
-		styleBox.addItem("Suggested style");
-		GameData.SlayerTask t = advisor.find(selectedTask());
-		if (t != null)
+		String keep = taskList.getSelectedValue();
+		String q = taskSearch.getText().trim().toLowerCase(Locale.ROOT);
+		taskModel.clear();
+		taskModel.addElement(AUTO);
+		new TreeMap<>(data.tasks).keySet().stream().filter(t -> q.isEmpty() || t.toLowerCase(Locale.ROOT).contains(q)).forEach(taskModel::addElement);
+		if (keep != null && taskModel.contains(keep))
 		{
-			t.styles.forEach(s -> styleBox.addItem(s.style));
+			taskList.setSelectedValue(keep, true);
 		}
-		if (keep != null)
+		else if (!q.isEmpty() && taskModel.size() > 1)
 		{
-			styleBox.setSelectedItem(keep);
+			filling = false;
+			taskList.setSelectedIndex(1);
+			return;
 		}
 		filling = false;
+	}
+
+	/** One stone button per gear style the Wiki suggests for the task. */
+	private void fillStyles()
+	{
+		styleRow.removeAll();
+		GameData.SlayerTask t = advisor.find(selectedTask());
+		if (t != null && t.styles.size() > 1)
+		{
+			javax.swing.ButtonGroup g = new javax.swing.ButtonGroup();
+			for (GameData.GearStyle sg : t.styles)
+			{
+				Osrs.StoneButton b = Osrs.toggle(sg.style.replaceAll(" \\(.*\\)$", ""), null, sg.style.equals(style));
+				b.setFont(Ui.small());
+				b.setToolTipText(sg.style);
+				b.addActionListener(e -> {
+					style = sg.style;
+					showSlayer();
+				});
+				g.add(b);
+				styleRow.add(b);
+			}
+		}
+		styleRow.revalidate();
+		styleRow.repaint();
+	}
+
+	/** Lists drawn like the window's: dark cards, the game's font, gold when picked. */
+	private void listLook(JList<?> list)
+	{
+		list.setBackground(Ui.CARD);
+		list.setCellRenderer(new javax.swing.DefaultListCellRenderer()
+		{
+			@Override
+			public java.awt.Component getListCellRendererComponent(JList<?> l, Object value, int index, boolean sel, boolean focus)
+			{
+				javax.swing.JLabel c = (javax.swing.JLabel) super.getListCellRendererComponent(l, value, index, sel, focus);
+				String text = String.valueOf(value);
+				if (AUTO.equals(text))
+				{
+					text = "<html><b>Current task</b>" + (currentTask != null ? " <font color='#958B7A'>" + esc(currentTask) + "</font>" : "") + "</html>";
+				}
+				else if (value instanceof Goal)
+				{
+					Goal g = (Goal) value;
+					java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(.*) \\((quest|miniquest|boss|item)\\)$").matcher(g.label);
+					text = m.matches() ? "<html>" + esc(m.group(1)) + " <font color='#958B7A'>" + m.group(2) + "</font></html>" : g.label;
+				}
+				c.setText(text);
+				c.setFont(Ui.small());
+				c.setBorder(BorderFactory.createEmptyBorder(2, 5, 2, 5));
+				c.setBackground(sel ? Ui.CARD_HI : Ui.CARD);
+				c.setForeground(sel ? Ui.GOLD : Ui.TEXT);
+				return c;
+			}
+		});
 	}
 
 	private void showSlayer()
@@ -582,12 +675,10 @@ public class AdventureLogPanel extends PluginPanel
 			mapPlaces(null, new ArrayList<>());
 			return;
 		}
-		Object st = styleBox.getSelectedItem();
-		String style = st == null || "Suggested style".equals(st) ? null : (String) st;
 		SlayerAdvisor.Advice ad = advisor.advise(t, account, style, config.gearBudget() * 1000L, price);
 		StringBuilder h = new StringBuilder();
 		h.append("<h2>").append(esc(t.name)).append("</h2>");
-		boolean current = name.equals(currentTask) && AUTO.equals(taskBox.getSelectedItem());
+		boolean current = name.equals(currentTask) && AUTO.equals(taskList.getSelectedValue());
 		if (current)
 		{
 			h.append("<p class=dim>Your current task").append(taskArea != null ? ", assigned in <b>" + esc(taskArea) + "</b>" : "").append("</p>");
@@ -817,17 +908,25 @@ public class AdventureLogPanel extends PluginPanel
 		p.setEditable(false);
 		HTMLEditorKit kit = new HTMLEditorKit();
 		StyleSheet css = kit.getStyleSheet();
-		css.addRule("body { font-family: sans-serif; font-size: 10px; color: #c8c8c8; background: #282828; margin: 4px; }");
-		css.addRule("h2 { font-size: 12px; color: #ff981f; margin: 2px 0; }");
-		css.addRule("h3 { font-size: 11px; color: #e8c66a; margin: 8px 0 2px 0; }");
-		css.addRule("a { color: #6ab0ff; }");
-		css.addRule(".ok { color: #6fcf6f; } .bad { color: #e07060; } .dim { color: #8c8c8c; } .gold { color: #ffb83f; }");
-		css.addRule(".next { color: #ffffff; background: #3c3226; padding: 4px; }");
-		css.addRule("td, th { font-size: 9px; padding: 1px 2px; vertical-align: top; } th { color: #e8c66a; text-align: left; }");
+		// the text takes the pane's font (the game's small font); colours are the window's
+		css.addRule("body { color: #D8D2C4; background: #2B2620; margin: 6px; }");
+		css.addRule("h2 { color: #FF981F; margin: 2px 0 4px 0; font-weight: bold; }");
+		css.addRule("h3 { color: #E8C66A; margin: 10px 0 3px 0; font-weight: bold; }");
+		css.addRule("p, li, div { color: #D8D2C4; } p { margin: 3px 0; }");
+		css.addRule("a { color: #7FB8FF; }");
+		css.addRule(".ok { color: #6FCF6F; } .bad { color: #E07060; } .dim { color: #958B7A; } .gold { color: #FF981F; }");
+		css.addRule(".next { color: #FFFFFF; background: #3A3228; padding: 5px; border-left: 3px solid #FF981F; margin: 6px 0; }");
+		css.addRule("td, th { color: #D8D2C4; padding: 1px 3px; vertical-align: top; } th { color: #E8C66A; text-align: left; }");
+		css.addRule(".step { background: #332C24; padding: 3px 4px; margin: 0 0 2px 0; border-left: 2px solid #4A3F30; }");
+		css.addRule(".trainstep { background: #3A3228; padding: 3px 4px; margin: 0 0 2px 0; border-left: 2px solid #FF981F; }");
+		css.addRule(".num { color: #958B7A; }");
 		css.addRule("ul, ol { margin-left: 14px; margin-top: 2px; }");
 		css.addRule(".slot { margin: 3px 0; }");
 		p.setEditorKit(kit);
-		p.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		p.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+		p.setFont(Ui.small());
+		p.setBackground(Ui.CARD);
+		p.setForeground(Ui.TEXT);
 		p.addHyperlinkListener(e -> {
 			if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED && e.getURL() != null && e.getURL().getProtocol().startsWith("http"))
 			{
