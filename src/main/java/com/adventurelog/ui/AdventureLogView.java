@@ -81,6 +81,11 @@ public class AdventureLogView extends JPanel
 	private final JPanel slayerBody = Ui.column();
 	private final Osrs.Tabs tabs = new Osrs.Tabs();
 	private final Map<String, ImageIcon> iconCache = new HashMap<>();
+	/** Whether each goal is already within reach, worked out once per account update. */
+	private final Map<Goal, Boolean> readyCache = new HashMap<>();
+	private String category = "all";
+	/** Told which goal is picked, so the plugin can remember it. */
+	public java.util.function.Consumer<String> onGoal = g -> { };
 
 	private Account account = new Account();
 	private String currentTask;
@@ -286,7 +291,9 @@ public class AdventureLogView extends JPanel
 			{
 				JLabel l = (JLabel) super.getListCellRendererComponent(list, value, index, sel, focus);
 				Goal g = (Goal) value;
-				l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font></html>");
+				boolean ok = !account.levels.isEmpty() && ready(g);
+				l.setText("<html>" + Ui.esc(g.name) + " <font color='#958B7A'>" + g.kind + "</font>"
+					+ (account.levels.isEmpty() ? "" : ok ? " <font color='#6FCF6F'>· Ready</font>" : " <font color='#C0604F'>· Locked</font>") + "</html>");
 				l.setFont(Ui.body());
 				l.setIcon("item".equals(g.kind) ? itemIcon(g.key, goals::repaint) : null);
 				l.setIconTextGap(6);
@@ -303,7 +310,54 @@ public class AdventureLogView extends JPanel
 			}
 		});
 		filter();
-		return sideList(search, goals);
+		JPanel top = new JPanel(new BorderLayout(0, 6));
+		top.setOpaque(false);
+		top.add(search, BorderLayout.NORTH);
+		JPanel cats = new JPanel(new GridLayout(1, 0, 2, 0));
+		cats.setOpaque(false);
+		ButtonGroup cg = new ButtonGroup();
+		String[][] kinds = {{"all", "All"}, {"quest", "Quests"}, {"boss", "Bosses"}, {"item", "Items"}, {"diary", "Diaries"}};
+		for (String[] k : kinds)
+		{
+			JToggleButton b = Osrs.toggle(k[1], null, k[0].equals(category));
+			b.setFont(Ui.small());
+			b.setBorder(BorderFactory.createEmptyBorder(4, 2, 4, 2));
+			b.addActionListener(e -> {
+				category = k[0];
+				filter();
+			});
+			cg.add(b);
+			cats.add(b);
+		}
+		top.add(cats, BorderLayout.CENTER);
+		return sideList(top, goals);
+	}
+
+	private Route plan(Goal g)
+	{
+		return "boss".equals(g.kind) ? planner.planBoss(g.key, account, price)
+			: "item".equals(g.kind) ? planner.planItem(g.key, account, price) : planner.planQuest(g.key, account, price);
+	}
+
+	private static boolean met(Route r)
+	{
+		return r.todo().isEmpty() && r.skills.stream().allMatch(Route.SkillNeed::met) && (r.qp == null || r.qp.met())
+			&& (r.combat == null || r.combat.met()) && r.others.stream().allMatch(o -> o.met || !o.blocking)
+			&& r.steps.isEmpty() && r.kills.isEmpty();
+	}
+
+	private boolean ready(Goal g)
+	{
+		return readyCache.computeIfAbsent(g, k -> {
+			try
+			{
+				return met(plan(k));
+			}
+			catch (RuntimeException e)
+			{
+				return false;
+			}
+		});
 	}
 
 	private void filter()
@@ -316,7 +370,7 @@ public class AdventureLogView extends JPanel
 			{
 				break;
 			}
-			if (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q))
+			if (("all".equals(category) || category.equals(g.kind)) && (q.isEmpty() || g.name.toLowerCase(Locale.ROOT).contains(q)))
 			{
 				goalModel.addElement(g);
 			}
@@ -344,8 +398,8 @@ public class AdventureLogView extends JPanel
 			refresh(routeBody);
 			return;
 		}
-		Route r = "boss".equals(g.kind) ? planner.planBoss(g.key, account, price)
-			: "item".equals(g.kind) ? planner.planItem(g.key, account, price) : planner.planQuest(g.key, account, price);
+		onGoal.accept(g.name);
+		Route r = plan(g);
 
 		JPanel head = Ui.row(8);
 		if ("item".equals(g.kind))
@@ -357,8 +411,17 @@ public class AdventureLogView extends JPanel
 		routeBody.add(head);
 
 		List<Route.QuestStep> todo = r.todo();
-		boolean met = todo.isEmpty() && r.skills.stream().allMatch(Route.SkillNeed::met) && (r.qp == null || r.qp.met())
-			&& (r.combat == null || r.combat.met()) && r.others.stream().allMatch(o -> o.met || !o.blocking);
+		boolean met = met(r);
+		routeBody.add(summary(r, todo));
+		long buy = "item".equals(g.kind) && !account.ironman ? price.applyAsLong(g.key) : -1;
+		if (buy > 0)
+		{
+			JPanel quick = Ui.card(Ui.PARCHMENT);
+			quick.add(Ui.label("<html><b>Quickest route:</b> buy it for about " + Ui.gp(buy) + " on the Grand Exchange."
+				+ (account.owns(g.key) ? " You already have one." : "") + " The steps below are for getting it yourself.</html>", Ui.body(), Ui.TEXT));
+			routeBody.add(quick);
+			routeBody.add(Ui.gap(6));
+		}
 		JPanel next = Ui.card(met ? Ui.OK : Ui.GOLD);
 		next.setBackground(Ui.CARD_HI);
 		if (met)
@@ -410,12 +473,24 @@ public class AdventureLogView extends JPanel
 			routeBody.add(grid);
 		}
 
-		if (!todo.isEmpty())
+		if (!r.quests.isEmpty())
 		{
-			routeBody.add(Ui.section("Quests in order (" + todo.size() + ")"));
+			int doneN = r.quests.size() - todo.size();
+			routeBody.add(Ui.section("Quests in order (" + todo.size() + " left" + (doneN > 0 ? ", " + doneN + " done" : "") + ")"));
 			int i = 1;
-			for (Route.QuestStep q : todo)
+			for (Route.QuestStep q : r.quests)
 			{
+				if (q.done)
+				{
+					JPanel row = Ui.card(new Color(0x2F4A2F));
+					JPanel line = Ui.row(6);
+					line.add(Ui.label("✓", Ui.body(), Ui.OK));
+					line.add(Ui.label(q.name, Ui.body(), Ui.DIM));
+					row.add(line);
+					routeBody.add(row);
+					routeBody.add(Ui.gap(3));
+					continue;
+				}
 				JPanel row = Ui.card(q.ready ? Ui.OK : Ui.EDGE);
 				JPanel line = Ui.row(6);
 				line.add(Ui.label(i++ + ".", Ui.body(), Ui.DIM));
@@ -485,6 +560,64 @@ public class AdventureLogView extends JPanel
 			r.choices.forEach(c -> routeBody.add(Ui.label("Chose the closest of: " + c, Ui.small(), Ui.DIM)));
 		}
 		refresh(routeBody);
+	}
+
+	/** The prototype's summary: quests left, levels to train, bosses to kill and how far along the route you are. */
+	private JPanel summary(Route r, List<Route.QuestStep> todo)
+	{
+		long levelsLeft = r.skills.stream().filter(sk -> !sk.met()).count();
+		int total = r.quests.size() + r.skills.size() + r.steps.size();
+		int got = r.quests.size() - todo.size() + (int) (r.skills.size() - levelsLeft)
+			+ (int) r.steps.stream().filter(st -> account.owns(st.item)).count();
+		int pct = total == 0 ? 100 : Math.round(got * 100f / total);
+		JPanel out = Ui.column();
+		JPanel tiles = new JPanel(new GridLayout(1, 0, 8, 0));
+		tiles.setOpaque(false);
+		tiles.setAlignmentX(Component.LEFT_ALIGNMENT);
+		tiles.add(stat(String.valueOf(todo.size()), todo.size() == 1 ? "quest left" : "quests left"));
+		tiles.add(stat(String.valueOf(levelsLeft), levelsLeft == 1 ? "level to train" : "levels to train"));
+		if (!r.kills.isEmpty())
+		{
+			tiles.add(stat(String.valueOf(r.kills.size()), r.kills.size() == 1 ? "boss to kill" : "bosses to kill"));
+		}
+		tiles.add(stat(pct + "%", "of the way there"));
+		out.add(tiles);
+		out.add(Ui.gap(6));
+		JPanel bar = new JPanel()
+		{
+			@Override
+			protected void paintComponent(java.awt.Graphics g)
+			{
+				int w = getWidth();
+				int h = getHeight();
+				g.setColor(Osrs.TRACK);
+				g.fillRect(0, 0, w, h);
+				// the game's progress bars: green over red
+				g.setColor(new Color(0x8A1E12));
+				g.fillRect(1, 1, w - 2, h - 2);
+				g.setColor(new Color(0x2E8B2E));
+				g.fillRect(1, 1, (w - 2) * pct / 100, h - 2);
+				g.setColor(Color.BLACK);
+				g.drawRect(0, 0, w - 1, h - 1);
+			}
+		};
+		bar.setPreferredSize(new Dimension(10, 10));
+		bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 10));
+		bar.setAlignmentX(Component.LEFT_ALIGNMENT);
+		bar.setToolTipText(pct + "% of the quests, levels and items on this route are done");
+		out.add(bar);
+		out.add(Ui.gap(8));
+		return out;
+	}
+
+	private JPanel stat(String big, String what)
+	{
+		JPanel t = new JPanel(new GridLayout(2, 1));
+		t.setBackground(Ui.CARD);
+		t.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.EDGE), BorderFactory.createEmptyBorder(4, 10, 4, 10)));
+		t.add(Ui.label(big, Ui.title(), Ui.GOLD));
+		t.add(Ui.label(what, Ui.small(), Ui.DIM));
+		return t;
 	}
 
 	private JPanel levelTile(BufferedImage icon, String name, int have, int need, String why)
@@ -933,6 +1066,7 @@ public class AdventureLogView extends JPanel
 	public void update(Account a, String task, String area)
 	{
 		account = a;
+		readyCache.clear();
 		boolean taskChanged = task != null ? !task.equals(currentTask) : currentTask != null;
 		currentTask = task;
 		taskArea = area;
@@ -944,6 +1078,7 @@ public class AdventureLogView extends JPanel
 		{
 			return;
 		}
+		goals.repaint();
 		showRoute();
 		if (taskChanged || AUTO.equals(tasks.getSelectedValue()))
 		{

@@ -35,7 +35,9 @@ The **Adventure Log** button in the sidebar opens two tabs:
   [Shortest Path](https://github.com/Skretzo/shortest-path) plugin if you have it installed.
 
 **Open in window** (top of the sidebar) opens the same planner in its own, larger window, with item
-and skill icons from the game. The Route planner tab shows the next step, level tiles, the quests in
+and skill icons from the game. The Route planner tab has the prototype's goal filters (All, Quests, Bosses, Items, Diaries) with a Ready or
+Locked mark on each goal, a summary of quests left, levels to train and how far along you are, the
+"buy it on the Grand Exchange" shortcut for items, the next step, level tiles, the quests in
 order and the items with their icons and prices. The Slayer tab shows an equipment-screen view of the
 suggested set: switch between **Yours**, **Budget** and **Best**, hover a slot for its price and what
 it needs, and compare the three sets' DPS side by side. Pictures: `./gradlew test` saves them to

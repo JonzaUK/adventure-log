@@ -242,6 +242,12 @@ public class AdventureLogPlugin extends Plugin implements PanelActions
 		{
 			view = new AdventureLogView(data, planner, advisor, config, this::price, this);
 			view.update(account, task, taskArea);
+			String last = configManager.getConfiguration(AdventureLogConfig.GROUP, "lastGoal");
+			if (last != null)
+			{
+				view.selectGoal(last);
+			}
+			view.onGoal = g -> configManager.setConfiguration(AdventureLogConfig.GROUP, "lastGoal", g);
 			window = AdventureLogView.frame(view, icon());
 		}
 		view.showTab(0);
