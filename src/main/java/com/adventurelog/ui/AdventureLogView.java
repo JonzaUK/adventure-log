@@ -269,6 +269,13 @@ public class AdventureLogView extends JPanel
 		// items a quest unlocks for wearing are goals too (e.g. the dragon scimitar)
 		java.util.Set<String> listed = new java.util.HashSet<>();
 		allGoals.forEach(g -> listed.add(g.name));
+		// and items a quest gives or lets you buy (e.g. Barrows gloves)
+		planner.rewardItemNames().forEach(n -> {
+			if (listed.add(n))
+			{
+				allGoals.add(new Goal("item", n, n));
+			}
+		});
 		data.wearQuests.keySet().forEach(n -> {
 			if (listed.add(n))
 			{
@@ -638,7 +645,11 @@ public class AdventureLogView extends JPanel
 				line.add(Ui.label((s.qty > 1 ? s.qty + " × " : "") + s.item, Ui.body(), Ui.TEXT));
 				if (s.from != null)
 				{
-					line.add(Ui.label("from " + s.from, Ui.body(), Ui.DIM));
+					line.add(Ui.label(("claim".equals(s.how) || "reward".equals(s.how) ? "after " : "from ") + s.from, Ui.body(), Ui.DIM));
+				}
+				if (s.note != null)
+				{
+					row.setToolTipText(s.note);
 				}
 				long p = price.applyAsLong(s.item);
 				if ("buy".equals(s.how) && p > 0)

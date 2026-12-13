@@ -265,6 +265,13 @@ public class AdventureLogPanel extends PluginPanel
 		});
 		java.util.Set<String> listed = new java.util.HashSet<>();
 		allGoals.forEach(g -> listed.add(g.kind + ":" + g.key));
+		// and items a quest gives or lets you buy (e.g. Barrows gloves)
+		planner.rewardItemNames().forEach(n -> {
+			if (listed.add("item:" + n))
+			{
+				allGoals.add(new Goal("item", n, n + " (item)"));
+			}
+		});
 		data.wearQuests.keySet().forEach(n -> {
 			if (listed.add("item:" + n))
 			{
@@ -393,7 +400,8 @@ public class AdventureLogPanel extends PluginPanel
 			for (Route.ItemStep s : r.steps)
 			{
 				h.append("<li>").append(s.how.substring(0, 1).toUpperCase(Locale.ROOT)).append(s.how.substring(1)).append(' ')
-					.append(s.qty > 1 ? s.qty + " &times; " : "").append(esc(s.item)).append(s.from != null ? " from " + esc(s.from) : "");
+					.append(s.qty > 1 ? s.qty + " &times; " : "").append(esc(s.item)).append(s.from != null ? ("claim".equals(s.how) || "reward".equals(s.how) ? " after " : " from ") + esc(s.from) : "")
+					.append(s.note != null ? "<br><span class=dim>" + esc(s.note) + "</span>" : "");
 				long p = price.applyAsLong(s.item);
 				if ("buy".equals(s.how) && p > 0)
 				{

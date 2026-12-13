@@ -219,8 +219,10 @@ public class Route
 	public static class ItemStep
 	{
 		public String item;
-		public String how; // make, drop, buy, obtain
+		public String how; // make, drop, buy, obtain, reward (given by a quest), claim (bought or taken after a quest)
 		public String from;
+		/** For quest rewards: how the Wiki words it. */
+		public String note;
 		public int qty;
 		public String why;
 	}

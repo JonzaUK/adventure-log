@@ -75,9 +75,18 @@ public class GameData
 		public List<String> xpChoices = Collections.emptyList();
 		/** Lamps, tomes and rewards where you pick the skill. */
 		public List<Lamp> lamps = Collections.emptyList();
+		/** Items the quest gives (how "reward") or lets you buy afterwards (how "buy"), as the Wiki's rewards box words them. */
+		public List<RewardItem> rewardItems = Collections.emptyList();
 		public boolean hidden;
 		public List<String> variants;
 		public List<Req> requires = Collections.emptyList();
+	}
+
+	public static class RewardItem
+	{
+		public String name;
+		public String how;
+		public String text;
 	}
 
 	/** count x xp, each in one of skills ("any" for any skill) at minLevel or above. */

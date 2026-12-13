@@ -345,4 +345,20 @@ public class PlannerTest
 		planner.planQuest("MONKEY_MADNESS_I", a, price).todo().forEach(q -> union.add(q.name));
 		assertEquals(union.size(), r.todo().size());
 	}
+
+	/** Items a quest gives, or lets you buy afterwards, are goals whose route is that quest. */
+	@Test
+	public void questRewardItemsAreGoals()
+	{
+		Account a = fresh(true);
+		assertTrue(planner.rewardItemNames().contains("Barrows gloves"));
+		Route gloves = planner.planItem("Barrows gloves", a, price);
+		assertTrue(gloves.todo().stream().anyMatch(q -> q.name.contains("Recipe for Disaster") && q.name.contains("Finale")
+			|| q.key.equals("RECIPE_FOR_DISASTER_FINALE")));
+		Route.ItemStep st = gloves.steps.get(gloves.steps.size() - 1);
+		assertEquals("claim", st.how);
+		Route ava = planner.planItem("Ava's accumulator", a, price);
+		assertTrue(ava.todo().stream().anyMatch(q -> q.key.equals("ANIMAL_MAGNETISM")));
+		assertEquals("reward", ava.steps.get(0).how);
+	}
 }

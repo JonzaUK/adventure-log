@@ -1054,6 +1054,27 @@ public class Planner
 		return reqs;
 	}
 
+	/** Quests whose rewards include the item, from the Wiki's rewards boxes. */
+	public List<String> rewardQuests(String item)
+	{
+		if (rewardFrom == null)
+		{
+			Map<String, List<String>> m = new HashMap<>();
+			data.quests.forEach((k, q) -> q.rewardItems.forEach(ri -> m.computeIfAbsent(ri.name, x -> new ArrayList<>()).add(k)));
+			rewardFrom = m;
+		}
+		return rewardFrom.getOrDefault(item, Collections.emptyList());
+	}
+
+	/** Every quest reward item, for the goal list. */
+	public Set<String> rewardItemNames()
+	{
+		rewardQuests("");
+		return rewardFrom.keySet();
+	}
+
+	private volatile Map<String, List<String>> rewardFrom;
+
 	/** Quests that must be done to wear an item (from the generated data, both sources merged). */
 	public List<String> wearQuests(String item)
 	{
@@ -1270,6 +1291,13 @@ public class Planner
 			out.kills.add(name);
 		}
 
+		/** How far off a quest is: done ones first, then by how many of its requirements are unmet. */
+		int questUnmet(String key)
+		{
+			GameData.Quest q = data.quests.get(key);
+			return q == null ? 999 : done.contains(key) ? -1 : (int) q.requires.stream().filter(x -> !has(x)).count();
+		}
+
 		long unmet(String boss)
 		{
 			GameData.Boss b = data.bosses.get(boss);
@@ -1294,6 +1322,16 @@ public class Planner
 			if (depth > 0 && !dropsFromBoss && tradeable)
 			{
 				step.how = "buy";
+			}
+			else if (!tradeable && !rewardQuests(name).isEmpty())
+			{
+				// a quest gives it, or lets you buy it afterwards: do the closest such quest
+				String key = rewardQuests(name).stream().min(Comparator.comparingInt(this::questUnmet)).get();
+				addQuest(key, false);
+				GameData.RewardItem ri = data.quests.get(key).rewardItems.stream().filter(x -> x.name.equals(name)).findFirst().get();
+				step.how = "buy".equals(ri.how) ? "claim" : "reward";
+				step.from = data.quests.get(key).name;
+				step.note = ri.text;
 			}
 			else if (it != null && !it.recipes.isEmpty() && !(depth > 0 && dropsFromBoss))
 			{

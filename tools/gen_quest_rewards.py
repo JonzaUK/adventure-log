@@ -57,6 +57,48 @@ def rewards(text):
     return xp, choices
 
 
+LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
+# a reward line that only mentions an item, rather than giving it or letting you buy it
+NOT_GIVEN = re.compile(r"experience|Nightmare Zone|\bwield|\bwear\b|\bequip|ability to (?:use|craft|create|reforge|teleport|charge|have|make|turn|go|kill|do|upgrade|unlock|speak)"
+                       r"|teleport|drop from|\bsell\b|recharge|added to|turns? into|special attack", re.I)
+BUY = re.compile(r"\b(?:buy|purchase|chest|shop)", re.I)
+
+
+def reward_links(text):
+    """[(item page, line)] for links on reward lines that give an item or let you buy it."""
+    m = re.search(r"\|\s*rewards\s*=(.*?)(?:\n\|\s*\w+\s*=|\n\}\})", text, re.S)
+    if not m:
+        return []
+    out = []
+    for line in m.group(1).split("Unlocks:")[0].split("\n"):
+        if NOT_GIVEN.search(line):
+            continue
+        for l in LINK.findall(line):
+            l = l.strip()
+            out.append((l[0].upper() + l[1:], line))
+    return out
+
+
+def reward_items(found):
+    """Keep the linked pages that are wearable items you can't simply buy on the Grand Exchange."""
+    names = sorted({n for links in found.values() for n, _ in links})
+    wearable = set()
+    for i in range(0, len(names), 40):
+        cond = ",".join("{'page_name','%s'}" % n.replace("'", "\\'") for n in names[i:i + 40])
+        for r in wiki.bucket(f"bucket('infobox_bonuses').select('page_name').where(bucket.Or({cond})).limit(500).run()"):
+            wearable.add(r["page_name"])
+    tradeable = {m["name"].lower() for m in wiki.prices("mapping")}
+    out = {}
+    for key, links in found.items():
+        items = []
+        for n, line in links:
+            if n in wearable and n.lower() not in tradeable and n not in [x["name"] for x in items]:
+                items.append({"name": n, "how": "buy" if BUY.search(line) else "reward", "text": plain(line)})
+        if items:
+            out[key] = items
+    return out
+
+
 COMBAT = ["Attack", "Strength", "Defence", "Hitpoints", "Ranged", "Magic"]
 COUNT = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 NUM = r"(\d+|a|an|one|two|three|four|five|six)"
@@ -143,6 +185,7 @@ def main():
     qs = data["quests"]
     pages = list(titles(qs).items())
     found = 0
+    found_items = {}
     for i in range(0, len(pages), 50):
         batch = pages[i:i + 50]
         d = wiki.api(action="query", prop="revisions", rvprop="content", rvslots="main", redirects=1, titles="|".join(t for _, t in batch))
@@ -156,7 +199,9 @@ def main():
             key = by_title.get(norm.get(t, t))
             if not key:
                 continue
-            xp, choices = rewards(page["revisions"][0]["slots"]["main"]["*"])
+            text = page["revisions"][0]["slots"]["main"]["*"]
+            found_items[key] = reward_links(text)
+            xp, choices = rewards(text)
             q = qs[key]
             q.pop("xpReward", None)
             q.pop("xpChoices", None)
@@ -175,11 +220,17 @@ def main():
                 q["lamps"] = lamps
             if rest:
                 q["xpChoices"] = rest
+    items = reward_items(found_items)
+    for k, q in qs.items():
+        q.pop("rewardItems", None)
+        if k in items:
+            q["rewardItems"] = items[k]
     data["source"]["xpRewards"] = {"name": "Old School RuneScape Wiki: each quest's rewards", "licence": "CC BY-NC-SA 3.0"}
     json.dump(data, open(path, "w"), indent=1, ensure_ascii=False)
     print(f"added XP rewards to data/quests.json: {found} quests with fixed XP, "
           f"{sum(1 for q in qs.values() if q.get('lamps'))} with lamps or choice rewards the planner can spend, "
-          f"{sum(1 for q in qs.values() if q.get('xpChoices'))} with rewards left as text")
+          f"{sum(1 for q in qs.values() if q.get('xpChoices'))} with rewards left as text, "
+          f"{sum(len(v) for v in items.values())} reward items from {len(items)} quests")
 
 
 if __name__ == "__main__":
