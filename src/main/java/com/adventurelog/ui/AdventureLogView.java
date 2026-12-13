@@ -700,6 +700,33 @@ public class AdventureLogView extends JPanel
 			routeBody.add(quick);
 			routeBody.add(Ui.gap(6));
 		}
+		List<Object[]> parts = "item".equals(g.kind) && !account.owns(g.key) ? planner.buyParts(g.key, account, price) : null;
+		if (parts != null)
+		{
+			// can't be bought itself, but every part can: buying them and making it is the quick way
+			JPanel quick = Ui.card(Ui.PARCHMENT);
+			long total = 0;
+			List<String> names = new ArrayList<>();
+			for (Object[] p : parts)
+			{
+				int qty = (int) p[1];
+				long each = (long) p[2];
+				boolean have = account.owns((String) p[0]);
+				total += have ? 0 : each * qty;
+				names.add((qty > 1 ? qty + " × " : "") + p[0] + (have ? " (you have it)" : " (~" + Ui.gp(each * qty) + ")"));
+			}
+			List<String> skills = planner.recipeSkills(g.key);
+			quick.add(Ui.text("Quickest route: buy " + String.join(" and ", names) + " on the Grand Exchange, about "
+				+ Ui.gp(total) + " in all, and make it yourself" + (skills.isEmpty() ? "." : " (needs " + String.join(", ", skills) + ")."), Ui.body(), Ui.TEXT));
+			List<String> wear = advisor.wearNeeds(g.key, account);
+			if (!wear.isEmpty())
+			{
+				quick.add(Ui.label("To wear it you'll need " + String.join(", ", wear) + ".", Ui.body(), Ui.BAD));
+			}
+			quick.add(Ui.label("The steps below are for getting the parts yourself.", Ui.small(), Ui.DIM));
+			routeBody.add(quick);
+			routeBody.add(Ui.gap(6));
+		}
 		JPanel next = Ui.card(met ? Ui.OK : Ui.GOLD);
 		next.setBackground(Ui.CARD_HI);
 		Route.Step first = jy.first();

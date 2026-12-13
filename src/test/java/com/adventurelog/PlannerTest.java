@@ -633,4 +633,21 @@ public class PlannerTest
 		// nothing done or owned is suggested
 		assertTrue(m.stream().noneMatch(x -> mid.done.contains(x.distance.key) || mid.owns(x.distance.key)));
 	}
+
+	@Test
+	public void madeItemsCanBeBoughtAsParts()
+	{
+		Account a = new Account();
+		List<Object[]> parts = planner.buyParts("Abyssal tentacle", a, price);
+		assertNotNull(parts);
+		List<String> names = new java.util.ArrayList<>();
+		parts.forEach(p -> names.add((String) p[0]));
+		System.out.println("TENTACLE " + names + " " + planner.recipeSkills("Abyssal tentacle"));
+		assertTrue(names.contains("Abyssal whip"));
+		assertTrue(names.contains("Kraken tentacle"));
+		// a tradeable item is bought whole, and an ironman buys nothing
+		assertNull(planner.buyParts("Abyssal whip", a, price));
+		a.ironman = true;
+		assertNull(planner.buyParts("Abyssal tentacle", a, price));
+	}
 }

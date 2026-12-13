@@ -489,6 +489,27 @@ public class AdventureLogPanel extends PluginPanel
 		List<Route.QuestStep> todo = r.todo();
 		Route.QpPlan qpPlan = planner.planQuestPoints(r, account, price);
 		Route.XpPlan xpPlan = planner.planXpQuests(r, account, price, qpPlan);
+		if ("item".equals(g.kind) && !account.ironman && !account.owns(g.key))
+		{
+			long buy = price.applyAsLong(g.key);
+			List<Object[]> parts = buy > 0 ? null : planner.buyParts(g.key, account, price);
+			if (buy > 0)
+			{
+				h.append("<p><b>Quickest:</b> buy it for ~").append(gp(buy)).append(". <span class=dim>The steps are for getting it yourself.</span></p>");
+			}
+			else if (parts != null)
+			{
+				long total = 0;
+				List<String> names = new ArrayList<>();
+				for (Object[] p : parts)
+				{
+					total += account.owns((String) p[0]) ? 0 : (long) p[2] * (int) p[1];
+					names.add(((int) p[1] > 1 ? p[1] + " × " : "") + p[0]);
+				}
+				h.append("<p><b>Quickest:</b> buy ").append(esc(String.join(" and ", names))).append(" (~").append(gp(total))
+					.append(") and make it. <span class=dim>The steps are for getting the parts yourself.</span></p>");
+			}
+		}
 		long membersQuests = todo.stream().filter(q -> data.quests.get(q.key).members).count();
 		if (Boolean.FALSE.equals(account.members) && membersQuests > 0)
 		{

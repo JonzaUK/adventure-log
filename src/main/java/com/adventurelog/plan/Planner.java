@@ -1688,6 +1688,60 @@ public class Planner
 		return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
 	}
 
+	/**
+	 * For an item that can't be bought but whose parts can (e.g. the abyssal tentacle: an abyssal whip
+	 * and a kraken tentacle), the parts to buy, {item, qty, price each}, following recipes down for parts
+	 * that are themselves made. Null when the item can be bought, has no recipe, or a part can't be bought
+	 * (and always for an ironman).
+	 */
+	public List<Object[]> buyParts(String item, Account a, ToLongFunction<String> price)
+	{
+		if (a.ironman || price.applyAsLong(item) >= 0)
+		{
+			return null;
+		}
+		List<Object[]> out = new ArrayList<>();
+		return addParts(item, 1, price, out, 0) ? out : null;
+	}
+
+	private boolean addParts(String item, int qty, ToLongFunction<String> price, List<Object[]> out, int depth)
+	{
+		long p = depth > 0 ? price.applyAsLong(item) : -1;
+		if (p >= 0)
+		{
+			out.add(new Object[]{item, qty, p});
+			return true;
+		}
+		GameData.Item it = data.items.get(item);
+		if (it == null || it.recipes.isEmpty() || depth > 3)
+		{
+			return false;
+		}
+		for (GameData.Material m : it.recipes.get(0).materials)
+		{
+			if (!addParts(m.item, qty * Math.max(1, m.qty), price, out, depth + 1))
+			{
+				return false;
+			}
+		}
+		return !out.isEmpty();
+	}
+
+	/** The skills a made item's recipes need, down the parts (e.g. Crafting to make it), as text; empty for none. */
+	public List<String> recipeSkills(String item)
+	{
+		List<String> out = new ArrayList<>();
+		GameData.Item it = data.items.get(item);
+		if (it != null && !it.recipes.isEmpty())
+		{
+			for (Req s : it.recipes.get(0).skills)
+			{
+				out.add(s.level + " " + s.skill);
+			}
+		}
+		return out;
+	}
+
 	/** A goal worth working towards: how close it is, and why it helps. */
 	public static class Suggestion
 	{

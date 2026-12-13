@@ -227,6 +227,8 @@ public class ShowcaseTest
 		});
 		PanelActions.HISTORY.clear();
 		PanelActions.PROGRESS.clear();
+		SwingUtilities.invokeAndWait(() -> v[0].selectGoal("Abyssal tentacle"));
+		WindowPreviewTest.save(v[0], new File(dir, "21-buy-the-parts.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectCategory("suggested", "Suggested"));
 		WindowPreviewTest.save(v[0], new File(dir, "20-suggested.png"));
 		SwingUtilities.invokeAndWait(() -> v[0].selectCategory("all", "All"));
